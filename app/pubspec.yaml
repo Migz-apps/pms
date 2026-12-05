@@ -8,14 +8,23 @@ environment:
   sdk: ^3.14.0
 
 dependencies:
+  connectivity_plus: ^7.3.2
   cupertino_icons: ^2.0.0
   dio: ^5.11.1
+  drift: ^2.35.4
+  drift_flutter: ^0.3.1
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   flutter_riverpod: ^3.5.0
+  intl: ^0.20.3
   material_ui: ^1.1.0
+  uuid: ^4.6.0
 
 dev_dependencies:
+  build_runner: ^2.17.1
+  drift_dev: ^2.35.3
   flutter_test:
     sdk: flutter
   mocktail: ^1.0.5
@@ -23,3 +32,16 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+# github.com is unreachable from the development machine, so SQLite is not
+# downloaded there: Android compiles it from source (scripts/get_sqlite.py)
+# and Windows uses its built-in copy. Other systems (CI) use the default download.
+hooks:
+  user_defines:
+    sqlite3:
+      source:
+        android: source
+        windows: system
+      name:
+        windows: winsqlite3
+      path: third_party/sqlite/sqlite3.c
