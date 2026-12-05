@@ -23,7 +23,7 @@ A step is marked ✅ only when all of its items are ✅.
 - Each duration includes a buffer of about 15% for public holidays and surprises.
 - Holiday breaks: 21 December 2026 to 1 January 2027, and 20 December 2027 to 31 December 2027.
 
-Last updated: 5 December 2026 (step 1 finished 5 working days early; all later deadlines moved 5 working days earlier)
+Last updated: 5 December 2026 (design system templates, catalogue and screenshot tests added; step 2 money and sync decisions)
 
 ---
 
@@ -79,18 +79,25 @@ Deadline: Fri 8 Jan 2027
 - ❌ Organisations and memberships (users, organisations, membership with role)
 - ❌ Data scoped to the organisation in every query
 - ❌ Country settings: currency, administrative areas, phone number format, languages
-- ❌ Money stored as whole minor units, always with its currency
+- ❌ Money stored exactly with up to 2 decimal places, always with its currency
 - ❌ Audit log of sensitive actions
 - ❌ API conventions: errors, pagination, idempotency keys
-- ❌ Offline-first data layer in the app (local database, sync, conflict rules)
+- ❌ Offline-first data layer in the app (local database, sync, conflict rules: the server wins for money)
+- ❌ Change events recorded on sync for everyone involved in a change or transaction (delivered in step 11)
 - ❌ Translations set up: English, French, Kinyarwanda
 
 ### ❌ 3. Design system
 Deadline: Fri 22 Jan 2027
+
+One shared UI layer for the phone and web apps: every portal is built from the same tokens, components and page templates, so a UI change is made in one place instead of on every screen.
 - ❌ Colour tokens: Indigo & Amber, light and dark mode
 - ❌ Typography: Plus Jakarta Sans, bundled in the app
 - ❌ Core components: buttons, inputs, cards, badges, lists, dialogs, empty states
 - ❌ Rent status styles: paid, partial, late, vacant
+- ❌ Page templates (list, detail, form, dashboard, settings) that adapt to phone and web screen sizes
+- ❌ Portal shells with their navigation for every portal (landlord and manager, tenant, staff, back-office); later portals reuse the same templates
+- ❌ Catalogue screen (development builds only) showing every component and template in light and dark mode, in all three languages, at phone and web widths
+- ❌ Screenshot tests for the templates, so an unintended UI change fails the checks
 
 ---
 
@@ -156,6 +163,7 @@ Deadline: Fri 21 May 2027
 - ❌ Push notifications (Firebase Cloud Messaging)
 - ❌ Reminder rules: before due date, on due date, when late
 - ❌ Building announcements
+- ❌ Everyone involved in a change or transaction is notified (for example both the payer and the receiver)
 - ❌ Delivery channels pluggable for SMS and WhatsApp later
 
 ### ❌ 12. Maintenance
