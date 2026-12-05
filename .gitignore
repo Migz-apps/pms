@@ -1,5 +1,6 @@
-# Local working files (PR drafts, notes, scratch output)
+# Local working files (PR drafts, notes, scratch output, session hand-off notes)
 .local/
+claude-latest/
 
 # Secrets and environment files
 .env
