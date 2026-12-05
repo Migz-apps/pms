@@ -1,0 +1,9 @@
+# Secret scanning rules (stands in for GitHub secret scanning on the free plan).
+title = "pms gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Example env file holds placeholders only"
+paths = ['''backend/\.env\.example$''']

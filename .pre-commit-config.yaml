@@ -1,0 +1,71 @@
+# Local guard rails. GitHub Free does not enforce branch protection or secret
+# push protection on private repos, so these hooks enforce them on this machine.
+# Install once with: scripts/setup-hooks.ps1
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: no-commit-to-branch
+        args: [--branch, main]
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: detect-private-key
+      - id: end-of-file-fixer
+        exclude: ^app/(android|ios|web)/
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+        exclude: ^app/(android|ios|web)/
+
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: gitleaks (secret scan of staged changes)
+        entry: gitleaks git --pre-commit --staged --redact --verbose
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: max-file-length
+        name: max 300 lines per code file
+        entry: python scripts/hooks/check_file_length.py
+        language: system
+        types_or: [python, dart, powershell, yaml, toml]
+        # Generated platform folders, generated lock files and the pre-rule
+        # document generator are exempt.
+        exclude: ^(app/(android|ios|web)/|docs/build_product_overview\.py$|.*\.lock$)
+
+      - id: ruff-check
+        name: ruff lint (backend)
+        entry: uv run --directory backend --frozen ruff check
+        language: system
+        files: ^backend/.*\.py$
+        pass_filenames: false
+
+      - id: ruff-format
+        name: ruff format check (backend)
+        entry: uv run --directory backend --frozen ruff format --check
+        language: system
+        files: ^backend/.*\.py$
+        pass_filenames: false
+
+      - id: dart-format
+        name: dart format check (app)
+        entry: dart format --output=none --set-exit-if-changed app/lib app/test
+        language: system
+        files: ^app/.*\.dart$
+        pass_filenames: false
+
+      - id: block-push-to-main
+        name: refuse pushes to main
+        entry: python scripts/hooks/block_push_to_main.py
+        language: system
+        stages: [pre-push]
+        pass_filenames: false
+        always_run: true

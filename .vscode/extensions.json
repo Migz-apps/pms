@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "Dart-Code.flutter",
+    "charliermarsh.ruff",
+    "ms-python.python",
+    "GitHub.vscode-pull-request-github",
+    "redhat.vscode-yaml",
+    "EditorConfig.EditorConfig"
+  ]
+}
