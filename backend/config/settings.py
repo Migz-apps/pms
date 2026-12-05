@@ -25,6 +25,7 @@ INSTALLED_APPS = [
     "core",
     "accounts",
     "countries",
+    "organisations",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
