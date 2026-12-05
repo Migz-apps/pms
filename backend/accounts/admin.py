@@ -1,18 +1,39 @@
+from django import forms
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.contrib.auth.forms import AdminUserCreationForm
 from django.contrib.auth.forms import UserChangeForm as BaseUserChangeForm
 
 from accounts.models import User
+from countries.phone import normalize_phone
+
+# Typed numbers may contain spaces and dashes; the stored number is at most 16 characters.
+PHONE_INPUT_MAX_LENGTH = 32
 
 
-class UserCreationForm(AdminUserCreationForm):
+def phone_input_field():
+    return forms.CharField(label="Phone", required=False, max_length=PHONE_INPUT_MAX_LENGTH)
+
+
+class PhoneInputMixin:
+    """Accepts phone numbers as people type them (0788 123 456) and stores +250788123456."""
+
+    def clean_phone(self):
+        phone = self.cleaned_data.get("phone")
+        return normalize_phone(phone) if phone else None
+
+
+class UserCreationForm(PhoneInputMixin, AdminUserCreationForm):
+    phone = phone_input_field()
+
     class Meta:
         model = User
         fields = ("phone", "email", "full_name")
 
 
-class UserChangeForm(BaseUserChangeForm):
+class UserChangeForm(PhoneInputMixin, BaseUserChangeForm):
+    phone = phone_input_field()
+
     class Meta:
         model = User
         fields = "__all__"

@@ -20,9 +20,11 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.postgres",
     "rest_framework",
     "core",
     "accounts",
+    "countries",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
@@ -73,6 +75,8 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = "en"
 LANGUAGES = [("en", "English"), ("fr", "Français"), ("rw", "Ikinyarwanda")]
+# Country whose rules apply to national phone numbers when no other country is known.
+DEFAULT_COUNTRY_CODE = env("DEFAULT_COUNTRY_CODE", default="RW")
 TIME_ZONE = "Africa/Kigali"
 USE_I18N = True
 USE_TZ = True
