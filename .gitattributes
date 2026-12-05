@@ -1,0 +1,13 @@
+# Store text with LF line endings so Windows and the Linux CI runners agree.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.docx binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.jar binary
+*.ttf binary
+*.otf binary
+*.woff2 binary

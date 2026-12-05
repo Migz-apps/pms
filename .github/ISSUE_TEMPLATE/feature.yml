@@ -1,0 +1,24 @@
+name: Feature or roadmap step
+description: New functionality, or a step from ROADMAP.md
+labels: ["type: feature"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should exist when this is done, and why.
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: Deadline
+      placeholder: Fri 11 Dec 2026
+  - type: textarea
+    id: checklist
+    attributes:
+      label: Checklist
+      value: |
+        - [ ]
+    validations:
+      required: true

@@ -1,0 +1,23 @@
+name: Bug or problem
+description: Something is broken or wrong, to fix in its own PR
+labels: ["type: bug"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: What happens, and where (file, screen or endpoint).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+      value: |
+        1.

@@ -1,0 +1,44 @@
+# Runs every check that CI runs. Everything must pass before a branch is pushed.
+$ErrorActionPreference = 'Stop'
+$root = Split-Path $PSScriptRoot -Parent
+$script:failed = @()
+
+function Invoke-Check {
+    param([string]$Name, [string]$Directory, [scriptblock]$Command)
+    Write-Host "==> $Name" -ForegroundColor Cyan
+    Push-Location (Join-Path $root $Directory)
+    try {
+        & $Command
+        if ($LASTEXITCODE -ne 0) { $script:failed += $Name }
+    }
+    finally {
+        Pop-Location
+    }
+}
+
+function Get-CodeFiles {
+    $extensions = '.py', '.dart', '.ps1', '.yaml', '.yml', '.toml'
+    $skip = '\\(\.git|\.venv|\.dart_tool|build|\.ruff_cache|\.pytest_cache)\\|\\app\\(android|ios|web)\\|\\docs\\build_product_overview\.py$'
+    Get-ChildItem -Path $root -Recurse -File -Force |
+        Where-Object { $_.Extension -in $extensions -and $_.FullName -notmatch $skip } |
+        ForEach-Object { $_.FullName }
+}
+
+Invoke-Check 'Secrets in uncommitted changes' '.' { gitleaks git --pre-commit --redact --no-banner }
+Invoke-Check 'Secrets in branch commits' '.' { gitleaks git --redact --no-banner --log-opts="origin/main..HEAD" }
+Invoke-Check 'Max 300 lines per code file' '.' { python scripts/hooks/check_file_length.py @(Get-CodeFiles) }
+
+Invoke-Check 'Backend lint (ruff)' 'backend' { uv run --frozen ruff check . }
+Invoke-Check 'Backend format (ruff)' 'backend' { uv run --frozen ruff format --check . }
+Invoke-Check 'Backend dependency audit (pip-audit)' 'backend' { uv run --frozen pip-audit --skip-editable }
+Invoke-Check 'Backend tests (pytest)' 'backend' { uv run --frozen pytest -q }
+
+Invoke-Check 'App format (dart)' 'app' { dart format --output=none --set-exit-if-changed lib test }
+Invoke-Check 'App analysis (flutter analyze)' 'app' { flutter analyze }
+Invoke-Check 'App tests (flutter test)' 'app' { flutter test }
+
+if ($script:failed.Count -gt 0) {
+    Write-Host "`nFAILED: $($script:failed -join ', ')" -ForegroundColor Red
+    exit 1
+}
+Write-Host "`nAll checks passed." -ForegroundColor Green
