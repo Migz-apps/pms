@@ -3,7 +3,7 @@ from django.db.models import OuterRef, Subquery
 from rest_framework import mixins, viewsets
 from rest_framework.permissions import SAFE_METHODS, BasePermission, IsAuthenticated
 
-from organisations import rules
+from organisations import audit, rules
 from organisations.models import MANAGING_ROLES, Membership, Organisation, Role
 from organisations.permissions import CanManageOrganisationForWrites
 from organisations.scoping import OrganisationScopedMixin
@@ -46,10 +46,18 @@ class OrganisationViewSet(
     @transaction.atomic
     def perform_create(self, serializer):
         organisation = serializer.save()
-        Membership.objects.create(
+        owner = Membership.objects.create(
             organisation=organisation, user=self.request.user, role=Role.OWNER
         )
         organisation.my_role = Role.OWNER
+        audit.organisation_created(self.request, organisation)
+        audit.membership_created(self.request, owner)
+
+    @transaction.atomic
+    def perform_update(self, serializer):
+        before = audit.organisation_snapshot(serializer.instance)
+        organisation = serializer.save()
+        audit.organisation_updated(self.request, organisation, before)
 
 
 class MembershipViewSet(OrganisationScopedMixin, viewsets.ModelViewSet):
@@ -68,17 +76,22 @@ class MembershipViewSet(OrganisationScopedMixin, viewsets.ModelViewSet):
             context["organisation"] = self.active_membership.organisation
         return context
 
+    @transaction.atomic
     def perform_create(self, serializer):
         rules.check_can_add(self.active_membership, serializer.validated_data["role"])
         super().perform_create(serializer)
+        audit.membership_created(self.request, serializer.instance)
 
     @transaction.atomic
     def perform_update(self, serializer):
         new_role = serializer.validated_data.get("role", serializer.instance.role)
         rules.check_can_change_role(self.active_membership, serializer.instance, new_role)
-        serializer.save()
+        before = audit.membership_snapshot(serializer.instance)
+        membership = serializer.save()
+        audit.membership_role_changed(self.request, membership, before)
 
     @transaction.atomic
     def perform_destroy(self, instance):
         rules.check_can_remove(self.active_membership, instance)
+        audit.membership_deleted(self.request, instance)
         instance.delete()
