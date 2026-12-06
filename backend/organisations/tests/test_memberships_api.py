@@ -18,7 +18,7 @@ def test_every_member_can_see_the_members(make_organisation, add_member, client_
     response = client_for(staff.user, organisation).get(LIST_URL)
 
     assert response.status_code == 200
-    assert {m["role"] for m in response.json()} == {"owner", "staff"}
+    assert {m["role"] for m in response.json()["results"]} == {"owner", "staff"}
 
 
 @pytest.mark.django_db
@@ -73,7 +73,8 @@ def test_unknown_account_cannot_be_added(make_organisation, client_for):
     )
 
     assert response.status_code == 400
-    assert "identifier" in response.json()
+    assert response.json()["errors"][0]["field"] == "identifier"
+    assert response.json()["errors"][0]["code"] == "user_not_found"
 
 
 @pytest.mark.django_db

@@ -47,7 +47,7 @@ def test_list_shows_only_my_organisations(make_organisation, client_for):
 
     response = client_for(owner).get(LIST_URL)
 
-    assert [org["id"] for org in response.json()] == [str(mine.id)]
+    assert [org["id"] for org in response.json()["results"]] == [str(mine.id)]
 
 
 @pytest.mark.django_db
@@ -60,7 +60,7 @@ def test_list_shows_my_role_in_each(make_organisation, add_member, make_user, cl
 
     response = client_for(user).get(LIST_URL)
 
-    roles = {org["name"]: org["role"] for org in response.json()}
+    roles = {org["name"]: org["role"] for org in response.json()["results"]}
     assert roles == {"First": "staff", "Second": "manager"}
 
 
@@ -117,7 +117,8 @@ def test_country_cannot_change(make_organisation, client_for):
     response = client_for(owner).patch(detail_url(organisation), {"country": "KE"})
 
     assert response.status_code == 400
-    assert "country" in response.json()
+    assert response.json()["errors"][0]["field"] == "country"
+    assert response.json()["errors"][0]["code"] == "immutable"
     organisation.refresh_from_db()
     assert organisation.country == rwanda
 

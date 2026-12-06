@@ -49,7 +49,8 @@ def test_missing_organisation_header_is_a_client_error(make_organisation, client
     response = client_for(owner).get(MEMBERS_URL)
 
     assert response.status_code == 400
-    assert "X-Organisation-ID" in response.json()
+    assert response.json()["errors"][0]["field"] == "X-Organisation-ID"
+    assert response.json()["errors"][0]["code"] == "organisation_required"
 
 
 @pytest.mark.django_db
@@ -90,7 +91,7 @@ def test_data_stays_inside_the_active_organisation(
     second_staff = add_member(second, Role.STAFF)
 
     client = client_for(user, first)
-    listed = {member["id"] for member in client.get(MEMBERS_URL).json()}
+    listed = {member["id"] for member in client.get(MEMBERS_URL).json()["results"]}
 
     assert listed == {str(m.id) for m in first.memberships.all()}
     for foreign in (second_membership, second_staff):

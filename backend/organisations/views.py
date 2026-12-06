@@ -3,6 +3,7 @@ from django.db.models import OuterRef, Subquery
 from rest_framework import mixins, viewsets
 from rest_framework.permissions import SAFE_METHODS, BasePermission, IsAuthenticated
 
+from core.api.idempotency import IdempotentCreateMixin
 from organisations import audit, rules
 from organisations.models import MANAGING_ROLES, Membership, Organisation, Role
 from organisations.permissions import CanManageOrganisationForWrites
@@ -23,6 +24,7 @@ class CanManageThisOrganisation(BasePermission):
 
 
 class OrganisationViewSet(
+    IdempotentCreateMixin,
     mixins.ListModelMixin,
     mixins.RetrieveModelMixin,
     mixins.CreateModelMixin,
@@ -60,7 +62,7 @@ class OrganisationViewSet(
         audit.organisation_updated(self.request, organisation, before)
 
 
-class MembershipViewSet(OrganisationScopedMixin, viewsets.ModelViewSet):
+class MembershipViewSet(IdempotentCreateMixin, OrganisationScopedMixin, viewsets.ModelViewSet):
     """Members of the active organisation (X-Organisation-ID header)."""
 
     queryset = Membership.objects.select_related("user")
