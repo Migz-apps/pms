@@ -53,6 +53,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get continueButton => 'Continuer';
 
   @override
+  String get syncTitle => 'Synchronisation';
+
+  @override
+  String syncLastSynced(String time) {
+    return 'Dernière synchronisation $time';
+  }
+
+  @override
+  String get syncNever => 'Pas encore synchronisé';
+
+  @override
+  String get syncNow => 'Synchroniser';
+
+  @override
+  String get syncFailed =>
+      'Échec de la synchronisation. L\'application réessaiera.';
+
+  @override
   String get dateDayLetters => 'JJ';
 
   @override

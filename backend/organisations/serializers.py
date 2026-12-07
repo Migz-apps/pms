@@ -25,6 +25,7 @@ class OrganisationSerializer(serializers.ModelSerializer):
 
 
 class MembershipSerializer(serializers.ModelSerializer):
+    organisation = serializers.PrimaryKeyRelatedField(read_only=True)
     user = serializers.PrimaryKeyRelatedField(read_only=True)
     phone = serializers.CharField(source="user.phone", read_only=True)
     email = serializers.EmailField(source="user.email", read_only=True)
@@ -32,7 +33,17 @@ class MembershipSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Membership
-        fields = ("id", "user", "phone", "email", "full_name", "role", "created_at", "updated_at")
+        fields = (
+            "id",
+            "organisation",
+            "user",
+            "phone",
+            "email",
+            "full_name",
+            "role",
+            "created_at",
+            "updated_at",
+        )
 
 
 class MembershipCreateSerializer(serializers.ModelSerializer):

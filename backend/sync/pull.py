@@ -60,12 +60,24 @@ def changed_rows(queryset, cursor, bounds, extra=None):
     return rows, boundary + 1
 
 
+def visible_handlers(user):
+    """Everything for signed-in users; only public reference data (countries) otherwise, so
+    a phone has country settings before anyone signs in."""
+    return [
+        (entity, handler)
+        for entity, handler in HANDLERS.items()
+        if user.is_authenticated or handler.public
+    ]
+
+
 def pull(request, cursor):
     user = request.user
     bounds = snapshot_bounds()
     upper, own = bounds
     memberships = list(
         Membership.objects.filter(user=user).values_list("organisation_id", "sync_version")
+        if user.is_authenticated
+        else []
     )
     organisation_ids = [organisation_id for organisation_id, _ in memberships]
     # Joined (or role changed) since the cursor: send those organisations in full, because
@@ -73,7 +85,7 @@ def pull(request, cursor):
     joined = [org for org, version in memberships if version is not None and version >= cursor]
 
     changes, next_cursor = {}, upper
-    for entity, handler in HANDLERS.items():
+    for entity, handler in visible_handlers(user):
         extra = handler.snapshot_filter(joined) if joined else None
         rows, entity_cursor = changed_rows(
             handler.queryset(user, organisation_ids), cursor, bounds, extra

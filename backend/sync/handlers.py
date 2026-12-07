@@ -37,6 +37,8 @@ def organisation_id_from(value):
 class Handler:
     entity = ""
     serializer_class = None
+    # Public reference data, also sent to signed-out phones.
+    public = False
     creatable = frozenset()
     editable = frozenset()
     server_wins = frozenset()
@@ -80,6 +82,7 @@ class Handler:
 class CountryHandler(Handler):
     entity = "countries"
     serializer_class = CountrySerializer
+    public = True
 
     def queryset(self, user, organisation_ids):
         return Country.objects.all()

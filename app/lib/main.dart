@@ -1,7 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/app.dart';
+import 'package:pms/data/sync/sync_scheduler.dart';
 
 void main() {
-  runApp(const ProviderScope(child: PmsApp()));
+  WidgetsFlutterBinding.ensureInitialized();
+  final container = ProviderContainer();
+  // Started here rather than inside the app, so widget tests run without sync.
+  container.read(syncSchedulerProvider).start();
+  runApp(
+    UncontrolledProviderScope(container: container, child: const PmsApp()),
+  );
 }

@@ -53,6 +53,23 @@ class AppLocalizationsRw extends AppLocalizations {
   String get continueButton => 'Komeza';
 
   @override
+  String get syncTitle => 'Guhuza amakuru';
+
+  @override
+  String syncLastSynced(String time) {
+    return 'Byahujwe bwa nyuma $time';
+  }
+
+  @override
+  String get syncNever => 'Ntibirahuzwa';
+
+  @override
+  String get syncNow => 'Huza ubu';
+
+  @override
+  String get syncFailed => 'Guhuza byanze. Porogaramu izongera igerageze.';
+
+  @override
   String get dateDayLetters => 'DD';
 
   @override

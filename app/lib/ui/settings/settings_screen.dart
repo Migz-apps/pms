@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pms/data/repositories/language_repository.dart';
 import 'package:pms/l10n/app_languages.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
+import 'package:pms/ui/settings/sync_section.dart';
 
 const _spacing = 16.0;
 
@@ -89,7 +90,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ref.read(languageProvider.notifier).choose(current),
                 child: Text(texts.continueButton),
               ),
-            ),
+            )
+          else ...[
+            const Divider(),
+            const SyncSection(),
+          ],
         ],
       ),
     );

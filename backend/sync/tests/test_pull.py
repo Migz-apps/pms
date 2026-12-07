@@ -68,8 +68,17 @@ def test_cursor_must_be_a_number(make_user, client_for):
 
 
 @pytest.mark.django_db
-def test_pull_needs_a_signed_in_user():
-    assert APIClient().get(PULL_URL).status_code == 403
+def test_signed_out_pull_gets_public_data_only(make_organisation):
+    make_organisation()
+
+    response = APIClient().get(PULL_URL, {"cursor": "0"})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert "RW" in [country["code"] for country in body["changes"]["countries"]]
+    assert set(body["changes"]) == {"countries"}
+    assert body["access"] == {"organisation_ids": []}
+    assert body["deleted"]["memberships"] == []
 
 
 def raw_connection(autocommit):

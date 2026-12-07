@@ -14,6 +14,15 @@
   "languageTitle": "Language",
   "languageFirstLaunchIntro": "Choose the language for the app. You can change it later in Settings.",
   "continueButton": "Continue",
+  "syncTitle": "Sync",
+  "syncLastSynced": "Last synced {time}",
+  "@syncLastSynced": {
+    "description": "When the phone last exchanged data with the server.",
+    "placeholders": {"time": {"type": "String", "example": "07/12/2026 14:05"}}
+  },
+  "syncNever": "Not synced yet",
+  "syncNow": "Sync now",
+  "syncFailed": "Couldn't sync. The app will try again.",
   "dateDayLetters": "DD",
   "@dateDayLetters": {"description": "Placeholder for the day in a date format hint, as in DD/MM/YYYY."},
   "dateMonthLetters": "MM",

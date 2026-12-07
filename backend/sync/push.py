@@ -76,7 +76,10 @@ def apply_once(batch, mutation):
     except APIException as exc:
         # Not stored: the same change may succeed later (for example once a role is granted).
         code, detail, errors = problem_parts(exc)
-        return _rejected(mutation, code, detail, errors)
+        return {
+            **_rejected(mutation, code, detail, errors),
+            **_current_record(batch, mutation),
+        }
     except IntegrityError:
         return _rejected(
             mutation, "idempotency_request_in_progress", _("This change is already being applied.")
@@ -146,6 +149,19 @@ def _rejected(mutation, code, detail, errors=()):
         **_result(mutation, REJECTED),
         "error": {"code": code, "detail": detail, "errors": list(errors)},
     }
+
+
+def _current_record(batch, mutation):
+    """The server's version of a record a refused change was about, so the phone can undo
+    its local edit. Nothing for refused creations or records the user cannot see."""
+    if mutation["op"] == "create":
+        return {}
+    handler = HANDLERS[mutation["entity"]]
+    try:
+        instance = handler.get(batch.request, batch.resolve(mutation["record_id"]))
+    except APIException:
+        return {}
+    return {"record_id": str(instance.pk), "record": handler.representation(instance, None)}
 
 
 def _remember_real_id(batch, mutation, result):

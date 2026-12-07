@@ -1,5 +1,6 @@
 from django.utils.translation import gettext_lazy as _
 from rest_framework.exceptions import ValidationError
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -9,7 +10,12 @@ from sync.serializers import PushSerializer
 
 
 class SyncPullView(APIView):
-    """GET ?cursor=<cursor from the previous pull, 0 the first time>."""
+    """GET ?cursor=<cursor from the previous pull, 0 the first time>.
+
+    Open to signed-out callers, who receive public data only (see sync.pull).
+    """
+
+    permission_classes = (AllowAny,)
 
     def get(self, request):
         cursor = request.query_params.get("cursor", "0")

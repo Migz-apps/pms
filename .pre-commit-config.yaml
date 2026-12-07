@@ -37,9 +37,9 @@ repos:
         entry: python scripts/hooks/check_file_length.py
         language: system
         types_or: [python, dart, powershell, yaml, toml]
-        # Generated platform folders, generated lock files and the pre-rule
-        # document generator are exempt.
-        exclude: ^(app/(android|ios|web)/|docs/build_product_overview\.py$|.*\.lock$)
+        # Generated platform folders, generated code and lock files, and the
+        # pre-rule document generator are exempt.
+        exclude: ^(app/(android|ios|web)/|app/lib/l10n/generated/|.*\.g\.dart$|docs/build_product_overview\.py$|.*\.lock$)
 
       - id: ruff-check
         name: ruff lint (backend)

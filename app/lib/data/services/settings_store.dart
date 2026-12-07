@@ -1,4 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pms/data/local/app_database.dart';
+import 'package:pms/data/local/drift_settings_store.dart';
 
 /// Small settings kept on the phone, such as the chosen language.
 abstract interface class SettingsStore {
@@ -7,8 +9,7 @@ abstract interface class SettingsStore {
   Future<void> write(String key, String value);
 }
 
-/// Keeps settings for the current run only, until the phone database (offline
-/// data layer) provides lasting storage behind the same interface.
+/// Keeps settings for the current run only (tests).
 class InMemorySettingsStore implements SettingsStore {
   final _values = <String, String>{};
 
@@ -20,5 +21,5 @@ class InMemorySettingsStore implements SettingsStore {
 }
 
 final Provider<SettingsStore> settingsStoreProvider = Provider<SettingsStore>(
-  (ref) => InMemorySettingsStore(),
+  (ref) => DriftSettingsStore(ref.watch(appDatabaseProvider)),
 );

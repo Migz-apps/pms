@@ -20,6 +20,10 @@ if (-not ($adbList | Select-String -Pattern "`tdevice$")) {
 adb reverse "tcp:$apiPort" "tcp:$apiPort" | Out-Null
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+# Android builds compile SQLite from source (github.com, its usual source, is blocked here).
+python (Join-Path $PSScriptRoot 'get_sqlite.py')
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 # Push/Pop keeps the terminal in the folder it was started from.
 Push-Location (Join-Path (Split-Path $PSScriptRoot -Parent) 'app')
 try {
