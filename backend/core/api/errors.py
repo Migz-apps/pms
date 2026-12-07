@@ -48,11 +48,7 @@ def problem_exception_handler(exc, context):
             request=request,
         )
 
-    if isinstance(exc, exceptions.ValidationError):
-        code, detail, errors = "validation_error", VALIDATION_DETAIL, flatten_errors(exc.detail)
-    else:
-        code = getattr(exc.detail, "code", getattr(exc, "default_code", "error"))
-        detail, errors = str(exc.detail), []
+    code, detail, errors = problem_parts(exc)
     return problem_response(
         response.status_code,
         code,
@@ -61,6 +57,14 @@ def problem_exception_handler(exc, context):
         request=request,
         headers=response.headers,
     )
+
+
+def problem_parts(exc):
+    """(code, detail, errors) of a DRF exception, also used for per-change sync results."""
+    if isinstance(exc, exceptions.ValidationError):
+        return "validation_error", VALIDATION_DETAIL, flatten_errors(exc.detail)
+    code = getattr(exc.detail, "code", getattr(exc, "default_code", "error"))
+    return code, str(exc.detail), []
 
 
 def problem_response(status_code, code, detail, *, errors=(), request=None, headers=None):

@@ -1,0 +1,99 @@
+"""Pull: everything the user may see that changed since their last cursor.
+
+The cursor is a transaction ID. Only rows written by transactions that have finished are
+returned (below the oldest transaction still running), so a save that started earlier but
+commits later is picked up by the next pull instead of being skipped for ever.
+"""
+
+from django.db import connection
+from django.db.models import Q
+
+from organisations.models import Membership
+from sync.handlers import HANDLERS
+from sync.models import SyncTombstone
+
+PAGE_LIMIT = 500
+
+
+# Below the bound: every other transaction has finished. The oldest one still running, or
+# else the next ID to be handed out. The caller's own transaction is left out of the bound:
+# a pull writes nothing, so only tests (which run inside one transaction) have one.
+SNAPSHOT_SQL = """
+SELECT coalesce(
+           (SELECT min(running::text::bigint) FROM pg_snapshot_xip(snapshot) AS running),
+           pg_snapshot_xmax(snapshot)::text::bigint
+       ),
+       pg_current_xact_id_if_assigned()::text::bigint
+FROM pg_current_snapshot() AS snapshot
+"""
+
+
+def snapshot_bounds():
+    """(upper bound, own transaction ID or None)."""
+    with connection.cursor() as cursor:
+        cursor.execute(SNAPSHOT_SQL)
+        return cursor.fetchone()
+
+
+def version_window(cursor, upper, own):
+    window = Q(sync_version__gte=cursor, sync_version__lt=upper)
+    return window | Q(sync_version=own) if own is not None else window
+
+
+def changed_rows(queryset, cursor, bounds, extra=None):
+    """Rows changed in [cursor, upper), plus `extra` rows (filter kwargs) in full, oldest first.
+
+    Returns (rows, next_cursor): when more than PAGE_LIMIT rows changed, the next cursor stops
+    after the last version returned (rows sharing that version are all included).
+    """
+    upper, own = bounds
+    window = version_window(cursor, upper, own)
+    if extra:
+        window |= Q(**extra) & version_window(0, upper, own)
+    rows = list(queryset.filter(window).order_by("sync_version", "pk")[: PAGE_LIMIT + 1])
+    if len(rows) <= PAGE_LIMIT:
+        return rows, upper
+    rows = rows[:PAGE_LIMIT]
+    boundary = rows[-1].sync_version
+    returned = {row.pk for row in rows}
+    rows += [row for row in queryset.filter(sync_version=boundary) if row.pk not in returned]
+    return rows, boundary + 1
+
+
+def pull(request, cursor):
+    user = request.user
+    bounds = snapshot_bounds()
+    upper, own = bounds
+    memberships = list(
+        Membership.objects.filter(user=user).values_list("organisation_id", "sync_version")
+    )
+    organisation_ids = [organisation_id for organisation_id, _ in memberships]
+    # Joined (or role changed) since the cursor: send those organisations in full, because
+    # their older rows are below the cursor.
+    joined = [org for org, version in memberships if version is not None and version >= cursor]
+
+    changes, next_cursor = {}, upper
+    for entity, handler in HANDLERS.items():
+        extra = handler.snapshot_filter(joined) if joined else None
+        rows, entity_cursor = changed_rows(
+            handler.queryset(user, organisation_ids), cursor, bounds, extra
+        )
+        changes[entity] = [handler.representation(row, request) for row in rows]
+        next_cursor = min(next_cursor, entity_cursor)
+
+    deleted = {entity: [] for entity in HANDLERS}
+    tombstones = SyncTombstone.objects.filter(
+        Q(organisation_id__in=organisation_ids) | Q(organisation_id__isnull=True),
+        version_window(cursor, next_cursor, own),
+    ).values_list("entity", "record_id")
+    for entity, record_id in tombstones:
+        deleted.setdefault(entity, []).append(record_id)
+
+    return {
+        "cursor": str(next_cursor),
+        "has_more": next_cursor < upper,
+        "changes": changes,
+        "deleted": deleted,
+        # The phone removes the data of any organisation missing from this list.
+        "access": {"organisation_ids": [str(org) for org in organisation_ids]},
+    }

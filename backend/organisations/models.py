@@ -3,9 +3,10 @@ from django.db import models
 
 from core.models import BaseModel
 from countries.models import Country
+from sync.models import SyncTrackedModel
 
 
-class Organisation(BaseModel):
+class Organisation(SyncTrackedModel, BaseModel):
     """A landlord, agency or company. A single landlord is an organisation with one member."""
 
     name = models.CharField(max_length=150)
@@ -16,11 +17,11 @@ class Organisation(BaseModel):
         return self.name
 
 
-class OrganisationOwnedModel(BaseModel):
-    """Base for every record that belongs to one organisation.
+class OrganisationOwnedModel(SyncTrackedModel, BaseModel):
+    """Base for every record that belongs to one organisation. Kept offline in the app.
 
-    API views for these models must use organisations.scoping.OrganisationScopedMixin;
-    a test fails if one does not.
+    API views for these models must use organisations.scoping.OrganisationScopedMixin, and
+    each table needs the sync triggers; tests fail if either is missing.
     """
 
     organisation = models.ForeignKey(

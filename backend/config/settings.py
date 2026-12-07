@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     "countries",
     "organisations",
     "audit",
+    "sync",
 ]
 
 AUTH_USER_MODEL = "accounts.User"

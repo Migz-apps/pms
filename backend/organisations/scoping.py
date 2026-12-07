@@ -32,14 +32,20 @@ def get_active_membership(request):
             {ORGANISATION_HEADER: "Not a valid organisation ID."}, code="invalid"
         ) from None
 
+    membership = find_membership(request.user, organisation_id)
+    request._active_membership = membership
+    return membership
+
+
+def find_membership(user, organisation_id):
+    """The user's membership in an organisation; "not found" if they do not belong to it."""
     membership = (
         Membership.objects.select_related("organisation")
-        .filter(organisation_id=organisation_id, user=request.user)
+        .filter(organisation_id=organisation_id, user=user)
         .first()
     )
     if membership is None:
         raise NotFound(code="organisation_not_found")
-    request._active_membership = membership
     return membership
 
 

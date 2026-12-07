@@ -7,6 +7,8 @@ from django.core.validators import MaxValueValidator, MinValueValidator, RegexVa
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from sync.models import SyncTrackedModel
+
 DIGITS = RegexValidator(r"^\d+$", _("Use digits only."))
 ISO_COUNTRY_CODE = r"^[A-Z]{2}$"
 ISO_CURRENCY_CODE = r"^[A-Z]{3}$"
@@ -20,7 +22,7 @@ class DateFormat(models.TextChoices):
     YEAR_MONTH_DAY = "YYYY-MM-DD", "YYYY-MM-DD"
 
 
-class Country(models.Model):
+class Country(SyncTrackedModel):
     """Settings that differ per country. Reference data keyed by the ISO 3166-1 code."""
 
     code = models.CharField(

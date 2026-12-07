@@ -1,11 +1,10 @@
-from django.db import transaction
 from django.db.models import OuterRef, Subquery
 from rest_framework import mixins, viewsets
 from rest_framework.permissions import SAFE_METHODS, BasePermission, IsAuthenticated
 
 from core.api.idempotency import IdempotentCreateMixin
-from organisations import audit, rules
-from organisations.models import MANAGING_ROLES, Membership, Organisation, Role
+from organisations import services
+from organisations.models import MANAGING_ROLES, Membership, Organisation
 from organisations.permissions import CanManageOrganisationForWrites
 from organisations.scoping import OrganisationScopedMixin
 from organisations.serializers import (
@@ -45,21 +44,12 @@ class OrganisationViewSet(
             .select_related("country")
         )
 
-    @transaction.atomic
     def perform_create(self, serializer):
-        organisation = serializer.save()
-        owner = Membership.objects.create(
-            organisation=organisation, user=self.request.user, role=Role.OWNER
-        )
-        organisation.my_role = Role.OWNER
-        audit.organisation_created(self.request, organisation)
-        audit.membership_created(self.request, owner)
+        services.create_organisation(self.request, serializer)
 
-    @transaction.atomic
     def perform_update(self, serializer):
-        before = audit.organisation_snapshot(serializer.instance)
-        organisation = serializer.save()
-        audit.organisation_updated(self.request, organisation, before)
+        actor = Membership.objects.get(organisation=serializer.instance, user=self.request.user)
+        services.update_organisation(self.request, actor, serializer)
 
 
 class MembershipViewSet(IdempotentCreateMixin, OrganisationScopedMixin, viewsets.ModelViewSet):
@@ -78,22 +68,11 @@ class MembershipViewSet(IdempotentCreateMixin, OrganisationScopedMixin, viewsets
             context["organisation"] = self.active_membership.organisation
         return context
 
-    @transaction.atomic
     def perform_create(self, serializer):
-        rules.check_can_add(self.active_membership, serializer.validated_data["role"])
-        super().perform_create(serializer)
-        audit.membership_created(self.request, serializer.instance)
+        services.add_member(self.request, self.active_membership, serializer)
 
-    @transaction.atomic
     def perform_update(self, serializer):
-        new_role = serializer.validated_data.get("role", serializer.instance.role)
-        rules.check_can_change_role(self.active_membership, serializer.instance, new_role)
-        before = audit.membership_snapshot(serializer.instance)
-        membership = serializer.save()
-        audit.membership_role_changed(self.request, membership, before)
+        services.change_role(self.request, self.active_membership, serializer)
 
-    @transaction.atomic
     def perform_destroy(self, instance):
-        rules.check_can_remove(self.active_membership, instance)
-        audit.membership_deleted(self.request, instance)
-        instance.delete()
+        services.remove_member(self.request, self.active_membership, instance)
