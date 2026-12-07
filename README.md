@@ -84,6 +84,8 @@ The hooks refuse commits and pushes to `main`, scan staged changes for secrets, 
 |---|---|
 | Start the API | `scripts/run-backend.ps1` |
 | Run the app on the USB-connected phone | `scripts/run-app.ps1` |
+| Browse the design system catalogue (development only) | `flutter run -t lib/main_catalogue.dart` in `app/`, add `-d chrome` for the web |
+| Run the platform console in Chrome | `flutter run -d chrome -t lib/main_console.dart` in `app/` |
 | Run every check CI runs | `scripts/check.ps1` |
 | Merge a PR (only if all checks are green) | `scripts/merge-pr.ps1 -Number <PR number>` |
 
@@ -98,6 +100,7 @@ Android builds compile SQLite from source, because the usual prebuilt download c
 | App texts (`app/lib/l10n/*.arb`) | `flutter gen-l10n` (also runs on `flutter pub get`) |
 | Phone database tables (`app/lib/data/local/tables.dart`) | `dart run build_runner build` |
 | Backend messages (`_("...")` in Python) | `uv run python manage.py makemessages -l fr -l rw --ignore=.venv --ignore="*/tests/*" --ignore="*/migrations/*" --no-location`, translate the `.po` files, then `uv run python manage.py compilemessages --ignore=.venv` |
+| An intended change to how the UI looks | `flutter test --update-goldens --tags golden`, then review the changed screenshots in `app/test/ui/core/goldens/ci/` |
 | Product overview (`docs/product_overview/`) | `uv run --with python-docx python docs/build_product_overview.py docs/Product-Overview.docx` (from the repo root) |
 
 Generated files are committed, so CI and other machines do not need the generators. They are exempt from the 300-line limit and from analysis.

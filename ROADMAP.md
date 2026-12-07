@@ -11,6 +11,7 @@ A step is marked ✅ only when all of its items are ✅.
 - Before a feature starts: briefing, research on the best way to build it, and an agreed approach.
 - When a feature is finished and checked: it is announced as done, marked ✅ here with its finish date, and its status is updated in [docs/Product-Overview.docx](docs/Product-Overview.docx).
 - Anything that needs an outside party is in [Later](#later-needs-other-parties) and is built behind replaceable connectors until then.
+- One place for all UI pieces: every shared UI piece lives in `app/lib/ui/core/`: colours, text styles and spacing (`themes/`), components (`ui/`), page templates (`templates/`) and portal shells (`shell/`). This applies to this step and every later one. The phone app, the web app and the platform console all use them from there. Screens in `app/lib/ui/<feature>/` only combine these pieces and never define their own colours, text styles or spacing. A new component goes into `app/lib/ui/core/` and into the catalogue, even if only one screen uses it at first.
 
 **Deadline rules**
 - Every step has a deadline (end of the working day, Kigali time).
@@ -23,7 +24,7 @@ A step is marked ✅ only when all of its items are ✅.
 - Each duration includes a buffer of about 15% for public holidays and surprises.
 - Holiday breaks: 21 December 2026 to 1 January 2027, and 20 December 2027 to 31 December 2027.
 
-Last updated: 7 December 2026 (step 2 finished 14 working days early; all later deadlines moved 14 working days earlier)
+Last updated: 7 December 2026 (step 15 extended from 1 to 3 weeks to become the platform console, moving deadlines from step 16 onwards 2 weeks later; then step 3 finished 10 working days early, moving all later deadlines 10 working days earlier)
 
 ---
 
@@ -33,19 +34,19 @@ Last updated: 7 December 2026 (step 2 finished 14 working days early; all later 
 |---|---|---|---|
 | ✅ 1. Walking skeleton | 1 week | Fri 11 Dec 2026 | Sat 5 Dec 2026 |
 | ✅ 2. Groundwork that is costly to add later | 3 weeks | Fri 8 Jan 2027 | Mon 7 Dec 2026 |
-| ❌ 3. Design system | 2 weeks | Mon 4 Jan 2027 | |
-| ❌ 4. Accounts and access | 2 weeks | Mon 18 Jan 2027 | |
-| ❌ 5. Properties and units | 2 weeks | Mon 1 Feb 2027 | |
-| ❌ 6. Tenants and leases | 3 weeks | Mon 22 Feb 2027 | |
-| ❌ 7. Ledger | 2 weeks | Mon 8 Mar 2027 | |
-| ❌ 8. Billing | 3 weeks | Mon 29 Mar 2027 | |
-| ❌ 9. Tenant view | 1 week | Mon 5 Apr 2027 | |
-| ❌ 10. Bulk onboarding | 2 weeks | Mon 19 Apr 2027 | |
-| ❌ 11. Notifications | 2 weeks | Mon 3 May 2027 | |
-| ❌ 12. Maintenance | 2 weeks | Mon 17 May 2027 | |
-| ❌ 13. Staff and tasks | 1 week | Mon 24 May 2027 | |
-| ❌ 14. Dashboard and reports | 2 weeks | Mon 7 Jun 2027 | |
-| ❌ 15. Back-office | 1 week | Mon 14 Jun 2027 | |
+| ✅ 3. Design system | 2 weeks | Mon 4 Jan 2027 | Mon 7 Dec 2026 |
+| ❌ 4. Accounts and access | 2 weeks | Mon 4 Jan 2027 | |
+| ❌ 5. Properties and units | 2 weeks | Mon 18 Jan 2027 | |
+| ❌ 6. Tenants and leases | 3 weeks | Mon 8 Feb 2027 | |
+| ❌ 7. Ledger | 2 weeks | Mon 22 Feb 2027 | |
+| ❌ 8. Billing | 3 weeks | Mon 15 Mar 2027 | |
+| ❌ 9. Tenant view | 1 week | Mon 22 Mar 2027 | |
+| ❌ 10. Bulk onboarding | 2 weeks | Mon 5 Apr 2027 | |
+| ❌ 11. Notifications | 2 weeks | Mon 19 Apr 2027 | |
+| ❌ 12. Maintenance | 2 weeks | Mon 3 May 2027 | |
+| ❌ 13. Staff and tasks | 1 week | Mon 10 May 2027 | |
+| ❌ 14. Dashboard and reports | 2 weeks | Mon 24 May 2027 | |
+| ❌ 15. Platform console | 3 weeks | Mon 14 Jun 2027 | |
 | ❌ 16. Hardening | 2 weeks | Mon 28 Jun 2027 | |
 | ❌ 17. Web dashboard | 3 weeks | Mon 19 Jul 2027 | |
 | ❌ 18. Organisations and teams | 1 week | Mon 26 Jul 2027 | |
@@ -86,25 +87,26 @@ Deadline: Fri 8 Jan 2027 · Finished: Mon 7 Dec 2026 (14 working days early)
 - ✅ Change events recorded on sync for everyone involved in a change or transaction (delivered in step 11)
 - ✅ Translations set up: English, French, Kinyarwanda
 
-### ❌ 3. Design system
-Deadline: Mon 4 Jan 2027
+### ✅ 3. Design system
+Deadline: Mon 4 Jan 2027 · Finished: Mon 7 Dec 2026 (10 working days early)
 
 One shared UI layer for the phone and web apps: every portal is built from the same tokens, components and page templates, so a UI change is made in one place instead of on every screen.
-- ❌ Colour tokens: Indigo & Amber, light and dark mode
-- ❌ Typography: Plus Jakarta Sans, bundled in the app
-- ❌ Core components: buttons, inputs, cards, badges, lists, dialogs, empty states
-- ❌ Rent status styles: paid, partial, late, vacant
-- ❌ Page templates (list, detail, form, dashboard, settings) that adapt to phone and web screen sizes
-- ❌ Portal shells with their navigation for every portal (landlord and manager, tenant, staff, back-office); later portals reuse the same templates
-- ❌ Catalogue screen (development builds only) showing every component and template in light and dark mode, in all three languages, at phone and web widths
-- ❌ Screenshot tests for the templates, so an unintended UI change fails the checks
+- ✅ Colour tokens: Indigo & Amber, light and dark mode
+- ✅ Typography: Plus Jakarta Sans, bundled in the app
+- ✅ Core components: buttons, inputs, cards, badges, lists, dialogs, empty states
+- ✅ Rent status styles: paid, partial, late, vacant
+- ✅ Page templates (list, detail, form, dashboard, settings) that adapt to phone and web screen sizes
+- ✅ Portal shells with their navigation for every portal (landlord and manager, tenant, staff, platform console); later portals reuse the same templates
+- ✅ Platform console web app started: its own entry point and shell, built from the same design system
+- ✅ Catalogue screen (development builds only) showing every component and template in light and dark mode, in all three languages, at phone and web widths
+- ✅ Screenshot tests for the templates, so an unintended UI change fails the checks
 
 ---
 
 ## Phase 1: Property management
 
 ### ❌ 4. Accounts and access
-Deadline: Mon 18 Jan 2027
+Deadline: Mon 4 Jan 2027
 - ❌ Sign-up and login with a one-time code: phone by default, or email (codes in the server log during development)
 - ❌ Roles and role switching
 - ❌ Profile and identity details stored encrypted
@@ -112,14 +114,14 @@ Deadline: Mon 18 Jan 2027
 - ❌ Account deletion from inside the app
 
 ### ❌ 5. Properties and units
-Deadline: Mon 1 Feb 2027
+Deadline: Mon 18 Jan 2027
 - ❌ Buildings, floors and units
 - ❌ Unit types (residential and commercial) with their own fields
 - ❌ Location: map pin with coordinates (Google Maps), landmark description
 - ❌ Photos, compressed automatically
 
 ### ❌ 6. Tenants and leases
-Deadline: Mon 22 Feb 2027
+Deadline: Mon 8 Feb 2027
 - ❌ Tenant records and profiles
 - ❌ Invite tenants by code or link
 - ❌ Lease upload (PDF or photos)
@@ -129,7 +131,7 @@ Deadline: Mon 22 Feb 2027
 - ❌ Renewal and notice reminders
 
 ### ❌ 7. Ledger
-Deadline: Mon 8 Mar 2027
+Deadline: Mon 22 Feb 2027
 - ❌ Double-entry entries enforced by the database
 - ❌ Append-only: corrections by reversing entries
 - ❌ Duplicate protection on every money event
@@ -137,7 +139,7 @@ Deadline: Mon 8 Mar 2027
 - ❌ Balances per tenant, unit, building and owner
 
 ### ❌ 8. Billing
-Deadline: Mon 29 Mar 2027
+Deadline: Mon 15 Mar 2027
 - ❌ Automatic invoices from leases (monthly, quarterly, several months upfront)
 - ❌ Charge types: rent, service charges, utilities, penalties
 - ❌ Partial payments and credit
@@ -147,19 +149,19 @@ Deadline: Mon 29 Mar 2027
 - ❌ Arrears tracking
 
 ### ❌ 9. Tenant view
-Deadline: Mon 5 Apr 2027
+Deadline: Mon 22 Mar 2027
 - ❌ Invoices and balance
 - ❌ Receipts and payment history
 - ❌ Lease and documents
 
 ### ❌ 10. Bulk onboarding
-Deadline: Mon 19 Apr 2027
+Deadline: Mon 5 Apr 2027
 - ❌ Spreadsheet import (CSV and Excel) of tenants and opening balances
 - ❌ Photo capture import with on-device text recognition
 - ❌ Review screen: uncertain fields highlighted, nothing saved until confirmed
 
 ### ❌ 11. Notifications
-Deadline: Mon 3 May 2027
+Deadline: Mon 19 Apr 2027
 - ❌ In-app notification inbox
 - ❌ Push notifications (Firebase Cloud Messaging)
 - ❌ Reminder rules: before due date, on due date, when late
@@ -168,28 +170,37 @@ Deadline: Mon 3 May 2027
 - ❌ Delivery channels pluggable for SMS and WhatsApp later
 
 ### ❌ 12. Maintenance
-Deadline: Mon 17 May 2027
+Deadline: Mon 3 May 2027
 - ❌ Repair requests with photos, category and urgency
 - ❌ Assignment and status tracking
 - ❌ Tenant confirmation and rating
 - ❌ Costs recorded as building expenses
 
 ### ❌ 13. Staff and tasks
-Deadline: Mon 24 May 2027
+Deadline: Mon 10 May 2027
 - ❌ Staff invitations and permissions
 - ❌ Building assignments
 - ❌ Task lists with photo proof
 
 ### ❌ 14. Dashboard and reports
-Deadline: Mon 7 Jun 2027
+Deadline: Mon 24 May 2027
 - ❌ Landlord dashboard: collected, expected, arrears, occupancy, items needing attention
 - ❌ Building status grid
 - ❌ Expense tracking
 - ❌ Income and expenses report
 - ❌ Owner statements (PDF)
 
-### ❌ 15. Back-office
+### ❌ 15. Platform console
 Deadline: Mon 14 Jun 2027
+
+A separate web app for the platform owner and the platform team, with everything needed to run and maintain the platform.
+- ❌ Platform staff accounts only, two-step sign-in, every action in the audit log
+- ❌ Overview: sign-ups, organisations, buildings, units, active users and their growth
+- ❌ Earnings: platform fees and subscriptions (filled once online payments exist) and rent recorded through the platform
+- ❌ Errors and crashes from the server and the phones, recorded by our own backend (data stays in Rwanda), grouped and marked as resolved
+- ❌ Performance: response times per endpoint, slow requests, database size
+- ❌ Failures: refused sync changes, failed background jobs and notifications, backup status, server health
+- ❌ App versions in use, with a minimum supported version that asks older apps to update
 - ❌ Manual identity review queue
 - ❌ Audit log viewer
 - ❌ Support search (users, buildings, payments)

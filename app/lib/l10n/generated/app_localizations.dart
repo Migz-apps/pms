@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
@@ -79,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -237,6 +234,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a date as {format}.'**
   String dateInvalid(String format);
+
+  /// No description provided for @appearanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearanceTitle;
+
+  /// Follow the phone's light or dark setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as phone'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// Rent status of a unit: fully paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get rentPaid;
+
+  /// Rent status of a unit: part of the rent was paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly paid'**
+  String get rentPartial;
+
+  /// Rent status of a unit: payment is overdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get rentLate;
+
+  /// Rent status of a unit: nobody rents it.
+  ///
+  /// In en, this message translates to:
+  /// **'Vacant'**
+  String get rentVacant;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// Button that opens a calendar next to a date field.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get datePick;
+
+  /// Shown on pages that are not built yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get comingSoon;
+
+  /// Name of the web app the platform team uses to run the platform.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform console'**
+  String get consoleTitle;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navProperties.
+  ///
+  /// In en, this message translates to:
+  /// **'Properties'**
+  String get navProperties;
+
+  /// No description provided for @navTenants.
+  ///
+  /// In en, this message translates to:
+  /// **'Tenants'**
+  String get navTenants;
+
+  /// No description provided for @navMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get navMoney;
+
+  /// No description provided for @navMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get navMore;
+
+  /// No description provided for @navPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get navPayments;
+
+  /// No description provided for @navLease.
+  ///
+  /// In en, this message translates to:
+  /// **'Lease'**
+  String get navLease;
+
+  /// Repair requests from tenants.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get navRequests;
+
+  /// No description provided for @navTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get navTasks;
+
+  /// No description provided for @navBuildings.
+  ///
+  /// In en, this message translates to:
+  /// **'Buildings'**
+  String get navBuildings;
+
+  /// No description provided for @navMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get navMaintenance;
+
+  /// No description provided for @navStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get navStaff;
+
+  /// No description provided for @navReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get navReports;
+
+  /// No description provided for @navOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get navOverview;
+
+  /// The platform's own income (fees and subscriptions).
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get navEarnings;
+
+  /// No description provided for @navErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Errors'**
+  String get navErrors;
+
+  /// No description provided for @navPerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance'**
+  String get navPerformance;
+
+  /// No description provided for @navUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Users and organisations'**
+  String get navUsers;
+
+  /// No description provided for @navIdentityReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity reviews'**
+  String get navIdentityReviews;
+
+  /// No description provided for @navAuditLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log'**
+  String get navAuditLog;
+
+  /// No description provided for @navSupportSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Support search'**
+  String get navSupportSearch;
 }
 
 class _AppLocalizationsDelegate

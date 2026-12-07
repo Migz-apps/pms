@@ -83,4 +83,103 @@ class AppLocalizationsFr extends AppLocalizations {
   String dateInvalid(String format) {
     return 'Saisissez une date au format $format.';
   }
+
+  @override
+  String get appearanceTitle => 'Apparence';
+
+  @override
+  String get themeSystem => 'Comme le téléphone';
+
+  @override
+  String get themeLight => 'Clair';
+
+  @override
+  String get themeDark => 'Sombre';
+
+  @override
+  String get rentPaid => 'Payé';
+
+  @override
+  String get rentPartial => 'Payé en partie';
+
+  @override
+  String get rentLate => 'En retard';
+
+  @override
+  String get rentVacant => 'Libre';
+
+  @override
+  String get cancel => 'Annuler';
+
+  @override
+  String get datePick => 'Choisir une date';
+
+  @override
+  String get comingSoon => 'Bientôt disponible';
+
+  @override
+  String get consoleTitle => 'Console de la plateforme';
+
+  @override
+  String get navHome => 'Accueil';
+
+  @override
+  String get navProperties => 'Biens';
+
+  @override
+  String get navTenants => 'Locataires';
+
+  @override
+  String get navMoney => 'Argent';
+
+  @override
+  String get navMore => 'Plus';
+
+  @override
+  String get navPayments => 'Paiements';
+
+  @override
+  String get navLease => 'Bail';
+
+  @override
+  String get navRequests => 'Demandes';
+
+  @override
+  String get navTasks => 'Tâches';
+
+  @override
+  String get navBuildings => 'Bâtiments';
+
+  @override
+  String get navMaintenance => 'Entretien';
+
+  @override
+  String get navStaff => 'Personnel';
+
+  @override
+  String get navReports => 'Rapports';
+
+  @override
+  String get navOverview => 'Vue d\'ensemble';
+
+  @override
+  String get navEarnings => 'Revenus';
+
+  @override
+  String get navErrors => 'Erreurs';
+
+  @override
+  String get navPerformance => 'Performances';
+
+  @override
+  String get navUsers => 'Utilisateurs et organisations';
+
+  @override
+  String get navIdentityReviews => 'Vérifications d\'identité';
+
+  @override
+  String get navAuditLog => 'Journal d\'audit';
+
+  @override
+  String get navSupportSearch => 'Recherche support';
 }

@@ -82,4 +82,103 @@ class AppLocalizationsRw extends AppLocalizations {
   String dateInvalid(String format) {
     return 'Andika itariki mu buryo $format.';
   }
+
+  @override
+  String get appearanceTitle => 'Imigaragarire';
+
+  @override
+  String get themeSystem => 'Bihuje na telefoni';
+
+  @override
+  String get themeLight => 'Urumuri';
+
+  @override
+  String get themeDark => 'Umwijima';
+
+  @override
+  String get rentPaid => 'Byishyuwe';
+
+  @override
+  String get rentPartial => 'Byishyuwe igice';
+
+  @override
+  String get rentLate => 'Byatinze';
+
+  @override
+  String get rentVacant => 'Ntawuyirimo';
+
+  @override
+  String get cancel => 'Kureka';
+
+  @override
+  String get datePick => 'Hitamo itariki';
+
+  @override
+  String get comingSoon => 'Biraza vuba';
+
+  @override
+  String get consoleTitle => 'Ubuyobozi bw\'urubuga';
+
+  @override
+  String get navHome => 'Ahabanza';
+
+  @override
+  String get navProperties => 'Imitungo';
+
+  @override
+  String get navTenants => 'Abapangayi';
+
+  @override
+  String get navMoney => 'Amafaranga';
+
+  @override
+  String get navMore => 'Ibindi';
+
+  @override
+  String get navPayments => 'Ubwishyu';
+
+  @override
+  String get navLease => 'Amasezerano y\'ubukode';
+
+  @override
+  String get navRequests => 'Ibisabwa';
+
+  @override
+  String get navTasks => 'Imirimo';
+
+  @override
+  String get navBuildings => 'Inyubako';
+
+  @override
+  String get navMaintenance => 'Gusana';
+
+  @override
+  String get navStaff => 'Abakozi';
+
+  @override
+  String get navReports => 'Raporo';
+
+  @override
+  String get navOverview => 'Incamake';
+
+  @override
+  String get navEarnings => 'Amafaranga yinjiye';
+
+  @override
+  String get navErrors => 'Amakosa';
+
+  @override
+  String get navPerformance => 'Imikorere';
+
+  @override
+  String get navUsers => 'Abakoresha n\'ibigo';
+
+  @override
+  String get navIdentityReviews => 'Igenzura ry\'umwirondoro';
+
+  @override
+  String get navAuditLog => 'Amateka y\'ibikorwa';
+
+  @override
+  String get navSupportSearch => 'Gushakisha ku bufasha';
 }

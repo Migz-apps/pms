@@ -9,7 +9,8 @@ abstract interface class SettingsStore {
   Future<void> write(String key, String value);
 }
 
-/// Keeps settings for the current run only (tests).
+/// Keeps settings for the current run only: tests, and the web console and
+/// catalogue until the web build has its own storage (step 17).
 class InMemorySettingsStore implements SettingsStore {
   final _values = <String, String>{};
 

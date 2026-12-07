@@ -19,6 +19,8 @@ def add():
         ("Permissions", "Each role sees only what it needs; staff see only assigned buildings.", "Landlords, staff", "Phase 1"),
         ("Languages", "Kinyarwanda, English and French; chosen on first launch and changeable at any time.", "Everyone", "Available"),
         ("Works offline", "Data is kept on the phone and stays usable without a connection; changes made offline are sent automatically when the connection returns.", "Everyone", "Available"),
+        ("Light and dark mode", "Follows the phone's setting, or chosen in Settings.", "Everyone", "Available"),
+        ("Phone and computer screens", "The same design adapts to phones, tablets and computer screens, with navigation suited to each.", "Everyone", "Available"),
         ("Account deletion", "Users can delete their account and personal data from inside the app.", "Everyone", "Phase 1"),
         ("Organisations and teams", "Companies with several members, roles and building assignments.", "Agencies, commercial landlords, company tenants", "Phase 2"),
     ])
@@ -170,8 +172,14 @@ def add():
         ("Safety prompts", "Warnings such as \"never pay before viewing\" in the right places.", "Seekers", "Phase 3"),
     ])
 
-    h2("6.19 Back-office")
+    h2("6.19 Platform console")
+    p("A separate web app for the platform team, with everything needed to run and maintain the platform.")
     features([
+        ("Platform overview", "Sign-ups, organisations, buildings, units and active users, and how they grow.", "Platform admins", "Phase 1"),
+        ("Earnings", "Platform fees and subscriptions once online payments exist, and rent recorded through the platform.", "Platform admins", "Phase 1"),
+        ("Errors and crashes", "Problems on the server and in the apps, recorded by the platform itself so the data stays in Rwanda, grouped and tracked until resolved.", "Platform admins", "Phase 1"),
+        ("Performance and failures", "Response times, slow requests, database size, failed syncs, jobs, notifications and backups, and server health.", "Platform admins", "Phase 1"),
+        ("App versions", "Which app versions are in use, and a minimum version that asks older apps to update.", "Platform admins", "Phase 1"),
         ("Verification queue", "Review identity and property checks.", "Platform admins", "Phase 1"),
         ("Payment records", "See recorded payments; reconciliation results are added once online payments are connected.", "Platform admins", "Phase 1"),
         ("Support tools", "Find users, buildings and payments to help with support requests.", "Platform admins", "Phase 1"),

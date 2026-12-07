@@ -5,16 +5,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pms/data/repositories/language_repository.dart';
 import 'package:pms/l10n/app_languages.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
+import 'package:pms/ui/core/templates/settings_template.dart';
+import 'package:pms/ui/core/themes/dimensions.dart';
+import 'package:pms/ui/settings/appearance_section.dart';
+import 'package:pms/ui/settings/language_section.dart';
 import 'package:pms/ui/settings/sync_section.dart';
-
-const _spacing = 16.0;
 
 /// Settings, starting with the language. On first launch it is the first
 /// screen: the choice is previewed live and saved with Continue.
 class SettingsScreen extends ConsumerStatefulWidget {
-  const new({super.key, this.firstLaunch = false});
+  const new({super.key, this.firstLaunch = false, this.showSync = true});
 
   final bool firstLaunch;
+
+  /// Off where there is no phone database to sync (the web console).
+  final bool showSync;
 
   @override
   ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
@@ -53,50 +58,30 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   Widget _content(BuildContext context, Locale current) {
     final texts = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(texts.settingsTitle)),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(vertical: _spacing),
-        children: [
-          if (widget.firstLaunch)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: _spacing),
-              child: Text(texts.languageFirstLaunchIntro),
-            ),
-          ListTile(
-            title: Text(
-              texts.languageTitle,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+    return SettingsTemplate(
+      title: texts.settingsTitle,
+      children: [
+        if (widget.firstLaunch)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Spacing.lg),
+            child: Text(texts.languageFirstLaunchIntro),
           ),
-          RadioGroup<String>(
-            groupValue: current.languageCode,
-            onChanged: (code) => _pick(appLocaleFor(code)!),
-            child: Column(
-              children: [
-                for (final language in appLanguages)
-                  RadioListTile<String>(
-                    value: language.locale.languageCode,
-                    title: Text(language.nativeName),
-                  ),
-              ],
+        LanguageSection(current: current, onPick: _pick),
+        if (widget.firstLaunch)
+          Padding(
+            padding: const EdgeInsets.all(Spacing.lg),
+            child: FilledButton(
+              onPressed: () =>
+                  ref.read(languageProvider.notifier).choose(current),
+              child: Text(texts.continueButton),
             ),
-          ),
-          if (widget.firstLaunch)
-            Padding(
-              padding: const EdgeInsets.all(_spacing),
-              child: FilledButton(
-                onPressed: () =>
-                    ref.read(languageProvider.notifier).choose(current),
-                child: Text(texts.continueButton),
-              ),
-            )
-          else ...[
-            const Divider(),
-            const SyncSection(),
-          ],
+          )
+        else ...[
+          const Divider(),
+          const AppearanceSection(),
+          if (widget.showSync) ...[const Divider(), const SyncSection()],
         ],
-      ),
+      ],
     );
   }
 }

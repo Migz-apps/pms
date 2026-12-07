@@ -82,4 +82,103 @@ class AppLocalizationsEn extends AppLocalizations {
   String dateInvalid(String format) {
     return 'Enter a date as $format.';
   }
+
+  @override
+  String get appearanceTitle => 'Appearance';
+
+  @override
+  String get themeSystem => 'Same as phone';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get rentPaid => 'Paid';
+
+  @override
+  String get rentPartial => 'Partly paid';
+
+  @override
+  String get rentLate => 'Late';
+
+  @override
+  String get rentVacant => 'Vacant';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get datePick => 'Pick a date';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String get consoleTitle => 'Platform console';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navProperties => 'Properties';
+
+  @override
+  String get navTenants => 'Tenants';
+
+  @override
+  String get navMoney => 'Money';
+
+  @override
+  String get navMore => 'More';
+
+  @override
+  String get navPayments => 'Payments';
+
+  @override
+  String get navLease => 'Lease';
+
+  @override
+  String get navRequests => 'Requests';
+
+  @override
+  String get navTasks => 'Tasks';
+
+  @override
+  String get navBuildings => 'Buildings';
+
+  @override
+  String get navMaintenance => 'Maintenance';
+
+  @override
+  String get navStaff => 'Staff';
+
+  @override
+  String get navReports => 'Reports';
+
+  @override
+  String get navOverview => 'Overview';
+
+  @override
+  String get navEarnings => 'Earnings';
+
+  @override
+  String get navErrors => 'Errors';
+
+  @override
+  String get navPerformance => 'Performance';
+
+  @override
+  String get navUsers => 'Users and organisations';
+
+  @override
+  String get navIdentityReviews => 'Identity reviews';
+
+  @override
+  String get navAuditLog => 'Audit log';
+
+  @override
+  String get navSupportSearch => 'Support search';
 }

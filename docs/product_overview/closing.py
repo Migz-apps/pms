@@ -92,8 +92,8 @@ def add():
     p("The product is built in phases. Work that depends on outside organisations (registrations, contracts, licences, live provider "
       "connections, pilots and app store publishing) is scheduled after the build, and the app is designed so those connections plug in without rework.")
     table(["Phase", "Focus", "Status"], [
-        ("Phase 0", "Foundations: a thin end-to-end version of the app, groundwork that is costly to add later (organisations, money model, offline support, country settings, languages), design system", "In progress"),
-        ("Phase 1", "Property management: accounts, properties, tenants and leases, ledger, billing with recorded payments, tenant view, bulk import, notifications, maintenance, staff, dashboards, back-office, hardening", "Planned"),
+        ("Phase 0", "Foundations: a thin end-to-end version of the app, groundwork that is costly to add later (organisations, money model, offline support, country settings, languages), design system", "Available"),
+        ("Phase 1", "Property management: accounts, properties, tenants and leases, ledger, billing with recorded payments, tenant view, bulk import, notifications, maintenance, staff, dashboards, platform console, hardening", "Planned"),
         ("Phase 2", "Web app and business features: web dashboard, organisations, commercial property, tax reports, owners abroad, utilities, vendors, visitor log", "Planned"),
         ("Phase 3", "Listings marketplace: public listings, search and map, chat, viewings, applications, inspections, reviews", "Planned"),
         ("Later", "Needs outside parties: online payments and payouts, Partner Agents, SMS and WhatsApp, automatic ID and ownership checks, e-invoicing, prepaid electricity, insurers and lenders, registrations, hosting, pilot, app store launch", "Planned"),
