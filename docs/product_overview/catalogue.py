@@ -19,8 +19,8 @@ def add():
         ("Permissions", "Each role sees only what it needs; staff see only assigned buildings.", "Landlords, staff", "Phase 1"),
         ("Languages", "Kinyarwanda, English and French; chosen on first launch and changeable at any time.", "Everyone", "Available"),
         ("Works offline", "Data is kept on the phone and stays usable without a connection; changes made offline are sent automatically when the connection returns.", "Everyone", "Available"),
-        ("Light and dark mode", "Follows the phone's setting, or chosen in Settings.", "Everyone", "Phase 0"),
-        ("Phone and computer screens", "The same design adapts to phones, tablets and computer screens, with navigation suited to each.", "Everyone", "Phase 0"),
+        ("Light and dark mode", "Follows the phone's setting, or chosen in Settings.", "Everyone", "Available"),
+        ("Phone and computer screens", "The same design adapts to phones, tablets and computer screens, with navigation suited to each.", "Everyone", "Available"),
         ("Account deletion", "Users can delete their account and personal data from inside the app.", "Everyone", "Phase 1"),
         ("Organisations and teams", "Companies with several members, roles and building assignments.", "Agencies, commercial landlords, company tenants", "Phase 2"),
     ])
