@@ -1,0 +1,4 @@
+# Screenshot tests carry this tag, so they can be run on their own:
+# flutter test --tags golden
+tags:
+  golden:
