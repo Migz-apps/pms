@@ -1,0 +1,21 @@
+{
+  "@@locale": "rw",
+  "appTitle": "PMS",
+  "systemStatusTitle": "Uko sisitemu ihagaze",
+  "statusApi": "API",
+  "statusDatabase": "Ububiko bw'amakuru",
+  "statusPostgis": "PostGIS",
+  "statusOk": "Birakora",
+  "statusUnavailable": "Ntibiboneka",
+  "refresh": "Vugurura",
+  "serverUnreachable": "Ntibishoboka kugera kuri seriveri.",
+  "retry": "Ongera ugerageze",
+  "settingsTitle": "Igenamiterere",
+  "languageTitle": "Ururimi",
+  "languageFirstLaunchIntro": "Hitamo ururimi rwa porogaramu. Uzashobora kuruhindura nyuma mu Igenamiterere.",
+  "continueButton": "Komeza",
+  "dateDayLetters": "DD",
+  "dateMonthLetters": "MM",
+  "dateYearLetters": "YYYY",
+  "dateInvalid": "Andika itariki mu buryo {format}."
+}

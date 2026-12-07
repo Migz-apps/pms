@@ -32,6 +32,8 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # Generates lib/l10n/generated from the .arb translation files (see l10n.yaml).
+  generate: true
 
 # github.com is unreachable from the development machine, so SQLite is not
 # downloaded there: Android compiles it from source (scripts/get_sqlite.py)

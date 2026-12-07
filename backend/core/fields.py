@@ -1,5 +1,6 @@
 from typing import ClassVar
 
+from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 
 from core.money import Money
@@ -13,10 +14,10 @@ class MoneyField(serializers.Field):
 
     # Messages go through str.format, so literal braces are doubled.
     default_error_messages: ClassVar[dict[str, str]] = {
-        "invalid": 'Send {{"amount": "<text>", "currency": "<ISO code>"}}.',
-        "invalid_amount": 'Send the amount as text with at most 2 decimals, e.g. "15000.50".',
-        "invalid_currency": "Use a three-letter ISO currency code, e.g. RWF.",
-        "wrong_currency": "This amount must be in {expected}.",
+        "invalid": _('Send {{"amount": "<text>", "currency": "<ISO code>"}}.'),
+        "invalid_amount": _('Send the amount as text with at most 2 decimals, e.g. "15000.50".'),
+        "invalid_currency": _("Use a three-letter ISO currency code, e.g. RWF."),
+        "wrong_currency": _("This amount must be in {expected}."),
     }
 
     def __init__(self, *, currency=None, **kwargs):

@@ -1,10 +1,11 @@
 """Who may add, change or remove members. Shared by the API and, later, by sync."""
 
+from django.utils.translation import gettext_lazy as _
 from rest_framework.exceptions import PermissionDenied, ValidationError
 
 from organisations.models import Membership, Role
 
-OWNER_ONLY = "Only owners can give, change or remove the owner role."
+OWNER_ONLY = _("Only owners can give, change or remove the owner role.")
 
 
 def check_can_add(actor, role):
@@ -37,5 +38,5 @@ def _ensure_another_owner_remains(membership):
     )
     if not [pk for pk in owner_ids if pk != membership.pk]:
         raise ValidationError(
-            {"role": "An organisation must keep at least one owner."}, code="last_owner"
+            {"role": _("An organisation must keep at least one owner.")}, code="last_owner"
         )

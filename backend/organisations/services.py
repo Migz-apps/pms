@@ -7,6 +7,7 @@ from rest_framework.exceptions import PermissionDenied
 from audit.services import changes_between
 from organisations import audit, rules
 from organisations.models import MANAGING_ROLES, Membership, Role
+from organisations.permissions import MANAGERS_ONLY
 from sync.events import record_change
 from sync.models import ChangeEvent
 
@@ -16,7 +17,7 @@ MEMBERSHIPS = "memberships"
 
 def require_manager(actor):
     if not actor.can_manage:
-        raise PermissionDenied("Only owners and managers can do this.", code="role_not_allowed")
+        raise PermissionDenied(MANAGERS_ONLY, code="role_not_allowed")
 
 
 def managers_of(organisation_id):

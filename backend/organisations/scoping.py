@@ -2,6 +2,7 @@
 
 import uuid
 
+from django.utils.translation import gettext_lazy as _
 from rest_framework.exceptions import NotFound, ValidationError
 
 from organisations.models import Membership
@@ -22,14 +23,17 @@ def get_active_membership(request):
     raw_id = request.headers.get(ORGANISATION_HEADER)
     if not raw_id:
         raise ValidationError(
-            {ORGANISATION_HEADER: f"Send the {ORGANISATION_HEADER} header."},
+            {
+                ORGANISATION_HEADER: _("Send the %(header)s header.")
+                % {"header": ORGANISATION_HEADER}
+            },
             code="organisation_required",
         )
     try:
         organisation_id = uuid.UUID(raw_id)
     except ValueError:
         raise ValidationError(
-            {ORGANISATION_HEADER: "Not a valid organisation ID."}, code="invalid"
+            {ORGANISATION_HEADER: _("Not a valid organisation ID.")}, code="invalid"
         ) from None
 
     membership = find_membership(request.user, organisation_id)

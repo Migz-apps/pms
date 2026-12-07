@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import django.conf.locale
 import environ
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -38,6 +39,8 @@ MIDDLEWARE = [
     "core.request_id.RequestIdMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    # Answers in the language the app asks for (Accept-Language), English otherwise.
+    "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -80,6 +83,14 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = "en"
 LANGUAGES = [("en", "English"), ("fr", "Français"), ("rw", "Ikinyarwanda")]
+LOCALE_PATHS = [BASE_DIR / "locale"]
+# Django ships no Kinyarwanda, so it is registered here; its texts come from LOCALE_PATHS.
+django.conf.locale.LANG_INFO["rw"] = {
+    "bidi": False,
+    "code": "rw",
+    "name": "Kinyarwanda",
+    "name_local": "Ikinyarwanda",
+}
 # Country whose rules apply to national phone numbers when no other country is known.
 DEFAULT_COUNTRY_CODE = env("DEFAULT_COUNTRY_CODE", default="RW")
 TIME_ZONE = "Africa/Kigali"

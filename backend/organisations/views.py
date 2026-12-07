@@ -5,7 +5,7 @@ from rest_framework.permissions import SAFE_METHODS, BasePermission, IsAuthentic
 from core.api.idempotency import IdempotentCreateMixin
 from organisations import services
 from organisations.models import MANAGING_ROLES, Membership, Organisation
-from organisations.permissions import CanManageOrganisationForWrites
+from organisations.permissions import MANAGERS_ONLY, CanManageOrganisationForWrites
 from organisations.scoping import OrganisationScopedMixin
 from organisations.serializers import (
     MembershipCreateSerializer,
@@ -15,7 +15,7 @@ from organisations.serializers import (
 
 
 class CanManageThisOrganisation(BasePermission):
-    message = "Only owners and managers can do this."
+    message = MANAGERS_ONLY
     code = "role_not_allowed"
 
     def has_object_permission(self, request, view, obj):

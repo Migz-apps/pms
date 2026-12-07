@@ -1,12 +1,15 @@
+from django.utils.translation import gettext_lazy as _
 from rest_framework.permissions import SAFE_METHODS, BasePermission
 
 from organisations.scoping import get_active_membership
+
+MANAGERS_ONLY = _("Only owners and managers can do this.")
 
 
 class CanManageOrganisationForWrites(BasePermission):
     """Every member can read; only owners and managers can change things."""
 
-    message = "Only owners and managers can do this."
+    message = MANAGERS_ONLY
     code = "role_not_allowed"
 
     def has_permission(self, request, view):

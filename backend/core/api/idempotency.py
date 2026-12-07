@@ -15,6 +15,7 @@ from datetime import timedelta
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db import IntegrityError, transaction
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 from rest_framework import status
 from rest_framework.exceptions import APIException, ValidationError
 from rest_framework.response import Response
@@ -32,13 +33,13 @@ ABANDONED_AFTER = timedelta(minutes=5)
 
 class IdempotencyKeyReused(APIException):
     status_code = status.HTTP_422_UNPROCESSABLE_ENTITY
-    default_detail = "This Idempotency-Key was already used for a different request."
+    default_detail = _("This Idempotency-Key was already used for a different request.")
     default_code = "idempotency_key_reused"
 
 
 class RequestInProgress(APIException):
     status_code = status.HTTP_409_CONFLICT
-    default_detail = "A request with this Idempotency-Key is still being processed. Retry later."
+    default_detail = _("A request with this Idempotency-Key is still being processed. Retry later.")
     default_code = "idempotency_request_in_progress"
 
 
@@ -70,7 +71,7 @@ def claim(request, key):
     """Reserve `key` for this request, or return the stored response of an earlier one."""
     if not KEY_FORMAT.match(key):
         raise ValidationError(
-            {IDEMPOTENCY_HEADER: "Use 1 to 255 visible ASCII characters."},
+            {IDEMPOTENCY_HEADER: _("Use 1 to 255 visible ASCII characters.")},
             code="invalid_idempotency_key",
         )
     fingerprint = request_fingerprint(request)

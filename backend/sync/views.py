@@ -1,3 +1,4 @@
+from django.utils.translation import gettext_lazy as _
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -14,7 +15,7 @@ class SyncPullView(APIView):
         cursor = request.query_params.get("cursor", "0")
         if not cursor.isdigit():
             raise ValidationError(
-                {"cursor": "Use the cursor from the previous pull."}, code="invalid_cursor"
+                {"cursor": _("Use the cursor from the previous pull.")}, code="invalid_cursor"
             )
         return Response(pull(request, int(cursor)))
 

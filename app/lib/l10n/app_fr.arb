@@ -1,0 +1,21 @@
+{
+  "@@locale": "fr",
+  "appTitle": "PMS",
+  "systemStatusTitle": "État du système",
+  "statusApi": "API",
+  "statusDatabase": "Base de données",
+  "statusPostgis": "PostGIS",
+  "statusOk": "OK",
+  "statusUnavailable": "Indisponible",
+  "refresh": "Actualiser",
+  "serverUnreachable": "Impossible de joindre le serveur.",
+  "retry": "Réessayer",
+  "settingsTitle": "Paramètres",
+  "languageTitle": "Langue",
+  "languageFirstLaunchIntro": "Choisissez la langue de l'application. Vous pourrez la changer plus tard dans les paramètres.",
+  "continueButton": "Continuer",
+  "dateDayLetters": "JJ",
+  "dateMonthLetters": "MM",
+  "dateYearLetters": "AAAA",
+  "dateInvalid": "Saisissez une date au format {format}."
+}

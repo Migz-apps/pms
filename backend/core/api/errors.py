@@ -19,6 +19,7 @@ import logging
 
 from django.core.exceptions import PermissionDenied as DjangoPermissionDenied
 from django.http import Http404
+from django.utils.translation import gettext_lazy as _
 from rest_framework import exceptions, status
 from rest_framework.response import Response
 from rest_framework.views import exception_handler
@@ -26,8 +27,8 @@ from rest_framework.views import exception_handler
 logger = logging.getLogger(__name__)
 
 PROBLEM_CONTENT_TYPE = "application/problem+json"
-VALIDATION_DETAIL = "Some fields are not valid."
-INTERNAL_ERROR_DETAIL = "Something went wrong on the server."
+VALIDATION_DETAIL = _("Some fields are not valid.")
+INTERNAL_ERROR_DETAIL = _("Something went wrong on the server.")
 
 
 def problem_exception_handler(exc, context):

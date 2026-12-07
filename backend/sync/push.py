@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db import IntegrityError, transaction
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 from rest_framework.exceptions import APIException
 
 from core.api.errors import problem_parts
@@ -52,7 +53,9 @@ def apply_once(batch, mutation):
     stored = IdempotencyRecord.objects.filter(user=user, key=key).first()
     if stored is not None and stored.expires_at > timezone.now():
         if stored.fingerprint != fingerprint:
-            return _rejected(mutation, "idempotency_key_reused", "This change ID was already used.")
+            return _rejected(
+                mutation, "idempotency_key_reused", _("This change ID was already used.")
+            )
         _remember_real_id(batch, mutation, stored.response_body)
         return stored.response_body
 
@@ -76,7 +79,7 @@ def apply_once(batch, mutation):
         return _rejected(mutation, code, detail, errors)
     except IntegrityError:
         return _rejected(
-            mutation, "idempotency_request_in_progress", "This change is already being applied."
+            mutation, "idempotency_request_in_progress", _("This change is already being applied.")
         )
     _remember_real_id(batch, mutation, result)
     return result

@@ -1,4 +1,5 @@
 from django.contrib.auth import get_user_model
+from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 
 from countries.models import Country
@@ -18,7 +19,7 @@ class OrganisationSerializer(serializers.ModelSerializer):
     def validate_country(self, country):
         if self.instance is not None and country != self.instance.country:
             raise serializers.ValidationError(
-                "The country cannot change after creation.", code="immutable"
+                _("The country cannot change after creation."), code="immutable"
             )
         return country
 
@@ -53,14 +54,14 @@ class MembershipCreateSerializer(serializers.ModelSerializer):
             return user_model.objects.get_by_phone_or_email(identifier)
         except user_model.DoesNotExist:
             raise serializers.ValidationError(
-                "No account uses this phone number or email.", code="user_not_found"
+                _("No account uses this phone number or email."), code="user_not_found"
             ) from None
 
     def validate(self, attrs):
         organisation = self.context["organisation"]
         if Membership.objects.filter(organisation=organisation, user=attrs["identifier"]).exists():
             raise serializers.ValidationError(
-                {"identifier": "This person is already a member."}, code="already_member"
+                {"identifier": _("This person is already a member.")}, code="already_member"
             )
         attrs["user"] = attrs.pop("identifier")
         return attrs

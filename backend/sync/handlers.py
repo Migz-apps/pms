@@ -6,6 +6,7 @@ import uuid
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db.models import OuterRef, Subquery
+from django.utils.translation import gettext_lazy as _
 from rest_framework.exceptions import NotFound, PermissionDenied, ValidationError
 
 from countries.models import Country
@@ -21,7 +22,7 @@ from organisations.serializers import (
 
 
 def not_offline():
-    return PermissionDenied("This change cannot be made offline.", code="not_supported_offline")
+    return PermissionDenied(_("This change cannot be made offline."), code="not_supported_offline")
 
 
 def organisation_id_from(value):
@@ -29,7 +30,7 @@ def organisation_id_from(value):
         return uuid.UUID(str(value))
     except ValueError:
         raise ValidationError(
-            {"organisation": "Send the ID of the organisation."}, code="invalid"
+            {"organisation": _("Send the ID of the organisation.")}, code="invalid"
         ) from None
 
 
@@ -62,7 +63,7 @@ class Handler:
         unknown = sorted(set(names) - allowed)
         if unknown:
             raise ValidationError(
-                dict.fromkeys(unknown, "This field cannot be changed offline."),
+                dict.fromkeys(unknown, _("This field cannot be changed offline.")),
                 code="field_not_syncable",
             )
 
