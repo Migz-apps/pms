@@ -40,5 +40,5 @@ jobs:
       - name: Max 300 lines per code file
         run: |
           git ls-files '*.py' '*.dart' '*.ps1' '*.yaml' '*.yml' '*.toml' \
-            | grep -vE '^(app/(android|ios|web)/|app/lib/l10n/generated/|.*\.g\.dart$|docs/build_product_overview\.py$)' \
+            | grep -vE '^(app/(android|ios|web)/|app/lib/l10n/generated/|.*\.g\.dart$)' \
             | xargs python3 scripts/hooks/check_file_length.py

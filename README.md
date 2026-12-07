@@ -21,6 +21,7 @@ Property management and rentals, built for African cities. Mobile-first (Flutter
 - PostgreSQL 17 with PostGIS 3.5 (`psql` on PATH)
 - Flutter 3.50 (stable) and the Android command-line tools (no emulator needed)
 - gitleaks, pre-commit, GitHub CLI (`gh`)
+- GNU gettext (`scoop install gettext`), to compile the backend's translations
 - An Android phone with USB debugging enabled
 - Git access to GitHub over SSH
 
@@ -54,11 +55,13 @@ notepad .env
 
 Put the generated key and the `pms` database password in `.env`. It is git-ignored; never commit or share it.
 
-Then apply Django's built-in migrations to the development database:
+Then create the tables, database functions and triggers, and load Rwanda's country settings:
 
 ```powershell
 uv run python manage.py migrate
 ```
+
+Run `migrate` again after pulling changes that add migrations. Some tables are enforced by the database itself (the audit log refuses edits and deletes; sync triggers track every change), so always change the schema through migrations, never by hand.
 
 ### 3. App
 
@@ -86,13 +89,26 @@ The hooks refuse commits and pushes to `main`, scan staged changes for secrets, 
 
 `run-app.ps1` uses `adb reverse` so the phone reaches the API at `127.0.0.1:8000` over the cable. Debug builds allow plain HTTP to localhost only; release builds are HTTPS-only.
 
+Android builds compile SQLite from source, because the usual prebuilt download comes from github.com, which the development network blocks. `run-app.ps1` runs `scripts/get_sqlite.py` first: it downloads a pinned version from sqlite.org, checks its SHA3-256 hash and saves it in the git-ignored `app/third_party/sqlite/`. Windows test runs use Windows' built-in SQLite; CI uses the normal download.
+
+### Generated code and translations
+
+| Change | Then run (in `app/` or `backend/`) |
+|---|---|
+| App texts (`app/lib/l10n/*.arb`) | `flutter gen-l10n` (also runs on `flutter pub get`) |
+| Phone database tables (`app/lib/data/local/tables.dart`) | `dart run build_runner build` |
+| Backend messages (`_("...")` in Python) | `uv run python manage.py makemessages -l fr -l rw --ignore=.venv --ignore="*/tests/*" --ignore="*/migrations/*" --no-location`, translate the `.po` files, then `uv run python manage.py compilemessages --ignore=.venv` |
+| Product overview (`docs/product_overview/`) | `uv run --with python-docx python docs/build_product_overview.py docs/Product-Overview.docx` (from the repo root) |
+
+Generated files are committed, so CI and other machines do not need the generators. They are exempt from the 300-line limit and from analysis.
+
 ## Working rules
 
 - `main` only changes through pull requests. One branch and one PR per roadmap step or issue, for example `feat/walking-skeleton`.
 - `scripts/check.ps1` must pass locally before a branch is pushed.
 - Merge with `scripts/merge-pr.ps1`, never with the GitHub merge button: GitHub Free cannot enforce "green CI before merge" on a private repo, so the script does.
 - Squash merge only; the PR title becomes the single commit message on `main`. Branches are deleted after merge.
-- No code file may exceed 300 lines.
+- No code file may exceed 300 lines (generated code excepted).
 - Problems found outside the current task become a GitHub issue, not a change in the current PR.
 - No iOS builds: the app is tested on Android, and iOS is assumed to behave the same.
 

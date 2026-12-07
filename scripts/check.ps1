@@ -19,7 +19,7 @@ function Invoke-Check {
 function Get-CodeFiles {
     $extensions = '.py', '.dart', '.ps1', '.yaml', '.yml', '.toml'
     # Generated code (*.g.dart, app/lib/l10n/generated) is exempt, like platform folders.
-    $skip = '\\(\.git|\.venv|\.dart_tool|build|\.ruff_cache|\.pytest_cache)\\|\\app\\(android|ios|web)\\|\\app\\lib\\l10n\\generated\\|\.g\.dart$|\\docs\\build_product_overview\.py$'
+    $skip = '\\(\.git|\.venv|\.dart_tool|build|\.ruff_cache|\.pytest_cache)\\|\\app\\(android|ios|web)\\|\\app\\lib\\l10n\\generated\\|\.g\.dart$'
     Get-ChildItem -Path $root -Recurse -File -Force |
         Where-Object { $_.Extension -in $extensions -and $_.FullName -notmatch $skip } |
         ForEach-Object { $_.FullName }
