@@ -36,6 +36,8 @@ backend/staticfiles/
 build/
 coverage/
 *.iml
+# SQLite source for Android builds, downloaded by scripts/get_sqlite.py
+app/third_party/sqlite/
 
 # Android
 **/android/.gradle/

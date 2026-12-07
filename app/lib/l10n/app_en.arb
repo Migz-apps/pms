@@ -1,0 +1,37 @@
+{
+  "@@locale": "en",
+  "appTitle": "PMS",
+  "systemStatusTitle": "System status",
+  "statusApi": "API",
+  "statusDatabase": "Database",
+  "statusPostgis": "PostGIS",
+  "statusOk": "OK",
+  "statusUnavailable": "Unavailable",
+  "refresh": "Refresh",
+  "serverUnreachable": "Can't reach the server.",
+  "retry": "Retry",
+  "settingsTitle": "Settings",
+  "languageTitle": "Language",
+  "languageFirstLaunchIntro": "Choose the language for the app. You can change it later in Settings.",
+  "continueButton": "Continue",
+  "syncTitle": "Sync",
+  "syncLastSynced": "Last synced {time}",
+  "@syncLastSynced": {
+    "description": "When the phone last exchanged data with the server.",
+    "placeholders": {"time": {"type": "String", "example": "07/12/2026 14:05"}}
+  },
+  "syncNever": "Not synced yet",
+  "syncNow": "Sync now",
+  "syncFailed": "Couldn't sync. The app will try again.",
+  "dateDayLetters": "DD",
+  "@dateDayLetters": {"description": "Placeholder for the day in a date format hint, as in DD/MM/YYYY."},
+  "dateMonthLetters": "MM",
+  "@dateMonthLetters": {"description": "Placeholder for the month in a date format hint."},
+  "dateYearLetters": "YYYY",
+  "@dateYearLetters": {"description": "Placeholder for the four-digit year in a date format hint."},
+  "dateInvalid": "Enter a date as {format}.",
+  "@dateInvalid": {
+    "description": "Shown when a typed date cannot be read.",
+    "placeholders": {"format": {"type": "String", "example": "DD/MM/YYYY"}}
+  }
+}

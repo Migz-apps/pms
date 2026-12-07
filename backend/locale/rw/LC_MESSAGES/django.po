@@ -1,0 +1,118 @@
+# Kinyarwanda translations of the backend API messages (draft, to be reviewed).
+msgid ""
+msgstr ""
+"Project-Id-Version: pms-backend\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 11:27+0200\n"
+"Language: rw\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Enter the phone number in international format, e.g. +250788123456."
+msgstr ""
+"Andika nimero ya telefoni mu buryo mpuzamahanga, urugero +250788123456."
+
+msgid "Enter a phone number or an email address."
+msgstr "Andika nimero ya telefoni cyangwa aderesi imeli."
+
+msgid "This email address is already used."
+msgstr "Iyi aderesi imeli isanzwe ikoreshwa."
+
+msgid "Some fields are not valid."
+msgstr "Hari ibyo wujuje bitari byo."
+
+msgid "Something went wrong on the server."
+msgstr "Habaye ikibazo kuri seriveri."
+
+msgid "This Idempotency-Key was already used for a different request."
+msgstr "Iyi Idempotency-Key yamaze gukoreshwa ku kindi gisabwa."
+
+msgid ""
+"A request with this Idempotency-Key is still being processed. Retry later."
+msgstr ""
+"Igisabwa gifite iyi Idempotency-Key kiracyakorwaho. Ongera ugerageze nyuma."
+
+msgid "Use 1 to 255 visible ASCII characters."
+msgstr "Koresha inyuguti za ASCII zigaragara, kuva kuri 1 kugeza kuri 255."
+
+msgid "Send {{\"amount\": \"<text>\", \"currency\": \"<ISO code>\"}}."
+msgstr "Ohereza {{\"amount\": \"<inyandiko>\", \"currency\": \"<kode ISO>\"}}."
+
+msgid "Send the amount as text with at most 2 decimals, e.g. \"15000.50\"."
+msgstr ""
+"Ohereza umubare w'amafaranga nk'inyandiko, utarenza imibare 2 nyuma "
+"y'akadomo, urugero \"15000.50\"."
+
+msgid "Use a three-letter ISO currency code, e.g. RWF."
+msgstr "Koresha kode y'ifaranga ya ISO y'inyuguti eshatu, urugero RWF."
+
+#, python-brace-format
+msgid "This amount must be in {expected}."
+msgstr "Aya mafaranga agomba kuba ari mu {expected}."
+
+msgid "Use digits only."
+msgstr "Koresha imibare gusa."
+
+msgid "Use the two-letter ISO code, e.g. RW."
+msgstr "Koresha kode ya ISO y'inyuguti ebyiri, urugero RW."
+
+msgid "Use the three-letter ISO code, e.g. RWF."
+msgstr "Koresha kode ya ISO y'inyuguti eshatu, urugero RWF."
+
+msgid "The default language must be one of the languages."
+msgstr "Ururimi rw'ibanze rugomba kuba ruri mu ndimi zatoranyijwe."
+
+msgid "Use an IANA time zone name, e.g. Africa/Kigali."
+msgstr "Koresha izina ry'isaha rya IANA, urugero Africa/Kigali."
+
+msgid "Enter a valid mobile number, e.g. 0788 123 456 or +250788123456."
+msgstr ""
+"Andika nimero ya telefoni igendanwa ikwiye, urugero 0788 123 456 cyangwa "
+"+250788123456."
+
+msgid "Only owners and managers can do this."
+msgstr "Ba nyirayo n'abayobozi ni bo bonyine bashobora gukora ibi."
+
+msgid "Only owners can give, change or remove the owner role."
+msgstr ""
+"Ba nyirayo ni bo bonyine bashobora gutanga, guhindura cyangwa gukuraho "
+"uruhare rwa nyirayo."
+
+msgid "An organisation must keep at least one owner."
+msgstr "Ikigo kigomba kugumana nibura nyiracyo umwe."
+
+#, python-format
+msgid "Send the %(header)s header."
+msgstr "Ohereza umutwe %(header)s."
+
+msgid "Not a valid organisation ID."
+msgstr "Nimero iranga ikigo si yo."
+
+msgid "The country cannot change after creation."
+msgstr "Igihugu ntigishobora guhindurwa nyuma yo kwandikwa."
+
+msgid "No account uses this phone number or email."
+msgstr "Nta konti ikoresha iyi nimero ya telefoni cyangwa iyi imeli."
+
+msgid "This person is already a member."
+msgstr "Uyu muntu asanzwe ari umunyamuryango."
+
+msgid "This change cannot be made offline."
+msgstr "Iki gihinduka ntigishobora gukorwa udafite interineti."
+
+msgid "Send the ID of the organisation."
+msgstr "Ohereza nimero iranga ikigo."
+
+msgid "This field cannot be changed offline."
+msgstr "Iki gice ntigishobora guhindurwa udafite interineti."
+
+msgid "This change ID was already used."
+msgstr "Iyi nimero y'igihinduka yamaze gukoreshwa."
+
+msgid "This change is already being applied."
+msgstr "Iki gihinduka kiri gushyirwamo."
+
+msgid "Use the cursor from the previous pull."
+msgstr "Koresha cursor yo mu guhuza amakuru guheruka."

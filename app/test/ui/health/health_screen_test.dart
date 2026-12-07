@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:pms/data/models/health_status.dart';
 import 'package:pms/data/repositories/health_repository.dart';
+import 'package:pms/l10n/app_localization_delegates.dart';
+import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/health/health_screen.dart';
 
 class _MockHealthRepository extends Mock implements HealthRepository;
@@ -15,7 +17,11 @@ const _allOk = HealthStatus(databaseOk: true, postgisOk: true);
 Widget _screenWith(HealthRepository repository) {
   return ProviderScope(
     overrides: [healthRepositoryProvider.overrideWithValue(repository)],
-    child: const MaterialApp(home: HealthScreen()),
+    child: MaterialApp(
+      localizationsDelegates: appLocalizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: const HealthScreen(),
+    ),
   );
 }
 

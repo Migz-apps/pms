@@ -23,7 +23,7 @@ A step is marked ✅ only when all of its items are ✅.
 - Each duration includes a buffer of about 15% for public holidays and surprises.
 - Holiday breaks: 21 December 2026 to 1 January 2027, and 20 December 2027 to 31 December 2027.
 
-Last updated: 5 December 2026 (step 1 finished 5 working days early; all later deadlines moved 5 working days earlier)
+Last updated: 7 December 2026 (step 2 finished 14 working days early; all later deadlines moved 14 working days earlier)
 
 ---
 
@@ -32,35 +32,35 @@ Last updated: 5 December 2026 (step 1 finished 5 working days early; all later d
 | Step | Duration | Deadline | Finished |
 |---|---|---|---|
 | ✅ 1. Walking skeleton | 1 week | Fri 11 Dec 2026 | Sat 5 Dec 2026 |
-| ❌ 2. Groundwork that is costly to add later | 3 weeks | Fri 8 Jan 2027 | |
-| ❌ 3. Design system | 2 weeks | Fri 22 Jan 2027 | |
-| ❌ 4. Accounts and access | 2 weeks | Fri 5 Feb 2027 | |
-| ❌ 5. Properties and units | 2 weeks | Fri 19 Feb 2027 | |
-| ❌ 6. Tenants and leases | 3 weeks | Fri 12 Mar 2027 | |
-| ❌ 7. Ledger | 2 weeks | Fri 26 Mar 2027 | |
-| ❌ 8. Billing | 3 weeks | Fri 16 Apr 2027 | |
-| ❌ 9. Tenant view | 1 week | Fri 23 Apr 2027 | |
-| ❌ 10. Bulk onboarding | 2 weeks | Fri 7 May 2027 | |
-| ❌ 11. Notifications | 2 weeks | Fri 21 May 2027 | |
-| ❌ 12. Maintenance | 2 weeks | Fri 4 Jun 2027 | |
-| ❌ 13. Staff and tasks | 1 week | Fri 11 Jun 2027 | |
-| ❌ 14. Dashboard and reports | 2 weeks | Fri 25 Jun 2027 | |
-| ❌ 15. Back-office | 1 week | Fri 2 Jul 2027 | |
-| ❌ 16. Hardening | 2 weeks | Fri 16 Jul 2027 | |
-| ❌ 17. Web dashboard | 3 weeks | Fri 6 Aug 2027 | |
-| ❌ 18. Organisations and teams | 1 week | Fri 13 Aug 2027 | |
-| ❌ 19. Commercial property | 3 weeks | Fri 3 Sep 2027 | |
-| ❌ 20. Tax reports | 1 week | Fri 10 Sep 2027 | |
-| ❌ 21. Owners abroad | 1 week | Fri 17 Sep 2027 | |
-| ❌ 22. Utilities | 1 week | Fri 24 Sep 2027 | |
-| ❌ 23. Vendors | 2 weeks | Fri 8 Oct 2027 | |
-| ❌ 24. Visitor log | 1 week | Fri 15 Oct 2027 | |
-| ❌ 25. Listings | 2 weeks | Fri 29 Oct 2027 | |
-| ❌ 26. Browsing and search | 3 weeks | Fri 19 Nov 2027 | |
-| ❌ 27. Contact and applications | 3 weeks | Fri 10 Dec 2027 | |
-| ❌ 28. Trust and reviews | 2 weeks | Fri 7 Jan 2028 | |
+| ✅ 2. Groundwork that is costly to add later | 3 weeks | Fri 8 Jan 2027 | Mon 7 Dec 2026 |
+| ❌ 3. Design system | 2 weeks | Mon 4 Jan 2027 | |
+| ❌ 4. Accounts and access | 2 weeks | Mon 18 Jan 2027 | |
+| ❌ 5. Properties and units | 2 weeks | Mon 1 Feb 2027 | |
+| ❌ 6. Tenants and leases | 3 weeks | Mon 22 Feb 2027 | |
+| ❌ 7. Ledger | 2 weeks | Mon 8 Mar 2027 | |
+| ❌ 8. Billing | 3 weeks | Mon 29 Mar 2027 | |
+| ❌ 9. Tenant view | 1 week | Mon 5 Apr 2027 | |
+| ❌ 10. Bulk onboarding | 2 weeks | Mon 19 Apr 2027 | |
+| ❌ 11. Notifications | 2 weeks | Mon 3 May 2027 | |
+| ❌ 12. Maintenance | 2 weeks | Mon 17 May 2027 | |
+| ❌ 13. Staff and tasks | 1 week | Mon 24 May 2027 | |
+| ❌ 14. Dashboard and reports | 2 weeks | Mon 7 Jun 2027 | |
+| ❌ 15. Back-office | 1 week | Mon 14 Jun 2027 | |
+| ❌ 16. Hardening | 2 weeks | Mon 28 Jun 2027 | |
+| ❌ 17. Web dashboard | 3 weeks | Mon 19 Jul 2027 | |
+| ❌ 18. Organisations and teams | 1 week | Mon 26 Jul 2027 | |
+| ❌ 19. Commercial property | 3 weeks | Mon 16 Aug 2027 | |
+| ❌ 20. Tax reports | 1 week | Mon 23 Aug 2027 | |
+| ❌ 21. Owners abroad | 1 week | Mon 30 Aug 2027 | |
+| ❌ 22. Utilities | 1 week | Mon 6 Sep 2027 | |
+| ❌ 23. Vendors | 2 weeks | Mon 20 Sep 2027 | |
+| ❌ 24. Visitor log | 1 week | Mon 27 Sep 2027 | |
+| ❌ 25. Listings | 2 weeks | Mon 11 Oct 2027 | |
+| ❌ 26. Browsing and search | 3 weeks | Mon 1 Nov 2027 | |
+| ❌ 27. Contact and applications | 3 weeks | Mon 22 Nov 2027 | |
+| ❌ 28. Trust and reviews | 2 weeks | Mon 6 Dec 2027 | |
 
-Milestones: Phase 0 by Fri 22 Jan 2027 · Phase 1 by Fri 16 Jul 2027 · Phase 2 by Fri 15 Oct 2027 · Phase 3 by Fri 7 Jan 2028.
+Milestones: Phase 0 by Mon 4 Jan 2027 · Phase 1 by Mon 28 Jun 2027 · Phase 2 by Mon 27 Sep 2027 · Phase 3 by Mon 6 Dec 2027.
 
 ---
 
@@ -74,45 +74,52 @@ Deadline: Fri 11 Dec 2026 · Finished: Sat 5 Dec 2026 (5 working days early)
 - ✅ Automated tests running for backend and app
 - ✅ Local checks (lint, format, tests) and scripts to run everything
 
-### ❌ 2. Groundwork that is costly to add later
-Deadline: Fri 8 Jan 2027
-- ❌ Organisations and memberships (users, organisations, membership with role)
-- ❌ Data scoped to the organisation in every query
-- ❌ Country settings: currency, administrative areas, phone number format, languages
-- ❌ Money stored as whole minor units, always with its currency
-- ❌ Audit log of sensitive actions
-- ❌ API conventions: errors, pagination, idempotency keys
-- ❌ Offline-first data layer in the app (local database, sync, conflict rules)
-- ❌ Translations set up: English, French, Kinyarwanda
+### ✅ 2. Groundwork that is costly to add later
+Deadline: Fri 8 Jan 2027 · Finished: Mon 7 Dec 2026 (14 working days early)
+- ✅ Organisations and memberships (users signing in by phone or email, organisations, membership with role)
+- ✅ Data scoped to the organisation in every query
+- ✅ Country settings: currency, phone number rules, languages, time zone, date format
+- ✅ Money stored exactly with up to 2 decimal places, always with its currency
+- ✅ Audit log of sensitive actions
+- ✅ API conventions: errors, pagination, idempotency keys
+- ✅ Offline-first data layer in the app (local database, sync, conflict rules: the server wins for money)
+- ✅ Change events recorded on sync for everyone involved in a change or transaction (delivered in step 11)
+- ✅ Translations set up: English, French, Kinyarwanda
 
 ### ❌ 3. Design system
-Deadline: Fri 22 Jan 2027
+Deadline: Mon 4 Jan 2027
+
+One shared UI layer for the phone and web apps: every portal is built from the same tokens, components and page templates, so a UI change is made in one place instead of on every screen.
 - ❌ Colour tokens: Indigo & Amber, light and dark mode
 - ❌ Typography: Plus Jakarta Sans, bundled in the app
 - ❌ Core components: buttons, inputs, cards, badges, lists, dialogs, empty states
 - ❌ Rent status styles: paid, partial, late, vacant
+- ❌ Page templates (list, detail, form, dashboard, settings) that adapt to phone and web screen sizes
+- ❌ Portal shells with their navigation for every portal (landlord and manager, tenant, staff, back-office); later portals reuse the same templates
+- ❌ Catalogue screen (development builds only) showing every component and template in light and dark mode, in all three languages, at phone and web widths
+- ❌ Screenshot tests for the templates, so an unintended UI change fails the checks
 
 ---
 
 ## Phase 1: Property management
 
 ### ❌ 4. Accounts and access
-Deadline: Fri 5 Feb 2027
-- ❌ Phone sign-up and login with one-time code (code in server log during development)
+Deadline: Mon 18 Jan 2027
+- ❌ Sign-up and login with a one-time code: phone by default, or email (codes in the server log during development)
 - ❌ Roles and role switching
 - ❌ Profile and identity details stored encrypted
 - ❌ Permissions per role
 - ❌ Account deletion from inside the app
 
 ### ❌ 5. Properties and units
-Deadline: Fri 19 Feb 2027
+Deadline: Mon 1 Feb 2027
 - ❌ Buildings, floors and units
 - ❌ Unit types (residential and commercial) with their own fields
-- ❌ Location: map pin (OpenStreetMap), landmark description, administrative area
+- ❌ Location: map pin with coordinates (Google Maps), landmark description
 - ❌ Photos, compressed automatically
 
 ### ❌ 6. Tenants and leases
-Deadline: Fri 12 Mar 2027
+Deadline: Mon 22 Feb 2027
 - ❌ Tenant records and profiles
 - ❌ Invite tenants by code or link
 - ❌ Lease upload (PDF or photos)
@@ -122,14 +129,15 @@ Deadline: Fri 12 Mar 2027
 - ❌ Renewal and notice reminders
 
 ### ❌ 7. Ledger
-Deadline: Fri 26 Mar 2027
+Deadline: Mon 8 Mar 2027
 - ❌ Double-entry entries enforced by the database
 - ❌ Append-only: corrections by reversing entries
 - ❌ Duplicate protection on every money event
+- ❌ Every money event (payment, reversal, payout) written to the audit log
 - ❌ Balances per tenant, unit, building and owner
 
 ### ❌ 8. Billing
-Deadline: Fri 16 Apr 2027
+Deadline: Mon 29 Mar 2027
 - ❌ Automatic invoices from leases (monthly, quarterly, several months upfront)
 - ❌ Charge types: rent, service charges, utilities, penalties
 - ❌ Partial payments and credit
@@ -139,40 +147,41 @@ Deadline: Fri 16 Apr 2027
 - ❌ Arrears tracking
 
 ### ❌ 9. Tenant view
-Deadline: Fri 23 Apr 2027
+Deadline: Mon 5 Apr 2027
 - ❌ Invoices and balance
 - ❌ Receipts and payment history
 - ❌ Lease and documents
 
 ### ❌ 10. Bulk onboarding
-Deadline: Fri 7 May 2027
+Deadline: Mon 19 Apr 2027
 - ❌ Spreadsheet import (CSV and Excel) of tenants and opening balances
 - ❌ Photo capture import with on-device text recognition
 - ❌ Review screen: uncertain fields highlighted, nothing saved until confirmed
 
 ### ❌ 11. Notifications
-Deadline: Fri 21 May 2027
+Deadline: Mon 3 May 2027
 - ❌ In-app notification inbox
 - ❌ Push notifications (Firebase Cloud Messaging)
 - ❌ Reminder rules: before due date, on due date, when late
 - ❌ Building announcements
+- ❌ Everyone involved in a change or transaction is notified (for example both the payer and the receiver)
 - ❌ Delivery channels pluggable for SMS and WhatsApp later
 
 ### ❌ 12. Maintenance
-Deadline: Fri 4 Jun 2027
+Deadline: Mon 17 May 2027
 - ❌ Repair requests with photos, category and urgency
 - ❌ Assignment and status tracking
 - ❌ Tenant confirmation and rating
 - ❌ Costs recorded as building expenses
 
 ### ❌ 13. Staff and tasks
-Deadline: Fri 11 Jun 2027
+Deadline: Mon 24 May 2027
 - ❌ Staff invitations and permissions
 - ❌ Building assignments
 - ❌ Task lists with photo proof
 
 ### ❌ 14. Dashboard and reports
-Deadline: Fri 25 Jun 2027
+Deadline: Mon 7 Jun 2027
 - ❌ Landlord dashboard: collected, expected, arrears, occupancy, items needing attention
 - ❌ Building status grid
 - ❌ Expense tracking
@@ -180,35 +189,40 @@ Deadline: Fri 25 Jun 2027
 - ❌ Owner statements (PDF)
 
 ### ❌ 15. Back-office
-Deadline: Fri 2 Jul 2027
+Deadline: Mon 14 Jun 2027
 - ❌ Manual identity review queue
 - ❌ Audit log viewer
 - ❌ Support search (users, buildings, payments)
 
 ### ❌ 16. Hardening
-Deadline: Fri 16 Jul 2027
+Deadline: Mon 28 Jun 2027
 - ❌ Tested on a low-end Android phone with poor and no connection
 - ❌ Performance and app size checks
 - ❌ Security review
 - ❌ Accessibility review
 - ❌ App store compliance features (privacy details, account deletion)
+- ❌ Database-level organisation isolation (PostgreSQL row-level security)
+- ❌ Encrypted database on the phone
+- ❌ Sync while the app is closed (background sync)
+- ❌ Generated API documentation
 
 ---
 
 ## Phase 2: Web app and business features
 
 ### ❌ 17. Web dashboard
-Deadline: Fri 6 Aug 2027
+Deadline: Mon 19 Jul 2027
 - ❌ Flutter Web dashboard for landlords and agencies
 - ❌ Bulk actions and exports
+- ❌ Offline data layer on the web build
 
 ### ❌ 18. Organisations and teams
-Deadline: Fri 13 Aug 2027
+Deadline: Mon 26 Jul 2027
 - ❌ Team management screens
 - ❌ Roles and building assignments for team members
 
 ### ❌ 19. Commercial property
-Deadline: Fri 3 Sep 2027
+Deadline: Mon 16 Aug 2027
 - ❌ Price per square metre
 - ❌ Service charges split across tenants
 - ❌ VAT on commercial charges
@@ -216,28 +230,28 @@ Deadline: Fri 3 Sep 2027
 - ❌ Company tenants with several users
 
 ### ❌ 20. Tax reports
-Deadline: Fri 10 Sep 2027
+Deadline: Mon 23 Aug 2027
 - ❌ Annual rental income summary, configurable per country
 - ❌ VAT reports
 
 ### ❌ 21. Owners abroad
-Deadline: Fri 17 Sep 2027
+Deadline: Mon 30 Aug 2027
 - ❌ Statements in a second currency (rates entered by hand)
 
 ### ❌ 22. Utilities
-Deadline: Fri 24 Sep 2027
+Deadline: Mon 6 Sep 2027
 - ❌ Meter readings with photos
 - ❌ Splitting shared bills across units
 
 ### ❌ 23. Vendors
-Deadline: Fri 8 Oct 2027
+Deadline: Mon 20 Sep 2027
 - ❌ Vendor accounts and verification (manual)
 - ❌ Quotes and job approvals
 - ❌ Ratings
 - ❌ Preventive maintenance schedules
 
 ### ❌ 24. Visitor log
-Deadline: Fri 15 Oct 2027
+Deadline: Mon 27 Sep 2027
 - ❌ Visitor records at the gate
 
 ---
@@ -245,26 +259,26 @@ Deadline: Fri 15 Oct 2027
 ## Phase 3: Listings marketplace
 
 ### ❌ 25. Listings
-Deadline: Fri 29 Oct 2027
+Deadline: Mon 11 Oct 2027
 - ❌ Publish a vacant unit as a listing in one tap
 - ❌ Public listing web pages that search engines can find
 
 ### ❌ 26. Browsing and search
-Deadline: Fri 19 Nov 2027
+Deadline: Mon 1 Nov 2027
 - ❌ Browsing without an account
 - ❌ Search and filters
 - ❌ Map search (PostGIS)
 - ❌ Saved searches and alerts
 
 ### ❌ 27. Contact and applications
-Deadline: Fri 10 Dec 2027
+Deadline: Mon 22 Nov 2027
 - ❌ In-app chat
 - ❌ Viewing bookings with reminders
 - ❌ Applications with documents
 - ❌ Move-in and move-out inspections
 
 ### ❌ 28. Trust and reviews
-Deadline: Fri 7 Jan 2028
+Deadline: Mon 6 Dec 2027
 - ❌ Reviews in both directions
 - ❌ Reporting and moderation
 - ❌ Safety prompts
@@ -292,6 +306,7 @@ These have no deadline yet. Each one gets a deadline when the outside party it d
 
 ### Messaging and identity
 - ❌ SMS provider (one-time codes, reminders, invitations)
+- ❌ Email provider (one-time codes, receipts)
 - ❌ WhatsApp messages
 - ❌ Cloud text recognition for handwritten notebooks
 - ❌ Automatic national ID checks (NIDA)
