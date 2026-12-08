@@ -122,4 +122,5 @@ def add():
         ("0.1", "3 December 2026", "First version: full feature catalogue, user journeys, business model and roadmap. No features built yet."),
         ("0.2", "3 December 2026", "Phases aligned with the approved build order: features that depend on outside partners moved to Later; Partner Agents moved to Later."),
         ("0.3", "7 December 2026", "Foundations built: languages and offline use available, audit log in progress. Sign-up by phone or email; locations use map coordinates instead of administrative areas."),
+        ("0.4", "8 December 2026", "Design system built: light and dark mode and layouts for phone and computer screens available; Phase 0 complete. Platform console added to Phase 1."),
     ], (2.0, 3.6, 10.8))
