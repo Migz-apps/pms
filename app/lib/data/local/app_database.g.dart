@@ -1959,6 +1959,566 @@ class OutboxCompanion extends UpdateCompanion<QueuedChange> {
   }
 }
 
+class $ParkedChangesTable extends ParkedChanges
+    with TableInfo<$ParkedChangesTable, ParkedChange> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ParkedChangesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _sequenceMeta = const VerificationMeta(
+    'sequence',
+  );
+  @override
+  late final GeneratedColumn<int> sequence = GeneratedColumn<int>(
+    'sequence',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _accountIdMeta = const VerificationMeta(
+    'accountId',
+  );
+  @override
+  late final GeneratedColumn<String> accountId = GeneratedColumn<String>(
+    'account_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _changeIdMeta = const VerificationMeta(
+    'changeId',
+  );
+  @override
+  late final GeneratedColumn<String> changeId = GeneratedColumn<String>(
+    'change_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _entityMeta = const VerificationMeta('entity');
+  @override
+  late final GeneratedColumn<String> entity = GeneratedColumn<String>(
+    'entity',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _operationMeta = const VerificationMeta(
+    'operation',
+  );
+  @override
+  late final GeneratedColumn<String> operation = GeneratedColumn<String>(
+    'operation',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordIdMeta = const VerificationMeta(
+    'recordId',
+  );
+  @override
+  late final GeneratedColumn<String> recordId = GeneratedColumn<String>(
+    'record_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fieldsMeta = const VerificationMeta('fields');
+  @override
+  late final GeneratedColumn<String> fields = GeneratedColumn<String>(
+    'fields',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _editedAtMeta = const VerificationMeta(
+    'editedAt',
+  );
+  @override
+  late final GeneratedColumn<int> editedAt = GeneratedColumn<int>(
+    'edited_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    sequence,
+    accountId,
+    changeId,
+    entity,
+    operation,
+    recordId,
+    organisationId,
+    fields,
+    editedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'parked_changes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ParkedChange> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('sequence')) {
+      context.handle(
+        _sequenceMeta,
+        sequence.isAcceptableOrUnknown(data['sequence']!, _sequenceMeta),
+      );
+    }
+    if (data.containsKey('account_id')) {
+      context.handle(
+        _accountIdMeta,
+        accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_accountIdMeta);
+    }
+    if (data.containsKey('change_id')) {
+      context.handle(
+        _changeIdMeta,
+        changeId.isAcceptableOrUnknown(data['change_id']!, _changeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_changeIdMeta);
+    }
+    if (data.containsKey('entity')) {
+      context.handle(
+        _entityMeta,
+        entity.isAcceptableOrUnknown(data['entity']!, _entityMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityMeta);
+    }
+    if (data.containsKey('operation')) {
+      context.handle(
+        _operationMeta,
+        operation.isAcceptableOrUnknown(data['operation']!, _operationMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_operationMeta);
+    }
+    if (data.containsKey('record_id')) {
+      context.handle(
+        _recordIdMeta,
+        recordId.isAcceptableOrUnknown(data['record_id']!, _recordIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recordIdMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('fields')) {
+      context.handle(
+        _fieldsMeta,
+        fields.isAcceptableOrUnknown(data['fields']!, _fieldsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fieldsMeta);
+    }
+    if (data.containsKey('edited_at')) {
+      context.handle(
+        _editedAtMeta,
+        editedAt.isAcceptableOrUnknown(data['edited_at']!, _editedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_editedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {sequence};
+  @override
+  ParkedChange map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ParkedChange(
+      sequence: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sequence'],
+      )!,
+      accountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_id'],
+      )!,
+      changeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}change_id'],
+      )!,
+      entity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity'],
+      )!,
+      operation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}operation'],
+      )!,
+      recordId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}record_id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      ),
+      fields: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fields'],
+      )!,
+      editedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}edited_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ParkedChangesTable createAlias(String alias) {
+    return $ParkedChangesTable(attachedDatabase, alias);
+  }
+}
+
+class ParkedChange extends DataClass implements Insertable<ParkedChange> {
+  final int sequence;
+  final String accountId;
+  final String changeId;
+  final String entity;
+  final String operation;
+  final String recordId;
+  final String? organisationId;
+  final String fields;
+  final int editedAt;
+  const ParkedChange({
+    required this.sequence,
+    required this.accountId,
+    required this.changeId,
+    required this.entity,
+    required this.operation,
+    required this.recordId,
+    this.organisationId,
+    required this.fields,
+    required this.editedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['sequence'] = Variable<int>(sequence);
+    map['account_id'] = Variable<String>(accountId);
+    map['change_id'] = Variable<String>(changeId);
+    map['entity'] = Variable<String>(entity);
+    map['operation'] = Variable<String>(operation);
+    map['record_id'] = Variable<String>(recordId);
+    if (!nullToAbsent || organisationId != null) {
+      map['organisation_id'] = Variable<String>(organisationId);
+    }
+    map['fields'] = Variable<String>(fields);
+    map['edited_at'] = Variable<int>(editedAt);
+    return map;
+  }
+
+  ParkedChangesCompanion toCompanion(bool nullToAbsent) {
+    return ParkedChangesCompanion(
+      sequence: Value(sequence),
+      accountId: Value(accountId),
+      changeId: Value(changeId),
+      entity: Value(entity),
+      operation: Value(operation),
+      recordId: Value(recordId),
+      organisationId: organisationId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(organisationId),
+      fields: Value(fields),
+      editedAt: Value(editedAt),
+    );
+  }
+
+  factory ParkedChange.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ParkedChange(
+      sequence: serializer.fromJson<int>(json['sequence']),
+      accountId: serializer.fromJson<String>(json['accountId']),
+      changeId: serializer.fromJson<String>(json['changeId']),
+      entity: serializer.fromJson<String>(json['entity']),
+      operation: serializer.fromJson<String>(json['operation']),
+      recordId: serializer.fromJson<String>(json['recordId']),
+      organisationId: serializer.fromJson<String?>(json['organisationId']),
+      fields: serializer.fromJson<String>(json['fields']),
+      editedAt: serializer.fromJson<int>(json['editedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'sequence': serializer.toJson<int>(sequence),
+      'accountId': serializer.toJson<String>(accountId),
+      'changeId': serializer.toJson<String>(changeId),
+      'entity': serializer.toJson<String>(entity),
+      'operation': serializer.toJson<String>(operation),
+      'recordId': serializer.toJson<String>(recordId),
+      'organisationId': serializer.toJson<String?>(organisationId),
+      'fields': serializer.toJson<String>(fields),
+      'editedAt': serializer.toJson<int>(editedAt),
+    };
+  }
+
+  ParkedChange copyWith({
+    int? sequence,
+    String? accountId,
+    String? changeId,
+    String? entity,
+    String? operation,
+    String? recordId,
+    Value<String?> organisationId = const Value.absent(),
+    String? fields,
+    int? editedAt,
+  }) => ParkedChange(
+    sequence: sequence ?? this.sequence,
+    accountId: accountId ?? this.accountId,
+    changeId: changeId ?? this.changeId,
+    entity: entity ?? this.entity,
+    operation: operation ?? this.operation,
+    recordId: recordId ?? this.recordId,
+    organisationId: organisationId.present
+        ? organisationId.value
+        : this.organisationId,
+    fields: fields ?? this.fields,
+    editedAt: editedAt ?? this.editedAt,
+  );
+  ParkedChange copyWithCompanion(ParkedChangesCompanion data) {
+    return ParkedChange(
+      sequence: data.sequence.present ? data.sequence.value : this.sequence,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
+      changeId: data.changeId.present ? data.changeId.value : this.changeId,
+      entity: data.entity.present ? data.entity.value : this.entity,
+      operation: data.operation.present ? data.operation.value : this.operation,
+      recordId: data.recordId.present ? data.recordId.value : this.recordId,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      fields: data.fields.present ? data.fields.value : this.fields,
+      editedAt: data.editedAt.present ? data.editedAt.value : this.editedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ParkedChange(')
+          ..write('sequence: $sequence, ')
+          ..write('accountId: $accountId, ')
+          ..write('changeId: $changeId, ')
+          ..write('entity: $entity, ')
+          ..write('operation: $operation, ')
+          ..write('recordId: $recordId, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('fields: $fields, ')
+          ..write('editedAt: $editedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    sequence,
+    accountId,
+    changeId,
+    entity,
+    operation,
+    recordId,
+    organisationId,
+    fields,
+    editedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ParkedChange &&
+          other.sequence == this.sequence &&
+          other.accountId == this.accountId &&
+          other.changeId == this.changeId &&
+          other.entity == this.entity &&
+          other.operation == this.operation &&
+          other.recordId == this.recordId &&
+          other.organisationId == this.organisationId &&
+          other.fields == this.fields &&
+          other.editedAt == this.editedAt);
+}
+
+class ParkedChangesCompanion extends UpdateCompanion<ParkedChange> {
+  final Value<int> sequence;
+  final Value<String> accountId;
+  final Value<String> changeId;
+  final Value<String> entity;
+  final Value<String> operation;
+  final Value<String> recordId;
+  final Value<String?> organisationId;
+  final Value<String> fields;
+  final Value<int> editedAt;
+  const ParkedChangesCompanion({
+    this.sequence = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.changeId = const Value.absent(),
+    this.entity = const Value.absent(),
+    this.operation = const Value.absent(),
+    this.recordId = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.fields = const Value.absent(),
+    this.editedAt = const Value.absent(),
+  });
+  ParkedChangesCompanion.insert({
+    this.sequence = const Value.absent(),
+    required String accountId,
+    required String changeId,
+    required String entity,
+    required String operation,
+    required String recordId,
+    this.organisationId = const Value.absent(),
+    required String fields,
+    required int editedAt,
+  }) : accountId = Value(accountId),
+       changeId = Value(changeId),
+       entity = Value(entity),
+       operation = Value(operation),
+       recordId = Value(recordId),
+       fields = Value(fields),
+       editedAt = Value(editedAt);
+  static Insertable<ParkedChange> custom({
+    Expression<int>? sequence,
+    Expression<String>? accountId,
+    Expression<String>? changeId,
+    Expression<String>? entity,
+    Expression<String>? operation,
+    Expression<String>? recordId,
+    Expression<String>? organisationId,
+    Expression<String>? fields,
+    Expression<int>? editedAt,
+  }) {
+    return RawValuesInsertable({
+      if (sequence != null) 'sequence': sequence,
+      if (accountId != null) 'account_id': accountId,
+      if (changeId != null) 'change_id': changeId,
+      if (entity != null) 'entity': entity,
+      if (operation != null) 'operation': operation,
+      if (recordId != null) 'record_id': recordId,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (fields != null) 'fields': fields,
+      if (editedAt != null) 'edited_at': editedAt,
+    });
+  }
+
+  ParkedChangesCompanion copyWith({
+    Value<int>? sequence,
+    Value<String>? accountId,
+    Value<String>? changeId,
+    Value<String>? entity,
+    Value<String>? operation,
+    Value<String>? recordId,
+    Value<String?>? organisationId,
+    Value<String>? fields,
+    Value<int>? editedAt,
+  }) {
+    return ParkedChangesCompanion(
+      sequence: sequence ?? this.sequence,
+      accountId: accountId ?? this.accountId,
+      changeId: changeId ?? this.changeId,
+      entity: entity ?? this.entity,
+      operation: operation ?? this.operation,
+      recordId: recordId ?? this.recordId,
+      organisationId: organisationId ?? this.organisationId,
+      fields: fields ?? this.fields,
+      editedAt: editedAt ?? this.editedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (sequence.present) {
+      map['sequence'] = Variable<int>(sequence.value);
+    }
+    if (accountId.present) {
+      map['account_id'] = Variable<String>(accountId.value);
+    }
+    if (changeId.present) {
+      map['change_id'] = Variable<String>(changeId.value);
+    }
+    if (entity.present) {
+      map['entity'] = Variable<String>(entity.value);
+    }
+    if (operation.present) {
+      map['operation'] = Variable<String>(operation.value);
+    }
+    if (recordId.present) {
+      map['record_id'] = Variable<String>(recordId.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (fields.present) {
+      map['fields'] = Variable<String>(fields.value);
+    }
+    if (editedAt.present) {
+      map['edited_at'] = Variable<int>(editedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ParkedChangesCompanion(')
+          ..write('sequence: $sequence, ')
+          ..write('accountId: $accountId, ')
+          ..write('changeId: $changeId, ')
+          ..write('entity: $entity, ')
+          ..write('operation: $operation, ')
+          ..write('recordId: $recordId, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('fields: $fields, ')
+          ..write('editedAt: $editedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -2171,6 +2731,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $OrganisationsTable organisations = $OrganisationsTable(this);
   late final $MembershipsTable memberships = $MembershipsTable(this);
   late final $OutboxTable outbox = $OutboxTable(this);
+  late final $ParkedChangesTable parkedChanges = $ParkedChangesTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
@@ -2181,6 +2742,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     organisations,
     memberships,
     outbox,
+    parkedChanges,
     settings,
   ];
 }
@@ -3221,6 +3783,287 @@ typedef $$OutboxTableProcessedTableManager =
       QueuedChange,
       PrefetchHooks Function()
     >;
+typedef $$ParkedChangesTableCreateCompanionBuilder =
+    ParkedChangesCompanion Function({
+      Value<int> sequence,
+      required String accountId,
+      required String changeId,
+      required String entity,
+      required String operation,
+      required String recordId,
+      Value<String?> organisationId,
+      required String fields,
+      required int editedAt,
+    });
+typedef $$ParkedChangesTableUpdateCompanionBuilder =
+    ParkedChangesCompanion Function({
+      Value<int> sequence,
+      Value<String> accountId,
+      Value<String> changeId,
+      Value<String> entity,
+      Value<String> operation,
+      Value<String> recordId,
+      Value<String?> organisationId,
+      Value<String> fields,
+      Value<int> editedAt,
+    });
+
+class $$ParkedChangesTableFilterComposer
+    extends Composer<_$AppDatabase, $ParkedChangesTable> {
+  $$ParkedChangesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get sequence => $composableBuilder(
+    column: $table.sequence,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get accountId => $composableBuilder(
+    column: $table.accountId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get changeId => $composableBuilder(
+    column: $table.changeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get operation => $composableBuilder(
+    column: $table.operation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fields => $composableBuilder(
+    column: $table.fields,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get editedAt => $composableBuilder(
+    column: $table.editedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ParkedChangesTableOrderingComposer
+    extends Composer<_$AppDatabase, $ParkedChangesTable> {
+  $$ParkedChangesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get sequence => $composableBuilder(
+    column: $table.sequence,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get accountId => $composableBuilder(
+    column: $table.accountId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get changeId => $composableBuilder(
+    column: $table.changeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get operation => $composableBuilder(
+    column: $table.operation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fields => $composableBuilder(
+    column: $table.fields,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get editedAt => $composableBuilder(
+    column: $table.editedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ParkedChangesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ParkedChangesTable> {
+  $$ParkedChangesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get sequence =>
+      $composableBuilder(column: $table.sequence, builder: (column) => column);
+
+  GeneratedColumn<String> get accountId =>
+      $composableBuilder(column: $table.accountId, builder: (column) => column);
+
+  GeneratedColumn<String> get changeId =>
+      $composableBuilder(column: $table.changeId, builder: (column) => column);
+
+  GeneratedColumn<String> get entity =>
+      $composableBuilder(column: $table.entity, builder: (column) => column);
+
+  GeneratedColumn<String> get operation =>
+      $composableBuilder(column: $table.operation, builder: (column) => column);
+
+  GeneratedColumn<String> get recordId =>
+      $composableBuilder(column: $table.recordId, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fields =>
+      $composableBuilder(column: $table.fields, builder: (column) => column);
+
+  GeneratedColumn<int> get editedAt =>
+      $composableBuilder(column: $table.editedAt, builder: (column) => column);
+}
+
+class $$ParkedChangesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ParkedChangesTable,
+          ParkedChange,
+          $$ParkedChangesTableFilterComposer,
+          $$ParkedChangesTableOrderingComposer,
+          $$ParkedChangesTableAnnotationComposer,
+          $$ParkedChangesTableCreateCompanionBuilder,
+          $$ParkedChangesTableUpdateCompanionBuilder,
+          (
+            ParkedChange,
+            BaseReferences<_$AppDatabase, $ParkedChangesTable, ParkedChange>,
+          ),
+          ParkedChange,
+          PrefetchHooks Function()
+        > {
+  $$ParkedChangesTableTableManager(_$AppDatabase db, $ParkedChangesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ParkedChangesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ParkedChangesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ParkedChangesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> sequence = const Value.absent(),
+                Value<String> accountId = const Value.absent(),
+                Value<String> changeId = const Value.absent(),
+                Value<String> entity = const Value.absent(),
+                Value<String> operation = const Value.absent(),
+                Value<String> recordId = const Value.absent(),
+                Value<String?> organisationId = const Value.absent(),
+                Value<String> fields = const Value.absent(),
+                Value<int> editedAt = const Value.absent(),
+              }) => ParkedChangesCompanion(
+                sequence: sequence,
+                accountId: accountId,
+                changeId: changeId,
+                entity: entity,
+                operation: operation,
+                recordId: recordId,
+                organisationId: organisationId,
+                fields: fields,
+                editedAt: editedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> sequence = const Value.absent(),
+                required String accountId,
+                required String changeId,
+                required String entity,
+                required String operation,
+                required String recordId,
+                Value<String?> organisationId = const Value.absent(),
+                required String fields,
+                required int editedAt,
+              }) => ParkedChangesCompanion.insert(
+                sequence: sequence,
+                accountId: accountId,
+                changeId: changeId,
+                entity: entity,
+                operation: operation,
+                recordId: recordId,
+                organisationId: organisationId,
+                fields: fields,
+                editedAt: editedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ParkedChangesTable, ParkedChange>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ParkedChangesTable,
+                    ParkedChange
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ParkedChangesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ParkedChangesTable,
+      ParkedChange,
+      $$ParkedChangesTableFilterComposer,
+      $$ParkedChangesTableOrderingComposer,
+      $$ParkedChangesTableAnnotationComposer,
+      $$ParkedChangesTableCreateCompanionBuilder,
+      $$ParkedChangesTableUpdateCompanionBuilder,
+      (
+        ParkedChange,
+        BaseReferences<_$AppDatabase, $ParkedChangesTable, ParkedChange>,
+      ),
+      ParkedChange,
+      PrefetchHooks Function()
+    >;
 typedef $$SettingsTableCreateCompanionBuilder = SettingsCompanion Function({
   required String key,
   required String value,
@@ -3367,6 +4210,8 @@ class $AppDatabaseManager {
       $$MembershipsTableTableManager(_db, _db.memberships);
   $$OutboxTableTableManager get outbox =>
       $$OutboxTableTableManager(_db, _db.outbox);
+  $$ParkedChangesTableTableManager get parkedChanges =>
+      $$ParkedChangesTableTableManager(_db, _db.parkedChanges);
   $$SettingsTableTableManager get settings =>
       $$SettingsTableTableManager(_db, _db.settings);
 }

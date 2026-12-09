@@ -1,13 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mocktail/mocktail.dart';
 import 'package:pms/app.dart';
-import 'package:pms/data/models/health_status.dart';
-import 'package:pms/data/repositories/health_repository.dart';
+import 'package:pms/data/services/session.dart';
 import 'package:pms/data/services/settings_store.dart';
-
-class _MockHealthRepository extends Mock implements HealthRepository;
 
 Future<InMemorySettingsStore> _startApp(
   WidgetTester tester, {
@@ -15,16 +11,12 @@ Future<InMemorySettingsStore> _startApp(
 }) async {
   final store = InMemorySettingsStore();
   if (savedLanguage != null) await store.write('language', savedLanguage);
-  final health = _MockHealthRepository();
-  when(health.fetch).thenAnswer(
-    (_) async => const HealthStatus(databaseOk: true, postgisOk: true),
-  );
 
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         settingsStoreProvider.overrideWithValue(store),
-        healthRepositoryProvider.overrideWithValue(health),
+        tokenStoreProvider.overrideWithValue(InMemoryTokenStore()),
       ],
       child: const PmsApp(),
     ),
@@ -63,14 +55,14 @@ void main() {
     await tester.tap(find.text('Continuer'));
     await tester.pumpAndSettle();
 
-    expect(find.text('État du système'), findsOneWidget);
+    expect(find.text('Connexion'), findsWidgets);
     expect(await store.read('language'), 'fr');
   });
 
   testWidgets('a saved language skips the first-launch screen', (tester) async {
     await _startApp(tester, savedLanguage: 'rw');
 
-    expect(find.text('Uko sisitemu ihagaze'), findsOneWidget);
+    expect(find.text('Injira'), findsWidgets);
   });
 
   testWidgets('the language can be changed any time from Settings', (
@@ -90,6 +82,6 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
 
-    expect(find.text('Uko sisitemu ihagaze'), findsOneWidget);
+    expect(find.text('Injira'), findsWidgets);
   });
 }

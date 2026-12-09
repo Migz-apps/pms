@@ -18,4 +18,9 @@ class DriftSettingsStore implements SettingsStore {
   Future<void> write(String key, String value) => _database
       .into(_database.settings)
       .insertOnConflictUpdate(SettingsCompanion.insert(key: key, value: value));
+
+  @override
+  Future<void> delete(String key) => (_database.delete(
+    _database.settings,
+  )..where((setting) => setting.key.equals(key))).go();
 }

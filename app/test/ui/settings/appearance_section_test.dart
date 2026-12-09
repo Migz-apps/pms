@@ -1,26 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mocktail/mocktail.dart';
 import 'package:pms/app.dart';
-import 'package:pms/data/models/health_status.dart';
-import 'package:pms/data/repositories/health_repository.dart';
+import 'package:pms/data/services/session.dart';
 import 'package:pms/data/services/settings_store.dart';
-
-class _MockHealthRepository extends Mock implements HealthRepository;
 
 Future<InMemorySettingsStore> _openSettings(WidgetTester tester) async {
   final store = InMemorySettingsStore();
   await store.write('language', 'en');
-  final health = _MockHealthRepository();
-  when(health.fetch).thenAnswer(
-    (_) async => const HealthStatus(databaseOk: true, postgisOk: true),
-  );
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         settingsStoreProvider.overrideWithValue(store),
-        healthRepositoryProvider.overrideWithValue(health),
+        tokenStoreProvider.overrideWithValue(InMemoryTokenStore()),
       ],
       child: const PmsApp(),
     ),

@@ -13,6 +13,7 @@ class FormTemplate extends StatelessWidget {
     required this.primaryAction,
     this.secondaryAction,
     this.formKey,
+    this.appBarActions = const [],
     super.key,
   });
 
@@ -26,6 +27,9 @@ class FormTemplate extends StatelessWidget {
   final Widget? secondaryAction;
   final GlobalKey<FormState>? formKey;
 
+  /// Buttons in the top bar, such as Settings before signing in.
+  final List<Widget> appBarActions;
+
   @override
   Widget build(BuildContext context) {
     final compact = windowSizeOf(context).isCompact;
@@ -35,7 +39,7 @@ class FormTemplate extends StatelessWidget {
       fill: compact,
     );
     return Scaffold(
-      appBar: PageAppBar(title: title),
+      appBar: PageAppBar(title: title, actions: appBarActions),
       body: SingleChildScrollView(
         child: PageFrame(
           maxWidth: maxFormWidth,

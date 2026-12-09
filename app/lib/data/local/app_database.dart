@@ -10,13 +10,27 @@ const _databaseName = 'pms';
 /// The phone's own copy of the data the app works with, read first by every
 /// screen so the app works without a connection.
 @DriftDatabase(
-  tables: [Countries, Organisations, Memberships, Outbox, Settings],
+  tables: [
+    Countries,
+    Organisations,
+    Memberships,
+    Outbox,
+    ParkedChanges,
+    Settings,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (migrator, from, to) async {
+      if (from < 2) await migrator.createTable(parkedChanges);
+    },
+  );
 }
 
 final Provider<AppDatabase> appDatabaseProvider = Provider<AppDatabase>((ref) {

@@ -7,6 +7,8 @@ abstract interface class SettingsStore {
   Future<String?> read(String key);
 
   Future<void> write(String key, String value);
+
+  Future<void> delete(String key);
 }
 
 /// Keeps settings for the current run only: tests, and the web console and
@@ -19,6 +21,9 @@ class InMemorySettingsStore implements SettingsStore {
 
   @override
   Future<void> write(String key, String value) async => _values[key] = value;
+
+  @override
+  Future<void> delete(String key) async => _values.remove(key);
 }
 
 final Provider<SettingsStore> settingsStoreProvider = Provider<SettingsStore>(

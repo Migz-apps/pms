@@ -103,42 +103,6 @@ abstract class AppLocalizations {
   /// **'PMS'**
   String get appTitle;
 
-  /// No description provided for @systemStatusTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'System status'**
-  String get systemStatusTitle;
-
-  /// No description provided for @statusApi.
-  ///
-  /// In en, this message translates to:
-  /// **'API'**
-  String get statusApi;
-
-  /// No description provided for @statusDatabase.
-  ///
-  /// In en, this message translates to:
-  /// **'Database'**
-  String get statusDatabase;
-
-  /// No description provided for @statusPostgis.
-  ///
-  /// In en, this message translates to:
-  /// **'PostGIS'**
-  String get statusPostgis;
-
-  /// No description provided for @statusOk.
-  ///
-  /// In en, this message translates to:
-  /// **'OK'**
-  String get statusOk;
-
-  /// No description provided for @statusUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Unavailable'**
-  String get statusUnavailable;
-
   /// No description provided for @refresh.
   ///
   /// In en, this message translates to:
@@ -432,6 +396,516 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Support search'**
   String get navSupportSearch;
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signInTitle;
+
+  /// No description provided for @signInIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your phone number. We\'ll send you a code to sign in or to create your account.'**
+  String get signInIntro;
+
+  /// No description provided for @signInIntroEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email. We\'ll send you a code to sign in or to create your account.'**
+  String get signInIntroEmail;
+
+  /// No description provided for @phoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get phoneLabel;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailLabel;
+
+  /// No description provided for @useEmailInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Use email instead'**
+  String get useEmailInstead;
+
+  /// No description provided for @usePhoneInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Use phone number instead'**
+  String get usePhoneInstead;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// No description provided for @codeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code'**
+  String get codeTitle;
+
+  /// Where the one-time code was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to {destination}.'**
+  String codeSentTo(String destination);
+
+  /// No description provided for @codeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get codeLabel;
+
+  /// No description provided for @resendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code'**
+  String get resendCode;
+
+  /// Countdown before a new code can be asked for.
+  ///
+  /// In en, this message translates to:
+  /// **'New code in {time}'**
+  String resendIn(String time);
+
+  /// No description provided for @errorInvalidCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is wrong or has expired.'**
+  String get errorInvalidCode;
+
+  /// No description provided for @errorTooManyCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait a little and try again.'**
+  String get errorTooManyCodes;
+
+  /// No description provided for @errorCountryNotSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Codes can\'t be sent to this country yet. Use your email.'**
+  String get errorCountryNotSupported;
+
+  /// No description provided for @errorInvalidPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid mobile number, e.g. 0788 123 456.'**
+  String get errorInvalidPhone;
+
+  /// No description provided for @errorInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get errorInvalidEmail;
+
+  /// No description provided for @errorSomethingWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get errorSomethingWrong;
+
+  /// No description provided for @accountSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is suspended. Contact support.'**
+  String get accountSuspended;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in this field.'**
+  String get fieldRequired;
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get welcomeTitle;
+
+  /// No description provided for @yourNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get yourNameLabel;
+
+  /// No description provided for @welcomeChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'How will you use the app?'**
+  String get welcomeChoose;
+
+  /// No description provided for @roleLandlordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I own or manage property'**
+  String get roleLandlordTitle;
+
+  /// No description provided for @roleLandlordText.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage buildings, tenants and rent. We review each landlord before the portal opens.'**
+  String get roleLandlordText;
+
+  /// No description provided for @roleTenantTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I rent a place'**
+  String get roleTenantTitle;
+
+  /// No description provided for @roleTenantText.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your landlord to accept you, then follow your rent and requests.'**
+  String get roleTenantText;
+
+  /// No description provided for @landlordRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request landlord access'**
+  String get landlordRequestTitle;
+
+  /// No description provided for @organisationNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Business or property name'**
+  String get organisationNameLabel;
+
+  /// No description provided for @unitCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'About how many units?'**
+  String get unitCountLabel;
+
+  /// No description provided for @unitCountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number of 1 or more.'**
+  String get unitCountInvalid;
+
+  /// No description provided for @areaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are your properties?'**
+  String get areaLabel;
+
+  /// No description provided for @areaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Kicukiro, Kigali'**
+  String get areaHint;
+
+  /// No description provided for @sendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get sendRequest;
+
+  /// No description provided for @requestReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request is being reviewed'**
+  String get requestReviewTitle;
+
+  /// No description provided for @requestReviewText.
+  ///
+  /// In en, this message translates to:
+  /// **'We check every landlord before opening the portal. Come back later or check again.'**
+  String get requestReviewText;
+
+  /// No description provided for @requestRejectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request was not approved'**
+  String get requestRejectedTitle;
+
+  /// Why the platform team rejected a landlord request.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String requestRejectedReason(String reason);
+
+  /// No description provided for @requestAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new request'**
+  String get requestAgain;
+
+  /// No description provided for @checkAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get checkAgain;
+
+  /// No description provided for @tenantRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join your landlord'**
+  String get tenantRequestTitle;
+
+  /// No description provided for @tenantRequestIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your landlord\'s phone number or email. Ask them for it if you don\'t have it.'**
+  String get tenantRequestIntro;
+
+  /// No description provided for @landlordContactLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Landlord\'s phone or email'**
+  String get landlordContactLabel;
+
+  /// No description provided for @findLandlord.
+  ///
+  /// In en, this message translates to:
+  /// **'Find landlord'**
+  String get findLandlord;
+
+  /// No description provided for @landlordNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No landlord uses this phone number or email yet. Ask them to join.'**
+  String get landlordNotFound;
+
+  /// No description provided for @chooseOrganisation.
+  ///
+  /// In en, this message translates to:
+  /// **'Who do you rent from?'**
+  String get chooseOrganisation;
+
+  /// No description provided for @tenantMessageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Which place do you rent? (optional)'**
+  String get tenantMessageLabel;
+
+  /// No description provided for @tenantMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Flat 3, second floor'**
+  String get tenantMessageHint;
+
+  /// No description provided for @alreadyAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'You already asked this landlord.'**
+  String get alreadyAsked;
+
+  /// No description provided for @myRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your requests'**
+  String get myRequestsTitle;
+
+  /// A tenant's request waiting for the landlord.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name} to answer'**
+  String tenantRequestWaiting(String name);
+
+  /// A landlord declined the tenant's request.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} declined your request'**
+  String tenantRequestDeclined(String name);
+
+  /// No description provided for @withdrawRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get withdrawRequest;
+
+  /// No description provided for @accountMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountMenu;
+
+  /// No description provided for @switchRoleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your roles'**
+  String get switchRoleTitle;
+
+  /// No description provided for @roleOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get roleOwner;
+
+  /// No description provided for @roleManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Manager'**
+  String get roleManager;
+
+  /// No description provided for @roleStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get roleStaff;
+
+  /// No description provided for @roleTenant.
+  ///
+  /// In en, this message translates to:
+  /// **'Tenant'**
+  String get roleTenant;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @notSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get notSet;
+
+  /// No description provided for @devicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed-in devices'**
+  String get devicesTitle;
+
+  /// No description provided for @thisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'This device'**
+  String get thisDevice;
+
+  /// When a signed-in device last used the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Last active {date}'**
+  String lastActive(String date);
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @signOutUnsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some changes aren\'t sent yet'**
+  String get signOutUnsentTitle;
+
+  /// Warning before signing out with changes not yet sent.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change is} other{{count} changes are}} still only on this phone. Wait for them to sync, or sign out now: they stay on this phone, hidden from other accounts, and are sent the next time you sign in here. Until then they are not encrypted.'**
+  String signOutUnsentText(int count);
+
+  /// No description provided for @waitForSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait'**
+  String get waitForSync;
+
+  /// No description provided for @signOutAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out anyway'**
+  String get signOutAnyway;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountText.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be signed out on every device. Your account is erased after 30 days; signing in again before then cancels it. Payment records stay, without your name.'**
+  String get deleteAccountText;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @transferOwnershipFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the owner role to someone else first.'**
+  String get transferOwnershipFirst;
+
+  /// No description provided for @contactInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Another account already uses this.'**
+  String get contactInUse;
+
+  /// No description provided for @tenantRequestsIncomingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests to join'**
+  String get tenantRequestsIncomingTitle;
+
+  /// No description provided for @noTenantRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests waiting'**
+  String get noTenantRequests;
+
+  /// No description provided for @noTenantRequestsText.
+  ///
+  /// In en, this message translates to:
+  /// **'When someone who rents from you asks to join, their request appears here.'**
+  String get noTenantRequestsText;
+
+  /// No description provided for @accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get accept;
+
+  /// No description provided for @decline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get decline;
+
+  /// No description provided for @alreadyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'You already belong to this organisation.'**
+  String get alreadyMember;
+
+  /// Shown with a live countdown after too many code requests or tries.
+  ///
+  /// In en, this message translates to:
+  /// **'You can try again in {time}.'**
+  String waitBeforeRetry(String time);
 }
 
 class _AppLocalizationsDelegate
