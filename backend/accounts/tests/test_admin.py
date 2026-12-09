@@ -28,7 +28,7 @@ def test_admin_creates_an_email_only_user_without_password(superuser_client):
     )
 
     assert response.status_code == 302
-    user = User.objects.get(email="tenant@example.com")
+    user = User.objects.get_by_phone_or_email("tenant@example.com")
     assert user.phone is None
     assert not user.has_usable_password()
 

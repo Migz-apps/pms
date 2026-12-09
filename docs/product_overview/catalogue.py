@@ -13,15 +13,17 @@ def add():
 
     h2("6.1 Accounts and access")
     features([
-        ("Phone or email sign-up", "Sign up and log in with a phone number (the default) or an email address and a one-time code. No password to forget.", "Everyone", "Phase 1"),
-        ("One account, several roles", "Switch between landlord, tenant, agent or staff views without a second account.", "Everyone", "Phase 1"),
-        ("Profile and identity verification", "Name, photo, ID details stored encrypted; verification badge once checked.", "Landlords, agents, vendors", "Phase 1"),
-        ("Permissions", "Each role sees only what it needs; staff see only assigned buildings.", "Landlords, staff", "Phase 1"),
+        ("Phone or email sign-up", "Sign up and log in with a phone number (the default) or an email address and a one-time code. No password to forget.", "Everyone", "Available"),
+        ("Landlord approval", "Landlords ask for access in the app and the platform team checks each one before their portal opens. The team can also register a landlord directly.", "Landlords, platform", "Available"),
+        ("Joining a landlord", "Tenants find their landlord by phone number or email and ask to join; the landlord accepts or declines.", "Tenants, landlords", "Available"),
+        ("One account, several roles", "Switch between landlord, tenant and staff views without a second account.", "Everyone", "Available"),
+        ("Profile", "Name, phone number and email, and the devices signed in. Phone numbers and emails are stored encrypted.", "Everyone", "Available"),
+        ("Permissions", "Each role sees only what it needs; staff will see only their assigned buildings once buildings exist.", "Landlords, staff", "Available"),
         ("Languages", "Kinyarwanda, English and French; chosen on first launch and changeable at any time.", "Everyone", "Available"),
         ("Works offline", "Data is kept on the phone and stays usable without a connection; changes made offline are sent automatically when the connection returns.", "Everyone", "Available"),
         ("Light and dark mode", "Follows the phone's setting, or chosen in Settings.", "Everyone", "Available"),
         ("Phone and computer screens", "The same design adapts to phones, tablets and computer screens, with navigation suited to each.", "Everyone", "Available"),
-        ("Account deletion", "Users can delete their account and personal data from inside the app.", "Everyone", "Phase 1"),
+        ("Account deletion", "Users delete their account from inside the app. Personal details are erased after 30 days; signing in again before then cancels it.", "Everyone", "Available"),
         ("Organisations and teams", "Companies with several members, roles and building assignments.", "Agencies, commercial landlords, company tenants", "Phase 2"),
     ])
 
@@ -166,7 +168,7 @@ def add():
 
     h2("6.18 Trust and safety")
     features([
-        ("Identity verification", "National ID or passport reviewed by the platform team for landlords and vendors. Automatic national ID checks come later.", "Platform", "Phase 1"),
+        ("Identity verification", "National ID checks (NIDA), with ID numbers stored encrypted. Until then, landlords are checked by the platform team before approval.", "Platform", "Later"),
         ("Property ownership verification", "Check the land title or parcel number before a property is marked verified.", "Platform", "Later"),
         ("Fraud reporting", "Report a listing or user; reviewed by the platform team.", "Everyone", "Phase 3"),
         ("Safety prompts", "Warnings such as \"never pay before viewing\" in the right places.", "Seekers", "Phase 3"),

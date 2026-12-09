@@ -72,4 +72,4 @@ def test_pushing_still_needs_a_signed_in_user():
         format="json",
     )
 
-    assert response.status_code == 403
+    assert response.status_code == 401

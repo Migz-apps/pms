@@ -14,7 +14,8 @@ def detail_url(organisation):
 
 @pytest.mark.django_db
 def test_signed_out_callers_are_refused():
-    assert APIClient().get(LIST_URL).status_code == 403
+    # 401 (not signed in), so the app knows to sign in again.
+    assert APIClient().get(LIST_URL).status_code == 401
 
 
 @pytest.mark.django_db

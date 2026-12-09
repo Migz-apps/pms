@@ -6,8 +6,9 @@ from rest_framework.exceptions import PermissionDenied
 
 from audit.services import changes_between
 from organisations import audit, rules
-from organisations.models import MANAGING_ROLES, Membership, Role
+from organisations.models import Membership, Role
 from organisations.permissions import MANAGERS_ONLY
+from organisations.roles import MANAGING_ROLES
 from sync.events import record_change
 from sync.models import ChangeEvent
 
@@ -30,11 +31,18 @@ def managers_of(organisation_id):
 
 @transaction.atomic
 def create_organisation(request, serializer):
-    organisation = serializer.save()
-    owner = Membership.objects.create(organisation=organisation, user=request.user, role=Role.OWNER)
+    """Only approved landlords create organisations (their first one comes with approval)."""
+    rules.check_is_approved_landlord(request.user)
+    return start_organisation(request, serializer.save(), request.user)
+
+
+def start_organisation(request, organisation, owner):
+    """Make `owner` the owner of a new organisation, with its audit and change events.
+    The caller may be the owner or, for approvals, the platform team."""
+    membership = Membership.objects.create(organisation=organisation, user=owner, role=Role.OWNER)
     organisation.my_role = Role.OWNER
     audit.organisation_created(request, organisation)
-    audit.membership_created(request, owner)
+    audit.membership_created(request, membership)
     record_change(
         request,
         ORGANISATIONS,
@@ -42,7 +50,7 @@ def create_organisation(request, serializer):
         ChangeEvent.Kind.CREATED,
         organisation_id=organisation.pk,
         fields=audit.organisation_snapshot(organisation),
-        recipient_ids=(),
+        recipient_ids=(owner.pk,),
     )
     return organisation
 

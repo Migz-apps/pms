@@ -77,6 +77,21 @@ class Outbox extends Table {
   IntColumn get editedAt => integer()();
 }
 
+/// Unsent changes of an account that signed out without waiting for sync:
+/// hidden from other accounts, and queued again when it signs back in.
+@DataClassName('ParkedChange')
+class ParkedChanges extends Table {
+  IntColumn get sequence => integer().autoIncrement()();
+  TextColumn get accountId => text()();
+  TextColumn get changeId => text().unique()();
+  TextColumn get entity => text()();
+  TextColumn get operation => text()();
+  TextColumn get recordId => text()();
+  TextColumn get organisationId => text().nullable()();
+  TextColumn get fields => text()();
+  IntColumn get editedAt => integer()();
+}
+
 /// Small settings: chosen language, sync cursor, last sync time.
 @DataClassName('Setting')
 class Settings extends Table {

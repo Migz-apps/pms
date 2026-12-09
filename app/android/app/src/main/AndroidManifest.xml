@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- No Android backup: the sign-in token's key never leaves the phone, so a
+         restored copy breaks sign-in; the data itself comes back from the server. -->
     <application
+        android:allowBackup="false"
         android:label="pms"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

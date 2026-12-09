@@ -1,5 +1,6 @@
 """Django settings. Values come from environment variables or backend/.env (never committed)."""
 
+from datetime import timedelta
 from pathlib import Path
 
 import django.conf.locale
@@ -23,6 +24,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.postgres",
     "rest_framework",
+    "knox",
     "core",
     "accounts",
     "countries",
@@ -32,7 +34,23 @@ INSTALLED_APPS = [
 ]
 
 AUTH_USER_MODEL = "accounts.User"
+# Password sign-in, used only by the admin pages; app users sign in with one-time codes.
 AUTHENTICATION_BACKENDS = ["accounts.backends.PhoneOrEmailBackend"]
+# Django warns when the sign-in field is not unique. The phone is encrypted, so its
+# fingerprint column carries the uniqueness instead (see accounts.encryption).
+SILENCED_SYSTEM_CHECKS = ["auth.W004"]
+
+# Phone numbers and emails are encrypted with these keys. FIELD_ENCRYPTION_KEYS lists every
+# key that can decrypt, newest first (the first one encrypts), so keys can be rotated.
+# Losing them makes the stored contact details unreadable: keep a copy outside this machine.
+FIELD_ENCRYPTION_KEYS = env.list("FIELD_ENCRYPTION_KEYS")
+FIELD_FINGERPRINT_KEY = env("FIELD_FINGERPRINT_KEY")
+
+# How one-time sign-in codes are delivered: "log" writes them to the server log (development
+# only; production refuses to start with it). SMS and email providers are added later.
+SIGN_IN_CODE_SENDER = env("SIGN_IN_CODE_SENDER", default="log")
+# Safety net against SMS fraud: codes sent per day across the whole platform.
+SIGN_IN_CODES_DAILY_LIMIT = env.int("SIGN_IN_CODES_DAILY_LIMIT", default=2000)
 
 MIDDLEWARE = [
     # First, so every response and log line carries the request ID.
@@ -106,11 +124,23 @@ SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 
 REST_FRAMEWORK = {
+    # Only device tokens from one-time-code sign-in; no browser sessions or passwords.
+    "DEFAULT_AUTHENTICATION_CLASSES": ["knox.auth.TokenAuthentication"],
     # Closed by default: every endpoint must opt in to public access explicitly.
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "EXCEPTION_HANDLER": "core.api.errors.problem_exception_handler",
     "DEFAULT_PAGINATION_CLASS": "core.api.pagination.NewestFirstCursorPagination",
+}
+
+# One token per signed-in device (accounts.DeviceToken), stored hashed. It lasts until
+# 90 days without use; each use extends it, at most one database write an hour.
+KNOX_TOKEN_MODEL = "accounts.DeviceToken"  # noqa: S105 (a model name)
+REST_KNOX = {
+    "TOKEN_TTL": timedelta(days=90),
+    "AUTO_REFRESH": True,
+    "MIN_REFRESH_INTERVAL": 3600,
+    "AUTH_HEADER_PREFIX": "Bearer",
 }
 
 LOGGING = {

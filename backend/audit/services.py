@@ -6,6 +6,7 @@ def record(
     *,
     target,
     request=None,
+    actor=None,
     organisation=None,
     changes=None,
     amount=None,
@@ -19,9 +20,10 @@ def record(
 
     `target` is the record acted on; `changes` maps field names to [before, after].
     Money events also pass `amount` (Money), `payer`, `receiver`, a payment reference and a
-    status. The actor, request ID and IP address come from `request` when given.
+    status. The actor, request ID and IP address come from `request` when given; pass
+    `actor` when the person acting is not the request's user yet (for example at sign-in).
     """
-    user = getattr(request, "user", None)
+    user = actor or getattr(request, "user", None)
     event = AuditEvent(
         action=action,
         actor_id=user.pk if user is not None and user.is_authenticated else None,

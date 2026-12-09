@@ -93,7 +93,7 @@ def add():
       "connections, pilots and app store publishing) is scheduled after the build, and the app is designed so those connections plug in without rework.")
     table(["Phase", "Focus", "Status"], [
         ("Phase 0", "Foundations: a thin end-to-end version of the app, groundwork that is costly to add later (organisations, money model, offline support, country settings, languages), design system", "Available"),
-        ("Phase 1", "Property management: accounts, properties, tenants and leases, ledger, billing with recorded payments, tenant view, bulk import, notifications, maintenance, staff, dashboards, platform console, hardening", "Planned"),
+        ("Phase 1", "Property management: accounts, properties, tenants and leases, ledger, billing with recorded payments, tenant view, bulk import, notifications, maintenance, staff, dashboards, platform console, hardening", "In progress"),
         ("Phase 2", "Web app and business features: web dashboard, organisations, commercial property, tax reports, owners abroad, utilities, vendors, visitor log", "Planned"),
         ("Phase 3", "Listings marketplace: public listings, search and map, chat, viewings, applications, inspections, reviews", "Planned"),
         ("Later", "Needs outside parties: online payments and payouts, Partner Agents, SMS and WhatsApp, automatic ID and ownership checks, e-invoicing, prepaid electricity, insurers and lenders, registrations, hosting, pilot, app store launch", "Planned"),
@@ -123,4 +123,5 @@ def add():
         ("0.2", "3 December 2026", "Phases aligned with the approved build order: features that depend on outside partners moved to Later; Partner Agents moved to Later."),
         ("0.3", "7 December 2026", "Foundations built: languages and offline use available, audit log in progress. Sign-up by phone or email; locations use map coordinates instead of administrative areas."),
         ("0.4", "8 December 2026", "Design system built: light and dark mode and layouts for phone and computer screens available; Phase 0 complete. Platform console added to Phase 1."),
+        ("0.5", "9 December 2026", "Accounts available: sign-in with a code, landlord approval, joining a landlord, roles, encrypted phone numbers and emails, account deletion. National ID checks moved to Later."),
     ], (2.0, 3.6, 10.8))

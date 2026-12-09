@@ -1,8 +1,11 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:pms/ui/core/shell/account_menu.dart';
 import 'package:pms/ui/core/themes/dimensions.dart';
 import 'package:pms/ui/core/themes/status_colors.dart';
+import 'package:pms/ui/core/ui/choice_card.dart';
+import 'package:pms/ui/core/ui/code_field.dart';
 import 'package:pms/ui/core/ui/confirm_dialog.dart';
 import 'package:pms/ui/core/ui/date_field.dart';
 import 'package:pms/ui/core/ui/empty_state.dart';
@@ -12,6 +15,7 @@ import 'package:pms/ui/core/ui/secondary_button.dart';
 import 'package:pms/ui/core/ui/section_header.dart';
 import 'package:pms/ui/core/ui/stat_card.dart';
 import 'package:pms/ui/core/ui/status_badge.dart';
+import 'package:pms/ui/core/ui/wait_countdown.dart';
 
 /// Every core component in its main states.
 class ComponentsPage extends StatelessWidget {
@@ -49,9 +53,48 @@ class ComponentsPage extends StatelessWidget {
                   errorText: 'Enter a phone number',
                 ),
               ),
+              const SizedBox(height: Spacing.lg),
+              const _CodeSample(),
+              const SizedBox(height: Spacing.md),
+              WaitCountdown(
+                wait: const Duration(seconds: 45),
+                onFinished: () {},
+              ),
             ],
           ),
         ),
+        const SectionHeader('Choices'),
+        _padded(
+          ChoiceCard(
+            icon: Icons.apartment,
+            title: 'I own or manage property',
+            text: 'Manage buildings, tenants and rent.',
+            onTap: () {},
+          ),
+        ),
+        const SectionHeader('Account menu'),
+        _wrap([
+          AccountMenu(
+            name: 'Aline Uwase',
+            roles: [
+              AccountRoleEntry(
+                title: 'Kigali Homes',
+                subtitle: 'Owner',
+                selected: true,
+                onSelect: () {},
+              ),
+              AccountRoleEntry(
+                title: 'Remera Shops',
+                subtitle: 'Tenant',
+                selected: false,
+                onSelect: () {},
+              ),
+            ],
+            onProfile: () {},
+            onSignOut: () {},
+            child: const AccountButton(),
+          ),
+        ]),
         const SectionHeader('Rent status'),
         _wrap([
           for (final status in RentStatus.values)
@@ -137,4 +180,25 @@ class ComponentsPage extends StatelessWidget {
   static Widget _wrap(List<Widget> children) => _padded(
     Wrap(spacing: Spacing.sm, runSpacing: Spacing.sm, children: children),
   );
+}
+
+class _CodeSample extends StatefulWidget {
+  const new();
+
+  @override
+  State<_CodeSample> createState() => _CodeSampleState();
+}
+
+class _CodeSampleState extends State<_CodeSample> {
+  final _code = TextEditingController(text: '482');
+
+  @override
+  void dispose() {
+    _code.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      CodeField(controller: _code, label: '6-digit code', autofocus: false);
 }

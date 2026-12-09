@@ -55,6 +55,19 @@ notepad .env
 
 Put the generated key and the `pms` database password in `.env`. It is git-ignored; never commit or share it.
 
+Phone numbers and emails are stored encrypted. Generate the two encryption keys into `.env` (the values are never shown):
+
+```powershell
+$enc = uv run python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+$fp = uv run python -c "import secrets; print(secrets.token_urlsafe(32))"
+Add-Content .env ""
+Add-Content .env "FIELD_ENCRYPTION_KEYS=$enc"
+Add-Content .env "FIELD_FINGERPRINT_KEY=$fp"
+Remove-Variable enc, fp
+```
+
+Keep a copy of both keys outside this machine (a password manager): without them the stored phone numbers and emails cannot be read. Each environment (development, production) has its own keys.
+
 Then create the tables, database functions and triggers, and load Rwanda's country settings:
 
 ```powershell
@@ -88,6 +101,8 @@ The hooks refuse commits and pushes to `main`, scan staged changes for secrets, 
 | Run the platform console in Chrome | `flutter run -d chrome -t lib/main_console.dart` in `app/` |
 | Run every check CI runs | `scripts/check.ps1` |
 | Merge a PR (only if all checks are green) | `scripts/merge-pr.ps1 -Number <PR number>` |
+| See sign-in codes during development | They are printed in the `run-backend.ps1` window (`One-time code for +250******456: 123456`) |
+| Approve landlords, or register one directly | Django admin, Landlord applications (`http://127.0.0.1:8000/admin/`) |
 
 `run-app.ps1` uses `adb reverse` so the phone reaches the API at `127.0.0.1:8000` over the cable. Debug builds allow plain HTTP to localhost only; release builds are HTTPS-only.
 

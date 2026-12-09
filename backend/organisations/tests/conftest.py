@@ -5,16 +5,27 @@ from rest_framework.test import APIClient
 
 from accounts.models import User
 from countries.models import Country
-from organisations.models import Membership, Organisation, Role
+from organisations.models import LandlordApplication, Membership, Organisation, Role
 
 
 @pytest.fixture
 def make_user(db):
     numbers = itertools.count(100_000)
 
-    def make(**fields):
+    def make(landlord=True, **fields):
+        """An account; an approved landlord unless `landlord=False`, since only approved
+        landlords may create organisations."""
         fields.setdefault("phone", f"+250788{next(numbers):06d}")
-        return User.objects.create_user(**fields)
+        user = User.objects.create_user(**fields)
+        if landlord:
+            LandlordApplication.objects.create(
+                user=user,
+                organisation_name="Test homes",
+                unit_count=1,
+                area="Kigali",
+                status=LandlordApplication.Status.APPROVED,
+            )
+        return user
 
     return make
 
