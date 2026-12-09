@@ -76,8 +76,11 @@ def test_email_is_unique_ignoring_case():
 
     with pytest.raises(ValidationError):
         User.objects.create_user(email="OWNER@example.com")
+    # bulk_create skips save(), so the fingerprint is set by hand as save() would.
+    duplicate = User(email="Owner@Example.com")
+    duplicate.set_fingerprints()
     with pytest.raises(IntegrityError), transaction.atomic():
-        User.objects.bulk_create([User(email="Owner@Example.com")])
+        User.objects.bulk_create([duplicate])
 
 
 @pytest.mark.django_db

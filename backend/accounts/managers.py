@@ -1,5 +1,6 @@
 from django.contrib.auth.base_user import BaseUserManager
-from django.db.models.functions import Lower
+
+from accounts.encryption import contact_fingerprint
 
 
 class UserManager(BaseUserManager):
@@ -34,7 +35,11 @@ class UserManager(BaseUserManager):
         return self._create_user(phone, email, password, **extra_fields)
 
     def get_by_phone_or_email(self, identifier):
-        """Find the user an identifier belongs to: an email if it contains "@", else a phone."""
-        if "@" in identifier:
-            return self.alias(email_lower=Lower("email")).get(email_lower=identifier.lower())
-        return self.get(phone=identifier)
+        """Find the user an identifier belongs to: an email if it contains "@", else a phone
+        (in international format). One indexed lookup on the fingerprint."""
+        field = "email" if "@" in identifier else "phone"
+        return self.get(**{f"{field}_fingerprint": contact_fingerprint(field, identifier)})
+
+    def get_by_natural_key(self, username):
+        # Phone and email are encrypted, so the default lookup on USERNAME_FIELD cannot work.
+        return self.get_by_phone_or_email(username)

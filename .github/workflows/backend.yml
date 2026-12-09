@@ -47,6 +47,11 @@ jobs:
           enable-cache: true
           cache-dependency-glob: backend/uv.lock
       - run: uv sync --frozen
+      # Throwaway keys made for this run only, so no encryption key is ever written in the repo.
+      - name: Test encryption keys
+        run: |
+          echo "FIELD_ENCRYPTION_KEYS=$(uv run --frozen python -c 'import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())')" >> "$GITHUB_ENV"
+          echo "FIELD_FINGERPRINT_KEY=$(uv run --frozen python -c 'import secrets; print(secrets.token_urlsafe(32))')" >> "$GITHUB_ENV"
       - name: Lint
         run: uv run --frozen ruff check .
       - name: Format

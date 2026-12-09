@@ -3,23 +3,51 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pms-backend\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 11:27+0200\n"
+"POT-Creation-Date: 2026-12-08 18:19+0200\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "This code is wrong or has expired. Ask for a new one."
+msgstr "Ce code est incorrect ou a expiré. Demandez-en un nouveau."
+
+msgid "Too many codes were asked for. Try again later."
+msgstr "Trop de codes ont été demandés. Réessayez plus tard."
+
+msgid "Codes cannot be sent to this country yet. Use an email."
+msgstr "Les codes ne peuvent pas encore être envoyés vers ce pays. Utilisez une adresse e-mail."
+
+#, python-format
+msgid "Give the owner role to someone else first in: %(names)s."
+msgstr "Donnez d'abord le rôle de propriétaire à quelqu'un d'autre dans : %(names)s."
+
 msgid "Enter the phone number in international format, e.g. +250788123456."
 msgstr ""
 "Saisissez le numéro de téléphone au format international, par ex. "
 "+250788123456."
 
-msgid "Enter a phone number or an email address."
-msgstr "Saisissez un numéro de téléphone ou une adresse e-mail."
+msgid "This phone number is already used."
+msgstr "Ce numéro de téléphone est déjà utilisé."
 
 msgid "This email address is already used."
 msgstr "Cette adresse e-mail est déjà utilisée."
+
+msgid "Enter a phone number or an email address."
+msgstr "Saisissez un numéro de téléphone ou une adresse e-mail."
+
+msgid "Deleted user"
+msgstr "Utilisateur supprimé"
+
+msgid "Enter your name."
+msgstr "Saisissez votre nom."
+
+msgid "This account is suspended. Contact support."
+msgstr "Ce compte est suspendu. Contactez l'assistance."
+
+msgid "Another account already uses this."
+msgstr "Un autre compte l'utilise déjà."
 
 msgid "Some fields are not valid."
 msgstr "Certains champs ne sont pas valides."
@@ -73,6 +101,18 @@ msgid "Enter a valid mobile number, e.g. 0788 123 456 or +250788123456."
 msgstr ""
 "Saisissez un numéro de mobile valide, par ex. 0788 123 456 ou +250788123456."
 
+msgid "You already have landlord access: add organisations from the app."
+msgstr "Vous avez déjà un accès bailleur : ajoutez des organisations depuis l'application."
+
+msgid "Your request is already waiting for review."
+msgstr "Votre demande est déjà en attente d'examen."
+
+msgid "Say why, so the applicant knows what to do."
+msgstr "Indiquez pourquoi, pour que le demandeur sache quoi faire."
+
+msgid "This request was already reviewed."
+msgstr "Cette demande a déjà été examinée."
+
 msgid "Only owners and managers can do this."
 msgstr "Seuls les propriétaires et les gestionnaires peuvent faire cela."
 
@@ -83,6 +123,9 @@ msgstr ""
 
 msgid "An organisation must keep at least one owner."
 msgstr "Une organisation doit garder au moins un propriétaire."
+
+msgid "Your landlord account is waiting for approval."
+msgstr "Votre compte bailleur attend l'approbation."
 
 #, python-format
 msgid "Send the %(header)s header."
@@ -99,6 +142,18 @@ msgstr "Aucun compte n'utilise ce numéro de téléphone ou cette adresse e-mail
 
 msgid "This person is already a member."
 msgstr "Cette personne est déjà membre."
+
+msgid "No landlord uses this phone number or email yet. Ask them to join."
+msgstr "Aucun bailleur n'utilise encore ce numéro ou cet e-mail. Invitez-le à s'inscrire."
+
+msgid "You already belong to this organisation."
+msgstr "Vous faites déjà partie de cette organisation."
+
+msgid "You already asked this landlord."
+msgstr "Vous avez déjà envoyé une demande à ce bailleur."
+
+msgid "This request was already answered."
+msgstr "Cette demande a déjà reçu une réponse."
 
 msgid "This change cannot be made offline."
 msgstr "Cette modification ne peut pas être faite hors ligne."

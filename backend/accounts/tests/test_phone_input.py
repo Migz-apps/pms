@@ -38,7 +38,7 @@ def test_admin_stores_a_national_number_in_international_format(superuser_client
     )
 
     assert response.status_code == 302
-    assert User.objects.filter(phone=PHONE).exists()
+    assert User.objects.get_by_phone_or_email(PHONE)
 
 
 @pytest.mark.django_db

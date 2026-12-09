@@ -4,8 +4,9 @@ from rest_framework.permissions import SAFE_METHODS, BasePermission, IsAuthentic
 
 from core.api.idempotency import IdempotentCreateMixin
 from organisations import services
-from organisations.models import MANAGING_ROLES, Membership, Organisation
+from organisations.models import Membership, Organisation
 from organisations.permissions import MANAGERS_ONLY, CanManageOrganisationForWrites
+from organisations.roles import MANAGING_ROLES
 from organisations.scoping import OrganisationScopedMixin
 from organisations.serializers import (
     MembershipCreateSerializer,

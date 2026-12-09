@@ -44,6 +44,12 @@ def normalize_phone(raw, country=None):
     return _format(country, national)
 
 
+def has_phone_rules(phone):
+    """Whether `phone` (international format) belongs to a country configured on the
+    platform. One-time codes are only sent to these, against SMS fraud."""
+    return _country_for(phone.removeprefix("+")) is not None
+
+
 def _normalize_international(digits):
     if not digits.isdigit() or digits.startswith("0"):
         raise ValidationError(INVALID_PHONE, code="invalid_phone")

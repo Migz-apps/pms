@@ -3,22 +3,50 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pms-backend\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 11:27+0200\n"
+"POT-Creation-Date: 2026-12-08 18:19+0200\n"
 "Language: rw\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "This code is wrong or has expired. Ask for a new one."
+msgstr "Iyi kode si yo cyangwa yarengeje igihe. Saba indi nshya."
+
+msgid "Too many codes were asked for. Try again later."
+msgstr "Wasabye kode nyinshi cyane. Ongera ugerageze nyuma."
+
+msgid "Codes cannot be sent to this country yet. Use an email."
+msgstr "Kode ntiziroherezwa muri iki gihugu kugeza ubu. Koresha imeyili."
+
+#, python-format
+msgid "Give the owner role to someone else first in: %(names)s."
+msgstr "Banza uhe undi muntu uruhare rwa nyir'ikigo muri: %(names)s."
+
 msgid "Enter the phone number in international format, e.g. +250788123456."
 msgstr ""
 "Andika nimero ya telefoni mu buryo mpuzamahanga, urugero +250788123456."
 
-msgid "Enter a phone number or an email address."
-msgstr "Andika nimero ya telefoni cyangwa aderesi imeli."
+msgid "This phone number is already used."
+msgstr "Iyi nimero ya telefone isanzwe ikoreshwa."
 
 msgid "This email address is already used."
 msgstr "Iyi aderesi imeli isanzwe ikoreshwa."
+
+msgid "Enter a phone number or an email address."
+msgstr "Andika nimero ya telefoni cyangwa aderesi imeli."
+
+msgid "Deleted user"
+msgstr "Umukoresha wasibwe"
+
+msgid "Enter your name."
+msgstr "Andika izina ryawe."
+
+msgid "This account is suspended. Contact support."
+msgstr "Iyi konti yahagaritswe. Vugana n'ubufasha."
+
+msgid "Another account already uses this."
+msgstr "Indi konti isanzwe iyikoresha."
 
 msgid "Some fields are not valid."
 msgstr "Hari ibyo wujuje bitari byo."
@@ -72,6 +100,18 @@ msgstr ""
 "Andika nimero ya telefoni igendanwa ikwiye, urugero 0788 123 456 cyangwa "
 "+250788123456."
 
+msgid "You already have landlord access: add organisations from the app."
+msgstr "Usanzwe ufite uburenganzira bwa nyir'inzu: ongeraho ibigo muri porogaramu."
+
+msgid "Your request is already waiting for review."
+msgstr "Ubusabe bwawe busanzwe butegereje gusuzumwa."
+
+msgid "Say why, so the applicant knows what to do."
+msgstr "Sobanura impamvu, kugira ngo usaba amenye icyo akora."
+
+msgid "This request was already reviewed."
+msgstr "Ubu busabe bwamaze gusuzumwa."
+
 msgid "Only owners and managers can do this."
 msgstr "Ba nyirayo n'abayobozi ni bo bonyine bashobora gukora ibi."
 
@@ -82,6 +122,9 @@ msgstr ""
 
 msgid "An organisation must keep at least one owner."
 msgstr "Ikigo kigomba kugumana nibura nyiracyo umwe."
+
+msgid "Your landlord account is waiting for approval."
+msgstr "Konti yawe ya nyir'inzu itegereje kwemezwa."
 
 #, python-format
 msgid "Send the %(header)s header."
@@ -98,6 +141,18 @@ msgstr "Nta konti ikoresha iyi nimero ya telefoni cyangwa iyi imeli."
 
 msgid "This person is already a member."
 msgstr "Uyu muntu asanzwe ari umunyamuryango."
+
+msgid "No landlord uses this phone number or email yet. Ask them to join."
+msgstr "Nta nyir'inzu urakoresha iyi nimero cyangwa iyi meyili. Musabe kwiyandikisha."
+
+msgid "You already belong to this organisation."
+msgstr "Usanzwe uri muri iki kigo."
+
+msgid "You already asked this landlord."
+msgstr "Wamaze gusaba uyu nyir'inzu."
+
+msgid "This request was already answered."
+msgstr "Ubu busabe bwamaze gusubizwa."
 
 msgid "This change cannot be made offline."
 msgstr "Iki gihinduka ntigishobora gukorwa udafite interineti."
