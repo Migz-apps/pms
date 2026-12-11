@@ -12,6 +12,7 @@ import json
 import re
 from datetime import timedelta
 
+from django.core.files.uploadedfile import UploadedFile
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db import IntegrityError, transaction
 from django.utils import timezone
@@ -126,9 +127,36 @@ def replay(record):
 
 
 def request_fingerprint(request):
-    payload = {"method": request.method, "path": request.get_full_path(), "body": request.data}
+    payload = {
+        "method": request.method,
+        "path": request.get_full_path(),
+        "body": _canonical_body(request.data),
+    }
     canonical = json.dumps(payload, sort_keys=True, cls=DjangoJSONEncoder)
     return hashlib.sha256(canonical.encode()).hexdigest()
+
+
+def _canonical_body(data):
+    """JSON bodies as they are. Form bodies (such as photo uploads) list every value, with
+    each uploaded file represented by its content, so a retried upload matches the first."""
+    if not hasattr(data, "getlist"):
+        return data
+    return {
+        key: [
+            _file_digest(value) if isinstance(value, UploadedFile) else value
+            for value in data.getlist(key)
+        ]
+        for key in data
+    }
+
+
+def _file_digest(upload):
+    digest = hashlib.sha256()
+    for chunk in upload.chunks():
+        digest.update(chunk)
+    # Leave the file ready to be read again by the view.
+    upload.seek(0)
+    return {"name": upload.name, "sha256": digest.hexdigest()}
 
 
 def _is_stale(record, now):

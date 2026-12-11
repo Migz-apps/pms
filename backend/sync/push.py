@@ -90,7 +90,8 @@ def apply_once(batch, mutation):
 
 def _apply(batch, mutation):
     handler = HANDLERS[mutation["entity"]]
-    request, op, fields = batch.request, mutation["op"], mutation["fields"]
+    request, op = batch.request, mutation["op"]
+    fields = _with_real_ids(batch, handler, mutation["fields"])
 
     if op == "create":
         handler.check_fields(fields, handler.creatable)
@@ -129,6 +130,18 @@ def _apply(batch, mutation):
         mutation, APPLIED if accepted else CONFLICT, handler, handler.get(request, instance.pk)
     )
     return {**result, "refused_fields": sorted(refused)}
+
+
+def _with_real_ids(batch, handler, fields):
+    """Link fields (such as a unit's building) may name a record created earlier in the same
+    batch by its temporary ID: swap in the real one, in the new value and in the base."""
+    resolved = dict(fields)
+    for name in handler.references & resolved.keys():
+        resolved[name] = {
+            key: batch.resolve(value) if isinstance(value, str) else value
+            for key, value in resolved[name].items()
+        }
+    return resolved
 
 
 def _result(mutation, status, handler=None, instance=None):

@@ -29,6 +29,7 @@ INSTALLED_APPS = [
     "accounts",
     "countries",
     "organisations",
+    "properties",
     "audit",
     "sync",
 ]
@@ -51,6 +52,14 @@ FIELD_FINGERPRINT_KEY = env("FIELD_FINGERPRINT_KEY")
 SIGN_IN_CODE_SENDER = env("SIGN_IN_CODE_SENDER", default="log")
 # Safety net against SMS fraud: codes sent per day across the whole platform.
 SIGN_IN_CODES_DAILY_LIMIT = env.int("SIGN_IN_CODES_DAILY_LIMIT", default=2000)
+
+# Where "Find" looks up addresses and building names (properties.address_lookup):
+# "nominatim" (OpenStreetMap's public search) or "off".
+ADDRESS_LOOKUP = env("ADDRESS_LOOKUP", default="nominatim")
+# OpenStreetMap requires every app to name itself when using its search.
+ADDRESS_LOOKUP_USER_AGENT = env(
+    "ADDRESS_LOOKUP_USER_AGENT", default="pms-property-management/0.1 (development)"
+)
 
 MIDDLEWARE = [
     # First, so every response and log line carries the request ID.
@@ -117,6 +126,9 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+# Uploaded files (property photos). Never served as public links: the API serves each file
+# to members of its organisation only. Production moves them to object storage.
+MEDIA_ROOT = env.path("MEDIA_ROOT", default=BASE_DIR / "media")
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

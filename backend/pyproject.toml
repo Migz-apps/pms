@@ -10,6 +10,7 @@ dependencies = [
     "django-environ>=0.14.0,<0.15",
     "django-rest-knox>=6.0.0,<7",
     "cryptography>=51.0.1,<52",
+    "pillow>=13.0.0,<14",
 ]
 
 [dependency-groups]
