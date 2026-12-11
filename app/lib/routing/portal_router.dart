@@ -7,6 +7,10 @@ import 'package:pms/ui/core/shell/adaptive_shell.dart';
 import 'package:pms/ui/core/shell/more_page.dart';
 import 'package:pms/ui/core/shell/placeholder_page.dart';
 import 'package:pms/ui/core/shell/portal.dart';
+import 'package:pms/ui/properties/building_screen.dart';
+import 'package:pms/ui/properties/properties_page.dart';
+import 'package:pms/ui/properties/property_providers.dart';
+import 'package:pms/ui/properties/unit_screen.dart';
 import 'package:pms/ui/settings/settings_screen.dart';
 
 /// The account page, outside the portal's sections.
@@ -15,8 +19,13 @@ const profilePath = '/profile';
 /// The pages of one portal and their web addresses (`/overview`,
 /// `/more/reports`...). Each section keeps its own page history, so leaving a
 /// section and coming back returns to the same page. [organisationId] is the
-/// organisation the portal is open for (none for the console).
-GoRouter buildPortalRouter(Portal portal, {String? organisationId}) => GoRouter(
+/// organisation the portal is open for (none for the console);
+/// [canManageProperties] lets the person add and change its properties.
+GoRouter buildPortalRouter(
+  Portal portal, {
+  String? organisationId,
+  bool canManageProperties = false,
+}) => GoRouter(
   initialLocation: '/${portal.destinations.first.segment}',
   routes: [
     GoRoute(
@@ -35,29 +44,79 @@ GoRouter buildPortalRouter(Portal portal, {String? organisationId}) => GoRouter(
       branches: [
         for (final destination in portal.destinations)
           StatefulShellBranch(
-            routes: [_route(portal, destination, organisationId)],
+            routes: [
+              _route(
+                portal,
+                destination,
+                organisationId,
+                _propertyAccess(
+                  portal,
+                  destination,
+                  organisationId,
+                  canManageProperties: canManageProperties,
+                ),
+              ),
+            ],
           ),
       ],
     ),
   ],
 );
 
+/// The properties pages of the landlord portal (Properties) and, read only,
+/// of the staff portal (Buildings).
+PropertyAccess? _propertyAccess(
+  Portal portal,
+  Destination destination,
+  String? organisationId, {
+  required bool canManageProperties,
+}) {
+  if (organisationId == null) return null;
+  return switch ((portal, destination)) {
+    (Portal.landlord, Destination.properties) ||
+    (Portal.staff, Destination.buildings) => PropertyAccess(
+      organisationId: organisationId,
+      basePath: '/${destination.segment}',
+      canEdit: portal == Portal.landlord && canManageProperties,
+    ),
+    _ => null,
+  };
+}
+
 GoRoute _route(
   Portal portal,
   Destination destination,
   String? organisationId,
+  PropertyAccess? properties,
 ) => GoRoute(
   path: '/${destination.segment}',
   builder: (context, state) =>
-      _page(context, portal, destination, organisationId),
+      _page(context, portal, destination, organisationId, properties),
   routes: [
     if (destination == Destination.more)
       for (final page in Portal.moreDestinations)
         GoRoute(
           path: page.segment,
           builder: (context, state) =>
-              _page(context, portal, page, organisationId),
+              _page(context, portal, page, organisationId, null),
         ),
+    if (properties != null)
+      GoRoute(
+        path: ':buildingId',
+        builder: (context, state) => BuildingScreen(
+          access: properties,
+          buildingId: state.pathParameters['buildingId']!,
+        ),
+        routes: [
+          GoRoute(
+            path: 'units/:unitId',
+            builder: (context, state) => UnitScreen(
+              access: properties,
+              unitId: state.pathParameters['unitId']!,
+            ),
+          ),
+        ],
+      ),
   ],
 );
 
@@ -68,9 +127,14 @@ Widget _page(
   Portal portal,
   Destination destination,
   String? organisationId,
+  PropertyAccess? properties,
 ) {
   final texts = AppLocalizations.of(context);
   return switch (destination) {
+    _ when properties != null => PropertiesPage(
+      access: properties,
+      title: destination.label(texts),
+    ),
     Destination.tenants
         when portal == Portal.landlord && organisationId != null =>
       TenantRequestsPage(organisationId: organisationId),

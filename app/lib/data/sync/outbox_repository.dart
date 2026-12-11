@@ -52,7 +52,8 @@ class OutboxRepository {
     _database.outbox,
   )..where((row) => row.sequence.equals(change.sequence))).go();
 
-  /// Later changes may still use a temporary ID; point them at the real one.
+  /// Later changes may still use a temporary ID; point them at the real one,
+  /// including links inside their fields (such as a unit's building).
   Future<void> replaceId(String temporaryId, String realId) async {
     await (_database.update(_database.outbox)
           ..where((row) => row.recordId.equals(temporaryId)))
@@ -60,6 +61,21 @@ class OutboxRepository {
     await (_database.update(_database.outbox)
           ..where((row) => row.organisationId.equals(temporaryId)))
         .write(OutboxCompanion(organisationId: Value(realId)));
+    final linking = await (_database.select(
+      _database.outbox,
+    )..where((row) => row.fields.contains(temporaryId))).get();
+    for (final change in linking) {
+      final fields = (jsonDecode(change.fields) as Map<String, dynamic>).map(
+        (name, value) => MapEntry(name, {
+          for (final MapEntry(key: part, value: v)
+              in (value as Map<String, dynamic>).entries)
+            part: v == temporaryId ? realId : v,
+        }),
+      );
+      await (_database.update(_database.outbox)
+            ..where((row) => row.sequence.equals(change.sequence)))
+          .write(OutboxCompanion(fields: Value(jsonEncode(fields))));
+    }
   }
 
   /// IDs of records created on the phone that the server has not seen yet.

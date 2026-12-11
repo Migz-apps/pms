@@ -7,5 +7,6 @@ urlpatterns = [
     path("api/v1/", include("accounts.urls")),
     path("api/v1/", include("countries.urls")),
     path("api/v1/", include("organisations.urls")),
+    path("api/v1/", include("properties.urls")),
     path("api/v1/", include("sync.urls")),
 ]

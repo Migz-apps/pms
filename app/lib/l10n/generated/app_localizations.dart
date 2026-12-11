@@ -906,6 +906,660 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can try again in {time}.'**
   String waitBeforeRetry(String time);
+
+  /// No description provided for @addBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Add building'**
+  String get addBuilding;
+
+  /// No description provided for @editBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit building'**
+  String get editBuilding;
+
+  /// No description provided for @buildingName.
+  ///
+  /// In en, this message translates to:
+  /// **'Building name'**
+  String get buildingName;
+
+  /// No description provided for @buildingNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Kimironko Heights'**
+  String get buildingNameHint;
+
+  /// No description provided for @buildingAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address or building name'**
+  String get buildingAddress;
+
+  /// No description provided for @buildingAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. KG 7 Ave, or CHIC building'**
+  String get buildingAddressHint;
+
+  /// No description provided for @buildingLandmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Landmark (optional)'**
+  String get buildingLandmark;
+
+  /// No description provided for @buildingLandmarkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Blue gate behind the market'**
+  String get buildingLandmarkHint;
+
+  /// No description provided for @locationNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Give an address or building name, or set the place on the map.'**
+  String get locationNeeded;
+
+  /// No description provided for @noBuildings.
+  ///
+  /// In en, this message translates to:
+  /// **'No buildings yet'**
+  String get noBuildings;
+
+  /// No description provided for @noBuildingsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first building, then its floors and units.'**
+  String get noBuildingsText;
+
+  /// No description provided for @noBuildingsStaffText.
+  ///
+  /// In en, this message translates to:
+  /// **'Buildings added by the owner or a manager appear here.'**
+  String get noBuildingsStaffText;
+
+  /// How many units a building has.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No units} =1{1 unit} other{{count} units}}'**
+  String unitCount(int count);
+
+  /// No description provided for @showArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Show archived'**
+  String get showArchived;
+
+  /// No description provided for @archived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get archived;
+
+  /// No description provided for @archive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get archive;
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restore;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @moreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get moreActions;
+
+  /// No description provided for @buildingGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This building is no longer here.'**
+  String get buildingGone;
+
+  /// No description provided for @unitGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This unit is no longer here.'**
+  String get unitGone;
+
+  /// No description provided for @archiveBuildingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive this building?'**
+  String get archiveBuildingTitle;
+
+  /// No description provided for @archiveUnitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive this unit?'**
+  String get archiveUnitTitle;
+
+  /// No description provided for @archiveText.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden from lists, with its history kept. You can restore it at any time.'**
+  String get archiveText;
+
+  /// No description provided for @deleteBuildingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this building?'**
+  String get deleteBuildingTitle;
+
+  /// Warning before deleting a building and its units.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{It is erased for everyone.} =1{It is erased for everyone, with its unit.} other{It is erased for everyone, with its {count} units.}} This cannot be undone.'**
+  String deleteBuildingText(int count);
+
+  /// No description provided for @deleteUnitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this unit?'**
+  String get deleteUnitTitle;
+
+  /// No description provided for @deleteUnitText.
+  ///
+  /// In en, this message translates to:
+  /// **'It is erased for everyone. This cannot be undone.'**
+  String get deleteUnitText;
+
+  /// No description provided for @locationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get locationTitle;
+
+  /// No description provided for @setLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Set on the map'**
+  String get setLocation;
+
+  /// No description provided for @noMapLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on the map yet'**
+  String get noMapLocation;
+
+  /// No description provided for @openInGoogleMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Google Maps'**
+  String get openInGoogleMaps;
+
+  /// No description provided for @openMapsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'No app could open the map.'**
+  String get openMapsFailed;
+
+  /// No description provided for @useMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my current location'**
+  String get useMyLocation;
+
+  /// No description provided for @locationTurnedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is turned off on this phone.'**
+  String get locationTurnedOff;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'The app may not use your location.'**
+  String get locationDenied;
+
+  /// No description provided for @locationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location could not be found. Try outside, or paste the coordinates.'**
+  String get locationUnavailable;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettings;
+
+  /// No description provided for @coordinatesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinates'**
+  String get coordinatesLabel;
+
+  /// No description provided for @coordinatesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. -1.944100, 30.061900'**
+  String get coordinatesHint;
+
+  /// No description provided for @coordinatesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'In Google Maps, touch and hold the place, then copy the numbers shown.'**
+  String get coordinatesHelp;
+
+  /// No description provided for @coordinatesInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'These are not coordinates. Copy the numbers, latitude first.'**
+  String get coordinatesInvalid;
+
+  /// No description provided for @shortLinkNotSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Short links don\'t contain the coordinates. Copy the numbers instead.'**
+  String get shortLinkNotSupported;
+
+  /// No description provided for @apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these'**
+  String get apply;
+
+  /// No description provided for @findPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Find'**
+  String get findPlace;
+
+  /// No description provided for @findNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found. Try another name, or move the map.'**
+  String get findNoResults;
+
+  /// No description provided for @moveMapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the map to put the pin on the place.'**
+  String get moveMapHint;
+
+  /// No description provided for @removeLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from the map'**
+  String get removeLocation;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @mapLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Map of the location'**
+  String get mapLabel;
+
+  /// No description provided for @floorsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Floors'**
+  String get floorsTitle;
+
+  /// No description provided for @addFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'Add floor'**
+  String get addFloor;
+
+  /// No description provided for @editFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit floor'**
+  String get editFloor;
+
+  /// No description provided for @floorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor name'**
+  String get floorName;
+
+  /// No description provided for @floorNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Ground floor'**
+  String get floorNameHint;
+
+  /// No description provided for @floorLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get floorLevel;
+
+  /// No description provided for @floorLevelHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'0 for the ground floor, 1 for the first floor, -1 for a basement.'**
+  String get floorLevelHelp;
+
+  /// No description provided for @noFloors.
+  ///
+  /// In en, this message translates to:
+  /// **'Floors are optional. Add them if your units are spread over several levels.'**
+  String get noFloors;
+
+  /// No description provided for @noFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'No floor'**
+  String get noFloor;
+
+  /// No description provided for @floorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor'**
+  String get floorLabel;
+
+  /// No description provided for @unitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Units'**
+  String get unitsTitle;
+
+  /// No description provided for @addUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Add unit'**
+  String get addUnit;
+
+  /// No description provided for @editUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit unit'**
+  String get editUnit;
+
+  /// No description provided for @unitName.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit name or number'**
+  String get unitName;
+
+  /// No description provided for @unitNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. A3 or Shop 2'**
+  String get unitNameHint;
+
+  /// No description provided for @unitType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get unitType;
+
+  /// No description provided for @noUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'No units yet. Add the flats, rooms, shops or spaces you let.'**
+  String get noUnits;
+
+  /// No description provided for @unitTypeApartment.
+  ///
+  /// In en, this message translates to:
+  /// **'Apartment'**
+  String get unitTypeApartment;
+
+  /// No description provided for @unitTypeHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'House'**
+  String get unitTypeHouse;
+
+  /// No description provided for @unitTypeRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Room'**
+  String get unitTypeRoom;
+
+  /// No description provided for @unitTypeOffice.
+  ///
+  /// In en, this message translates to:
+  /// **'Office'**
+  String get unitTypeOffice;
+
+  /// No description provided for @unitTypeShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get unitTypeShop;
+
+  /// No description provided for @unitTypeMarketStall.
+  ///
+  /// In en, this message translates to:
+  /// **'Market stall'**
+  String get unitTypeMarketStall;
+
+  /// No description provided for @unitTypeWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse'**
+  String get unitTypeWarehouse;
+
+  /// No description provided for @unitTypeParkingSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Parking space'**
+  String get unitTypeParkingSpace;
+
+  /// No description provided for @categoryResidential.
+  ///
+  /// In en, this message translates to:
+  /// **'Residential'**
+  String get categoryResidential;
+
+  /// No description provided for @categoryCommercial.
+  ///
+  /// In en, this message translates to:
+  /// **'Commercial'**
+  String get categoryCommercial;
+
+  /// No description provided for @categoryEither.
+  ///
+  /// In en, this message translates to:
+  /// **'Residential or commercial'**
+  String get categoryEither;
+
+  /// No description provided for @sizeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Size (m²)'**
+  String get sizeLabel;
+
+  /// No description provided for @sizeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the size: this type of unit is let by its size.'**
+  String get sizeRequired;
+
+  /// No description provided for @sizeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a size, e.g. 45 or 45.5.'**
+  String get sizeInvalid;
+
+  /// No description provided for @bedrooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedrooms'**
+  String get bedrooms;
+
+  /// No description provided for @bathrooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Bathrooms'**
+  String get bathrooms;
+
+  /// No description provided for @furnished.
+  ///
+  /// In en, this message translates to:
+  /// **'Furnished'**
+  String get furnished;
+
+  /// No description provided for @privateBathroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Private bathroom'**
+  String get privateBathroom;
+
+  /// No description provided for @streetFacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Faces the street'**
+  String get streetFacing;
+
+  /// No description provided for @covered.
+  ///
+  /// In en, this message translates to:
+  /// **'Covered'**
+  String get covered;
+
+  /// No description provided for @notesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get notesLabel;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// No description provided for @numberInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number.'**
+  String get numberInvalid;
+
+  /// No description provided for @photosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get photosTitle;
+
+  /// No description provided for @photosOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: add photos if you want, for example to show the place later.'**
+  String get photosOptional;
+
+  /// No description provided for @addPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get addPhoto;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get takePhoto;
+
+  /// No description provided for @choosePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from the gallery'**
+  String get choosePhoto;
+
+  /// No description provided for @photoNeedsConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding or removing photos needs a connection.'**
+  String get photoNeedsConnection;
+
+  /// No description provided for @photoUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending the photo…'**
+  String get photoUploading;
+
+  /// No description provided for @deletePhotoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this photo?'**
+  String get deletePhotoTitle;
+
+  /// A photo's place in the list, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {number}'**
+  String photoLabel(int number);
+
+  /// No description provided for @photoUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo not available offline'**
+  String get photoUnavailable;
+
+  /// No description provided for @floorLevelTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This building already has a floor at this level.'**
+  String get floorLevelTaken;
+
+  /// No description provided for @unitNameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This building already has a unit with this name.'**
+  String get unitNameTaken;
+
+  /// No description provided for @cannotBeUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get cannotBeUndone;
+
+  /// No description provided for @unitCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get unitCategory;
+
+  /// No description provided for @unitDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get unitDetailsTitle;
+
+  /// No description provided for @deleteFloorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this floor?'**
+  String get deleteFloorTitle;
+
+  /// No description provided for @deleteFloorText.
+  ///
+  /// In en, this message translates to:
+  /// **'Its units stay in the building, without a floor.'**
+  String get deleteFloorText;
 }
 
 class _AppLocalizationsDelegate

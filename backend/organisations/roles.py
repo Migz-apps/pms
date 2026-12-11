@@ -19,6 +19,7 @@ class Permission(models.TextChoices):
     MANAGE_MEMBERS = "manage_members"
     GIVE_OWNER_ROLE = "give_owner_role"
     DECIDE_TENANT_REQUESTS = "decide_tenant_requests"
+    MANAGE_PROPERTIES = "manage_properties"
 
 
 ROLE_PERMISSIONS = {

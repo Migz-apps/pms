@@ -61,6 +61,88 @@ class Memberships extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// Buildings of the user's organisations. A building is located by an address
+/// or well-known building name, by coordinates, or both.
+@DataClassName('LocalBuilding')
+class Buildings extends Table {
+  TextColumn get id => text()();
+  TextColumn get organisationId => text()();
+  TextColumn get name => text()();
+  TextColumn get address => text().withDefault(const Constant(''))();
+  TextColumn get landmark => text().withDefault(const Constant(''))();
+  // Decimal text as the server sends it ("-1.944100"), so no rounding happens.
+  TextColumn get latitude => text().nullable()();
+  TextColumn get longitude => text().nullable()();
+  BoolColumn get archived => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+@DataClassName('LocalFloor')
+class Floors extends Table {
+  TextColumn get id => text()();
+  TextColumn get organisationId => text()();
+  TextColumn get buildingId => text()();
+  TextColumn get name => text()();
+  // 0 is the ground floor; basements are negative.
+  IntColumn get level => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// What is let. Which of the type fields apply depends on [unitType]
+/// (data/models/unit_type.dart); the others stay null.
+@DataClassName('LocalUnit')
+class Units extends Table {
+  TextColumn get id => text()();
+  TextColumn get organisationId => text()();
+  TextColumn get buildingId => text()();
+  TextColumn get floorId => text().nullable()();
+  TextColumn get name => text()();
+  TextColumn get unitType => text()();
+  TextColumn get sizeM2 => text().nullable()();
+  IntColumn get bedrooms => integer().nullable()();
+  IntColumn get bathrooms => integer().nullable()();
+  BoolColumn get furnished => boolean().nullable()();
+  BoolColumn get privateBathroom => boolean().nullable()();
+  BoolColumn get streetFacing => boolean().nullable()();
+  BoolColumn get covered => boolean().nullable()();
+  TextColumn get notes => text().withDefault(const Constant(''))();
+  BoolColumn get archived => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// Photos of a building or a unit. Only their details are kept offline; the
+/// images are fetched from the server when shown.
+@DataClassName('LocalPropertyPhoto')
+class PropertyPhotos extends Table {
+  TextColumn get id => text()();
+  TextColumn get organisationId => text()();
+  TextColumn get buildingId => text().nullable()();
+  TextColumn get unitId => text().nullable()();
+  IntColumn get width => integer()();
+  IntColumn get height => integer()();
+  IntColumn get position => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// The real ID the server gave each record created on the phone, so a page
+/// opened with the temporary ID keeps finding its record after sync.
+@DataClassName('ReplacedId')
+class ReplacedIds extends Table {
+  TextColumn get temporaryId => text()();
+  TextColumn get realId => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {temporaryId};
+}
+
 /// Changes made on the phone, waiting to be sent to the server in order.
 @DataClassName('QueuedChange')
 class Outbox extends Table {

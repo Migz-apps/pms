@@ -453,4 +453,373 @@ class AppLocalizationsRw extends AppLocalizations {
   String waitBeforeRetry(String time) {
     return 'Uzongera ugerageze mu $time.';
   }
+
+  @override
+  String get addBuilding => 'Ongeraho inyubako';
+
+  @override
+  String get editBuilding => 'Hindura inyubako';
+
+  @override
+  String get buildingName => 'Izina ry\'inyubako';
+
+  @override
+  String get buildingNameHint => 'urugero: Kimironko Heights';
+
+  @override
+  String get buildingAddress => 'Aderesi cyangwa izina ry\'inyubako';
+
+  @override
+  String get buildingAddressHint =>
+      'urugero: KG 7 Ave, cyangwa inyubako ya CHIC';
+
+  @override
+  String get buildingLandmark => 'Ikimenyetso kiyiranga (si ngombwa)';
+
+  @override
+  String get buildingLandmarkHint =>
+      'urugero: Igipangu cy\'ubururu inyuma y\'isoko';
+
+  @override
+  String get locationNeeded =>
+      'Andika aderesi cyangwa izina ry\'inyubako, cyangwa ushyire aho iri ku ikarita.';
+
+  @override
+  String get noBuildings => 'Nta nyubako uragira';
+
+  @override
+  String get noBuildingsText =>
+      'Ongeraho inyubako yawe ya mbere, hanyuma amagorofa n\'ibice byayo.';
+
+  @override
+  String get noBuildingsStaffText =>
+      'Inyubako zongeweho na nyir\'inzu cyangwa umucunga zigaragara hano.';
+
+  @override
+  String unitCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ibice $count',
+      one: 'Igice 1',
+      zero: 'Nta gice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showArchived => 'Erekana ibyabitswe';
+
+  @override
+  String get archived => 'Byabitswe';
+
+  @override
+  String get archive => 'Bika';
+
+  @override
+  String get restore => 'Garura';
+
+  @override
+  String get delete => 'Siba';
+
+  @override
+  String get edit => 'Hindura';
+
+  @override
+  String get moreActions => 'Ibindi';
+
+  @override
+  String get buildingGone => 'Iyi nyubako ntikiriho.';
+
+  @override
+  String get unitGone => 'Iki gice ntikikiriho.';
+
+  @override
+  String get archiveBuildingTitle => 'Bika iyi nyubako?';
+
+  @override
+  String get archiveUnitTitle => 'Bika iki gice?';
+
+  @override
+  String get archiveText =>
+      'Ntikigaragara mu rutonde ariko amateka arabikwa. Ushobora kukigarura igihe cyose.';
+
+  @override
+  String get deleteBuildingTitle => 'Siba iyi nyubako?';
+
+  @override
+  String deleteBuildingText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Irasibwa kuri bose, hamwe n\'ibice byayo $count.',
+      one: 'Irasibwa kuri bose, hamwe n\'igice cyayo.',
+      zero: 'Irasibwa kuri bose.',
+    );
+    return '$_temp0 Ntibishobora gusubizwa inyuma.';
+  }
+
+  @override
+  String get deleteUnitTitle => 'Siba iki gice?';
+
+  @override
+  String get deleteUnitText =>
+      'Kirasibwa kuri bose. Ntibishobora gusubizwa inyuma.';
+
+  @override
+  String get locationTitle => 'Aho iherereye';
+
+  @override
+  String get setLocation => 'Shyira ku ikarita';
+
+  @override
+  String get noMapLocation => 'Ntiraba ku ikarita';
+
+  @override
+  String get openInGoogleMaps => 'Fungura muri Google Maps';
+
+  @override
+  String get openMapsFailed => 'Nta porogaramu ishoboye gufungura ikarita.';
+
+  @override
+  String get useMyLocation => 'Koresha aho ndi ubu';
+
+  @override
+  String get locationTurnedOff =>
+      'Serivisi yo kumenya aho uri irafunze kuri iyi telefone.';
+
+  @override
+  String get locationDenied => 'Porogaramu ntiyemerewe kumenya aho uri.';
+
+  @override
+  String get locationUnavailable =>
+      'Ntitwabashije kumenya aho uri. Gerageza uri hanze, cyangwa ushyiremo ibipimo by\'aho hantu.';
+
+  @override
+  String get openSettings => 'Fungura igenamiterere';
+
+  @override
+  String get coordinatesLabel => 'Ibipimo by\'aho hantu';
+
+  @override
+  String get coordinatesHint => 'urugero: -1.944100, 30.061900';
+
+  @override
+  String get coordinatesHelp =>
+      'Muri Google Maps, kanda igihe kirekire aho hantu, hanyuma ukoporore imibare igaragara.';
+
+  @override
+  String get coordinatesInvalid =>
+      'Ibi si ibipimo by\'aho hantu. Koporora imibare, latitude ibanza.';
+
+  @override
+  String get shortLinkNotSupported =>
+      'Imiyoboro migufi ntiba irimo ibipimo. Koporora imibare ahubwo.';
+
+  @override
+  String get apply => 'Koresha ibi';
+
+  @override
+  String get findPlace => 'Shaka';
+
+  @override
+  String get findNoResults =>
+      'Nta cyabonetse. Gerageza irindi zina, cyangwa wimure ikarita.';
+
+  @override
+  String get moveMapHint =>
+      'Imura ikarita kugira ngo akamenyetso kajye aho hantu.';
+
+  @override
+  String get removeLocation => 'Kura ku ikarita';
+
+  @override
+  String get done => 'Byarangiye';
+
+  @override
+  String get mapLabel => 'Ikarita y\'aho iherereye';
+
+  @override
+  String get floorsTitle => 'Amagorofa';
+
+  @override
+  String get addFloor => 'Ongeraho igorofa';
+
+  @override
+  String get editFloor => 'Hindura igorofa';
+
+  @override
+  String get floorName => 'Izina ry\'igorofa';
+
+  @override
+  String get floorNameHint => 'urugero: Hasi';
+
+  @override
+  String get floorLevel => 'Urwego';
+
+  @override
+  String get floorLevelHelp =>
+      '0 ku igorofa yo hasi, 1 ku igorofa rya mbere, -1 munsi y\'ubutaka.';
+
+  @override
+  String get noFloors =>
+      'Amagorofa si ngombwa. Yongereho niba ibice byawe biri ku nzego zitandukanye.';
+
+  @override
+  String get noFloor => 'Nta gorofa';
+
+  @override
+  String get floorLabel => 'Igorofa';
+
+  @override
+  String get unitsTitle => 'Ibice';
+
+  @override
+  String get addUnit => 'Ongeraho igice';
+
+  @override
+  String get editUnit => 'Hindura igice';
+
+  @override
+  String get unitName => 'Izina cyangwa nimero y\'igice';
+
+  @override
+  String get unitNameHint => 'urugero: A3 cyangwa Iduka 2';
+
+  @override
+  String get unitType => 'Ubwoko';
+
+  @override
+  String get noUnits =>
+      'Nta bice uragira. Ongeraho amazu, ibyumba, amaduka cyangwa ahantu ukodesha.';
+
+  @override
+  String get unitTypeApartment => 'Inzu yo mu igorofa';
+
+  @override
+  String get unitTypeHouse => 'Inzu';
+
+  @override
+  String get unitTypeRoom => 'Icyumba';
+
+  @override
+  String get unitTypeOffice => 'Ibiro';
+
+  @override
+  String get unitTypeShop => 'Iduka';
+
+  @override
+  String get unitTypeMarketStall => 'Ikibanza mu isoko';
+
+  @override
+  String get unitTypeWarehouse => 'Ububiko';
+
+  @override
+  String get unitTypeParkingSpace => 'Aho guparika imodoka';
+
+  @override
+  String get categoryResidential => 'Ibyo guturamo';
+
+  @override
+  String get categoryCommercial => 'Iby\'ubucuruzi';
+
+  @override
+  String get categoryEither => 'Guturamo cyangwa ubucuruzi';
+
+  @override
+  String get sizeLabel => 'Ubuso (m²)';
+
+  @override
+  String get sizeRequired =>
+      'Andika ubuso: ubu bwoko bw\'igice bukodeshwa hakurikijwe ubuso.';
+
+  @override
+  String get sizeInvalid => 'Andika ubuso, urugero: 45 cyangwa 45.5.';
+
+  @override
+  String get bedrooms => 'Ibyumba byo kuraramo';
+
+  @override
+  String get bathrooms => 'Ubwiherero';
+
+  @override
+  String get furnished => 'Harimo ibikoresho';
+
+  @override
+  String get privateBathroom => 'Ubwiherero bwihariye';
+
+  @override
+  String get streetFacing => 'Kireba ku muhanda';
+
+  @override
+  String get covered => 'Hafite igisenge';
+
+  @override
+  String get notesLabel => 'Ibisobanuro (si ngombwa)';
+
+  @override
+  String get yes => 'Yego';
+
+  @override
+  String get no => 'Oya';
+
+  @override
+  String get numberInvalid => 'Andika umubare wuzuye.';
+
+  @override
+  String get photosTitle => 'Amafoto';
+
+  @override
+  String get photosOptional =>
+      'Si ngombwa: ongeraho amafoto niba ubishaka, urugero kugira ngo uzerekane aho hantu nyuma.';
+
+  @override
+  String get addPhoto => 'Ongeraho ifoto';
+
+  @override
+  String get takePhoto => 'Fata ifoto';
+
+  @override
+  String get choosePhoto => 'Hitamo mu mafoto';
+
+  @override
+  String get photoNeedsConnection =>
+      'Kongeraho cyangwa gusiba amafoto bisaba interineti.';
+
+  @override
+  String get photoUploading => 'Ifoto iroherezwa…';
+
+  @override
+  String get deletePhotoTitle => 'Siba iyi foto?';
+
+  @override
+  String photoLabel(int number) {
+    return 'Ifoto $number';
+  }
+
+  @override
+  String get photoUnavailable => 'Ifoto ntiboneka nta interineti';
+
+  @override
+  String get floorLevelTaken =>
+      'Iyi nyubako isanzwe ifite igorofa kuri uru rwego.';
+
+  @override
+  String get unitNameTaken =>
+      'Iyi nyubako isanzwe ifite igice gifite iri zina.';
+
+  @override
+  String get cannotBeUndone => 'Ntibishobora gusubizwa inyuma.';
+
+  @override
+  String get unitCategory => 'Icyiciro';
+
+  @override
+  String get unitDetailsTitle => 'Ibisobanuro birambuye';
+
+  @override
+  String get deleteFloorTitle => 'Siba iyi gorofa?';
+
+  @override
+  String get deleteFloorText => 'Ibice byayo bigumye mu nyubako, nta gorofa.';
 }

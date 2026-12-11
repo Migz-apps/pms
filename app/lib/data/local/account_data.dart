@@ -40,8 +40,17 @@ class AccountData {
           );
     }
     await _database.delete(_database.outbox).go();
-    await _database.delete(_database.memberships).go();
-    await _database.delete(_database.organisations).go();
+    for (final table in <TableInfo<Table, dynamic>>[
+      _database.replacedIds,
+      _database.propertyPhotos,
+      _database.units,
+      _database.floors,
+      _database.buildings,
+      _database.memberships,
+      _database.organisations,
+    ]) {
+      await _database.delete(table).go();
+    }
     await _forgetSyncPosition();
   });
 

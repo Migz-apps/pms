@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pms-backend\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 18:19+0200\n"
+"POT-Creation-Date: 2026-12-09 18:46+0200\n"
 "Language: rw\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -101,7 +101,8 @@ msgstr ""
 "+250788123456."
 
 msgid "You already have landlord access: add organisations from the app."
-msgstr "Usanzwe ufite uburenganzira bwa nyir'inzu: ongeraho ibigo muri porogaramu."
+msgstr ""
+"Usanzwe ufite uburenganzira bwa nyir'inzu: ongeraho ibigo muri porogaramu."
 
 msgid "Your request is already waiting for review."
 msgstr "Ubusabe bwawe busanzwe butegereje gusuzumwa."
@@ -142,17 +143,58 @@ msgstr "Nta konti ikoresha iyi nimero ya telefoni cyangwa iyi imeli."
 msgid "This person is already a member."
 msgstr "Uyu muntu asanzwe ari umunyamuryango."
 
-msgid "No landlord uses this phone number or email yet. Ask them to join."
-msgstr "Nta nyir'inzu urakoresha iyi nimero cyangwa iyi meyili. Musabe kwiyandikisha."
-
 msgid "You already belong to this organisation."
 msgstr "Usanzwe uri muri iki kigo."
+
+msgid "No landlord uses this phone number or email yet. Ask them to join."
+msgstr ""
+"Nta nyir'inzu urakoresha iyi nimero cyangwa iyi meyili. Musabe kwiyandikisha."
 
 msgid "You already asked this landlord."
 msgstr "Wamaze gusaba uyu nyir'inzu."
 
 msgid "This request was already answered."
 msgstr "Ubu busabe bwamaze gusubizwa."
+
+msgid "Finding addresses is not available right now. Enter the address only."
+msgstr "Gushakisha aderesi ntibikunda ubu. Andika aderesi gusa."
+
+msgid "Too many searches. Try again later."
+msgstr "Washakishije kenshi cyane. Ongera ugerageze nyuma."
+
+msgid "A photo can be at most 10 MB."
+msgstr "Ifoto ntigomba kurenza MB 10."
+
+msgid "This photo is too large. Send a smaller one."
+msgstr "Iyi foto ni nini cyane. Ohereza ntoya."
+
+msgid "Send a JPEG, PNG or WebP photo."
+msgstr "Ohereza ifoto ya JPEG, PNG cyangwa WebP."
+
+msgid "Give both the latitude and the longitude, or neither."
+msgstr "Andika latitude na longitude byombi, cyangwa ntiwandike na kimwe."
+
+msgid "Give an address or building name, or the coordinates."
+msgstr "Andika aderesi cyangwa izina ry'inyubako, cyangwa aho iherereye ku ikarita."
+
+msgid "This building already has a floor at this level."
+msgstr "Iyi nyubako isanzwe ifite igorofa kuri uru rwego."
+
+msgid "This floor is in another building."
+msgstr "Iyi gorofa iri mu yindi nyubako."
+
+msgid "This type of unit needs this field."
+msgstr "Ubu bwoko bw'igice bukenera iki gice cy'amakuru."
+
+msgid "This building already has a unit with this name."
+msgstr "Iyi nyubako isanzwe ifite igice gifite iri zina."
+
+msgid "Send either a building or a unit."
+msgstr "Ohereza inyubako cyangwa igice, kimwe gusa."
+
+#, python-format
+msgid "A place can have at most %(count)s photos."
+msgstr "Ahantu hamwe hashobora kugira amafoto atarenze %(count)s."
 
 msgid "This change cannot be made offline."
 msgstr "Iki gihinduka ntigishobora gukorwa udafite interineti."

@@ -1,5 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- "Use my current location" for a property, only while the app is open
+         (no background location). Approximate or precise: the person chooses. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <!-- No CAMERA or media permission: photos come from the system camera and
+         photo picker, which need none. -->
     <!-- No Android backup: the sign-in token's key never leaves the phone, so a
          restored copy breaks sign-in; the data itself comes back from the server. -->
     <application
@@ -44,6 +50,11 @@
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- "Open in Google Maps": web links, opened in the maps app or a browser. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
         </intent>
     </queries>
 </manifest>

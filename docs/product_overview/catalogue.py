@@ -29,10 +29,10 @@ def add():
 
     h2("6.2 Properties and units")
     features([
-        ("Buildings, floors and units", "Describe any property as building, floors and units; one building can mix flats and shops.", "Landlords", "Phase 1"),
-        ("Unit types", "Apartment, house, room, office, shop, market stall, warehouse, parking space. Each type has its own fields.", "Landlords", "Phase 1"),
-        ("Location", "Map pin with exact coordinates (Google Maps) and a landmark description.", "Landlords", "Phase 1"),
-        ("Photos", "Photos compressed automatically to save data.", "Landlords", "Phase 1"),
+        ("Buildings, floors and units", "Describe any property as building, floors and units; one building can mix flats and shops. Works offline; archive or delete what is no longer let.", "Landlords", "Available"),
+        ("Unit types", "Apartment, house, room, office, shop, market stall, warehouse, parking space. Each type has its own fields.", "Landlords", "Available"),
+        ("Location", "A street address or well-known building name, a pin on the map (from the phone's position, a search, or coordinates pasted from Google Maps), and a landmark description. Opens in Google Maps.", "Landlords", "Available"),
+        ("Photos", "Optional photos, compressed automatically to save data, with the phone's location data removed.", "Landlords", "Available"),
         ("Building status grid", "Each unit shown as a tile marked paid, partly paid, late or vacant.", "Landlords, managers", "Phase 1"),
     ])
 

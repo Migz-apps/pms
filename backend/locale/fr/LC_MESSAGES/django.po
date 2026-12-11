@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pms-backend\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 18:19+0200\n"
+"POT-Creation-Date: 2026-12-09 18:46+0200\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -17,11 +17,14 @@ msgid "Too many codes were asked for. Try again later."
 msgstr "Trop de codes ont été demandés. Réessayez plus tard."
 
 msgid "Codes cannot be sent to this country yet. Use an email."
-msgstr "Les codes ne peuvent pas encore être envoyés vers ce pays. Utilisez une adresse e-mail."
+msgstr ""
+"Les codes ne peuvent pas encore être envoyés vers ce pays. Utilisez une "
+"adresse e-mail."
 
 #, python-format
 msgid "Give the owner role to someone else first in: %(names)s."
-msgstr "Donnez d'abord le rôle de propriétaire à quelqu'un d'autre dans : %(names)s."
+msgstr ""
+"Donnez d'abord le rôle de propriétaire à quelqu'un d'autre dans : %(names)s."
 
 msgid "Enter the phone number in international format, e.g. +250788123456."
 msgstr ""
@@ -102,7 +105,9 @@ msgstr ""
 "Saisissez un numéro de mobile valide, par ex. 0788 123 456 ou +250788123456."
 
 msgid "You already have landlord access: add organisations from the app."
-msgstr "Vous avez déjà un accès bailleur : ajoutez des organisations depuis l'application."
+msgstr ""
+"Vous avez déjà un accès bailleur : ajoutez des organisations depuis "
+"l'application."
 
 msgid "Your request is already waiting for review."
 msgstr "Votre demande est déjà en attente d'examen."
@@ -143,17 +148,59 @@ msgstr "Aucun compte n'utilise ce numéro de téléphone ou cette adresse e-mail
 msgid "This person is already a member."
 msgstr "Cette personne est déjà membre."
 
-msgid "No landlord uses this phone number or email yet. Ask them to join."
-msgstr "Aucun bailleur n'utilise encore ce numéro ou cet e-mail. Invitez-le à s'inscrire."
-
 msgid "You already belong to this organisation."
 msgstr "Vous faites déjà partie de cette organisation."
+
+msgid "No landlord uses this phone number or email yet. Ask them to join."
+msgstr ""
+"Aucun bailleur n'utilise encore ce numéro ou cet e-mail. Invitez-le à "
+"s'inscrire."
 
 msgid "You already asked this landlord."
 msgstr "Vous avez déjà envoyé une demande à ce bailleur."
 
 msgid "This request was already answered."
 msgstr "Cette demande a déjà reçu une réponse."
+
+msgid "Finding addresses is not available right now. Enter the address only."
+msgstr "La recherche d'adresses n'est pas disponible pour le moment. Saisissez seulement l'adresse."
+
+msgid "Too many searches. Try again later."
+msgstr "Trop de recherches. Réessayez plus tard."
+
+msgid "A photo can be at most 10 MB."
+msgstr "Une photo peut faire au plus 10 Mo."
+
+msgid "This photo is too large. Send a smaller one."
+msgstr "Cette photo est trop grande. Envoyez-en une plus petite."
+
+msgid "Send a JPEG, PNG or WebP photo."
+msgstr "Envoyez une photo JPEG, PNG ou WebP."
+
+msgid "Give both the latitude and the longitude, or neither."
+msgstr "Indiquez la latitude et la longitude, ou aucune des deux."
+
+msgid "Give an address or building name, or the coordinates."
+msgstr "Indiquez une adresse ou un nom de bâtiment, ou les coordonnées."
+
+msgid "This building already has a floor at this level."
+msgstr "Ce bâtiment a déjà un étage à ce niveau."
+
+msgid "This floor is in another building."
+msgstr "Cet étage se trouve dans un autre bâtiment."
+
+msgid "This type of unit needs this field."
+msgstr "Ce type de logement ou de local exige ce champ."
+
+msgid "This building already has a unit with this name."
+msgstr "Ce bâtiment a déjà un logement ou local portant ce nom."
+
+msgid "Send either a building or a unit."
+msgstr "Envoyez soit un bâtiment, soit un logement ou local."
+
+#, python-format
+msgid "A place can have at most %(count)s photos."
+msgstr "Un lieu peut avoir au plus %(count)s photos."
 
 msgid "This change cannot be made offline."
 msgstr "Cette modification ne peut pas être faite hors ligne."
