@@ -106,6 +106,15 @@ The hooks refuse commits and pushes to `main`, scan staged changes for secrets, 
 
 `run-app.ps1` uses `adb reverse` so the phone reaches the API at `127.0.0.1:8000` over the cable. Debug builds allow plain HTTP to localhost only; release builds are HTTPS-only.
 
+### Maps, addresses and photos
+
+| What | How it works | Settings |
+|---|---|---|
+| Map in the app | MapLibre draws OpenFreeMap's map: no key, no account, no billing. Screens use only `LocationMap` and `GeoPoint`, so another provider (such as Google Maps) is one new engine in `app/lib/ui/core/ui/maps/`. | `--dart-define=MAP_PROVIDER=openfreemap` (default), `--dart-define=MAP_STYLE_URL=...` |
+| "Find" an address or building name | The backend asks OpenStreetMap's search (Nominatim): one request a second for the whole app, answers kept 30 days, 30 searches per person an hour. Production with many users runs its own copy. | `ADDRESS_LOOKUP=nominatim` or `off`, `ADDRESS_LOOKUP_USER_AGENT` in `backend/.env` |
+| "Open in Google Maps" | A plain Google Maps link to the coordinates or the address: no key, no cost. | none |
+| Property photos (optional) | Uploaded online only, re-saved by the backend without their metadata (no GPS position), in two sizes, and served only to members of the organisation. Development keeps them in the git-ignored `backend/media/`. | `MEDIA_ROOT` in `backend/.env` |
+
 Android builds compile SQLite from source, because the usual prebuilt download comes from github.com, which the development network blocks. `run-app.ps1` runs `scripts/get_sqlite.py` first: it downloads a pinned version from sqlite.org, checks its SHA3-256 hash and saves it in the git-ignored `app/third_party/sqlite/`. Windows test runs use Windows' built-in SQLite; CI uses the normal download.
 
 ### Generated code and translations

@@ -124,4 +124,5 @@ def add():
         ("0.3", "7 December 2026", "Foundations built: languages and offline use available, audit log in progress. Sign-up by phone or email; locations use map coordinates instead of administrative areas."),
         ("0.4", "8 December 2026", "Design system built: light and dark mode and layouts for phone and computer screens available; Phase 0 complete. Platform console added to Phase 1."),
         ("0.5", "9 December 2026", "Accounts available: sign-in with a code, landlord approval, joining a landlord, roles, encrypted phone numbers and emails, account deletion. National ID checks moved to Later."),
+        ("0.6", "11 December 2026", "Properties and units available: buildings, floors, unit types, location by address or map, optional photos. Maps use free OpenStreetMap data during development."),
     ], (2.0, 3.6, 10.8))
