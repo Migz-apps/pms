@@ -453,4 +453,370 @@ class AppLocalizationsEn extends AppLocalizations {
   String waitBeforeRetry(String time) {
     return 'You can try again in $time.';
   }
+
+  @override
+  String get addBuilding => 'Add building';
+
+  @override
+  String get editBuilding => 'Edit building';
+
+  @override
+  String get buildingName => 'Building name';
+
+  @override
+  String get buildingNameHint => 'e.g. Kimironko Heights';
+
+  @override
+  String get buildingAddress => 'Address or building name';
+
+  @override
+  String get buildingAddressHint => 'e.g. KG 7 Ave, or CHIC building';
+
+  @override
+  String get buildingLandmark => 'Landmark (optional)';
+
+  @override
+  String get buildingLandmarkHint => 'e.g. Blue gate behind the market';
+
+  @override
+  String get locationNeeded =>
+      'Give an address or building name, or set the place on the map.';
+
+  @override
+  String get noBuildings => 'No buildings yet';
+
+  @override
+  String get noBuildingsText =>
+      'Add your first building, then its floors and units.';
+
+  @override
+  String get noBuildingsStaffText =>
+      'Buildings added by the owner or a manager appear here.';
+
+  @override
+  String unitCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count units',
+      one: '1 unit',
+      zero: 'No units',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showArchived => 'Show archived';
+
+  @override
+  String get archived => 'Archived';
+
+  @override
+  String get archive => 'Archive';
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get moreActions => 'More actions';
+
+  @override
+  String get buildingGone => 'This building is no longer here.';
+
+  @override
+  String get unitGone => 'This unit is no longer here.';
+
+  @override
+  String get archiveBuildingTitle => 'Archive this building?';
+
+  @override
+  String get archiveUnitTitle => 'Archive this unit?';
+
+  @override
+  String get archiveText =>
+      'Hidden from lists, with its history kept. You can restore it at any time.';
+
+  @override
+  String get deleteBuildingTitle => 'Delete this building?';
+
+  @override
+  String deleteBuildingText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'It is erased for everyone, with its $count units.',
+      one: 'It is erased for everyone, with its unit.',
+      zero: 'It is erased for everyone.',
+    );
+    return '$_temp0 This cannot be undone.';
+  }
+
+  @override
+  String get deleteUnitTitle => 'Delete this unit?';
+
+  @override
+  String get deleteUnitText =>
+      'It is erased for everyone. This cannot be undone.';
+
+  @override
+  String get locationTitle => 'Location';
+
+  @override
+  String get setLocation => 'Set on the map';
+
+  @override
+  String get noMapLocation => 'Not on the map yet';
+
+  @override
+  String get openInGoogleMaps => 'Open in Google Maps';
+
+  @override
+  String get openMapsFailed => 'No app could open the map.';
+
+  @override
+  String get useMyLocation => 'Use my current location';
+
+  @override
+  String get locationTurnedOff => 'Location is turned off on this phone.';
+
+  @override
+  String get locationDenied => 'The app may not use your location.';
+
+  @override
+  String get locationUnavailable =>
+      'Your location could not be found. Try outside, or paste the coordinates.';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get coordinatesLabel => 'Coordinates';
+
+  @override
+  String get coordinatesHint => 'e.g. -1.944100, 30.061900';
+
+  @override
+  String get coordinatesHelp =>
+      'In Google Maps, touch and hold the place, then copy the numbers shown.';
+
+  @override
+  String get coordinatesInvalid =>
+      'These are not coordinates. Copy the numbers, latitude first.';
+
+  @override
+  String get shortLinkNotSupported =>
+      'Short links don\'t contain the coordinates. Copy the numbers instead.';
+
+  @override
+  String get apply => 'Use these';
+
+  @override
+  String get findPlace => 'Find';
+
+  @override
+  String get findNoResults =>
+      'Nothing found. Try another name, or move the map.';
+
+  @override
+  String get moveMapHint => 'Move the map to put the pin on the place.';
+
+  @override
+  String get removeLocation => 'Remove from the map';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get mapLabel => 'Map of the location';
+
+  @override
+  String get floorsTitle => 'Floors';
+
+  @override
+  String get addFloor => 'Add floor';
+
+  @override
+  String get editFloor => 'Edit floor';
+
+  @override
+  String get floorName => 'Floor name';
+
+  @override
+  String get floorNameHint => 'e.g. Ground floor';
+
+  @override
+  String get floorLevel => 'Level';
+
+  @override
+  String get floorLevelHelp =>
+      '0 for the ground floor, 1 for the first floor, -1 for a basement.';
+
+  @override
+  String get noFloors =>
+      'Floors are optional. Add them if your units are spread over several levels.';
+
+  @override
+  String get noFloor => 'No floor';
+
+  @override
+  String get floorLabel => 'Floor';
+
+  @override
+  String get unitsTitle => 'Units';
+
+  @override
+  String get addUnit => 'Add unit';
+
+  @override
+  String get editUnit => 'Edit unit';
+
+  @override
+  String get unitName => 'Unit name or number';
+
+  @override
+  String get unitNameHint => 'e.g. A3 or Shop 2';
+
+  @override
+  String get unitType => 'Type';
+
+  @override
+  String get noUnits =>
+      'No units yet. Add the flats, rooms, shops or spaces you let.';
+
+  @override
+  String get unitTypeApartment => 'Apartment';
+
+  @override
+  String get unitTypeHouse => 'House';
+
+  @override
+  String get unitTypeRoom => 'Room';
+
+  @override
+  String get unitTypeOffice => 'Office';
+
+  @override
+  String get unitTypeShop => 'Shop';
+
+  @override
+  String get unitTypeMarketStall => 'Market stall';
+
+  @override
+  String get unitTypeWarehouse => 'Warehouse';
+
+  @override
+  String get unitTypeParkingSpace => 'Parking space';
+
+  @override
+  String get categoryResidential => 'Residential';
+
+  @override
+  String get categoryCommercial => 'Commercial';
+
+  @override
+  String get categoryEither => 'Residential or commercial';
+
+  @override
+  String get sizeLabel => 'Size (m²)';
+
+  @override
+  String get sizeRequired =>
+      'Enter the size: this type of unit is let by its size.';
+
+  @override
+  String get sizeInvalid => 'Enter a size, e.g. 45 or 45.5.';
+
+  @override
+  String get bedrooms => 'Bedrooms';
+
+  @override
+  String get bathrooms => 'Bathrooms';
+
+  @override
+  String get furnished => 'Furnished';
+
+  @override
+  String get privateBathroom => 'Private bathroom';
+
+  @override
+  String get streetFacing => 'Faces the street';
+
+  @override
+  String get covered => 'Covered';
+
+  @override
+  String get notesLabel => 'Notes (optional)';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get numberInvalid => 'Enter a whole number.';
+
+  @override
+  String get photosTitle => 'Photos';
+
+  @override
+  String get photosOptional =>
+      'Optional: add photos if you want, for example to show the place later.';
+
+  @override
+  String get addPhoto => 'Add photo';
+
+  @override
+  String get takePhoto => 'Take a photo';
+
+  @override
+  String get choosePhoto => 'Choose from the gallery';
+
+  @override
+  String get photoNeedsConnection =>
+      'Adding or removing photos needs a connection.';
+
+  @override
+  String get photoUploading => 'Sending the photo…';
+
+  @override
+  String get deletePhotoTitle => 'Delete this photo?';
+
+  @override
+  String photoLabel(int number) {
+    return 'Photo $number';
+  }
+
+  @override
+  String get photoUnavailable => 'Photo not available offline';
+
+  @override
+  String get floorLevelTaken =>
+      'This building already has a floor at this level.';
+
+  @override
+  String get unitNameTaken =>
+      'This building already has a unit with this name.';
+
+  @override
+  String get cannotBeUndone => 'This cannot be undone.';
+
+  @override
+  String get unitCategory => 'Category';
+
+  @override
+  String get unitDetailsTitle => 'Details';
+
+  @override
+  String get deleteFloorTitle => 'Delete this floor?';
+
+  @override
+  String get deleteFloorText =>
+      'Its units stay in the building, without a floor.';
 }

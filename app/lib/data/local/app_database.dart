@@ -14,6 +14,11 @@ const _databaseName = 'pms';
     Countries,
     Organisations,
     Memberships,
+    Buildings,
+    Floors,
+    Units,
+    PropertyPhotos,
+    ReplacedIds,
     Outbox,
     ParkedChanges,
     Settings,
@@ -23,12 +28,23 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (migrator, from, to) async {
       if (from < 2) await migrator.createTable(parkedChanges);
+      if (from < 3) {
+        for (final table in <TableInfo<Table, dynamic>>[
+          buildings,
+          floors,
+          units,
+          propertyPhotos,
+        ]) {
+          await migrator.createTable(table);
+        }
+      }
+      if (from < 4) await migrator.createTable(replacedIds);
     },
   );
 }

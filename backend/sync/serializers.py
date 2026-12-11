@@ -6,7 +6,8 @@ MAX_CHANGES_PER_PUSH = 200
 
 
 class FieldChangeSerializer(serializers.Serializer):
-    value = serializers.JSONField()
+    # Null is a value like any other: a field that is empty or being cleared.
+    value = serializers.JSONField(allow_null=True)
     # The value the phone had before the edit (updates only).
     base = serializers.JSONField(required=False, allow_null=True)
 

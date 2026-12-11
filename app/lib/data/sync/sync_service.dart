@@ -88,6 +88,15 @@ class SyncService {
     if (change.operation == 'create' && realId != null) {
       await records.replaceId(change.recordId, realId);
       await _outbox.replaceId(change.recordId, realId);
+      // A page may still be open with the temporary ID.
+      await _database
+          .into(_database.replacedIds)
+          .insertOnConflictUpdate(
+            ReplacedIdsCompanion.insert(
+              temporaryId: change.recordId,
+              realId: realId,
+            ),
+          );
     }
     final record = result['record'] as Json?;
     if (result['deleted'] == true && realId != null) {

@@ -119,7 +119,11 @@ class _PortalAppState extends ConsumerState<_PortalApp> {
   late final GoRouter _router = buildPortalRouter(
     widget.role.portal,
     organisationId: widget.role.organisationId,
+    canManageProperties: _propertyManagers.contains(widget.role.role),
   );
+
+  // The roles allowed to change properties (backend/organisations/roles.py).
+  static const _propertyManagers = {'owner', 'manager'};
 
   // Roles given or removed while the app was in the background show on
   // return, for example a landlord accepting this person as a tenant.

@@ -1448,6 +1448,2451 @@ class MembershipsCompanion extends UpdateCompanion<LocalMembership> {
   }
 }
 
+class $BuildingsTable extends Buildings
+    with TableInfo<$BuildingsTable, LocalBuilding> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BuildingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _addressMeta = const VerificationMeta(
+    'address',
+  );
+  @override
+  late final GeneratedColumn<String> address = GeneratedColumn<String>(
+    'address',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _landmarkMeta = const VerificationMeta(
+    'landmark',
+  );
+  @override
+  late final GeneratedColumn<String> landmark = GeneratedColumn<String>(
+    'landmark',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _latitudeMeta = const VerificationMeta(
+    'latitude',
+  );
+  @override
+  late final GeneratedColumn<String> latitude = GeneratedColumn<String>(
+    'latitude',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _longitudeMeta = const VerificationMeta(
+    'longitude',
+  );
+  @override
+  late final GeneratedColumn<String> longitude = GeneratedColumn<String>(
+    'longitude',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archivedMeta = const VerificationMeta(
+    'archived',
+  );
+  @override
+  late final GeneratedColumn<bool> archived = GeneratedColumn<bool>(
+    'archived',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("archived" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    name,
+    address,
+    landmark,
+    latitude,
+    longitude,
+    archived,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'buildings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalBuilding> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('address')) {
+      context.handle(
+        _addressMeta,
+        address.isAcceptableOrUnknown(data['address']!, _addressMeta),
+      );
+    }
+    if (data.containsKey('landmark')) {
+      context.handle(
+        _landmarkMeta,
+        landmark.isAcceptableOrUnknown(data['landmark']!, _landmarkMeta),
+      );
+    }
+    if (data.containsKey('latitude')) {
+      context.handle(
+        _latitudeMeta,
+        latitude.isAcceptableOrUnknown(data['latitude']!, _latitudeMeta),
+      );
+    }
+    if (data.containsKey('longitude')) {
+      context.handle(
+        _longitudeMeta,
+        longitude.isAcceptableOrUnknown(data['longitude']!, _longitudeMeta),
+      );
+    }
+    if (data.containsKey('archived')) {
+      context.handle(
+        _archivedMeta,
+        archived.isAcceptableOrUnknown(data['archived']!, _archivedMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalBuilding map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalBuilding(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      address: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}address'],
+      )!,
+      landmark: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}landmark'],
+      )!,
+      latitude: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}latitude'],
+      ),
+      longitude: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}longitude'],
+      ),
+      archived: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}archived'],
+      )!,
+    );
+  }
+
+  @override
+  $BuildingsTable createAlias(String alias) {
+    return $BuildingsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalBuilding extends DataClass implements Insertable<LocalBuilding> {
+  final String id;
+  final String organisationId;
+  final String name;
+  final String address;
+  final String landmark;
+  final String? latitude;
+  final String? longitude;
+  final bool archived;
+  const LocalBuilding({
+    required this.id,
+    required this.organisationId,
+    required this.name,
+    required this.address,
+    required this.landmark,
+    this.latitude,
+    this.longitude,
+    required this.archived,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    map['name'] = Variable<String>(name);
+    map['address'] = Variable<String>(address);
+    map['landmark'] = Variable<String>(landmark);
+    if (!nullToAbsent || latitude != null) {
+      map['latitude'] = Variable<String>(latitude);
+    }
+    if (!nullToAbsent || longitude != null) {
+      map['longitude'] = Variable<String>(longitude);
+    }
+    map['archived'] = Variable<bool>(archived);
+    return map;
+  }
+
+  BuildingsCompanion toCompanion(bool nullToAbsent) {
+    return BuildingsCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      name: Value(name),
+      address: Value(address),
+      landmark: Value(landmark),
+      latitude: latitude == null && nullToAbsent
+          ? const Value.absent()
+          : Value(latitude),
+      longitude: longitude == null && nullToAbsent
+          ? const Value.absent()
+          : Value(longitude),
+      archived: Value(archived),
+    );
+  }
+
+  factory LocalBuilding.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalBuilding(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      name: serializer.fromJson<String>(json['name']),
+      address: serializer.fromJson<String>(json['address']),
+      landmark: serializer.fromJson<String>(json['landmark']),
+      latitude: serializer.fromJson<String?>(json['latitude']),
+      longitude: serializer.fromJson<String?>(json['longitude']),
+      archived: serializer.fromJson<bool>(json['archived']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'name': serializer.toJson<String>(name),
+      'address': serializer.toJson<String>(address),
+      'landmark': serializer.toJson<String>(landmark),
+      'latitude': serializer.toJson<String?>(latitude),
+      'longitude': serializer.toJson<String?>(longitude),
+      'archived': serializer.toJson<bool>(archived),
+    };
+  }
+
+  LocalBuilding copyWith({
+    String? id,
+    String? organisationId,
+    String? name,
+    String? address,
+    String? landmark,
+    Value<String?> latitude = const Value.absent(),
+    Value<String?> longitude = const Value.absent(),
+    bool? archived,
+  }) => LocalBuilding(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    name: name ?? this.name,
+    address: address ?? this.address,
+    landmark: landmark ?? this.landmark,
+    latitude: latitude.present ? latitude.value : this.latitude,
+    longitude: longitude.present ? longitude.value : this.longitude,
+    archived: archived ?? this.archived,
+  );
+  LocalBuilding copyWithCompanion(BuildingsCompanion data) {
+    return LocalBuilding(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      name: data.name.present ? data.name.value : this.name,
+      address: data.address.present ? data.address.value : this.address,
+      landmark: data.landmark.present ? data.landmark.value : this.landmark,
+      latitude: data.latitude.present ? data.latitude.value : this.latitude,
+      longitude: data.longitude.present ? data.longitude.value : this.longitude,
+      archived: data.archived.present ? data.archived.value : this.archived,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalBuilding(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('name: $name, ')
+          ..write('address: $address, ')
+          ..write('landmark: $landmark, ')
+          ..write('latitude: $latitude, ')
+          ..write('longitude: $longitude, ')
+          ..write('archived: $archived')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    name,
+    address,
+    landmark,
+    latitude,
+    longitude,
+    archived,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalBuilding &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.name == this.name &&
+          other.address == this.address &&
+          other.landmark == this.landmark &&
+          other.latitude == this.latitude &&
+          other.longitude == this.longitude &&
+          other.archived == this.archived);
+}
+
+class BuildingsCompanion extends UpdateCompanion<LocalBuilding> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String> name;
+  final Value<String> address;
+  final Value<String> landmark;
+  final Value<String?> latitude;
+  final Value<String?> longitude;
+  final Value<bool> archived;
+  final Value<int> rowid;
+  const BuildingsCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.address = const Value.absent(),
+    this.landmark = const Value.absent(),
+    this.latitude = const Value.absent(),
+    this.longitude = const Value.absent(),
+    this.archived = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  BuildingsCompanion.insert({
+    required String id,
+    required String organisationId,
+    required String name,
+    this.address = const Value.absent(),
+    this.landmark = const Value.absent(),
+    this.latitude = const Value.absent(),
+    this.longitude = const Value.absent(),
+    this.archived = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       name = Value(name);
+  static Insertable<LocalBuilding> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? name,
+    Expression<String>? address,
+    Expression<String>? landmark,
+    Expression<String>? latitude,
+    Expression<String>? longitude,
+    Expression<bool>? archived,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (name != null) 'name': name,
+      if (address != null) 'address': address,
+      if (landmark != null) 'landmark': landmark,
+      if (latitude != null) 'latitude': latitude,
+      if (longitude != null) 'longitude': longitude,
+      if (archived != null) 'archived': archived,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  BuildingsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String>? name,
+    Value<String>? address,
+    Value<String>? landmark,
+    Value<String?>? latitude,
+    Value<String?>? longitude,
+    Value<bool>? archived,
+    Value<int>? rowid,
+  }) {
+    return BuildingsCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      name: name ?? this.name,
+      address: address ?? this.address,
+      landmark: landmark ?? this.landmark,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+      archived: archived ?? this.archived,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (address.present) {
+      map['address'] = Variable<String>(address.value);
+    }
+    if (landmark.present) {
+      map['landmark'] = Variable<String>(landmark.value);
+    }
+    if (latitude.present) {
+      map['latitude'] = Variable<String>(latitude.value);
+    }
+    if (longitude.present) {
+      map['longitude'] = Variable<String>(longitude.value);
+    }
+    if (archived.present) {
+      map['archived'] = Variable<bool>(archived.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BuildingsCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('name: $name, ')
+          ..write('address: $address, ')
+          ..write('landmark: $landmark, ')
+          ..write('latitude: $latitude, ')
+          ..write('longitude: $longitude, ')
+          ..write('archived: $archived, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FloorsTable extends Floors with TableInfo<$FloorsTable, LocalFloor> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FloorsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _buildingIdMeta = const VerificationMeta(
+    'buildingId',
+  );
+  @override
+  late final GeneratedColumn<String> buildingId = GeneratedColumn<String>(
+    'building_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _levelMeta = const VerificationMeta('level');
+  @override
+  late final GeneratedColumn<int> level = GeneratedColumn<int>(
+    'level',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    buildingId,
+    name,
+    level,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'floors';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalFloor> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('building_id')) {
+      context.handle(
+        _buildingIdMeta,
+        buildingId.isAcceptableOrUnknown(data['building_id']!, _buildingIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_buildingIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('level')) {
+      context.handle(
+        _levelMeta,
+        level.isAcceptableOrUnknown(data['level']!, _levelMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_levelMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalFloor map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalFloor(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      buildingId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}building_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      level: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}level'],
+      )!,
+    );
+  }
+
+  @override
+  $FloorsTable createAlias(String alias) {
+    return $FloorsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalFloor extends DataClass implements Insertable<LocalFloor> {
+  final String id;
+  final String organisationId;
+  final String buildingId;
+  final String name;
+  final int level;
+  const LocalFloor({
+    required this.id,
+    required this.organisationId,
+    required this.buildingId,
+    required this.name,
+    required this.level,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    map['building_id'] = Variable<String>(buildingId);
+    map['name'] = Variable<String>(name);
+    map['level'] = Variable<int>(level);
+    return map;
+  }
+
+  FloorsCompanion toCompanion(bool nullToAbsent) {
+    return FloorsCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      buildingId: Value(buildingId),
+      name: Value(name),
+      level: Value(level),
+    );
+  }
+
+  factory LocalFloor.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalFloor(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      buildingId: serializer.fromJson<String>(json['buildingId']),
+      name: serializer.fromJson<String>(json['name']),
+      level: serializer.fromJson<int>(json['level']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'buildingId': serializer.toJson<String>(buildingId),
+      'name': serializer.toJson<String>(name),
+      'level': serializer.toJson<int>(level),
+    };
+  }
+
+  LocalFloor copyWith({
+    String? id,
+    String? organisationId,
+    String? buildingId,
+    String? name,
+    int? level,
+  }) => LocalFloor(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    buildingId: buildingId ?? this.buildingId,
+    name: name ?? this.name,
+    level: level ?? this.level,
+  );
+  LocalFloor copyWithCompanion(FloorsCompanion data) {
+    return LocalFloor(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      buildingId: data.buildingId.present
+          ? data.buildingId.value
+          : this.buildingId,
+      name: data.name.present ? data.name.value : this.name,
+      level: data.level.present ? data.level.value : this.level,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalFloor(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('buildingId: $buildingId, ')
+          ..write('name: $name, ')
+          ..write('level: $level')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, organisationId, buildingId, name, level);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalFloor &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.buildingId == this.buildingId &&
+          other.name == this.name &&
+          other.level == this.level);
+}
+
+class FloorsCompanion extends UpdateCompanion<LocalFloor> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String> buildingId;
+  final Value<String> name;
+  final Value<int> level;
+  final Value<int> rowid;
+  const FloorsCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.buildingId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.level = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FloorsCompanion.insert({
+    required String id,
+    required String organisationId,
+    required String buildingId,
+    required String name,
+    required int level,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       buildingId = Value(buildingId),
+       name = Value(name),
+       level = Value(level);
+  static Insertable<LocalFloor> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? buildingId,
+    Expression<String>? name,
+    Expression<int>? level,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (buildingId != null) 'building_id': buildingId,
+      if (name != null) 'name': name,
+      if (level != null) 'level': level,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FloorsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String>? buildingId,
+    Value<String>? name,
+    Value<int>? level,
+    Value<int>? rowid,
+  }) {
+    return FloorsCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      buildingId: buildingId ?? this.buildingId,
+      name: name ?? this.name,
+      level: level ?? this.level,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (buildingId.present) {
+      map['building_id'] = Variable<String>(buildingId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (level.present) {
+      map['level'] = Variable<int>(level.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FloorsCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('buildingId: $buildingId, ')
+          ..write('name: $name, ')
+          ..write('level: $level, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $UnitsTable extends Units with TableInfo<$UnitsTable, LocalUnit> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $UnitsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _buildingIdMeta = const VerificationMeta(
+    'buildingId',
+  );
+  @override
+  late final GeneratedColumn<String> buildingId = GeneratedColumn<String>(
+    'building_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _floorIdMeta = const VerificationMeta(
+    'floorId',
+  );
+  @override
+  late final GeneratedColumn<String> floorId = GeneratedColumn<String>(
+    'floor_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitTypeMeta = const VerificationMeta(
+    'unitType',
+  );
+  @override
+  late final GeneratedColumn<String> unitType = GeneratedColumn<String>(
+    'unit_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sizeM2Meta = const VerificationMeta('sizeM2');
+  @override
+  late final GeneratedColumn<String> sizeM2 = GeneratedColumn<String>(
+    'size_m2',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _bedroomsMeta = const VerificationMeta(
+    'bedrooms',
+  );
+  @override
+  late final GeneratedColumn<int> bedrooms = GeneratedColumn<int>(
+    'bedrooms',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _bathroomsMeta = const VerificationMeta(
+    'bathrooms',
+  );
+  @override
+  late final GeneratedColumn<int> bathrooms = GeneratedColumn<int>(
+    'bathrooms',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _furnishedMeta = const VerificationMeta(
+    'furnished',
+  );
+  @override
+  late final GeneratedColumn<bool> furnished = GeneratedColumn<bool>(
+    'furnished',
+    aliasedName,
+    true,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("furnished" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _privateBathroomMeta = const VerificationMeta(
+    'privateBathroom',
+  );
+  @override
+  late final GeneratedColumn<bool> privateBathroom = GeneratedColumn<bool>(
+    'private_bathroom',
+    aliasedName,
+    true,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("private_bathroom" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _streetFacingMeta = const VerificationMeta(
+    'streetFacing',
+  );
+  @override
+  late final GeneratedColumn<bool> streetFacing = GeneratedColumn<bool>(
+    'street_facing',
+    aliasedName,
+    true,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("street_facing" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _coveredMeta = const VerificationMeta(
+    'covered',
+  );
+  @override
+  late final GeneratedColumn<bool> covered = GeneratedColumn<bool>(
+    'covered',
+    aliasedName,
+    true,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("covered" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _archivedMeta = const VerificationMeta(
+    'archived',
+  );
+  @override
+  late final GeneratedColumn<bool> archived = GeneratedColumn<bool>(
+    'archived',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("archived" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    buildingId,
+    floorId,
+    name,
+    unitType,
+    sizeM2,
+    bedrooms,
+    bathrooms,
+    furnished,
+    privateBathroom,
+    streetFacing,
+    covered,
+    notes,
+    archived,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'units';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalUnit> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('building_id')) {
+      context.handle(
+        _buildingIdMeta,
+        buildingId.isAcceptableOrUnknown(data['building_id']!, _buildingIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_buildingIdMeta);
+    }
+    if (data.containsKey('floor_id')) {
+      context.handle(
+        _floorIdMeta,
+        floorId.isAcceptableOrUnknown(data['floor_id']!, _floorIdMeta),
+      );
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('unit_type')) {
+      context.handle(
+        _unitTypeMeta,
+        unitType.isAcceptableOrUnknown(data['unit_type']!, _unitTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_unitTypeMeta);
+    }
+    if (data.containsKey('size_m2')) {
+      context.handle(
+        _sizeM2Meta,
+        sizeM2.isAcceptableOrUnknown(data['size_m2']!, _sizeM2Meta),
+      );
+    }
+    if (data.containsKey('bedrooms')) {
+      context.handle(
+        _bedroomsMeta,
+        bedrooms.isAcceptableOrUnknown(data['bedrooms']!, _bedroomsMeta),
+      );
+    }
+    if (data.containsKey('bathrooms')) {
+      context.handle(
+        _bathroomsMeta,
+        bathrooms.isAcceptableOrUnknown(data['bathrooms']!, _bathroomsMeta),
+      );
+    }
+    if (data.containsKey('furnished')) {
+      context.handle(
+        _furnishedMeta,
+        furnished.isAcceptableOrUnknown(data['furnished']!, _furnishedMeta),
+      );
+    }
+    if (data.containsKey('private_bathroom')) {
+      context.handle(
+        _privateBathroomMeta,
+        privateBathroom.isAcceptableOrUnknown(
+          data['private_bathroom']!,
+          _privateBathroomMeta,
+        ),
+      );
+    }
+    if (data.containsKey('street_facing')) {
+      context.handle(
+        _streetFacingMeta,
+        streetFacing.isAcceptableOrUnknown(
+          data['street_facing']!,
+          _streetFacingMeta,
+        ),
+      );
+    }
+    if (data.containsKey('covered')) {
+      context.handle(
+        _coveredMeta,
+        covered.isAcceptableOrUnknown(data['covered']!, _coveredMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('archived')) {
+      context.handle(
+        _archivedMeta,
+        archived.isAcceptableOrUnknown(data['archived']!, _archivedMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalUnit map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalUnit(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      buildingId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}building_id'],
+      )!,
+      floorId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}floor_id'],
+      ),
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      unitType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit_type'],
+      )!,
+      sizeM2: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}size_m2'],
+      ),
+      bedrooms: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}bedrooms'],
+      ),
+      bathrooms: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}bathrooms'],
+      ),
+      furnished: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}furnished'],
+      ),
+      privateBathroom: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}private_bathroom'],
+      ),
+      streetFacing: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}street_facing'],
+      ),
+      covered: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}covered'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      )!,
+      archived: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}archived'],
+      )!,
+    );
+  }
+
+  @override
+  $UnitsTable createAlias(String alias) {
+    return $UnitsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalUnit extends DataClass implements Insertable<LocalUnit> {
+  final String id;
+  final String organisationId;
+  final String buildingId;
+  final String? floorId;
+  final String name;
+  final String unitType;
+  final String? sizeM2;
+  final int? bedrooms;
+  final int? bathrooms;
+  final bool? furnished;
+  final bool? privateBathroom;
+  final bool? streetFacing;
+  final bool? covered;
+  final String notes;
+  final bool archived;
+  const LocalUnit({
+    required this.id,
+    required this.organisationId,
+    required this.buildingId,
+    this.floorId,
+    required this.name,
+    required this.unitType,
+    this.sizeM2,
+    this.bedrooms,
+    this.bathrooms,
+    this.furnished,
+    this.privateBathroom,
+    this.streetFacing,
+    this.covered,
+    required this.notes,
+    required this.archived,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    map['building_id'] = Variable<String>(buildingId);
+    if (!nullToAbsent || floorId != null) {
+      map['floor_id'] = Variable<String>(floorId);
+    }
+    map['name'] = Variable<String>(name);
+    map['unit_type'] = Variable<String>(unitType);
+    if (!nullToAbsent || sizeM2 != null) {
+      map['size_m2'] = Variable<String>(sizeM2);
+    }
+    if (!nullToAbsent || bedrooms != null) {
+      map['bedrooms'] = Variable<int>(bedrooms);
+    }
+    if (!nullToAbsent || bathrooms != null) {
+      map['bathrooms'] = Variable<int>(bathrooms);
+    }
+    if (!nullToAbsent || furnished != null) {
+      map['furnished'] = Variable<bool>(furnished);
+    }
+    if (!nullToAbsent || privateBathroom != null) {
+      map['private_bathroom'] = Variable<bool>(privateBathroom);
+    }
+    if (!nullToAbsent || streetFacing != null) {
+      map['street_facing'] = Variable<bool>(streetFacing);
+    }
+    if (!nullToAbsent || covered != null) {
+      map['covered'] = Variable<bool>(covered);
+    }
+    map['notes'] = Variable<String>(notes);
+    map['archived'] = Variable<bool>(archived);
+    return map;
+  }
+
+  UnitsCompanion toCompanion(bool nullToAbsent) {
+    return UnitsCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      buildingId: Value(buildingId),
+      floorId: floorId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(floorId),
+      name: Value(name),
+      unitType: Value(unitType),
+      sizeM2: sizeM2 == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sizeM2),
+      bedrooms: bedrooms == null && nullToAbsent
+          ? const Value.absent()
+          : Value(bedrooms),
+      bathrooms: bathrooms == null && nullToAbsent
+          ? const Value.absent()
+          : Value(bathrooms),
+      furnished: furnished == null && nullToAbsent
+          ? const Value.absent()
+          : Value(furnished),
+      privateBathroom: privateBathroom == null && nullToAbsent
+          ? const Value.absent()
+          : Value(privateBathroom),
+      streetFacing: streetFacing == null && nullToAbsent
+          ? const Value.absent()
+          : Value(streetFacing),
+      covered: covered == null && nullToAbsent
+          ? const Value.absent()
+          : Value(covered),
+      notes: Value(notes),
+      archived: Value(archived),
+    );
+  }
+
+  factory LocalUnit.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalUnit(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      buildingId: serializer.fromJson<String>(json['buildingId']),
+      floorId: serializer.fromJson<String?>(json['floorId']),
+      name: serializer.fromJson<String>(json['name']),
+      unitType: serializer.fromJson<String>(json['unitType']),
+      sizeM2: serializer.fromJson<String?>(json['sizeM2']),
+      bedrooms: serializer.fromJson<int?>(json['bedrooms']),
+      bathrooms: serializer.fromJson<int?>(json['bathrooms']),
+      furnished: serializer.fromJson<bool?>(json['furnished']),
+      privateBathroom: serializer.fromJson<bool?>(json['privateBathroom']),
+      streetFacing: serializer.fromJson<bool?>(json['streetFacing']),
+      covered: serializer.fromJson<bool?>(json['covered']),
+      notes: serializer.fromJson<String>(json['notes']),
+      archived: serializer.fromJson<bool>(json['archived']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'buildingId': serializer.toJson<String>(buildingId),
+      'floorId': serializer.toJson<String?>(floorId),
+      'name': serializer.toJson<String>(name),
+      'unitType': serializer.toJson<String>(unitType),
+      'sizeM2': serializer.toJson<String?>(sizeM2),
+      'bedrooms': serializer.toJson<int?>(bedrooms),
+      'bathrooms': serializer.toJson<int?>(bathrooms),
+      'furnished': serializer.toJson<bool?>(furnished),
+      'privateBathroom': serializer.toJson<bool?>(privateBathroom),
+      'streetFacing': serializer.toJson<bool?>(streetFacing),
+      'covered': serializer.toJson<bool?>(covered),
+      'notes': serializer.toJson<String>(notes),
+      'archived': serializer.toJson<bool>(archived),
+    };
+  }
+
+  LocalUnit copyWith({
+    String? id,
+    String? organisationId,
+    String? buildingId,
+    Value<String?> floorId = const Value.absent(),
+    String? name,
+    String? unitType,
+    Value<String?> sizeM2 = const Value.absent(),
+    Value<int?> bedrooms = const Value.absent(),
+    Value<int?> bathrooms = const Value.absent(),
+    Value<bool?> furnished = const Value.absent(),
+    Value<bool?> privateBathroom = const Value.absent(),
+    Value<bool?> streetFacing = const Value.absent(),
+    Value<bool?> covered = const Value.absent(),
+    String? notes,
+    bool? archived,
+  }) => LocalUnit(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    buildingId: buildingId ?? this.buildingId,
+    floorId: floorId.present ? floorId.value : this.floorId,
+    name: name ?? this.name,
+    unitType: unitType ?? this.unitType,
+    sizeM2: sizeM2.present ? sizeM2.value : this.sizeM2,
+    bedrooms: bedrooms.present ? bedrooms.value : this.bedrooms,
+    bathrooms: bathrooms.present ? bathrooms.value : this.bathrooms,
+    furnished: furnished.present ? furnished.value : this.furnished,
+    privateBathroom: privateBathroom.present
+        ? privateBathroom.value
+        : this.privateBathroom,
+    streetFacing: streetFacing.present ? streetFacing.value : this.streetFacing,
+    covered: covered.present ? covered.value : this.covered,
+    notes: notes ?? this.notes,
+    archived: archived ?? this.archived,
+  );
+  LocalUnit copyWithCompanion(UnitsCompanion data) {
+    return LocalUnit(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      buildingId: data.buildingId.present
+          ? data.buildingId.value
+          : this.buildingId,
+      floorId: data.floorId.present ? data.floorId.value : this.floorId,
+      name: data.name.present ? data.name.value : this.name,
+      unitType: data.unitType.present ? data.unitType.value : this.unitType,
+      sizeM2: data.sizeM2.present ? data.sizeM2.value : this.sizeM2,
+      bedrooms: data.bedrooms.present ? data.bedrooms.value : this.bedrooms,
+      bathrooms: data.bathrooms.present ? data.bathrooms.value : this.bathrooms,
+      furnished: data.furnished.present ? data.furnished.value : this.furnished,
+      privateBathroom: data.privateBathroom.present
+          ? data.privateBathroom.value
+          : this.privateBathroom,
+      streetFacing: data.streetFacing.present
+          ? data.streetFacing.value
+          : this.streetFacing,
+      covered: data.covered.present ? data.covered.value : this.covered,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      archived: data.archived.present ? data.archived.value : this.archived,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalUnit(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('buildingId: $buildingId, ')
+          ..write('floorId: $floorId, ')
+          ..write('name: $name, ')
+          ..write('unitType: $unitType, ')
+          ..write('sizeM2: $sizeM2, ')
+          ..write('bedrooms: $bedrooms, ')
+          ..write('bathrooms: $bathrooms, ')
+          ..write('furnished: $furnished, ')
+          ..write('privateBathroom: $privateBathroom, ')
+          ..write('streetFacing: $streetFacing, ')
+          ..write('covered: $covered, ')
+          ..write('notes: $notes, ')
+          ..write('archived: $archived')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    buildingId,
+    floorId,
+    name,
+    unitType,
+    sizeM2,
+    bedrooms,
+    bathrooms,
+    furnished,
+    privateBathroom,
+    streetFacing,
+    covered,
+    notes,
+    archived,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalUnit &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.buildingId == this.buildingId &&
+          other.floorId == this.floorId &&
+          other.name == this.name &&
+          other.unitType == this.unitType &&
+          other.sizeM2 == this.sizeM2 &&
+          other.bedrooms == this.bedrooms &&
+          other.bathrooms == this.bathrooms &&
+          other.furnished == this.furnished &&
+          other.privateBathroom == this.privateBathroom &&
+          other.streetFacing == this.streetFacing &&
+          other.covered == this.covered &&
+          other.notes == this.notes &&
+          other.archived == this.archived);
+}
+
+class UnitsCompanion extends UpdateCompanion<LocalUnit> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String> buildingId;
+  final Value<String?> floorId;
+  final Value<String> name;
+  final Value<String> unitType;
+  final Value<String?> sizeM2;
+  final Value<int?> bedrooms;
+  final Value<int?> bathrooms;
+  final Value<bool?> furnished;
+  final Value<bool?> privateBathroom;
+  final Value<bool?> streetFacing;
+  final Value<bool?> covered;
+  final Value<String> notes;
+  final Value<bool> archived;
+  final Value<int> rowid;
+  const UnitsCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.buildingId = const Value.absent(),
+    this.floorId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.unitType = const Value.absent(),
+    this.sizeM2 = const Value.absent(),
+    this.bedrooms = const Value.absent(),
+    this.bathrooms = const Value.absent(),
+    this.furnished = const Value.absent(),
+    this.privateBathroom = const Value.absent(),
+    this.streetFacing = const Value.absent(),
+    this.covered = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.archived = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  UnitsCompanion.insert({
+    required String id,
+    required String organisationId,
+    required String buildingId,
+    this.floorId = const Value.absent(),
+    required String name,
+    required String unitType,
+    this.sizeM2 = const Value.absent(),
+    this.bedrooms = const Value.absent(),
+    this.bathrooms = const Value.absent(),
+    this.furnished = const Value.absent(),
+    this.privateBathroom = const Value.absent(),
+    this.streetFacing = const Value.absent(),
+    this.covered = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.archived = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       buildingId = Value(buildingId),
+       name = Value(name),
+       unitType = Value(unitType);
+  static Insertable<LocalUnit> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? buildingId,
+    Expression<String>? floorId,
+    Expression<String>? name,
+    Expression<String>? unitType,
+    Expression<String>? sizeM2,
+    Expression<int>? bedrooms,
+    Expression<int>? bathrooms,
+    Expression<bool>? furnished,
+    Expression<bool>? privateBathroom,
+    Expression<bool>? streetFacing,
+    Expression<bool>? covered,
+    Expression<String>? notes,
+    Expression<bool>? archived,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (buildingId != null) 'building_id': buildingId,
+      if (floorId != null) 'floor_id': floorId,
+      if (name != null) 'name': name,
+      if (unitType != null) 'unit_type': unitType,
+      if (sizeM2 != null) 'size_m2': sizeM2,
+      if (bedrooms != null) 'bedrooms': bedrooms,
+      if (bathrooms != null) 'bathrooms': bathrooms,
+      if (furnished != null) 'furnished': furnished,
+      if (privateBathroom != null) 'private_bathroom': privateBathroom,
+      if (streetFacing != null) 'street_facing': streetFacing,
+      if (covered != null) 'covered': covered,
+      if (notes != null) 'notes': notes,
+      if (archived != null) 'archived': archived,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  UnitsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String>? buildingId,
+    Value<String?>? floorId,
+    Value<String>? name,
+    Value<String>? unitType,
+    Value<String?>? sizeM2,
+    Value<int?>? bedrooms,
+    Value<int?>? bathrooms,
+    Value<bool?>? furnished,
+    Value<bool?>? privateBathroom,
+    Value<bool?>? streetFacing,
+    Value<bool?>? covered,
+    Value<String>? notes,
+    Value<bool>? archived,
+    Value<int>? rowid,
+  }) {
+    return UnitsCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      buildingId: buildingId ?? this.buildingId,
+      floorId: floorId ?? this.floorId,
+      name: name ?? this.name,
+      unitType: unitType ?? this.unitType,
+      sizeM2: sizeM2 ?? this.sizeM2,
+      bedrooms: bedrooms ?? this.bedrooms,
+      bathrooms: bathrooms ?? this.bathrooms,
+      furnished: furnished ?? this.furnished,
+      privateBathroom: privateBathroom ?? this.privateBathroom,
+      streetFacing: streetFacing ?? this.streetFacing,
+      covered: covered ?? this.covered,
+      notes: notes ?? this.notes,
+      archived: archived ?? this.archived,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (buildingId.present) {
+      map['building_id'] = Variable<String>(buildingId.value);
+    }
+    if (floorId.present) {
+      map['floor_id'] = Variable<String>(floorId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (unitType.present) {
+      map['unit_type'] = Variable<String>(unitType.value);
+    }
+    if (sizeM2.present) {
+      map['size_m2'] = Variable<String>(sizeM2.value);
+    }
+    if (bedrooms.present) {
+      map['bedrooms'] = Variable<int>(bedrooms.value);
+    }
+    if (bathrooms.present) {
+      map['bathrooms'] = Variable<int>(bathrooms.value);
+    }
+    if (furnished.present) {
+      map['furnished'] = Variable<bool>(furnished.value);
+    }
+    if (privateBathroom.present) {
+      map['private_bathroom'] = Variable<bool>(privateBathroom.value);
+    }
+    if (streetFacing.present) {
+      map['street_facing'] = Variable<bool>(streetFacing.value);
+    }
+    if (covered.present) {
+      map['covered'] = Variable<bool>(covered.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (archived.present) {
+      map['archived'] = Variable<bool>(archived.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UnitsCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('buildingId: $buildingId, ')
+          ..write('floorId: $floorId, ')
+          ..write('name: $name, ')
+          ..write('unitType: $unitType, ')
+          ..write('sizeM2: $sizeM2, ')
+          ..write('bedrooms: $bedrooms, ')
+          ..write('bathrooms: $bathrooms, ')
+          ..write('furnished: $furnished, ')
+          ..write('privateBathroom: $privateBathroom, ')
+          ..write('streetFacing: $streetFacing, ')
+          ..write('covered: $covered, ')
+          ..write('notes: $notes, ')
+          ..write('archived: $archived, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PropertyPhotosTable extends PropertyPhotos
+    with TableInfo<$PropertyPhotosTable, LocalPropertyPhoto> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PropertyPhotosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _buildingIdMeta = const VerificationMeta(
+    'buildingId',
+  );
+  @override
+  late final GeneratedColumn<String> buildingId = GeneratedColumn<String>(
+    'building_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _unitIdMeta = const VerificationMeta('unitId');
+  @override
+  late final GeneratedColumn<String> unitId = GeneratedColumn<String>(
+    'unit_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _widthMeta = const VerificationMeta('width');
+  @override
+  late final GeneratedColumn<int> width = GeneratedColumn<int>(
+    'width',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _heightMeta = const VerificationMeta('height');
+  @override
+  late final GeneratedColumn<int> height = GeneratedColumn<int>(
+    'height',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    buildingId,
+    unitId,
+    width,
+    height,
+    position,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'property_photos';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalPropertyPhoto> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('building_id')) {
+      context.handle(
+        _buildingIdMeta,
+        buildingId.isAcceptableOrUnknown(data['building_id']!, _buildingIdMeta),
+      );
+    }
+    if (data.containsKey('unit_id')) {
+      context.handle(
+        _unitIdMeta,
+        unitId.isAcceptableOrUnknown(data['unit_id']!, _unitIdMeta),
+      );
+    }
+    if (data.containsKey('width')) {
+      context.handle(
+        _widthMeta,
+        width.isAcceptableOrUnknown(data['width']!, _widthMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_widthMeta);
+    }
+    if (data.containsKey('height')) {
+      context.handle(
+        _heightMeta,
+        height.isAcceptableOrUnknown(data['height']!, _heightMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_heightMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalPropertyPhoto map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalPropertyPhoto(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      buildingId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}building_id'],
+      ),
+      unitId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit_id'],
+      ),
+      width: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}width'],
+      )!,
+      height: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}height'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+    );
+  }
+
+  @override
+  $PropertyPhotosTable createAlias(String alias) {
+    return $PropertyPhotosTable(attachedDatabase, alias);
+  }
+}
+
+class LocalPropertyPhoto extends DataClass
+    implements Insertable<LocalPropertyPhoto> {
+  final String id;
+  final String organisationId;
+  final String? buildingId;
+  final String? unitId;
+  final int width;
+  final int height;
+  final int position;
+  const LocalPropertyPhoto({
+    required this.id,
+    required this.organisationId,
+    this.buildingId,
+    this.unitId,
+    required this.width,
+    required this.height,
+    required this.position,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    if (!nullToAbsent || buildingId != null) {
+      map['building_id'] = Variable<String>(buildingId);
+    }
+    if (!nullToAbsent || unitId != null) {
+      map['unit_id'] = Variable<String>(unitId);
+    }
+    map['width'] = Variable<int>(width);
+    map['height'] = Variable<int>(height);
+    map['position'] = Variable<int>(position);
+    return map;
+  }
+
+  PropertyPhotosCompanion toCompanion(bool nullToAbsent) {
+    return PropertyPhotosCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      buildingId: buildingId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(buildingId),
+      unitId: unitId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(unitId),
+      width: Value(width),
+      height: Value(height),
+      position: Value(position),
+    );
+  }
+
+  factory LocalPropertyPhoto.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalPropertyPhoto(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      buildingId: serializer.fromJson<String?>(json['buildingId']),
+      unitId: serializer.fromJson<String?>(json['unitId']),
+      width: serializer.fromJson<int>(json['width']),
+      height: serializer.fromJson<int>(json['height']),
+      position: serializer.fromJson<int>(json['position']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'buildingId': serializer.toJson<String?>(buildingId),
+      'unitId': serializer.toJson<String?>(unitId),
+      'width': serializer.toJson<int>(width),
+      'height': serializer.toJson<int>(height),
+      'position': serializer.toJson<int>(position),
+    };
+  }
+
+  LocalPropertyPhoto copyWith({
+    String? id,
+    String? organisationId,
+    Value<String?> buildingId = const Value.absent(),
+    Value<String?> unitId = const Value.absent(),
+    int? width,
+    int? height,
+    int? position,
+  }) => LocalPropertyPhoto(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    buildingId: buildingId.present ? buildingId.value : this.buildingId,
+    unitId: unitId.present ? unitId.value : this.unitId,
+    width: width ?? this.width,
+    height: height ?? this.height,
+    position: position ?? this.position,
+  );
+  LocalPropertyPhoto copyWithCompanion(PropertyPhotosCompanion data) {
+    return LocalPropertyPhoto(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      buildingId: data.buildingId.present
+          ? data.buildingId.value
+          : this.buildingId,
+      unitId: data.unitId.present ? data.unitId.value : this.unitId,
+      width: data.width.present ? data.width.value : this.width,
+      height: data.height.present ? data.height.value : this.height,
+      position: data.position.present ? data.position.value : this.position,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalPropertyPhoto(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('buildingId: $buildingId, ')
+          ..write('unitId: $unitId, ')
+          ..write('width: $width, ')
+          ..write('height: $height, ')
+          ..write('position: $position')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    buildingId,
+    unitId,
+    width,
+    height,
+    position,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalPropertyPhoto &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.buildingId == this.buildingId &&
+          other.unitId == this.unitId &&
+          other.width == this.width &&
+          other.height == this.height &&
+          other.position == this.position);
+}
+
+class PropertyPhotosCompanion extends UpdateCompanion<LocalPropertyPhoto> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String?> buildingId;
+  final Value<String?> unitId;
+  final Value<int> width;
+  final Value<int> height;
+  final Value<int> position;
+  final Value<int> rowid;
+  const PropertyPhotosCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.buildingId = const Value.absent(),
+    this.unitId = const Value.absent(),
+    this.width = const Value.absent(),
+    this.height = const Value.absent(),
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PropertyPhotosCompanion.insert({
+    required String id,
+    required String organisationId,
+    this.buildingId = const Value.absent(),
+    this.unitId = const Value.absent(),
+    required int width,
+    required int height,
+    required int position,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       width = Value(width),
+       height = Value(height),
+       position = Value(position);
+  static Insertable<LocalPropertyPhoto> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? buildingId,
+    Expression<String>? unitId,
+    Expression<int>? width,
+    Expression<int>? height,
+    Expression<int>? position,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (buildingId != null) 'building_id': buildingId,
+      if (unitId != null) 'unit_id': unitId,
+      if (width != null) 'width': width,
+      if (height != null) 'height': height,
+      if (position != null) 'position': position,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PropertyPhotosCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String?>? buildingId,
+    Value<String?>? unitId,
+    Value<int>? width,
+    Value<int>? height,
+    Value<int>? position,
+    Value<int>? rowid,
+  }) {
+    return PropertyPhotosCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      buildingId: buildingId ?? this.buildingId,
+      unitId: unitId ?? this.unitId,
+      width: width ?? this.width,
+      height: height ?? this.height,
+      position: position ?? this.position,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (buildingId.present) {
+      map['building_id'] = Variable<String>(buildingId.value);
+    }
+    if (unitId.present) {
+      map['unit_id'] = Variable<String>(unitId.value);
+    }
+    if (width.present) {
+      map['width'] = Variable<int>(width.value);
+    }
+    if (height.present) {
+      map['height'] = Variable<int>(height.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PropertyPhotosCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('buildingId: $buildingId, ')
+          ..write('unitId: $unitId, ')
+          ..write('width: $width, ')
+          ..write('height: $height, ')
+          ..write('position: $position, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ReplacedIdsTable extends ReplacedIds
+    with TableInfo<$ReplacedIdsTable, ReplacedId> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ReplacedIdsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _temporaryIdMeta = const VerificationMeta(
+    'temporaryId',
+  );
+  @override
+  late final GeneratedColumn<String> temporaryId = GeneratedColumn<String>(
+    'temporary_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _realIdMeta = const VerificationMeta('realId');
+  @override
+  late final GeneratedColumn<String> realId = GeneratedColumn<String>(
+    'real_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [temporaryId, realId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'replaced_ids';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ReplacedId> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('temporary_id')) {
+      context.handle(
+        _temporaryIdMeta,
+        temporaryId.isAcceptableOrUnknown(
+          data['temporary_id']!,
+          _temporaryIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_temporaryIdMeta);
+    }
+    if (data.containsKey('real_id')) {
+      context.handle(
+        _realIdMeta,
+        realId.isAcceptableOrUnknown(data['real_id']!, _realIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_realIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {temporaryId};
+  @override
+  ReplacedId map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReplacedId(
+      temporaryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}temporary_id'],
+      )!,
+      realId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}real_id'],
+      )!,
+    );
+  }
+
+  @override
+  $ReplacedIdsTable createAlias(String alias) {
+    return $ReplacedIdsTable(attachedDatabase, alias);
+  }
+}
+
+class ReplacedId extends DataClass implements Insertable<ReplacedId> {
+  final String temporaryId;
+  final String realId;
+  const ReplacedId({required this.temporaryId, required this.realId});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['temporary_id'] = Variable<String>(temporaryId);
+    map['real_id'] = Variable<String>(realId);
+    return map;
+  }
+
+  ReplacedIdsCompanion toCompanion(bool nullToAbsent) {
+    return ReplacedIdsCompanion(
+      temporaryId: Value(temporaryId),
+      realId: Value(realId),
+    );
+  }
+
+  factory ReplacedId.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReplacedId(
+      temporaryId: serializer.fromJson<String>(json['temporaryId']),
+      realId: serializer.fromJson<String>(json['realId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'temporaryId': serializer.toJson<String>(temporaryId),
+      'realId': serializer.toJson<String>(realId),
+    };
+  }
+
+  ReplacedId copyWith({String? temporaryId, String? realId}) => ReplacedId(
+    temporaryId: temporaryId ?? this.temporaryId,
+    realId: realId ?? this.realId,
+  );
+  ReplacedId copyWithCompanion(ReplacedIdsCompanion data) {
+    return ReplacedId(
+      temporaryId: data.temporaryId.present
+          ? data.temporaryId.value
+          : this.temporaryId,
+      realId: data.realId.present ? data.realId.value : this.realId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReplacedId(')
+          ..write('temporaryId: $temporaryId, ')
+          ..write('realId: $realId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(temporaryId, realId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReplacedId &&
+          other.temporaryId == this.temporaryId &&
+          other.realId == this.realId);
+}
+
+class ReplacedIdsCompanion extends UpdateCompanion<ReplacedId> {
+  final Value<String> temporaryId;
+  final Value<String> realId;
+  final Value<int> rowid;
+  const ReplacedIdsCompanion({
+    this.temporaryId = const Value.absent(),
+    this.realId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ReplacedIdsCompanion.insert({
+    required String temporaryId,
+    required String realId,
+    this.rowid = const Value.absent(),
+  }) : temporaryId = Value(temporaryId),
+       realId = Value(realId);
+  static Insertable<ReplacedId> custom({
+    Expression<String>? temporaryId,
+    Expression<String>? realId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (temporaryId != null) 'temporary_id': temporaryId,
+      if (realId != null) 'real_id': realId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ReplacedIdsCompanion copyWith({
+    Value<String>? temporaryId,
+    Value<String>? realId,
+    Value<int>? rowid,
+  }) {
+    return ReplacedIdsCompanion(
+      temporaryId: temporaryId ?? this.temporaryId,
+      realId: realId ?? this.realId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (temporaryId.present) {
+      map['temporary_id'] = Variable<String>(temporaryId.value);
+    }
+    if (realId.present) {
+      map['real_id'] = Variable<String>(realId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReplacedIdsCompanion(')
+          ..write('temporaryId: $temporaryId, ')
+          ..write('realId: $realId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $OutboxTable extends Outbox with TableInfo<$OutboxTable, QueuedChange> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -2730,6 +5175,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $CountriesTable countries = $CountriesTable(this);
   late final $OrganisationsTable organisations = $OrganisationsTable(this);
   late final $MembershipsTable memberships = $MembershipsTable(this);
+  late final $BuildingsTable buildings = $BuildingsTable(this);
+  late final $FloorsTable floors = $FloorsTable(this);
+  late final $UnitsTable units = $UnitsTable(this);
+  late final $PropertyPhotosTable propertyPhotos = $PropertyPhotosTable(this);
+  late final $ReplacedIdsTable replacedIds = $ReplacedIdsTable(this);
   late final $OutboxTable outbox = $OutboxTable(this);
   late final $ParkedChangesTable parkedChanges = $ParkedChangesTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
@@ -2741,6 +5191,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     countries,
     organisations,
     memberships,
+    buildings,
+    floors,
+    units,
+    propertyPhotos,
+    replacedIds,
     outbox,
     parkedChanges,
     settings,
@@ -3526,6 +5981,1286 @@ typedef $$MembershipsTableProcessedTableManager =
       LocalMembership,
       PrefetchHooks Function()
     >;
+typedef $$BuildingsTableCreateCompanionBuilder = BuildingsCompanion Function({
+  required String id,
+  required String organisationId,
+  required String name,
+  Value<String> address,
+  Value<String> landmark,
+  Value<String?> latitude,
+  Value<String?> longitude,
+  Value<bool> archived,
+  Value<int> rowid,
+});
+typedef $$BuildingsTableUpdateCompanionBuilder = BuildingsCompanion Function({
+  Value<String> id,
+  Value<String> organisationId,
+  Value<String> name,
+  Value<String> address,
+  Value<String> landmark,
+  Value<String?> latitude,
+  Value<String?> longitude,
+  Value<bool> archived,
+  Value<int> rowid,
+});
+
+class $$BuildingsTableFilterComposer
+    extends Composer<_$AppDatabase, $BuildingsTable> {
+  $$BuildingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get address => $composableBuilder(
+    column: $table.address,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get landmark => $composableBuilder(
+    column: $table.landmark,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get latitude => $composableBuilder(
+    column: $table.latitude,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get longitude => $composableBuilder(
+    column: $table.longitude,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get archived => $composableBuilder(
+    column: $table.archived,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$BuildingsTableOrderingComposer
+    extends Composer<_$AppDatabase, $BuildingsTable> {
+  $$BuildingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get address => $composableBuilder(
+    column: $table.address,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get landmark => $composableBuilder(
+    column: $table.landmark,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get latitude => $composableBuilder(
+    column: $table.latitude,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get longitude => $composableBuilder(
+    column: $table.longitude,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get archived => $composableBuilder(
+    column: $table.archived,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$BuildingsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BuildingsTable> {
+  $$BuildingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get address =>
+      $composableBuilder(column: $table.address, builder: (column) => column);
+
+  GeneratedColumn<String> get landmark =>
+      $composableBuilder(column: $table.landmark, builder: (column) => column);
+
+  GeneratedColumn<String> get latitude =>
+      $composableBuilder(column: $table.latitude, builder: (column) => column);
+
+  GeneratedColumn<String> get longitude =>
+      $composableBuilder(column: $table.longitude, builder: (column) => column);
+
+  GeneratedColumn<bool> get archived =>
+      $composableBuilder(column: $table.archived, builder: (column) => column);
+}
+
+class $$BuildingsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $BuildingsTable,
+          LocalBuilding,
+          $$BuildingsTableFilterComposer,
+          $$BuildingsTableOrderingComposer,
+          $$BuildingsTableAnnotationComposer,
+          $$BuildingsTableCreateCompanionBuilder,
+          $$BuildingsTableUpdateCompanionBuilder,
+          (
+            LocalBuilding,
+            BaseReferences<_$AppDatabase, $BuildingsTable, LocalBuilding>,
+          ),
+          LocalBuilding,
+          PrefetchHooks Function()
+        > {
+  $$BuildingsTableTableManager(_$AppDatabase db, $BuildingsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BuildingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BuildingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BuildingsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> address = const Value.absent(),
+                Value<String> landmark = const Value.absent(),
+                Value<String?> latitude = const Value.absent(),
+                Value<String?> longitude = const Value.absent(),
+                Value<bool> archived = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BuildingsCompanion(
+                id: id,
+                organisationId: organisationId,
+                name: name,
+                address: address,
+                landmark: landmark,
+                latitude: latitude,
+                longitude: longitude,
+                archived: archived,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                required String name,
+                Value<String> address = const Value.absent(),
+                Value<String> landmark = const Value.absent(),
+                Value<String?> latitude = const Value.absent(),
+                Value<String?> longitude = const Value.absent(),
+                Value<bool> archived = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BuildingsCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                name: name,
+                address: address,
+                landmark: landmark,
+                latitude: latitude,
+                longitude: longitude,
+                archived: archived,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$BuildingsTable, LocalBuilding>(table),
+                  BaseReferences<_$AppDatabase, $BuildingsTable, LocalBuilding>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$BuildingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $BuildingsTable,
+      LocalBuilding,
+      $$BuildingsTableFilterComposer,
+      $$BuildingsTableOrderingComposer,
+      $$BuildingsTableAnnotationComposer,
+      $$BuildingsTableCreateCompanionBuilder,
+      $$BuildingsTableUpdateCompanionBuilder,
+      (
+        LocalBuilding,
+        BaseReferences<_$AppDatabase, $BuildingsTable, LocalBuilding>,
+      ),
+      LocalBuilding,
+      PrefetchHooks Function()
+    >;
+typedef $$FloorsTableCreateCompanionBuilder = FloorsCompanion Function({
+  required String id,
+  required String organisationId,
+  required String buildingId,
+  required String name,
+  required int level,
+  Value<int> rowid,
+});
+typedef $$FloorsTableUpdateCompanionBuilder = FloorsCompanion Function({
+  Value<String> id,
+  Value<String> organisationId,
+  Value<String> buildingId,
+  Value<String> name,
+  Value<int> level,
+  Value<int> rowid,
+});
+
+class $$FloorsTableFilterComposer
+    extends Composer<_$AppDatabase, $FloorsTable> {
+  $$FloorsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get level => $composableBuilder(
+    column: $table.level,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FloorsTableOrderingComposer
+    extends Composer<_$AppDatabase, $FloorsTable> {
+  $$FloorsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get level => $composableBuilder(
+    column: $table.level,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FloorsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FloorsTable> {
+  $$FloorsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get level =>
+      $composableBuilder(column: $table.level, builder: (column) => column);
+}
+
+class $$FloorsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FloorsTable,
+          LocalFloor,
+          $$FloorsTableFilterComposer,
+          $$FloorsTableOrderingComposer,
+          $$FloorsTableAnnotationComposer,
+          $$FloorsTableCreateCompanionBuilder,
+          $$FloorsTableUpdateCompanionBuilder,
+          (LocalFloor, BaseReferences<_$AppDatabase, $FloorsTable, LocalFloor>),
+          LocalFloor,
+          PrefetchHooks Function()
+        > {
+  $$FloorsTableTableManager(_$AppDatabase db, $FloorsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FloorsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FloorsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FloorsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String> buildingId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> level = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FloorsCompanion(
+                id: id,
+                organisationId: organisationId,
+                buildingId: buildingId,
+                name: name,
+                level: level,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                required String buildingId,
+                required String name,
+                required int level,
+                Value<int> rowid = const Value.absent(),
+              }) => FloorsCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                buildingId: buildingId,
+                name: name,
+                level: level,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FloorsTable, LocalFloor>(table),
+                  BaseReferences<_$AppDatabase, $FloorsTable, LocalFloor>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FloorsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FloorsTable,
+      LocalFloor,
+      $$FloorsTableFilterComposer,
+      $$FloorsTableOrderingComposer,
+      $$FloorsTableAnnotationComposer,
+      $$FloorsTableCreateCompanionBuilder,
+      $$FloorsTableUpdateCompanionBuilder,
+      (LocalFloor, BaseReferences<_$AppDatabase, $FloorsTable, LocalFloor>),
+      LocalFloor,
+      PrefetchHooks Function()
+    >;
+typedef $$UnitsTableCreateCompanionBuilder = UnitsCompanion Function({
+  required String id,
+  required String organisationId,
+  required String buildingId,
+  Value<String?> floorId,
+  required String name,
+  required String unitType,
+  Value<String?> sizeM2,
+  Value<int?> bedrooms,
+  Value<int?> bathrooms,
+  Value<bool?> furnished,
+  Value<bool?> privateBathroom,
+  Value<bool?> streetFacing,
+  Value<bool?> covered,
+  Value<String> notes,
+  Value<bool> archived,
+  Value<int> rowid,
+});
+typedef $$UnitsTableUpdateCompanionBuilder = UnitsCompanion Function({
+  Value<String> id,
+  Value<String> organisationId,
+  Value<String> buildingId,
+  Value<String?> floorId,
+  Value<String> name,
+  Value<String> unitType,
+  Value<String?> sizeM2,
+  Value<int?> bedrooms,
+  Value<int?> bathrooms,
+  Value<bool?> furnished,
+  Value<bool?> privateBathroom,
+  Value<bool?> streetFacing,
+  Value<bool?> covered,
+  Value<String> notes,
+  Value<bool> archived,
+  Value<int> rowid,
+});
+
+class $$UnitsTableFilterComposer extends Composer<_$AppDatabase, $UnitsTable> {
+  $$UnitsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get floorId => $composableBuilder(
+    column: $table.floorId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unitType => $composableBuilder(
+    column: $table.unitType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sizeM2 => $composableBuilder(
+    column: $table.sizeM2,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get bedrooms => $composableBuilder(
+    column: $table.bedrooms,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get bathrooms => $composableBuilder(
+    column: $table.bathrooms,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get furnished => $composableBuilder(
+    column: $table.furnished,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get privateBathroom => $composableBuilder(
+    column: $table.privateBathroom,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get streetFacing => $composableBuilder(
+    column: $table.streetFacing,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get covered => $composableBuilder(
+    column: $table.covered,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get archived => $composableBuilder(
+    column: $table.archived,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$UnitsTableOrderingComposer
+    extends Composer<_$AppDatabase, $UnitsTable> {
+  $$UnitsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get floorId => $composableBuilder(
+    column: $table.floorId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unitType => $composableBuilder(
+    column: $table.unitType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sizeM2 => $composableBuilder(
+    column: $table.sizeM2,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get bedrooms => $composableBuilder(
+    column: $table.bedrooms,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get bathrooms => $composableBuilder(
+    column: $table.bathrooms,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get furnished => $composableBuilder(
+    column: $table.furnished,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get privateBathroom => $composableBuilder(
+    column: $table.privateBathroom,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get streetFacing => $composableBuilder(
+    column: $table.streetFacing,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get covered => $composableBuilder(
+    column: $table.covered,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get archived => $composableBuilder(
+    column: $table.archived,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$UnitsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $UnitsTable> {
+  $$UnitsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get floorId =>
+      $composableBuilder(column: $table.floorId, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get unitType =>
+      $composableBuilder(column: $table.unitType, builder: (column) => column);
+
+  GeneratedColumn<String> get sizeM2 =>
+      $composableBuilder(column: $table.sizeM2, builder: (column) => column);
+
+  GeneratedColumn<int> get bedrooms =>
+      $composableBuilder(column: $table.bedrooms, builder: (column) => column);
+
+  GeneratedColumn<int> get bathrooms =>
+      $composableBuilder(column: $table.bathrooms, builder: (column) => column);
+
+  GeneratedColumn<bool> get furnished =>
+      $composableBuilder(column: $table.furnished, builder: (column) => column);
+
+  GeneratedColumn<bool> get privateBathroom => $composableBuilder(
+    column: $table.privateBathroom,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get streetFacing => $composableBuilder(
+    column: $table.streetFacing,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get covered =>
+      $composableBuilder(column: $table.covered, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<bool> get archived =>
+      $composableBuilder(column: $table.archived, builder: (column) => column);
+}
+
+class $$UnitsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $UnitsTable,
+          LocalUnit,
+          $$UnitsTableFilterComposer,
+          $$UnitsTableOrderingComposer,
+          $$UnitsTableAnnotationComposer,
+          $$UnitsTableCreateCompanionBuilder,
+          $$UnitsTableUpdateCompanionBuilder,
+          (LocalUnit, BaseReferences<_$AppDatabase, $UnitsTable, LocalUnit>),
+          LocalUnit,
+          PrefetchHooks Function()
+        > {
+  $$UnitsTableTableManager(_$AppDatabase db, $UnitsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$UnitsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$UnitsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$UnitsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String> buildingId = const Value.absent(),
+                Value<String?> floorId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> unitType = const Value.absent(),
+                Value<String?> sizeM2 = const Value.absent(),
+                Value<int?> bedrooms = const Value.absent(),
+                Value<int?> bathrooms = const Value.absent(),
+                Value<bool?> furnished = const Value.absent(),
+                Value<bool?> privateBathroom = const Value.absent(),
+                Value<bool?> streetFacing = const Value.absent(),
+                Value<bool?> covered = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<bool> archived = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => UnitsCompanion(
+                id: id,
+                organisationId: organisationId,
+                buildingId: buildingId,
+                floorId: floorId,
+                name: name,
+                unitType: unitType,
+                sizeM2: sizeM2,
+                bedrooms: bedrooms,
+                bathrooms: bathrooms,
+                furnished: furnished,
+                privateBathroom: privateBathroom,
+                streetFacing: streetFacing,
+                covered: covered,
+                notes: notes,
+                archived: archived,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                required String buildingId,
+                Value<String?> floorId = const Value.absent(),
+                required String name,
+                required String unitType,
+                Value<String?> sizeM2 = const Value.absent(),
+                Value<int?> bedrooms = const Value.absent(),
+                Value<int?> bathrooms = const Value.absent(),
+                Value<bool?> furnished = const Value.absent(),
+                Value<bool?> privateBathroom = const Value.absent(),
+                Value<bool?> streetFacing = const Value.absent(),
+                Value<bool?> covered = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<bool> archived = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => UnitsCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                buildingId: buildingId,
+                floorId: floorId,
+                name: name,
+                unitType: unitType,
+                sizeM2: sizeM2,
+                bedrooms: bedrooms,
+                bathrooms: bathrooms,
+                furnished: furnished,
+                privateBathroom: privateBathroom,
+                streetFacing: streetFacing,
+                covered: covered,
+                notes: notes,
+                archived: archived,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$UnitsTable, LocalUnit>(table),
+                  BaseReferences<_$AppDatabase, $UnitsTable, LocalUnit>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$UnitsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $UnitsTable,
+      LocalUnit,
+      $$UnitsTableFilterComposer,
+      $$UnitsTableOrderingComposer,
+      $$UnitsTableAnnotationComposer,
+      $$UnitsTableCreateCompanionBuilder,
+      $$UnitsTableUpdateCompanionBuilder,
+      (LocalUnit, BaseReferences<_$AppDatabase, $UnitsTable, LocalUnit>),
+      LocalUnit,
+      PrefetchHooks Function()
+    >;
+typedef $$PropertyPhotosTableCreateCompanionBuilder =
+    PropertyPhotosCompanion Function({
+      required String id,
+      required String organisationId,
+      Value<String?> buildingId,
+      Value<String?> unitId,
+      required int width,
+      required int height,
+      required int position,
+      Value<int> rowid,
+    });
+typedef $$PropertyPhotosTableUpdateCompanionBuilder =
+    PropertyPhotosCompanion Function({
+      Value<String> id,
+      Value<String> organisationId,
+      Value<String?> buildingId,
+      Value<String?> unitId,
+      Value<int> width,
+      Value<int> height,
+      Value<int> position,
+      Value<int> rowid,
+    });
+
+class $$PropertyPhotosTableFilterComposer
+    extends Composer<_$AppDatabase, $PropertyPhotosTable> {
+  $$PropertyPhotosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unitId => $composableBuilder(
+    column: $table.unitId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get width => $composableBuilder(
+    column: $table.width,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get height => $composableBuilder(
+    column: $table.height,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PropertyPhotosTableOrderingComposer
+    extends Composer<_$AppDatabase, $PropertyPhotosTable> {
+  $$PropertyPhotosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unitId => $composableBuilder(
+    column: $table.unitId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get width => $composableBuilder(
+    column: $table.width,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get height => $composableBuilder(
+    column: $table.height,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PropertyPhotosTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PropertyPhotosTable> {
+  $$PropertyPhotosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get unitId =>
+      $composableBuilder(column: $table.unitId, builder: (column) => column);
+
+  GeneratedColumn<int> get width =>
+      $composableBuilder(column: $table.width, builder: (column) => column);
+
+  GeneratedColumn<int> get height =>
+      $composableBuilder(column: $table.height, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+}
+
+class $$PropertyPhotosTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PropertyPhotosTable,
+          LocalPropertyPhoto,
+          $$PropertyPhotosTableFilterComposer,
+          $$PropertyPhotosTableOrderingComposer,
+          $$PropertyPhotosTableAnnotationComposer,
+          $$PropertyPhotosTableCreateCompanionBuilder,
+          $$PropertyPhotosTableUpdateCompanionBuilder,
+          (
+            LocalPropertyPhoto,
+            BaseReferences<
+              _$AppDatabase,
+              $PropertyPhotosTable,
+              LocalPropertyPhoto
+            >,
+          ),
+          LocalPropertyPhoto,
+          PrefetchHooks Function()
+        > {
+  $$PropertyPhotosTableTableManager(
+    _$AppDatabase db,
+    $PropertyPhotosTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PropertyPhotosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PropertyPhotosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PropertyPhotosTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String?> buildingId = const Value.absent(),
+                Value<String?> unitId = const Value.absent(),
+                Value<int> width = const Value.absent(),
+                Value<int> height = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PropertyPhotosCompanion(
+                id: id,
+                organisationId: organisationId,
+                buildingId: buildingId,
+                unitId: unitId,
+                width: width,
+                height: height,
+                position: position,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                Value<String?> buildingId = const Value.absent(),
+                Value<String?> unitId = const Value.absent(),
+                required int width,
+                required int height,
+                required int position,
+                Value<int> rowid = const Value.absent(),
+              }) => PropertyPhotosCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                buildingId: buildingId,
+                unitId: unitId,
+                width: width,
+                height: height,
+                position: position,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PropertyPhotosTable, LocalPropertyPhoto>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $PropertyPhotosTable,
+                    LocalPropertyPhoto
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PropertyPhotosTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PropertyPhotosTable,
+      LocalPropertyPhoto,
+      $$PropertyPhotosTableFilterComposer,
+      $$PropertyPhotosTableOrderingComposer,
+      $$PropertyPhotosTableAnnotationComposer,
+      $$PropertyPhotosTableCreateCompanionBuilder,
+      $$PropertyPhotosTableUpdateCompanionBuilder,
+      (
+        LocalPropertyPhoto,
+        BaseReferences<_$AppDatabase, $PropertyPhotosTable, LocalPropertyPhoto>,
+      ),
+      LocalPropertyPhoto,
+      PrefetchHooks Function()
+    >;
+typedef $$ReplacedIdsTableCreateCompanionBuilder =
+    ReplacedIdsCompanion Function({
+      required String temporaryId,
+      required String realId,
+      Value<int> rowid,
+    });
+typedef $$ReplacedIdsTableUpdateCompanionBuilder =
+    ReplacedIdsCompanion Function({
+      Value<String> temporaryId,
+      Value<String> realId,
+      Value<int> rowid,
+    });
+
+class $$ReplacedIdsTableFilterComposer
+    extends Composer<_$AppDatabase, $ReplacedIdsTable> {
+  $$ReplacedIdsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get temporaryId => $composableBuilder(
+    column: $table.temporaryId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get realId => $composableBuilder(
+    column: $table.realId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ReplacedIdsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ReplacedIdsTable> {
+  $$ReplacedIdsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get temporaryId => $composableBuilder(
+    column: $table.temporaryId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get realId => $composableBuilder(
+    column: $table.realId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ReplacedIdsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ReplacedIdsTable> {
+  $$ReplacedIdsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get temporaryId => $composableBuilder(
+    column: $table.temporaryId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get realId =>
+      $composableBuilder(column: $table.realId, builder: (column) => column);
+}
+
+class $$ReplacedIdsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ReplacedIdsTable,
+          ReplacedId,
+          $$ReplacedIdsTableFilterComposer,
+          $$ReplacedIdsTableOrderingComposer,
+          $$ReplacedIdsTableAnnotationComposer,
+          $$ReplacedIdsTableCreateCompanionBuilder,
+          $$ReplacedIdsTableUpdateCompanionBuilder,
+          (
+            ReplacedId,
+            BaseReferences<_$AppDatabase, $ReplacedIdsTable, ReplacedId>,
+          ),
+          ReplacedId,
+          PrefetchHooks Function()
+        > {
+  $$ReplacedIdsTableTableManager(_$AppDatabase db, $ReplacedIdsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ReplacedIdsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ReplacedIdsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ReplacedIdsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> temporaryId = const Value.absent(),
+                Value<String> realId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ReplacedIdsCompanion(
+                temporaryId: temporaryId,
+                realId: realId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String temporaryId,
+                required String realId,
+                Value<int> rowid = const Value.absent(),
+              }) => ReplacedIdsCompanion.insert(
+                temporaryId: temporaryId,
+                realId: realId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ReplacedIdsTable, ReplacedId>(table),
+                  BaseReferences<_$AppDatabase, $ReplacedIdsTable, ReplacedId>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ReplacedIdsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ReplacedIdsTable,
+      ReplacedId,
+      $$ReplacedIdsTableFilterComposer,
+      $$ReplacedIdsTableOrderingComposer,
+      $$ReplacedIdsTableAnnotationComposer,
+      $$ReplacedIdsTableCreateCompanionBuilder,
+      $$ReplacedIdsTableUpdateCompanionBuilder,
+      (
+        ReplacedId,
+        BaseReferences<_$AppDatabase, $ReplacedIdsTable, ReplacedId>,
+      ),
+      ReplacedId,
+      PrefetchHooks Function()
+    >;
 typedef $$OutboxTableCreateCompanionBuilder = OutboxCompanion Function({
   Value<int> sequence,
   required String changeId,
@@ -4208,6 +7943,16 @@ class $AppDatabaseManager {
       $$OrganisationsTableTableManager(_db, _db.organisations);
   $$MembershipsTableTableManager get memberships =>
       $$MembershipsTableTableManager(_db, _db.memberships);
+  $$BuildingsTableTableManager get buildings =>
+      $$BuildingsTableTableManager(_db, _db.buildings);
+  $$FloorsTableTableManager get floors =>
+      $$FloorsTableTableManager(_db, _db.floors);
+  $$UnitsTableTableManager get units =>
+      $$UnitsTableTableManager(_db, _db.units);
+  $$PropertyPhotosTableTableManager get propertyPhotos =>
+      $$PropertyPhotosTableTableManager(_db, _db.propertyPhotos);
+  $$ReplacedIdsTableTableManager get replacedIds =>
+      $$ReplacedIdsTableTableManager(_db, _db.replacedIds);
   $$OutboxTableTableManager get outbox =>
       $$OutboxTableTableManager(_db, _db.outbox);
   $$ParkedChangesTableTableManager get parkedChanges =>

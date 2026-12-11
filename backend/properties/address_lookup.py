@@ -6,6 +6,7 @@ is added behind this same switch without changing the app.
 """
 
 import json
+import re
 import time
 import urllib.request
 from datetime import timedelta
@@ -25,12 +26,17 @@ from properties.models import AddressLookup
 LOOKUPS_PER_HOUR = 30
 MAX_RESULTS = 5
 KEEP_RESULTS = timedelta(days=30)
+KEEP_EMPTY_RESULTS = timedelta(days=1)
 # Nominatim's usage policy allows one request per second for the whole app.
 SECONDS_BETWEEN_CALLS = 1.0
 PROVIDER_TIMEOUT_SECONDS = 10
 # Any fixed number: serialises calls to the provider across server processes.
 _PROVIDER_LOCK = 7_301_001
 _SIX_PLACES = Decimal("0.000001")
+# In the app's languages. Place names in the map data rarely include them.
+_GENERIC_WORDS = re.compile(
+    r"\b(building|bldg|b[aâ]timent|immeuble|inyubako)\b", flags=re.IGNORECASE
+)
 
 
 class LookupUnavailable(APIException):
@@ -113,7 +119,8 @@ def find(user, query, country_code, language):
         .order_by("-created_at")
         .first()
     )
-    if cached is not None:
+    # "Nothing found" is asked again after a day: the map data keeps growing.
+    if cached is not None and (cached.results or cached.created_at > now - KEEP_EMPTY_RESULTS):
         AddressLookup.objects.create(
             user=user, query_key=key, results=cached.results, from_provider=False
         )
@@ -123,11 +130,23 @@ def find(user, query, country_code, language):
         _wait_for_turn()
         try:
             results = provider().search(query, country_code, language)
+            # People write "CHIC building"; the map data knows "CHIC".
+            simpler = without_generic_words(query)
+            if not results and simpler and simpler != query:
+                time.sleep(SECONDS_BETWEEN_CALLS)
+                results = provider().search(simpler, country_code, language)
         except (OSError, ValueError, KeyError):
             raise LookupUnavailable from None
         AddressLookup.objects.create(user=user, query_key=key, results=results)
         AddressLookup.objects.filter(created_at__lt=now - KEEP_RESULTS).delete()
     return results
+
+
+def without_generic_words(query):
+    """The query without words that describe a kind of place rather than name it:
+    "CHIC building, Nyarugenge" -> "CHIC, Nyarugenge"."""
+    stripped = _GENERIC_WORDS.sub("", query)
+    return " ".join(stripped.replace(" ,", ",").split()).strip(" ,")
 
 
 def _wait_for_turn():
