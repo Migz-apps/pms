@@ -147,7 +147,7 @@ Generated files are committed, so CI and other machines do not need the generato
 | `app` | `app/` changes | dart format, flutter analyze, flutter test |
 | `repo-checks` | every PR | gitleaks secret scan, 300-line limit |
 
-CI runs on pull requests only, on Linux, with caching and cancellation of superseded runs, to stay within the free plan's minutes. Dependabot opens grouped weekly updates for Python, Dart and GitHub Actions.
+CI runs on pull requests only, on Linux, with caching and cancellation of superseded runs, to stay within the free plan's minutes. Dependabot opens grouped weekly updates for Python, Dart and GitHub Actions. Django is kept on its LTS line (5.2): Dependabot proposes its patch releases but not new major versions, so moving to the next LTS is a planned change.
 
 ## GitHub setup (one time)
 

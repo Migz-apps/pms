@@ -6,6 +6,10 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 3
+    # Django stays on its LTS line; moving to the next LTS is a planned change.
+    ignore:
+      - dependency-name: "django"
+        update-types: ["version-update:semver-major"]
     groups:
       python:
         patterns: ["*"]
