@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/core/shell/portal.dart';
+import 'package:pms/ui/core/shell/portal_bottom_bar.dart';
 import 'package:pms/ui/core/shell/shell_menu.dart';
 import 'package:pms/ui/core/themes/breakpoints.dart';
 import 'package:pms/ui/core/themes/dimensions.dart';
@@ -47,14 +48,14 @@ class _AdaptiveShellState extends State<AdaptiveShell> {
       if (_destinations.length <= maxBottomBarDestinations) {
         return Scaffold(
           body: widget.child,
-          bottomNavigationBar: NavigationBar(
+          bottomNavigationBar: PortalBottomBar(
             selectedIndex: widget.selectedIndex,
             onDestinationSelected: widget.onSelected,
             destinations: [
               for (final destination in _destinations)
-                NavigationDestination(
-                  icon: Icon(destination.icon),
-                  selectedIcon: Icon(destination.selectedIcon),
+                PortalBottomBarDestination(
+                  icon: destination.icon,
+                  selectedIcon: destination.selectedIcon,
                   label: destination.label(texts),
                 ),
             ],

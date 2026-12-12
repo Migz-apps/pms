@@ -7,6 +7,7 @@ import 'package:pms/l10n/app_localization_delegates.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/routing/portal_router.dart';
 import 'package:pms/ui/core/shell/portal.dart';
+import 'package:pms/ui/core/shell/portal_bottom_bar.dart';
 
 import '../ui/core/test_app.dart';
 
@@ -65,7 +66,7 @@ void main() {
     expect(path(), '/more/maintenance');
 
     // Choosing the current section again returns to its first page.
-    await tapAndSettle(tester, find.byType(NavigationDestination).last);
+    await tapAndSettle(tester, find.byType(PortalBottomBarDestination).last);
 
     expect(path(), '/more');
   });

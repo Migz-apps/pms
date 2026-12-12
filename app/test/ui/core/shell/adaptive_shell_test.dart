@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/catalogue/previews_pages.dart';
 import 'package:pms/ui/core/shell/portal.dart';
+import 'package:pms/ui/core/shell/portal_bottom_bar.dart';
 
 import '../test_app.dart';
 
@@ -15,8 +16,8 @@ void main() {
   testWidgets('phones get a bottom bar', (tester) async {
     await pumpShell(tester, Portal.landlord, phoneSize);
 
-    expect(find.byType(NavigationBar), findsOneWidget);
-    expect(find.byType(NavigationDestination), findsNWidgets(5));
+    expect(find.byType(PortalBottomBar), findsOneWidget);
+    expect(find.byType(PortalBottomBarDestination), findsNWidgets(5));
     expect(find.byType(NavigationRail), findsNothing);
   });
 
@@ -24,7 +25,7 @@ void main() {
     await pumpShell(tester, Portal.tenant, tabletSize);
 
     expect(find.byType(NavigationRail), findsOneWidget);
-    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(PortalBottomBar), findsNothing);
   });
 
   testWidgets('large screens get a side drawer with the portal name', (
@@ -50,7 +51,7 @@ void main() {
   testWidgets('on phones, the console uses a menu drawer', (tester) async {
     await pumpShell(tester, Portal.console, phoneSize);
 
-    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(PortalBottomBar), findsNothing);
 
     await tester.tap(find.byIcon(Icons.menu));
     await tester.pumpAndSettle();
