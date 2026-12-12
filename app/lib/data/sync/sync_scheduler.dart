@@ -28,6 +28,17 @@ class SyncScheduler {
   AppLifecycleListener? _lifecycle;
   Duration _retryDelay = firstRetry;
 
+  /// Starts once [ready] has finished, even if it failed: the first sync must
+  /// know who is signed in on this phone (see main.dart).
+  Future<void> startAfter(Future<Object?> ready) async {
+    try {
+      await ready;
+    } on Object {
+      // Who is signed in could not be read: public data still syncs.
+    }
+    start();
+  }
+
   void start() {
     if (_periodic != null) return;
     _periodic = Timer.periodic(periodicSync, (_) => unawaited(_run()));
