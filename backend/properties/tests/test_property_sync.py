@@ -1,7 +1,9 @@
 import uuid
+from datetime import timedelta
 
 import pytest
 from django.urls import reverse
+from django.utils import timezone
 
 from organisations.models import Role
 from properties.models import Building, PropertyPhoto, Unit
@@ -72,6 +74,8 @@ def test_staff_changes_made_offline_are_refused(landlord, add_member, client_for
 @pytest.mark.django_db
 def test_offline_edits_go_through_the_same_unit_rules(landlord, make_building, make_unit):
     unit = make_unit(make_building(landlord.organisation), bedrooms=3)
+    # Created well before the offline edit, so the edit is clearly the newer one.
+    Unit.objects.filter(pk=unit.pk).update(created_at=timezone.now() - timedelta(hours=3))
 
     (result,) = push(
         landlord.client,
