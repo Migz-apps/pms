@@ -1,6 +1,8 @@
 import uuid
+from datetime import timedelta
 
 import pytest
+from django.utils import timezone
 
 from properties.models import Building
 from sync.tests.test_push import change, push
@@ -32,6 +34,8 @@ def test_a_building_created_offline_without_coordinates_syncs(landlord):
 @pytest.mark.django_db
 def test_coordinates_can_be_removed_offline(landlord, make_building):
     building = make_building(landlord.organisation, latitude="-1.9", longitude="30.1")
+    # Created well before the offline edit, so the edit is clearly the newer one.
+    Building.objects.filter(pk=building.pk).update(created_at=timezone.now() - timedelta(hours=3))
 
     (result,) = push(
         landlord.client,
