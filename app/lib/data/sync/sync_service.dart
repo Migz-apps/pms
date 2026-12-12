@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pms/data/local/app_database.dart';
 import 'package:pms/data/local/drift_settings_store.dart';
+import 'package:pms/data/services/session.dart';
 import 'package:pms/data/services/sync_api.dart';
 import 'package:pms/data/sync/local_records.dart';
 import 'package:pms/data/sync/outbox_repository.dart';
@@ -17,9 +18,10 @@ const _retryLaterCode = 'idempotency_request_in_progress';
 /// Sends the phone's queued changes, then brings in the server's changes.
 ///
 /// Pushing first means the pull that follows already includes the results of
-/// those changes.
+/// those changes. A sync's results are kept only while the person it ran for
+/// is still signed in; otherwise it runs again for whoever is now.
 class SyncService {
-  new(this._database, this._api, {DateTime Function()? clock})
+  new(this._database, this._api, {this._session, DateTime Function()? clock})
     : _clock = clock ?? DateTime.now,
       _outbox = OutboxRepository(_database),
       _settings = DriftSettingsStore(_database),
@@ -27,6 +29,7 @@ class SyncService {
 
   final AppDatabase _database;
   final SyncApi _api;
+  final Session? _session;
   final DateTime Function() _clock;
   final OutboxRepository _outbox;
   final DriftSettingsStore _settings;
@@ -34,47 +37,66 @@ class SyncService {
 
   Future<bool>? _running;
 
+  /// The token of the person signed in on the phone, null when signed out.
+  String? get _signedInAs => _session?.token;
+
   /// True when everything was sent and received. Calls made while a sync is
   /// running join it instead of starting another.
   Future<bool> syncNow() =>
-      _running ??= _sync().whenComplete(() => _running = null);
+      _running ??= _syncForCurrentPerson().whenComplete(() => _running = null);
 
-  Future<bool> _sync() async {
+  /// Runs again when someone signs in or out during a sync, so a sign-in that
+  /// joined it still gets that person's data.
+  Future<bool> _syncForCurrentPerson() async {
+    while (true) {
+      final signedInAs = _signedInAs;
+      final synced = await _sync(signedInAs);
+      if (synced != null && _signedInAs == signedInAs) return synced;
+    }
+  }
+
+  /// True when everything was sent and received, false when something
+  /// failed, null when its results were dropped (signed in or out meanwhile).
+  Future<bool?> _sync(String? signedInAs) async {
     var sent = true;
     try {
-      await _pushAll();
+      if (!await _pushAll(signedInAs)) return null;
     } on DioException {
       // No connection, or not signed in yet: changes stay queued for later,
       // and public data can still be received.
       sent = false;
     }
     try {
-      await _pullAll();
+      if (!await _pullAll(signedInAs)) return null;
     } on DioException {
       return false;
     }
-    if (sent) {
+    if (sent && _signedInAs == signedInAs) {
       await _settings.write(lastSyncedKey, _clock().toUtc().toIso8601String());
     }
     return sent;
   }
 
-  Future<void> _pushAll() async {
+  /// False when the results were dropped because someone signed in or out.
+  Future<bool> _pushAll(String? signedInAs) async {
     while (true) {
       final changes = await _outbox.pending(limit: maxChangesPerPush);
-      if (changes.isEmpty) return;
+      if (changes.isEmpty) return true;
       final results = await _api.push(_clock().millisecondsSinceEpoch, [
         for (final change in changes) pushJson(change),
       ]);
-      final handled = await _database.transaction(() async {
+      final handled = await _database.transaction<int?>(() async {
+        // Signed out meanwhile: that account's records must not come back.
+        if (_signedInAs != signedInAs) return null;
         var count = 0;
         for (var i = 0; i < results.length; i++) {
           if (await _applyResult(changes[i], results[i])) count++;
         }
         return count;
       });
+      if (handled == null) return false;
       // Changes the server asked to retry stay queued for the next sync.
-      if (handled < changes.length) return;
+      if (handled < changes.length) return true;
     }
   }
 
@@ -112,17 +134,28 @@ class SyncService {
     return true;
   }
 
-  Future<void> _pullAll() async {
-    var cursor = await _settings.read(cursorKey) ?? _firstCursor;
+  /// False when the pages were dropped because someone signed in or out.
+  Future<bool> _pullAll(String? signedInAs) async {
+    var saved = await _settings.read(cursorKey);
     while (true) {
-      final body = await _api.pull(cursor);
-      cursor = body['cursor'] as String;
-      final nextCursor = cursor;
-      await _database.transaction(() async {
+      final pulledFrom = saved;
+      final body = await _api.pull(pulledFrom ?? _firstCursor);
+      final nextCursor = body['cursor'] as String;
+      final applied = await _database.transaction(() async {
+        // Signing in or out resets the cursor: a page pulled before that
+        // belongs to someone else, and its cursor would skip the new person's
+        // data.
+        if (_signedInAs != signedInAs ||
+            await _settings.read(cursorKey) != pulledFrom) {
+          return false;
+        }
         await _applyPull(body);
         await _settings.write(cursorKey, nextCursor);
+        return true;
       });
-      if (body['has_more'] != true) return;
+      if (!applied) return false;
+      saved = nextCursor;
+      if (body['has_more'] != true) return true;
     }
   }
 
@@ -151,6 +184,9 @@ class SyncService {
 }
 
 final Provider<SyncService> syncServiceProvider = Provider<SyncService>(
-  (ref) =>
-      SyncService(ref.watch(appDatabaseProvider), ref.watch(syncApiProvider)),
+  (ref) => SyncService(
+    ref.watch(appDatabaseProvider),
+    ref.watch(syncApiProvider),
+    session: ref.watch(sessionProvider),
+  ),
 );
