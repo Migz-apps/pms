@@ -39,8 +39,11 @@ class OrganisationHandler(Handler):
 
     def queryset(self, user, organisation_ids):
         my_role = Membership.objects.filter(organisation=OuterRef("pk"), user=user)
-        return Organisation.objects.filter(id__in=organisation_ids).annotate(
-            my_role=Subquery(my_role.values("role")[:1])
+        # With its country, which every organisation's representation names.
+        return (
+            Organisation.objects.filter(id__in=organisation_ids)
+            .annotate(my_role=Subquery(my_role.values("role")[:1]))
+            .select_related("country")
         )
 
     def snapshot_filter(self, organisation_ids):
