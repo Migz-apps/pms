@@ -146,13 +146,12 @@ void main() {
   });
 
   propertyTest('adding a photo without a connection says so', (tester) async {
+    fakes.connection.reachable = false;
     await open(tester, location: '/properties/b1');
 
     final addPhoto = find.byIcon(Icons.add_a_photo_outlined);
     await tester.scrollUntilVisible(addPhoto.hitTestable(), 200);
     await tester.tap(addPhoto);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Take a photo'));
     await tester.pumpAndSettle();
 
     expect(
