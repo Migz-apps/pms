@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +12,7 @@ import 'package:pms/data/models/geo_point.dart';
 import 'package:pms/data/repositories/photo_repository.dart';
 import 'package:pms/data/repositories/property_repository.dart';
 import 'package:pms/data/repositories/unit_repository.dart';
+import 'package:pms/data/services/connection_check.dart';
 import 'package:pms/data/services/location_service.dart';
 import 'package:pms/data/services/photo_picker.dart';
 import 'package:pms/data/services/property_api.dart';
@@ -106,6 +109,20 @@ class FakeLocationService implements LocationService {
       opened.add(problem);
 }
 
+/// Answers [reachable]; while [pending] is set, waits for it first.
+class FakeConnectionCheck implements ConnectionCheck {
+  bool reachable = true;
+  Completer<void>? pending;
+  int checks = 0;
+
+  @override
+  Future<bool> canReachServer() async {
+    checks++;
+    await pending?.future;
+    return reachable;
+  }
+}
+
 class FakePhotoPicker implements PhotoPicker {
   @override
   Future<List<int>?> pick(PhotoSource source) async => [1, 2, 3];
@@ -146,6 +163,7 @@ class FakePropertyApi implements PropertyApi {
 class PropertyFakes {
   final location = FakeLocationService();
   final api = FakePropertyApi();
+  final connection = FakeConnectionCheck();
 
   List<Override> overrides(AppDatabase database) => [
     appDatabaseProvider.overrideWithValue(database),
@@ -158,6 +176,7 @@ class PropertyFakes {
     propertyApiProvider.overrideWithValue(api),
     locationServiceProvider.overrideWithValue(location),
     photoPickerProvider.overrideWithValue(FakePhotoPicker()),
+    connectionCheckProvider.overrideWithValue(connection),
   ];
 }
 

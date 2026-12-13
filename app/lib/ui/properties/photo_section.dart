@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/data/local/app_database.dart';
 import 'package:pms/data/repositories/photo_repository.dart';
+import 'package:pms/data/services/connection_check.dart';
 import 'package:pms/data/services/photo_picker.dart';
 import 'package:pms/l10n/api_error_message.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
@@ -42,6 +43,23 @@ class _PhotoSectionState extends ConsumerState<PhotoSection> {
 
   Future<void> _add() async {
     final texts = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    // Checked first: offline, the camera would open for a photo that could
+    // not be sent, and the photo would be lost.
+    setState(() => _sending = true);
+    final bool online;
+    try {
+      online = await ref.read(connectionCheckProvider).canReachServer();
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+    if (!mounted) return;
+    if (!online) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(texts.photoNeedsConnection)),
+      );
+      return;
+    }
     final source = await showModalBottomSheet<PhotoSource>(
       context: context,
       builder: (context) => SafeArea(
