@@ -599,28 +599,22 @@ class AppLocalizationsRw extends AppLocalizations {
   String get openSettings => 'Fungura igenamiterere';
 
   @override
-  String get coordinatesLabel => 'Ibipimo by\'aho hantu';
-
-  @override
-  String get coordinatesHint => 'urugero: -1.944100, 30.061900';
-
-  @override
   String get coordinatesHelp =>
       'Muri Google Maps, kanda igihe kirekire aho hantu, hanyuma ukoporore imibare igaragara.';
-
-  @override
-  String get coordinatesInvalid =>
-      'Ibi si ibipimo by\'aho hantu. Koporora imibare, latitude ibanza.';
 
   @override
   String get shortLinkNotSupported =>
       'Imiyoboro migufi ntiba irimo ibipimo. Koporora imibare ahubwo.';
 
   @override
-  String get apply => 'Koresha ibi';
+  String get findPlace => 'Shaka';
 
   @override
-  String get findPlace => 'Shaka';
+  String get findPlaceLabel => 'Aderesi';
+
+  @override
+  String get findPlaceHint =>
+      'urugero: KG 7 Ave, inyubako ya CHIC, cyangwa -1.944100, 30.061900';
 
   @override
   String get findNoResults =>

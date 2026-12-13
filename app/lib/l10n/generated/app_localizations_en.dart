@@ -596,28 +596,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openSettings => 'Open settings';
 
   @override
-  String get coordinatesLabel => 'Coordinates';
-
-  @override
-  String get coordinatesHint => 'e.g. -1.944100, 30.061900';
-
-  @override
   String get coordinatesHelp =>
       'In Google Maps, touch and hold the place, then copy the numbers shown.';
-
-  @override
-  String get coordinatesInvalid =>
-      'These are not coordinates. Copy the numbers, latitude first.';
 
   @override
   String get shortLinkNotSupported =>
       'Short links don\'t contain the coordinates. Copy the numbers instead.';
 
   @override
-  String get apply => 'Use these';
+  String get findPlace => 'Find';
 
   @override
-  String get findPlace => 'Find';
+  String get findPlaceLabel => 'Address, building name or coordinates';
+
+  @override
+  String get findPlaceHint =>
+      'e.g. KG 7 Ave, CHIC building, or -1.944100, 30.061900';
 
   @override
   String get findNoResults =>

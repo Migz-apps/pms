@@ -8,8 +8,11 @@ import 'package:pms/l10n/api_error_message.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/core/themes/dimensions.dart';
 
-/// "Find": searches an address or building name in the map data and lets the
-/// person pick one of the places found. Needs a connection.
+/// "Find": the one field for placing a building from what the person knows.
+/// Coordinates, typed or copied from the Google Maps app, and full Google Maps
+/// links place the pin at once, with no search and no connection needed.
+/// Anything else is searched as an address or building name in the map data,
+/// and the person picks one of the places found.
 class FindPlaceTool extends ConsumerStatefulWidget {
   const new({
     required this.organisationId,
@@ -40,8 +43,20 @@ class _FindPlaceToolState extends ConsumerState<FindPlaceTool> {
 
   Future<void> _find() async {
     final query = _query.text.trim();
-    if (query.length < 3) return;
     final texts = AppLocalizations.of(context);
+    final point = GeoPoint.tryParse(query);
+    if (point != null) {
+      // Earlier results stay, as the person may still want one; a message
+      // about an earlier search would now be wrong.
+      setState(() => _error = null);
+      widget.onPicked(point);
+      return;
+    }
+    if (GeoPoint.isShortMapLink(query)) {
+      setState(() => _error = texts.shortLinkNotSupported);
+      return;
+    }
+    if (query.length < 3) return;
     setState(() {
       _searching = true;
       _error = null;
@@ -73,8 +88,10 @@ class _FindPlaceToolState extends ConsumerState<FindPlaceTool> {
           textInputAction: TextInputAction.search,
           onSubmitted: (_) => unawaited(_find()),
           decoration: InputDecoration(
-            labelText: texts.buildingAddress,
-            hintText: texts.buildingAddressHint,
+            labelText: texts.findPlaceLabel,
+            hintText: texts.findPlaceHint,
+            helperText: texts.coordinatesHelp,
+            helperMaxLines: 3,
             errorText: _error,
             errorMaxLines: 3,
             suffixIcon: _searching
@@ -95,70 +112,6 @@ class _FindPlaceToolState extends ConsumerState<FindPlaceTool> {
             title: Text(place.label),
             onTap: () => widget.onPicked(place.point),
           ),
-      ],
-    );
-  }
-}
-
-/// Coordinates typed or pasted from the Google Maps app, or a full Google
-/// Maps link.
-class PasteCoordinatesTool extends StatefulWidget {
-  const new({required this.onPicked, super.key});
-
-  final ValueChanged<GeoPoint> onPicked;
-
-  @override
-  State<PasteCoordinatesTool> createState() => _PasteCoordinatesToolState();
-}
-
-class _PasteCoordinatesToolState extends State<PasteCoordinatesTool> {
-  final _text = TextEditingController();
-  String? _error;
-
-  @override
-  void dispose() {
-    _text.dispose();
-    super.dispose();
-  }
-
-  void _apply() {
-    final texts = AppLocalizations.of(context);
-    final input = _text.text;
-    final point = GeoPoint.tryParse(input);
-    setState(() {
-      _error = point != null
-          ? null
-          : GeoPoint.isShortMapLink(input)
-          ? texts.shortLinkNotSupported
-          : texts.coordinatesInvalid;
-    });
-    if (point != null) widget.onPicked(point);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final texts = AppLocalizations.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        TextField(
-          controller: _text,
-          keyboardType: TextInputType.url,
-          onSubmitted: (_) => _apply(),
-          decoration: InputDecoration(
-            labelText: texts.coordinatesLabel,
-            hintText: texts.coordinatesHint,
-            helperText: texts.coordinatesHelp,
-            helperMaxLines: 3,
-            errorText: _error,
-            errorMaxLines: 3,
-          ),
-        ),
-        const SizedBox(height: Spacing.sm),
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: OutlinedButton(onPressed: _apply, child: Text(texts.apply)),
-        ),
       ],
     );
   }

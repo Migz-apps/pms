@@ -20,6 +20,7 @@ void main() {
   Finder field(String label) => find.widgetWithText(TextField, label);
 
   final doneButton = find.widgetWithText(FilledButton, 'Done');
+  final findField = field('Address, building name or coordinates');
 
   /// The building form of a new building, then its location page.
   Future<void> openLocation(WidgetTester tester) async {
@@ -58,15 +59,17 @@ void main() {
   propertyTest('pasted coordinates place the building', (tester) async {
     await openLocation(tester);
 
-    await scrollTo(tester, field('Coordinates'));
-    await tester.enterText(field('Coordinates'), 'https://maps.app.goo.gl/x1');
-    await tester.tap(find.text('Use these'));
+    await scrollTo(tester, findField);
+    await tester.enterText(findField, 'https://maps.app.goo.gl/x1');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
     expect(find.textContaining("Short links don't contain"), findsOneWidget);
 
-    await tester.enterText(field('Coordinates'), '-1.9419185, 30.0583321');
-    await tester.tap(find.text('Use these'));
+    await tester.enterText(findField, '-1.9419185, 30.0583321');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
+    // Placed from the numbers themselves: no address search was made.
+    expect(fakes.api.searches, isEmpty);
     await tester.tap(doneButton);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Save'));
@@ -111,8 +114,8 @@ void main() {
   ) async {
     await openLocation(tester);
 
-    await scrollTo(tester, field('Address or building name'));
-    await tester.enterText(field('Address or building name'), 'CHIC building');
+    await scrollTo(tester, findField);
+    await tester.enterText(findField, 'CHIC building');
     // The keyboard's search key, like the search button beside the field.
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
@@ -129,8 +132,8 @@ void main() {
   ) async {
     fakes.location.position = null;
     await openLocation(tester);
-    await scrollTo(tester, field('Address or building name'));
-    await tester.enterText(field('Address or building name'), 'Kigali Heights');
+    await scrollTo(tester, findField);
+    await tester.enterText(findField, 'Kigali Heights');
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
 
