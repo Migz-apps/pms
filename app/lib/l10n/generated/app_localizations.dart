@@ -1141,29 +1141,11 @@ abstract class AppLocalizations {
   /// **'Open settings'**
   String get openSettings;
 
-  /// No description provided for @coordinatesLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Coordinates'**
-  String get coordinatesLabel;
-
-  /// No description provided for @coordinatesHint.
-  ///
-  /// In en, this message translates to:
-  /// **'e.g. -1.944100, 30.061900'**
-  String get coordinatesHint;
-
   /// No description provided for @coordinatesHelp.
   ///
   /// In en, this message translates to:
   /// **'In Google Maps, touch and hold the place, then copy the numbers shown.'**
   String get coordinatesHelp;
-
-  /// No description provided for @coordinatesInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'These are not coordinates. Copy the numbers, latitude first.'**
-  String get coordinatesInvalid;
 
   /// No description provided for @shortLinkNotSupported.
   ///
@@ -1171,17 +1153,23 @@ abstract class AppLocalizations {
   /// **'Short links don\'t contain the coordinates. Copy the numbers instead.'**
   String get shortLinkNotSupported;
 
-  /// No description provided for @apply.
-  ///
-  /// In en, this message translates to:
-  /// **'Use these'**
-  String get apply;
-
   /// No description provided for @findPlace.
   ///
   /// In en, this message translates to:
   /// **'Find'**
   String get findPlace;
+
+  /// No description provided for @findPlaceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Address, building name or coordinates'**
+  String get findPlaceLabel;
+
+  /// No description provided for @findPlaceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. KG 7 Ave, CHIC building, or -1.944100, 30.061900'**
+  String get findPlaceHint;
 
   /// No description provided for @findNoResults.
   ///

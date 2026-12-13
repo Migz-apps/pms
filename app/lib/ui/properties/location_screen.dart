@@ -43,7 +43,7 @@ Future<LocationChoice?> openLocationScreen(
 );
 
 /// A map with a pin in the middle: the person moves the map, uses the phone's
-/// position, finds an address or building name, or pastes coordinates.
+/// position, or finds an address, building name or coordinates.
 class LocationScreen extends ConsumerStatefulWidget {
   const new({
     required this.organisationId,
@@ -169,11 +169,6 @@ class _LocationScreenState extends ConsumerState<LocationScreen> {
                     key: const ValueKey('find'),
                     organisationId: widget.organisationId,
                     initialQuery: widget.address,
-                    onPicked: _place,
-                  ),
-                  SectionHeader(texts.coordinatesLabel),
-                  PasteCoordinatesTool(
-                    key: const ValueKey('coordinates'),
                     onPicked: _place,
                   ),
                   if (widget.point != null) ...[

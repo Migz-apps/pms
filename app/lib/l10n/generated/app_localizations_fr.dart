@@ -601,28 +601,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get openSettings => 'Ouvrir les réglages';
 
   @override
-  String get coordinatesLabel => 'Coordonnées';
-
-  @override
-  String get coordinatesHint => 'ex. -1.944100, 30.061900';
-
-  @override
   String get coordinatesHelp =>
       'Dans Google Maps, appuyez longuement sur le lieu, puis copiez les chiffres affichés.';
-
-  @override
-  String get coordinatesInvalid =>
-      'Ce ne sont pas des coordonnées. Copiez les chiffres, la latitude d\'abord.';
 
   @override
   String get shortLinkNotSupported =>
       'Les liens courts ne contiennent pas les coordonnées. Copiez plutôt les chiffres.';
 
   @override
-  String get apply => 'Utiliser';
+  String get findPlace => 'Chercher';
 
   @override
-  String get findPlace => 'Chercher';
+  String get findPlaceLabel => 'Adresse, nom du bâtiment ou coordonnées';
+
+  @override
+  String get findPlaceHint =>
+      'ex. KG 7 Ave, bâtiment CHIC, ou -1.944100, 30.061900';
 
   @override
   String get findNoResults =>
