@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/catalogue/property_samples.dart';
+import 'package:pms/catalogue/tenancy_samples.dart';
 import 'package:pms/ui/core/shell/account_menu.dart';
 import 'package:pms/ui/core/themes/dimensions.dart';
 import 'package:pms/ui/core/themes/status_colors.dart';
@@ -131,6 +132,8 @@ class ComponentsPage extends StatelessWidget {
         ),
         const SectionHeader('Properties: map, location, photos, details'),
         const PropertySamples(),
+        const SectionHeader('Tenancies: amounts, attention, documents'),
+        const TenancySamples(),
         const SectionHeader('Dialogs'),
         _wrap([
           OutlinedButton(

@@ -5,7 +5,8 @@ import 'package:pms/ui/core/themes/dimensions.dart';
 import 'package:pms/ui/core/ui/page_states.dart';
 
 /// A page listing items (units, tenants, payments), with an optional [header]
-/// for search or filters, and loading, error and empty states.
+/// for search or filters, and loading, error and empty states. [leading]
+/// widgets, such as what needs attention, scroll above the items.
 ///
 /// On wide screens, [detail] (the selected item) shows beside the list. On
 /// phones the screen opens the detail as its own page instead.
@@ -16,6 +17,7 @@ class ListTemplate extends StatelessWidget {
     required this.itemBuilder,
     this.actions = const [],
     this.header,
+    this.leading = const [],
     this.isLoading = false,
     this.errorMessage,
     this.onRetry,
@@ -30,6 +32,7 @@ class ListTemplate extends StatelessWidget {
   final IndexedWidgetBuilder itemBuilder;
   final List<Widget> actions;
   final Widget? header;
+  final List<Widget> leading;
   final bool isLoading;
 
   /// Shown instead of the list when loading failed.
@@ -77,14 +80,25 @@ class ListTemplate extends StatelessWidget {
       content = const LoadingState();
     } else if (errorMessage != null) {
       content = ErrorState(message: errorMessage!, onRetry: onRetry);
-    } else if (itemCount == 0) {
+    } else if (itemCount == 0 && leading.isEmpty) {
       content = empty ?? const SizedBox.shrink();
     } else {
+      final count = leading.length;
       content = ListView.separated(
-        padding: const EdgeInsets.only(bottom: Spacing.xxxl),
-        itemCount: itemCount,
-        itemBuilder: itemBuilder,
-        separatorBuilder: (_, _) => const Divider(),
+        padding: EdgeInsets.only(
+          top: count > 0 && header == null ? Spacing.lg : 0,
+          bottom: Spacing.xxxl,
+        ),
+        itemCount: count + itemCount,
+        itemBuilder: (context, index) => index < count
+            ? Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Spacing.lg),
+                child: leading[index],
+              )
+            : itemBuilder(context, index - count),
+        separatorBuilder: (_, index) => index < count
+            ? const SizedBox(height: Spacing.lg)
+            : const Divider(),
       );
     }
     return Column(
