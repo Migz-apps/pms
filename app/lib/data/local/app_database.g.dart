@@ -3893,6 +3893,2435 @@ class ReplacedIdsCompanion extends UpdateCompanion<ReplacedId> {
   }
 }
 
+class $TenantsTable extends Tenants with TableInfo<$TenantsTable, LocalTenant> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TenantsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fullNameMeta = const VerificationMeta(
+    'fullName',
+  );
+  @override
+  late final GeneratedColumn<String> fullName = GeneratedColumn<String>(
+    'full_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _phoneMeta = const VerificationMeta('phone');
+  @override
+  late final GeneratedColumn<String> phone = GeneratedColumn<String>(
+    'phone',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _emailMeta = const VerificationMeta('email');
+  @override
+  late final GeneratedColumn<String> email = GeneratedColumn<String>(
+    'email',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _linkedMeta = const VerificationMeta('linked');
+  @override
+  late final GeneratedColumn<bool> linked = GeneratedColumn<bool>(
+    'linked',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("linked" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _currentUnitIdMeta = const VerificationMeta(
+    'currentUnitId',
+  );
+  @override
+  late final GeneratedColumn<String> currentUnitId = GeneratedColumn<String>(
+    'current_unit_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archivedMeta = const VerificationMeta(
+    'archived',
+  );
+  @override
+  late final GeneratedColumn<bool> archived = GeneratedColumn<bool>(
+    'archived',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("archived" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    fullName,
+    phone,
+    email,
+    notes,
+    linked,
+    currentUnitId,
+    archived,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'tenants';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalTenant> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('full_name')) {
+      context.handle(
+        _fullNameMeta,
+        fullName.isAcceptableOrUnknown(data['full_name']!, _fullNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fullNameMeta);
+    }
+    if (data.containsKey('phone')) {
+      context.handle(
+        _phoneMeta,
+        phone.isAcceptableOrUnknown(data['phone']!, _phoneMeta),
+      );
+    }
+    if (data.containsKey('email')) {
+      context.handle(
+        _emailMeta,
+        email.isAcceptableOrUnknown(data['email']!, _emailMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('linked')) {
+      context.handle(
+        _linkedMeta,
+        linked.isAcceptableOrUnknown(data['linked']!, _linkedMeta),
+      );
+    }
+    if (data.containsKey('current_unit_id')) {
+      context.handle(
+        _currentUnitIdMeta,
+        currentUnitId.isAcceptableOrUnknown(
+          data['current_unit_id']!,
+          _currentUnitIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('archived')) {
+      context.handle(
+        _archivedMeta,
+        archived.isAcceptableOrUnknown(data['archived']!, _archivedMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalTenant map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalTenant(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      fullName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}full_name'],
+      )!,
+      phone: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}phone'],
+      ),
+      email: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}email'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      )!,
+      linked: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}linked'],
+      )!,
+      currentUnitId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}current_unit_id'],
+      ),
+      archived: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}archived'],
+      )!,
+    );
+  }
+
+  @override
+  $TenantsTable createAlias(String alias) {
+    return $TenantsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalTenant extends DataClass implements Insertable<LocalTenant> {
+  final String id;
+  final String organisationId;
+  final String fullName;
+  final String? phone;
+  final String? email;
+  final String notes;
+  final bool linked;
+  final String? currentUnitId;
+  final bool archived;
+  const LocalTenant({
+    required this.id,
+    required this.organisationId,
+    required this.fullName,
+    this.phone,
+    this.email,
+    required this.notes,
+    required this.linked,
+    this.currentUnitId,
+    required this.archived,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    map['full_name'] = Variable<String>(fullName);
+    if (!nullToAbsent || phone != null) {
+      map['phone'] = Variable<String>(phone);
+    }
+    if (!nullToAbsent || email != null) {
+      map['email'] = Variable<String>(email);
+    }
+    map['notes'] = Variable<String>(notes);
+    map['linked'] = Variable<bool>(linked);
+    if (!nullToAbsent || currentUnitId != null) {
+      map['current_unit_id'] = Variable<String>(currentUnitId);
+    }
+    map['archived'] = Variable<bool>(archived);
+    return map;
+  }
+
+  TenantsCompanion toCompanion(bool nullToAbsent) {
+    return TenantsCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      fullName: Value(fullName),
+      phone: phone == null && nullToAbsent
+          ? const Value.absent()
+          : Value(phone),
+      email: email == null && nullToAbsent
+          ? const Value.absent()
+          : Value(email),
+      notes: Value(notes),
+      linked: Value(linked),
+      currentUnitId: currentUnitId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(currentUnitId),
+      archived: Value(archived),
+    );
+  }
+
+  factory LocalTenant.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalTenant(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      fullName: serializer.fromJson<String>(json['fullName']),
+      phone: serializer.fromJson<String?>(json['phone']),
+      email: serializer.fromJson<String?>(json['email']),
+      notes: serializer.fromJson<String>(json['notes']),
+      linked: serializer.fromJson<bool>(json['linked']),
+      currentUnitId: serializer.fromJson<String?>(json['currentUnitId']),
+      archived: serializer.fromJson<bool>(json['archived']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'fullName': serializer.toJson<String>(fullName),
+      'phone': serializer.toJson<String?>(phone),
+      'email': serializer.toJson<String?>(email),
+      'notes': serializer.toJson<String>(notes),
+      'linked': serializer.toJson<bool>(linked),
+      'currentUnitId': serializer.toJson<String?>(currentUnitId),
+      'archived': serializer.toJson<bool>(archived),
+    };
+  }
+
+  LocalTenant copyWith({
+    String? id,
+    String? organisationId,
+    String? fullName,
+    Value<String?> phone = const Value.absent(),
+    Value<String?> email = const Value.absent(),
+    String? notes,
+    bool? linked,
+    Value<String?> currentUnitId = const Value.absent(),
+    bool? archived,
+  }) => LocalTenant(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    fullName: fullName ?? this.fullName,
+    phone: phone.present ? phone.value : this.phone,
+    email: email.present ? email.value : this.email,
+    notes: notes ?? this.notes,
+    linked: linked ?? this.linked,
+    currentUnitId: currentUnitId.present
+        ? currentUnitId.value
+        : this.currentUnitId,
+    archived: archived ?? this.archived,
+  );
+  LocalTenant copyWithCompanion(TenantsCompanion data) {
+    return LocalTenant(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      fullName: data.fullName.present ? data.fullName.value : this.fullName,
+      phone: data.phone.present ? data.phone.value : this.phone,
+      email: data.email.present ? data.email.value : this.email,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      linked: data.linked.present ? data.linked.value : this.linked,
+      currentUnitId: data.currentUnitId.present
+          ? data.currentUnitId.value
+          : this.currentUnitId,
+      archived: data.archived.present ? data.archived.value : this.archived,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalTenant(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('fullName: $fullName, ')
+          ..write('phone: $phone, ')
+          ..write('email: $email, ')
+          ..write('notes: $notes, ')
+          ..write('linked: $linked, ')
+          ..write('currentUnitId: $currentUnitId, ')
+          ..write('archived: $archived')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    fullName,
+    phone,
+    email,
+    notes,
+    linked,
+    currentUnitId,
+    archived,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalTenant &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.fullName == this.fullName &&
+          other.phone == this.phone &&
+          other.email == this.email &&
+          other.notes == this.notes &&
+          other.linked == this.linked &&
+          other.currentUnitId == this.currentUnitId &&
+          other.archived == this.archived);
+}
+
+class TenantsCompanion extends UpdateCompanion<LocalTenant> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String> fullName;
+  final Value<String?> phone;
+  final Value<String?> email;
+  final Value<String> notes;
+  final Value<bool> linked;
+  final Value<String?> currentUnitId;
+  final Value<bool> archived;
+  final Value<int> rowid;
+  const TenantsCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.fullName = const Value.absent(),
+    this.phone = const Value.absent(),
+    this.email = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.linked = const Value.absent(),
+    this.currentUnitId = const Value.absent(),
+    this.archived = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TenantsCompanion.insert({
+    required String id,
+    required String organisationId,
+    required String fullName,
+    this.phone = const Value.absent(),
+    this.email = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.linked = const Value.absent(),
+    this.currentUnitId = const Value.absent(),
+    this.archived = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       fullName = Value(fullName);
+  static Insertable<LocalTenant> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? fullName,
+    Expression<String>? phone,
+    Expression<String>? email,
+    Expression<String>? notes,
+    Expression<bool>? linked,
+    Expression<String>? currentUnitId,
+    Expression<bool>? archived,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (fullName != null) 'full_name': fullName,
+      if (phone != null) 'phone': phone,
+      if (email != null) 'email': email,
+      if (notes != null) 'notes': notes,
+      if (linked != null) 'linked': linked,
+      if (currentUnitId != null) 'current_unit_id': currentUnitId,
+      if (archived != null) 'archived': archived,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TenantsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String>? fullName,
+    Value<String?>? phone,
+    Value<String?>? email,
+    Value<String>? notes,
+    Value<bool>? linked,
+    Value<String?>? currentUnitId,
+    Value<bool>? archived,
+    Value<int>? rowid,
+  }) {
+    return TenantsCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      fullName: fullName ?? this.fullName,
+      phone: phone ?? this.phone,
+      email: email ?? this.email,
+      notes: notes ?? this.notes,
+      linked: linked ?? this.linked,
+      currentUnitId: currentUnitId ?? this.currentUnitId,
+      archived: archived ?? this.archived,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (fullName.present) {
+      map['full_name'] = Variable<String>(fullName.value);
+    }
+    if (phone.present) {
+      map['phone'] = Variable<String>(phone.value);
+    }
+    if (email.present) {
+      map['email'] = Variable<String>(email.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (linked.present) {
+      map['linked'] = Variable<bool>(linked.value);
+    }
+    if (currentUnitId.present) {
+      map['current_unit_id'] = Variable<String>(currentUnitId.value);
+    }
+    if (archived.present) {
+      map['archived'] = Variable<bool>(archived.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TenantsCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('fullName: $fullName, ')
+          ..write('phone: $phone, ')
+          ..write('email: $email, ')
+          ..write('notes: $notes, ')
+          ..write('linked: $linked, ')
+          ..write('currentUnitId: $currentUnitId, ')
+          ..write('archived: $archived, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $LeasesTable extends Leases with TableInfo<$LeasesTable, LocalLease> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LeasesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitIdMeta = const VerificationMeta('unitId');
+  @override
+  late final GeneratedColumn<String> unitId = GeneratedColumn<String>(
+    'unit_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _tenantIdMeta = const VerificationMeta(
+    'tenantId',
+  );
+  @override
+  late final GeneratedColumn<String> tenantId = GeneratedColumn<String>(
+    'tenant_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startDateMeta = const VerificationMeta(
+    'startDate',
+  );
+  @override
+  late final GeneratedColumn<String> startDate = GeneratedColumn<String>(
+    'start_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endDateMeta = const VerificationMeta(
+    'endDate',
+  );
+  @override
+  late final GeneratedColumn<String> endDate = GeneratedColumn<String>(
+    'end_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _rentAmountMeta = const VerificationMeta(
+    'rentAmount',
+  );
+  @override
+  late final GeneratedColumn<String> rentAmount = GeneratedColumn<String>(
+    'rent_amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rentCurrencyMeta = const VerificationMeta(
+    'rentCurrency',
+  );
+  @override
+  late final GeneratedColumn<String> rentCurrency = GeneratedColumn<String>(
+    'rent_currency',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rentPeriodMonthsMeta = const VerificationMeta(
+    'rentPeriodMonths',
+  );
+  @override
+  late final GeneratedColumn<int> rentPeriodMonths = GeneratedColumn<int>(
+    'rent_period_months',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dueDayMeta = const VerificationMeta('dueDay');
+  @override
+  late final GeneratedColumn<int> dueDay = GeneratedColumn<int>(
+    'due_day',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _depositAmountMeta = const VerificationMeta(
+    'depositAmount',
+  );
+  @override
+  late final GeneratedColumn<String> depositAmount = GeneratedColumn<String>(
+    'deposit_amount',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _depositCurrencyMeta = const VerificationMeta(
+    'depositCurrency',
+  );
+  @override
+  late final GeneratedColumn<String> depositCurrency = GeneratedColumn<String>(
+    'deposit_currency',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noticeDaysMeta = const VerificationMeta(
+    'noticeDays',
+  );
+  @override
+  late final GeneratedColumn<int> noticeDays = GeneratedColumn<int>(
+    'notice_days',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _endedOnMeta = const VerificationMeta(
+    'endedOn',
+  );
+  @override
+  late final GeneratedColumn<String> endedOn = GeneratedColumn<String>(
+    'ended_on',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _acknowledgedMeta = const VerificationMeta(
+    'acknowledged',
+  );
+  @override
+  late final GeneratedColumn<bool> acknowledged = GeneratedColumn<bool>(
+    'acknowledged',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("acknowledged" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    unitId,
+    tenantId,
+    startDate,
+    endDate,
+    rentAmount,
+    rentCurrency,
+    rentPeriodMonths,
+    dueDay,
+    depositAmount,
+    depositCurrency,
+    noticeDays,
+    endedOn,
+    acknowledged,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'leases';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalLease> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('unit_id')) {
+      context.handle(
+        _unitIdMeta,
+        unitId.isAcceptableOrUnknown(data['unit_id']!, _unitIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_unitIdMeta);
+    }
+    if (data.containsKey('tenant_id')) {
+      context.handle(
+        _tenantIdMeta,
+        tenantId.isAcceptableOrUnknown(data['tenant_id']!, _tenantIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_tenantIdMeta);
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(
+        _startDateMeta,
+        startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('end_date')) {
+      context.handle(
+        _endDateMeta,
+        endDate.isAcceptableOrUnknown(data['end_date']!, _endDateMeta),
+      );
+    }
+    if (data.containsKey('rent_amount')) {
+      context.handle(
+        _rentAmountMeta,
+        rentAmount.isAcceptableOrUnknown(data['rent_amount']!, _rentAmountMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_rentAmountMeta);
+    }
+    if (data.containsKey('rent_currency')) {
+      context.handle(
+        _rentCurrencyMeta,
+        rentCurrency.isAcceptableOrUnknown(
+          data['rent_currency']!,
+          _rentCurrencyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_rentCurrencyMeta);
+    }
+    if (data.containsKey('rent_period_months')) {
+      context.handle(
+        _rentPeriodMonthsMeta,
+        rentPeriodMonths.isAcceptableOrUnknown(
+          data['rent_period_months']!,
+          _rentPeriodMonthsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_rentPeriodMonthsMeta);
+    }
+    if (data.containsKey('due_day')) {
+      context.handle(
+        _dueDayMeta,
+        dueDay.isAcceptableOrUnknown(data['due_day']!, _dueDayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dueDayMeta);
+    }
+    if (data.containsKey('deposit_amount')) {
+      context.handle(
+        _depositAmountMeta,
+        depositAmount.isAcceptableOrUnknown(
+          data['deposit_amount']!,
+          _depositAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deposit_currency')) {
+      context.handle(
+        _depositCurrencyMeta,
+        depositCurrency.isAcceptableOrUnknown(
+          data['deposit_currency']!,
+          _depositCurrencyMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notice_days')) {
+      context.handle(
+        _noticeDaysMeta,
+        noticeDays.isAcceptableOrUnknown(data['notice_days']!, _noticeDaysMeta),
+      );
+    }
+    if (data.containsKey('ended_on')) {
+      context.handle(
+        _endedOnMeta,
+        endedOn.isAcceptableOrUnknown(data['ended_on']!, _endedOnMeta),
+      );
+    }
+    if (data.containsKey('acknowledged')) {
+      context.handle(
+        _acknowledgedMeta,
+        acknowledged.isAcceptableOrUnknown(
+          data['acknowledged']!,
+          _acknowledgedMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalLease map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalLease(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      unitId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit_id'],
+      )!,
+      tenantId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tenant_id'],
+      )!,
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}start_date'],
+      )!,
+      endDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}end_date'],
+      ),
+      rentAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}rent_amount'],
+      )!,
+      rentCurrency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}rent_currency'],
+      )!,
+      rentPeriodMonths: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rent_period_months'],
+      )!,
+      dueDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}due_day'],
+      )!,
+      depositAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deposit_amount'],
+      ),
+      depositCurrency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deposit_currency'],
+      ),
+      noticeDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}notice_days'],
+      ),
+      endedOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ended_on'],
+      ),
+      acknowledged: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}acknowledged'],
+      )!,
+    );
+  }
+
+  @override
+  $LeasesTable createAlias(String alias) {
+    return $LeasesTable(attachedDatabase, alias);
+  }
+}
+
+class LocalLease extends DataClass implements Insertable<LocalLease> {
+  final String id;
+  final String organisationId;
+  final String unitId;
+  final String tenantId;
+  final String startDate;
+  final String? endDate;
+  final String rentAmount;
+  final String rentCurrency;
+  final int rentPeriodMonths;
+  final int dueDay;
+  final String? depositAmount;
+  final String? depositCurrency;
+  final int? noticeDays;
+  final String? endedOn;
+  final bool acknowledged;
+  const LocalLease({
+    required this.id,
+    required this.organisationId,
+    required this.unitId,
+    required this.tenantId,
+    required this.startDate,
+    this.endDate,
+    required this.rentAmount,
+    required this.rentCurrency,
+    required this.rentPeriodMonths,
+    required this.dueDay,
+    this.depositAmount,
+    this.depositCurrency,
+    this.noticeDays,
+    this.endedOn,
+    required this.acknowledged,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    map['unit_id'] = Variable<String>(unitId);
+    map['tenant_id'] = Variable<String>(tenantId);
+    map['start_date'] = Variable<String>(startDate);
+    if (!nullToAbsent || endDate != null) {
+      map['end_date'] = Variable<String>(endDate);
+    }
+    map['rent_amount'] = Variable<String>(rentAmount);
+    map['rent_currency'] = Variable<String>(rentCurrency);
+    map['rent_period_months'] = Variable<int>(rentPeriodMonths);
+    map['due_day'] = Variable<int>(dueDay);
+    if (!nullToAbsent || depositAmount != null) {
+      map['deposit_amount'] = Variable<String>(depositAmount);
+    }
+    if (!nullToAbsent || depositCurrency != null) {
+      map['deposit_currency'] = Variable<String>(depositCurrency);
+    }
+    if (!nullToAbsent || noticeDays != null) {
+      map['notice_days'] = Variable<int>(noticeDays);
+    }
+    if (!nullToAbsent || endedOn != null) {
+      map['ended_on'] = Variable<String>(endedOn);
+    }
+    map['acknowledged'] = Variable<bool>(acknowledged);
+    return map;
+  }
+
+  LeasesCompanion toCompanion(bool nullToAbsent) {
+    return LeasesCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      unitId: Value(unitId),
+      tenantId: Value(tenantId),
+      startDate: Value(startDate),
+      endDate: endDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endDate),
+      rentAmount: Value(rentAmount),
+      rentCurrency: Value(rentCurrency),
+      rentPeriodMonths: Value(rentPeriodMonths),
+      dueDay: Value(dueDay),
+      depositAmount: depositAmount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(depositAmount),
+      depositCurrency: depositCurrency == null && nullToAbsent
+          ? const Value.absent()
+          : Value(depositCurrency),
+      noticeDays: noticeDays == null && nullToAbsent
+          ? const Value.absent()
+          : Value(noticeDays),
+      endedOn: endedOn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endedOn),
+      acknowledged: Value(acknowledged),
+    );
+  }
+
+  factory LocalLease.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalLease(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      unitId: serializer.fromJson<String>(json['unitId']),
+      tenantId: serializer.fromJson<String>(json['tenantId']),
+      startDate: serializer.fromJson<String>(json['startDate']),
+      endDate: serializer.fromJson<String?>(json['endDate']),
+      rentAmount: serializer.fromJson<String>(json['rentAmount']),
+      rentCurrency: serializer.fromJson<String>(json['rentCurrency']),
+      rentPeriodMonths: serializer.fromJson<int>(json['rentPeriodMonths']),
+      dueDay: serializer.fromJson<int>(json['dueDay']),
+      depositAmount: serializer.fromJson<String?>(json['depositAmount']),
+      depositCurrency: serializer.fromJson<String?>(json['depositCurrency']),
+      noticeDays: serializer.fromJson<int?>(json['noticeDays']),
+      endedOn: serializer.fromJson<String?>(json['endedOn']),
+      acknowledged: serializer.fromJson<bool>(json['acknowledged']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'unitId': serializer.toJson<String>(unitId),
+      'tenantId': serializer.toJson<String>(tenantId),
+      'startDate': serializer.toJson<String>(startDate),
+      'endDate': serializer.toJson<String?>(endDate),
+      'rentAmount': serializer.toJson<String>(rentAmount),
+      'rentCurrency': serializer.toJson<String>(rentCurrency),
+      'rentPeriodMonths': serializer.toJson<int>(rentPeriodMonths),
+      'dueDay': serializer.toJson<int>(dueDay),
+      'depositAmount': serializer.toJson<String?>(depositAmount),
+      'depositCurrency': serializer.toJson<String?>(depositCurrency),
+      'noticeDays': serializer.toJson<int?>(noticeDays),
+      'endedOn': serializer.toJson<String?>(endedOn),
+      'acknowledged': serializer.toJson<bool>(acknowledged),
+    };
+  }
+
+  LocalLease copyWith({
+    String? id,
+    String? organisationId,
+    String? unitId,
+    String? tenantId,
+    String? startDate,
+    Value<String?> endDate = const Value.absent(),
+    String? rentAmount,
+    String? rentCurrency,
+    int? rentPeriodMonths,
+    int? dueDay,
+    Value<String?> depositAmount = const Value.absent(),
+    Value<String?> depositCurrency = const Value.absent(),
+    Value<int?> noticeDays = const Value.absent(),
+    Value<String?> endedOn = const Value.absent(),
+    bool? acknowledged,
+  }) => LocalLease(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    unitId: unitId ?? this.unitId,
+    tenantId: tenantId ?? this.tenantId,
+    startDate: startDate ?? this.startDate,
+    endDate: endDate.present ? endDate.value : this.endDate,
+    rentAmount: rentAmount ?? this.rentAmount,
+    rentCurrency: rentCurrency ?? this.rentCurrency,
+    rentPeriodMonths: rentPeriodMonths ?? this.rentPeriodMonths,
+    dueDay: dueDay ?? this.dueDay,
+    depositAmount: depositAmount.present
+        ? depositAmount.value
+        : this.depositAmount,
+    depositCurrency: depositCurrency.present
+        ? depositCurrency.value
+        : this.depositCurrency,
+    noticeDays: noticeDays.present ? noticeDays.value : this.noticeDays,
+    endedOn: endedOn.present ? endedOn.value : this.endedOn,
+    acknowledged: acknowledged ?? this.acknowledged,
+  );
+  LocalLease copyWithCompanion(LeasesCompanion data) {
+    return LocalLease(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      unitId: data.unitId.present ? data.unitId.value : this.unitId,
+      tenantId: data.tenantId.present ? data.tenantId.value : this.tenantId,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      endDate: data.endDate.present ? data.endDate.value : this.endDate,
+      rentAmount: data.rentAmount.present
+          ? data.rentAmount.value
+          : this.rentAmount,
+      rentCurrency: data.rentCurrency.present
+          ? data.rentCurrency.value
+          : this.rentCurrency,
+      rentPeriodMonths: data.rentPeriodMonths.present
+          ? data.rentPeriodMonths.value
+          : this.rentPeriodMonths,
+      dueDay: data.dueDay.present ? data.dueDay.value : this.dueDay,
+      depositAmount: data.depositAmount.present
+          ? data.depositAmount.value
+          : this.depositAmount,
+      depositCurrency: data.depositCurrency.present
+          ? data.depositCurrency.value
+          : this.depositCurrency,
+      noticeDays: data.noticeDays.present
+          ? data.noticeDays.value
+          : this.noticeDays,
+      endedOn: data.endedOn.present ? data.endedOn.value : this.endedOn,
+      acknowledged: data.acknowledged.present
+          ? data.acknowledged.value
+          : this.acknowledged,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalLease(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('unitId: $unitId, ')
+          ..write('tenantId: $tenantId, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('rentAmount: $rentAmount, ')
+          ..write('rentCurrency: $rentCurrency, ')
+          ..write('rentPeriodMonths: $rentPeriodMonths, ')
+          ..write('dueDay: $dueDay, ')
+          ..write('depositAmount: $depositAmount, ')
+          ..write('depositCurrency: $depositCurrency, ')
+          ..write('noticeDays: $noticeDays, ')
+          ..write('endedOn: $endedOn, ')
+          ..write('acknowledged: $acknowledged')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    unitId,
+    tenantId,
+    startDate,
+    endDate,
+    rentAmount,
+    rentCurrency,
+    rentPeriodMonths,
+    dueDay,
+    depositAmount,
+    depositCurrency,
+    noticeDays,
+    endedOn,
+    acknowledged,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalLease &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.unitId == this.unitId &&
+          other.tenantId == this.tenantId &&
+          other.startDate == this.startDate &&
+          other.endDate == this.endDate &&
+          other.rentAmount == this.rentAmount &&
+          other.rentCurrency == this.rentCurrency &&
+          other.rentPeriodMonths == this.rentPeriodMonths &&
+          other.dueDay == this.dueDay &&
+          other.depositAmount == this.depositAmount &&
+          other.depositCurrency == this.depositCurrency &&
+          other.noticeDays == this.noticeDays &&
+          other.endedOn == this.endedOn &&
+          other.acknowledged == this.acknowledged);
+}
+
+class LeasesCompanion extends UpdateCompanion<LocalLease> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String> unitId;
+  final Value<String> tenantId;
+  final Value<String> startDate;
+  final Value<String?> endDate;
+  final Value<String> rentAmount;
+  final Value<String> rentCurrency;
+  final Value<int> rentPeriodMonths;
+  final Value<int> dueDay;
+  final Value<String?> depositAmount;
+  final Value<String?> depositCurrency;
+  final Value<int?> noticeDays;
+  final Value<String?> endedOn;
+  final Value<bool> acknowledged;
+  final Value<int> rowid;
+  const LeasesCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.unitId = const Value.absent(),
+    this.tenantId = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.endDate = const Value.absent(),
+    this.rentAmount = const Value.absent(),
+    this.rentCurrency = const Value.absent(),
+    this.rentPeriodMonths = const Value.absent(),
+    this.dueDay = const Value.absent(),
+    this.depositAmount = const Value.absent(),
+    this.depositCurrency = const Value.absent(),
+    this.noticeDays = const Value.absent(),
+    this.endedOn = const Value.absent(),
+    this.acknowledged = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  LeasesCompanion.insert({
+    required String id,
+    required String organisationId,
+    required String unitId,
+    required String tenantId,
+    required String startDate,
+    this.endDate = const Value.absent(),
+    required String rentAmount,
+    required String rentCurrency,
+    required int rentPeriodMonths,
+    required int dueDay,
+    this.depositAmount = const Value.absent(),
+    this.depositCurrency = const Value.absent(),
+    this.noticeDays = const Value.absent(),
+    this.endedOn = const Value.absent(),
+    this.acknowledged = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       unitId = Value(unitId),
+       tenantId = Value(tenantId),
+       startDate = Value(startDate),
+       rentAmount = Value(rentAmount),
+       rentCurrency = Value(rentCurrency),
+       rentPeriodMonths = Value(rentPeriodMonths),
+       dueDay = Value(dueDay);
+  static Insertable<LocalLease> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? unitId,
+    Expression<String>? tenantId,
+    Expression<String>? startDate,
+    Expression<String>? endDate,
+    Expression<String>? rentAmount,
+    Expression<String>? rentCurrency,
+    Expression<int>? rentPeriodMonths,
+    Expression<int>? dueDay,
+    Expression<String>? depositAmount,
+    Expression<String>? depositCurrency,
+    Expression<int>? noticeDays,
+    Expression<String>? endedOn,
+    Expression<bool>? acknowledged,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (unitId != null) 'unit_id': unitId,
+      if (tenantId != null) 'tenant_id': tenantId,
+      if (startDate != null) 'start_date': startDate,
+      if (endDate != null) 'end_date': endDate,
+      if (rentAmount != null) 'rent_amount': rentAmount,
+      if (rentCurrency != null) 'rent_currency': rentCurrency,
+      if (rentPeriodMonths != null) 'rent_period_months': rentPeriodMonths,
+      if (dueDay != null) 'due_day': dueDay,
+      if (depositAmount != null) 'deposit_amount': depositAmount,
+      if (depositCurrency != null) 'deposit_currency': depositCurrency,
+      if (noticeDays != null) 'notice_days': noticeDays,
+      if (endedOn != null) 'ended_on': endedOn,
+      if (acknowledged != null) 'acknowledged': acknowledged,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  LeasesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String>? unitId,
+    Value<String>? tenantId,
+    Value<String>? startDate,
+    Value<String?>? endDate,
+    Value<String>? rentAmount,
+    Value<String>? rentCurrency,
+    Value<int>? rentPeriodMonths,
+    Value<int>? dueDay,
+    Value<String?>? depositAmount,
+    Value<String?>? depositCurrency,
+    Value<int?>? noticeDays,
+    Value<String?>? endedOn,
+    Value<bool>? acknowledged,
+    Value<int>? rowid,
+  }) {
+    return LeasesCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      unitId: unitId ?? this.unitId,
+      tenantId: tenantId ?? this.tenantId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      rentAmount: rentAmount ?? this.rentAmount,
+      rentCurrency: rentCurrency ?? this.rentCurrency,
+      rentPeriodMonths: rentPeriodMonths ?? this.rentPeriodMonths,
+      dueDay: dueDay ?? this.dueDay,
+      depositAmount: depositAmount ?? this.depositAmount,
+      depositCurrency: depositCurrency ?? this.depositCurrency,
+      noticeDays: noticeDays ?? this.noticeDays,
+      endedOn: endedOn ?? this.endedOn,
+      acknowledged: acknowledged ?? this.acknowledged,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (unitId.present) {
+      map['unit_id'] = Variable<String>(unitId.value);
+    }
+    if (tenantId.present) {
+      map['tenant_id'] = Variable<String>(tenantId.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<String>(startDate.value);
+    }
+    if (endDate.present) {
+      map['end_date'] = Variable<String>(endDate.value);
+    }
+    if (rentAmount.present) {
+      map['rent_amount'] = Variable<String>(rentAmount.value);
+    }
+    if (rentCurrency.present) {
+      map['rent_currency'] = Variable<String>(rentCurrency.value);
+    }
+    if (rentPeriodMonths.present) {
+      map['rent_period_months'] = Variable<int>(rentPeriodMonths.value);
+    }
+    if (dueDay.present) {
+      map['due_day'] = Variable<int>(dueDay.value);
+    }
+    if (depositAmount.present) {
+      map['deposit_amount'] = Variable<String>(depositAmount.value);
+    }
+    if (depositCurrency.present) {
+      map['deposit_currency'] = Variable<String>(depositCurrency.value);
+    }
+    if (noticeDays.present) {
+      map['notice_days'] = Variable<int>(noticeDays.value);
+    }
+    if (endedOn.present) {
+      map['ended_on'] = Variable<String>(endedOn.value);
+    }
+    if (acknowledged.present) {
+      map['acknowledged'] = Variable<bool>(acknowledged.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LeasesCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('unitId: $unitId, ')
+          ..write('tenantId: $tenantId, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('rentAmount: $rentAmount, ')
+          ..write('rentCurrency: $rentCurrency, ')
+          ..write('rentPeriodMonths: $rentPeriodMonths, ')
+          ..write('dueDay: $dueDay, ')
+          ..write('depositAmount: $depositAmount, ')
+          ..write('depositCurrency: $depositCurrency, ')
+          ..write('noticeDays: $noticeDays, ')
+          ..write('endedOn: $endedOn, ')
+          ..write('acknowledged: $acknowledged, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $DepositEntriesTable extends DepositEntries
+    with TableInfo<$DepositEntriesTable, LocalDepositEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DepositEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _leaseIdMeta = const VerificationMeta(
+    'leaseId',
+  );
+  @override
+  late final GeneratedColumn<String> leaseId = GeneratedColumn<String>(
+    'lease_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<String> amount = GeneratedColumn<String>(
+    'amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta(
+    'currency',
+  );
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entryDateMeta = const VerificationMeta(
+    'entryDate',
+  );
+  @override
+  late final GeneratedColumn<String> entryDate = GeneratedColumn<String>(
+    'entry_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  @override
+  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
+    'reason',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    leaseId,
+    kind,
+    amount,
+    currency,
+    entryDate,
+    reason,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'deposit_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalDepositEntry> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('lease_id')) {
+      context.handle(
+        _leaseIdMeta,
+        leaseId.isAcceptableOrUnknown(data['lease_id']!, _leaseIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_leaseIdMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('amount')) {
+      context.handle(
+        _amountMeta,
+        amount.isAcceptableOrUnknown(data['amount']!, _amountMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_amountMeta);
+    }
+    if (data.containsKey('currency')) {
+      context.handle(
+        _currencyMeta,
+        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_currencyMeta);
+    }
+    if (data.containsKey('entry_date')) {
+      context.handle(
+        _entryDateMeta,
+        entryDate.isAcceptableOrUnknown(data['entry_date']!, _entryDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entryDateMeta);
+    }
+    if (data.containsKey('reason')) {
+      context.handle(
+        _reasonMeta,
+        reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalDepositEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalDepositEntry(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      leaseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lease_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      amount: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}amount'],
+      )!,
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      )!,
+      entryDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entry_date'],
+      )!,
+      reason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reason'],
+      )!,
+    );
+  }
+
+  @override
+  $DepositEntriesTable createAlias(String alias) {
+    return $DepositEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class LocalDepositEntry extends DataClass
+    implements Insertable<LocalDepositEntry> {
+  final String id;
+  final String organisationId;
+  final String leaseId;
+  final String kind;
+  final String amount;
+  final String currency;
+  final String entryDate;
+  final String reason;
+  const LocalDepositEntry({
+    required this.id,
+    required this.organisationId,
+    required this.leaseId,
+    required this.kind,
+    required this.amount,
+    required this.currency,
+    required this.entryDate,
+    required this.reason,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    map['lease_id'] = Variable<String>(leaseId);
+    map['kind'] = Variable<String>(kind);
+    map['amount'] = Variable<String>(amount);
+    map['currency'] = Variable<String>(currency);
+    map['entry_date'] = Variable<String>(entryDate);
+    map['reason'] = Variable<String>(reason);
+    return map;
+  }
+
+  DepositEntriesCompanion toCompanion(bool nullToAbsent) {
+    return DepositEntriesCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      leaseId: Value(leaseId),
+      kind: Value(kind),
+      amount: Value(amount),
+      currency: Value(currency),
+      entryDate: Value(entryDate),
+      reason: Value(reason),
+    );
+  }
+
+  factory LocalDepositEntry.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalDepositEntry(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      leaseId: serializer.fromJson<String>(json['leaseId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      amount: serializer.fromJson<String>(json['amount']),
+      currency: serializer.fromJson<String>(json['currency']),
+      entryDate: serializer.fromJson<String>(json['entryDate']),
+      reason: serializer.fromJson<String>(json['reason']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'leaseId': serializer.toJson<String>(leaseId),
+      'kind': serializer.toJson<String>(kind),
+      'amount': serializer.toJson<String>(amount),
+      'currency': serializer.toJson<String>(currency),
+      'entryDate': serializer.toJson<String>(entryDate),
+      'reason': serializer.toJson<String>(reason),
+    };
+  }
+
+  LocalDepositEntry copyWith({
+    String? id,
+    String? organisationId,
+    String? leaseId,
+    String? kind,
+    String? amount,
+    String? currency,
+    String? entryDate,
+    String? reason,
+  }) => LocalDepositEntry(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    leaseId: leaseId ?? this.leaseId,
+    kind: kind ?? this.kind,
+    amount: amount ?? this.amount,
+    currency: currency ?? this.currency,
+    entryDate: entryDate ?? this.entryDate,
+    reason: reason ?? this.reason,
+  );
+  LocalDepositEntry copyWithCompanion(DepositEntriesCompanion data) {
+    return LocalDepositEntry(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      leaseId: data.leaseId.present ? data.leaseId.value : this.leaseId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      entryDate: data.entryDate.present ? data.entryDate.value : this.entryDate,
+      reason: data.reason.present ? data.reason.value : this.reason,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalDepositEntry(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('leaseId: $leaseId, ')
+          ..write('kind: $kind, ')
+          ..write('amount: $amount, ')
+          ..write('currency: $currency, ')
+          ..write('entryDate: $entryDate, ')
+          ..write('reason: $reason')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    leaseId,
+    kind,
+    amount,
+    currency,
+    entryDate,
+    reason,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalDepositEntry &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.leaseId == this.leaseId &&
+          other.kind == this.kind &&
+          other.amount == this.amount &&
+          other.currency == this.currency &&
+          other.entryDate == this.entryDate &&
+          other.reason == this.reason);
+}
+
+class DepositEntriesCompanion extends UpdateCompanion<LocalDepositEntry> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String> leaseId;
+  final Value<String> kind;
+  final Value<String> amount;
+  final Value<String> currency;
+  final Value<String> entryDate;
+  final Value<String> reason;
+  final Value<int> rowid;
+  const DepositEntriesCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.leaseId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.entryDate = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DepositEntriesCompanion.insert({
+    required String id,
+    required String organisationId,
+    required String leaseId,
+    required String kind,
+    required String amount,
+    required String currency,
+    required String entryDate,
+    this.reason = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       leaseId = Value(leaseId),
+       kind = Value(kind),
+       amount = Value(amount),
+       currency = Value(currency),
+       entryDate = Value(entryDate);
+  static Insertable<LocalDepositEntry> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? leaseId,
+    Expression<String>? kind,
+    Expression<String>? amount,
+    Expression<String>? currency,
+    Expression<String>? entryDate,
+    Expression<String>? reason,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (leaseId != null) 'lease_id': leaseId,
+      if (kind != null) 'kind': kind,
+      if (amount != null) 'amount': amount,
+      if (currency != null) 'currency': currency,
+      if (entryDate != null) 'entry_date': entryDate,
+      if (reason != null) 'reason': reason,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DepositEntriesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String>? leaseId,
+    Value<String>? kind,
+    Value<String>? amount,
+    Value<String>? currency,
+    Value<String>? entryDate,
+    Value<String>? reason,
+    Value<int>? rowid,
+  }) {
+    return DepositEntriesCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      leaseId: leaseId ?? this.leaseId,
+      kind: kind ?? this.kind,
+      amount: amount ?? this.amount,
+      currency: currency ?? this.currency,
+      entryDate: entryDate ?? this.entryDate,
+      reason: reason ?? this.reason,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (leaseId.present) {
+      map['lease_id'] = Variable<String>(leaseId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<String>(amount.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (entryDate.present) {
+      map['entry_date'] = Variable<String>(entryDate.value);
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DepositEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('leaseId: $leaseId, ')
+          ..write('kind: $kind, ')
+          ..write('amount: $amount, ')
+          ..write('currency: $currency, ')
+          ..write('entryDate: $entryDate, ')
+          ..write('reason: $reason, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $LeaseDocumentsTable extends LeaseDocuments
+    with TableInfo<$LeaseDocumentsTable, LocalLeaseDocument> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LeaseDocumentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _leaseIdMeta = const VerificationMeta(
+    'leaseId',
+  );
+  @override
+  late final GeneratedColumn<String> leaseId = GeneratedColumn<String>(
+    'lease_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pagesMeta = const VerificationMeta('pages');
+  @override
+  late final GeneratedColumn<int> pages = GeneratedColumn<int>(
+    'pages',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sizeBytesMeta = const VerificationMeta(
+    'sizeBytes',
+  );
+  @override
+  late final GeneratedColumn<int> sizeBytes = GeneratedColumn<int>(
+    'size_bytes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    leaseId,
+    kind,
+    pages,
+    sizeBytes,
+    position,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'lease_documents';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalLeaseDocument> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('lease_id')) {
+      context.handle(
+        _leaseIdMeta,
+        leaseId.isAcceptableOrUnknown(data['lease_id']!, _leaseIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_leaseIdMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('pages')) {
+      context.handle(
+        _pagesMeta,
+        pages.isAcceptableOrUnknown(data['pages']!, _pagesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_pagesMeta);
+    }
+    if (data.containsKey('size_bytes')) {
+      context.handle(
+        _sizeBytesMeta,
+        sizeBytes.isAcceptableOrUnknown(data['size_bytes']!, _sizeBytesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sizeBytesMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalLeaseDocument map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalLeaseDocument(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      leaseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lease_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      pages: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}pages'],
+      )!,
+      sizeBytes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}size_bytes'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+    );
+  }
+
+  @override
+  $LeaseDocumentsTable createAlias(String alias) {
+    return $LeaseDocumentsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalLeaseDocument extends DataClass
+    implements Insertable<LocalLeaseDocument> {
+  final String id;
+  final String organisationId;
+  final String leaseId;
+  final String kind;
+  final int pages;
+  final int sizeBytes;
+  final int position;
+  const LocalLeaseDocument({
+    required this.id,
+    required this.organisationId,
+    required this.leaseId,
+    required this.kind,
+    required this.pages,
+    required this.sizeBytes,
+    required this.position,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    map['lease_id'] = Variable<String>(leaseId);
+    map['kind'] = Variable<String>(kind);
+    map['pages'] = Variable<int>(pages);
+    map['size_bytes'] = Variable<int>(sizeBytes);
+    map['position'] = Variable<int>(position);
+    return map;
+  }
+
+  LeaseDocumentsCompanion toCompanion(bool nullToAbsent) {
+    return LeaseDocumentsCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      leaseId: Value(leaseId),
+      kind: Value(kind),
+      pages: Value(pages),
+      sizeBytes: Value(sizeBytes),
+      position: Value(position),
+    );
+  }
+
+  factory LocalLeaseDocument.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalLeaseDocument(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      leaseId: serializer.fromJson<String>(json['leaseId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      pages: serializer.fromJson<int>(json['pages']),
+      sizeBytes: serializer.fromJson<int>(json['sizeBytes']),
+      position: serializer.fromJson<int>(json['position']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'leaseId': serializer.toJson<String>(leaseId),
+      'kind': serializer.toJson<String>(kind),
+      'pages': serializer.toJson<int>(pages),
+      'sizeBytes': serializer.toJson<int>(sizeBytes),
+      'position': serializer.toJson<int>(position),
+    };
+  }
+
+  LocalLeaseDocument copyWith({
+    String? id,
+    String? organisationId,
+    String? leaseId,
+    String? kind,
+    int? pages,
+    int? sizeBytes,
+    int? position,
+  }) => LocalLeaseDocument(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    leaseId: leaseId ?? this.leaseId,
+    kind: kind ?? this.kind,
+    pages: pages ?? this.pages,
+    sizeBytes: sizeBytes ?? this.sizeBytes,
+    position: position ?? this.position,
+  );
+  LocalLeaseDocument copyWithCompanion(LeaseDocumentsCompanion data) {
+    return LocalLeaseDocument(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      leaseId: data.leaseId.present ? data.leaseId.value : this.leaseId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      pages: data.pages.present ? data.pages.value : this.pages,
+      sizeBytes: data.sizeBytes.present ? data.sizeBytes.value : this.sizeBytes,
+      position: data.position.present ? data.position.value : this.position,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalLeaseDocument(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('leaseId: $leaseId, ')
+          ..write('kind: $kind, ')
+          ..write('pages: $pages, ')
+          ..write('sizeBytes: $sizeBytes, ')
+          ..write('position: $position')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    leaseId,
+    kind,
+    pages,
+    sizeBytes,
+    position,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalLeaseDocument &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.leaseId == this.leaseId &&
+          other.kind == this.kind &&
+          other.pages == this.pages &&
+          other.sizeBytes == this.sizeBytes &&
+          other.position == this.position);
+}
+
+class LeaseDocumentsCompanion extends UpdateCompanion<LocalLeaseDocument> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String> leaseId;
+  final Value<String> kind;
+  final Value<int> pages;
+  final Value<int> sizeBytes;
+  final Value<int> position;
+  final Value<int> rowid;
+  const LeaseDocumentsCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.leaseId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.pages = const Value.absent(),
+    this.sizeBytes = const Value.absent(),
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  LeaseDocumentsCompanion.insert({
+    required String id,
+    required String organisationId,
+    required String leaseId,
+    required String kind,
+    required int pages,
+    required int sizeBytes,
+    required int position,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       leaseId = Value(leaseId),
+       kind = Value(kind),
+       pages = Value(pages),
+       sizeBytes = Value(sizeBytes),
+       position = Value(position);
+  static Insertable<LocalLeaseDocument> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? leaseId,
+    Expression<String>? kind,
+    Expression<int>? pages,
+    Expression<int>? sizeBytes,
+    Expression<int>? position,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (leaseId != null) 'lease_id': leaseId,
+      if (kind != null) 'kind': kind,
+      if (pages != null) 'pages': pages,
+      if (sizeBytes != null) 'size_bytes': sizeBytes,
+      if (position != null) 'position': position,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  LeaseDocumentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String>? leaseId,
+    Value<String>? kind,
+    Value<int>? pages,
+    Value<int>? sizeBytes,
+    Value<int>? position,
+    Value<int>? rowid,
+  }) {
+    return LeaseDocumentsCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      leaseId: leaseId ?? this.leaseId,
+      kind: kind ?? this.kind,
+      pages: pages ?? this.pages,
+      sizeBytes: sizeBytes ?? this.sizeBytes,
+      position: position ?? this.position,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (leaseId.present) {
+      map['lease_id'] = Variable<String>(leaseId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (pages.present) {
+      map['pages'] = Variable<int>(pages.value);
+    }
+    if (sizeBytes.present) {
+      map['size_bytes'] = Variable<int>(sizeBytes.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LeaseDocumentsCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('leaseId: $leaseId, ')
+          ..write('kind: $kind, ')
+          ..write('pages: $pages, ')
+          ..write('sizeBytes: $sizeBytes, ')
+          ..write('position: $position, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $OutboxTable extends Outbox with TableInfo<$OutboxTable, QueuedChange> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -5180,6 +7609,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $UnitsTable units = $UnitsTable(this);
   late final $PropertyPhotosTable propertyPhotos = $PropertyPhotosTable(this);
   late final $ReplacedIdsTable replacedIds = $ReplacedIdsTable(this);
+  late final $TenantsTable tenants = $TenantsTable(this);
+  late final $LeasesTable leases = $LeasesTable(this);
+  late final $DepositEntriesTable depositEntries = $DepositEntriesTable(this);
+  late final $LeaseDocumentsTable leaseDocuments = $LeaseDocumentsTable(this);
   late final $OutboxTable outbox = $OutboxTable(this);
   late final $ParkedChangesTable parkedChanges = $ParkedChangesTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
@@ -5196,6 +7629,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     units,
     propertyPhotos,
     replacedIds,
+    tenants,
+    leases,
+    depositEntries,
+    leaseDocuments,
     outbox,
     parkedChanges,
     settings,
@@ -7261,6 +9698,1226 @@ typedef $$ReplacedIdsTableProcessedTableManager =
       ReplacedId,
       PrefetchHooks Function()
     >;
+typedef $$TenantsTableCreateCompanionBuilder = TenantsCompanion Function({
+  required String id,
+  required String organisationId,
+  required String fullName,
+  Value<String?> phone,
+  Value<String?> email,
+  Value<String> notes,
+  Value<bool> linked,
+  Value<String?> currentUnitId,
+  Value<bool> archived,
+  Value<int> rowid,
+});
+typedef $$TenantsTableUpdateCompanionBuilder = TenantsCompanion Function({
+  Value<String> id,
+  Value<String> organisationId,
+  Value<String> fullName,
+  Value<String?> phone,
+  Value<String?> email,
+  Value<String> notes,
+  Value<bool> linked,
+  Value<String?> currentUnitId,
+  Value<bool> archived,
+  Value<int> rowid,
+});
+
+class $$TenantsTableFilterComposer
+    extends Composer<_$AppDatabase, $TenantsTable> {
+  $$TenantsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fullName => $composableBuilder(
+    column: $table.fullName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get phone => $composableBuilder(
+    column: $table.phone,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get email => $composableBuilder(
+    column: $table.email,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get linked => $composableBuilder(
+    column: $table.linked,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currentUnitId => $composableBuilder(
+    column: $table.currentUnitId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get archived => $composableBuilder(
+    column: $table.archived,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TenantsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TenantsTable> {
+  $$TenantsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fullName => $composableBuilder(
+    column: $table.fullName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get phone => $composableBuilder(
+    column: $table.phone,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get email => $composableBuilder(
+    column: $table.email,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get linked => $composableBuilder(
+    column: $table.linked,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currentUnitId => $composableBuilder(
+    column: $table.currentUnitId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get archived => $composableBuilder(
+    column: $table.archived,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TenantsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TenantsTable> {
+  $$TenantsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fullName =>
+      $composableBuilder(column: $table.fullName, builder: (column) => column);
+
+  GeneratedColumn<String> get phone =>
+      $composableBuilder(column: $table.phone, builder: (column) => column);
+
+  GeneratedColumn<String> get email =>
+      $composableBuilder(column: $table.email, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<bool> get linked =>
+      $composableBuilder(column: $table.linked, builder: (column) => column);
+
+  GeneratedColumn<String> get currentUnitId => $composableBuilder(
+    column: $table.currentUnitId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get archived =>
+      $composableBuilder(column: $table.archived, builder: (column) => column);
+}
+
+class $$TenantsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TenantsTable,
+          LocalTenant,
+          $$TenantsTableFilterComposer,
+          $$TenantsTableOrderingComposer,
+          $$TenantsTableAnnotationComposer,
+          $$TenantsTableCreateCompanionBuilder,
+          $$TenantsTableUpdateCompanionBuilder,
+          (
+            LocalTenant,
+            BaseReferences<_$AppDatabase, $TenantsTable, LocalTenant>,
+          ),
+          LocalTenant,
+          PrefetchHooks Function()
+        > {
+  $$TenantsTableTableManager(_$AppDatabase db, $TenantsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TenantsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TenantsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TenantsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String> fullName = const Value.absent(),
+                Value<String?> phone = const Value.absent(),
+                Value<String?> email = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<bool> linked = const Value.absent(),
+                Value<String?> currentUnitId = const Value.absent(),
+                Value<bool> archived = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TenantsCompanion(
+                id: id,
+                organisationId: organisationId,
+                fullName: fullName,
+                phone: phone,
+                email: email,
+                notes: notes,
+                linked: linked,
+                currentUnitId: currentUnitId,
+                archived: archived,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                required String fullName,
+                Value<String?> phone = const Value.absent(),
+                Value<String?> email = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<bool> linked = const Value.absent(),
+                Value<String?> currentUnitId = const Value.absent(),
+                Value<bool> archived = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TenantsCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                fullName: fullName,
+                phone: phone,
+                email: email,
+                notes: notes,
+                linked: linked,
+                currentUnitId: currentUnitId,
+                archived: archived,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TenantsTable, LocalTenant>(table),
+                  BaseReferences<_$AppDatabase, $TenantsTable, LocalTenant>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TenantsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TenantsTable,
+      LocalTenant,
+      $$TenantsTableFilterComposer,
+      $$TenantsTableOrderingComposer,
+      $$TenantsTableAnnotationComposer,
+      $$TenantsTableCreateCompanionBuilder,
+      $$TenantsTableUpdateCompanionBuilder,
+      (LocalTenant, BaseReferences<_$AppDatabase, $TenantsTable, LocalTenant>),
+      LocalTenant,
+      PrefetchHooks Function()
+    >;
+typedef $$LeasesTableCreateCompanionBuilder = LeasesCompanion Function({
+  required String id,
+  required String organisationId,
+  required String unitId,
+  required String tenantId,
+  required String startDate,
+  Value<String?> endDate,
+  required String rentAmount,
+  required String rentCurrency,
+  required int rentPeriodMonths,
+  required int dueDay,
+  Value<String?> depositAmount,
+  Value<String?> depositCurrency,
+  Value<int?> noticeDays,
+  Value<String?> endedOn,
+  Value<bool> acknowledged,
+  Value<int> rowid,
+});
+typedef $$LeasesTableUpdateCompanionBuilder = LeasesCompanion Function({
+  Value<String> id,
+  Value<String> organisationId,
+  Value<String> unitId,
+  Value<String> tenantId,
+  Value<String> startDate,
+  Value<String?> endDate,
+  Value<String> rentAmount,
+  Value<String> rentCurrency,
+  Value<int> rentPeriodMonths,
+  Value<int> dueDay,
+  Value<String?> depositAmount,
+  Value<String?> depositCurrency,
+  Value<int?> noticeDays,
+  Value<String?> endedOn,
+  Value<bool> acknowledged,
+  Value<int> rowid,
+});
+
+class $$LeasesTableFilterComposer
+    extends Composer<_$AppDatabase, $LeasesTable> {
+  $$LeasesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unitId => $composableBuilder(
+    column: $table.unitId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tenantId => $composableBuilder(
+    column: $table.tenantId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rentAmount => $composableBuilder(
+    column: $table.rentAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rentCurrency => $composableBuilder(
+    column: $table.rentCurrency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get rentPeriodMonths => $composableBuilder(
+    column: $table.rentPeriodMonths,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get dueDay => $composableBuilder(
+    column: $table.dueDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get depositAmount => $composableBuilder(
+    column: $table.depositAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get depositCurrency => $composableBuilder(
+    column: $table.depositCurrency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get noticeDays => $composableBuilder(
+    column: $table.noticeDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get endedOn => $composableBuilder(
+    column: $table.endedOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get acknowledged => $composableBuilder(
+    column: $table.acknowledged,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LeasesTableOrderingComposer
+    extends Composer<_$AppDatabase, $LeasesTable> {
+  $$LeasesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unitId => $composableBuilder(
+    column: $table.unitId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tenantId => $composableBuilder(
+    column: $table.tenantId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get rentAmount => $composableBuilder(
+    column: $table.rentAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get rentCurrency => $composableBuilder(
+    column: $table.rentCurrency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get rentPeriodMonths => $composableBuilder(
+    column: $table.rentPeriodMonths,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get dueDay => $composableBuilder(
+    column: $table.dueDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get depositAmount => $composableBuilder(
+    column: $table.depositAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get depositCurrency => $composableBuilder(
+    column: $table.depositCurrency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get noticeDays => $composableBuilder(
+    column: $table.noticeDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get endedOn => $composableBuilder(
+    column: $table.endedOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get acknowledged => $composableBuilder(
+    column: $table.acknowledged,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LeasesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LeasesTable> {
+  $$LeasesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get unitId =>
+      $composableBuilder(column: $table.unitId, builder: (column) => column);
+
+  GeneratedColumn<String> get tenantId =>
+      $composableBuilder(column: $table.tenantId, builder: (column) => column);
+
+  GeneratedColumn<String> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<String> get endDate =>
+      $composableBuilder(column: $table.endDate, builder: (column) => column);
+
+  GeneratedColumn<String> get rentAmount => $composableBuilder(
+    column: $table.rentAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get rentCurrency => $composableBuilder(
+    column: $table.rentCurrency,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get rentPeriodMonths => $composableBuilder(
+    column: $table.rentPeriodMonths,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get dueDay =>
+      $composableBuilder(column: $table.dueDay, builder: (column) => column);
+
+  GeneratedColumn<String> get depositAmount => $composableBuilder(
+    column: $table.depositAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get depositCurrency => $composableBuilder(
+    column: $table.depositCurrency,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get noticeDays => $composableBuilder(
+    column: $table.noticeDays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get endedOn =>
+      $composableBuilder(column: $table.endedOn, builder: (column) => column);
+
+  GeneratedColumn<bool> get acknowledged => $composableBuilder(
+    column: $table.acknowledged,
+    builder: (column) => column,
+  );
+}
+
+class $$LeasesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LeasesTable,
+          LocalLease,
+          $$LeasesTableFilterComposer,
+          $$LeasesTableOrderingComposer,
+          $$LeasesTableAnnotationComposer,
+          $$LeasesTableCreateCompanionBuilder,
+          $$LeasesTableUpdateCompanionBuilder,
+          (LocalLease, BaseReferences<_$AppDatabase, $LeasesTable, LocalLease>),
+          LocalLease,
+          PrefetchHooks Function()
+        > {
+  $$LeasesTableTableManager(_$AppDatabase db, $LeasesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LeasesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LeasesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LeasesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String> unitId = const Value.absent(),
+                Value<String> tenantId = const Value.absent(),
+                Value<String> startDate = const Value.absent(),
+                Value<String?> endDate = const Value.absent(),
+                Value<String> rentAmount = const Value.absent(),
+                Value<String> rentCurrency = const Value.absent(),
+                Value<int> rentPeriodMonths = const Value.absent(),
+                Value<int> dueDay = const Value.absent(),
+                Value<String?> depositAmount = const Value.absent(),
+                Value<String?> depositCurrency = const Value.absent(),
+                Value<int?> noticeDays = const Value.absent(),
+                Value<String?> endedOn = const Value.absent(),
+                Value<bool> acknowledged = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LeasesCompanion(
+                id: id,
+                organisationId: organisationId,
+                unitId: unitId,
+                tenantId: tenantId,
+                startDate: startDate,
+                endDate: endDate,
+                rentAmount: rentAmount,
+                rentCurrency: rentCurrency,
+                rentPeriodMonths: rentPeriodMonths,
+                dueDay: dueDay,
+                depositAmount: depositAmount,
+                depositCurrency: depositCurrency,
+                noticeDays: noticeDays,
+                endedOn: endedOn,
+                acknowledged: acknowledged,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                required String unitId,
+                required String tenantId,
+                required String startDate,
+                Value<String?> endDate = const Value.absent(),
+                required String rentAmount,
+                required String rentCurrency,
+                required int rentPeriodMonths,
+                required int dueDay,
+                Value<String?> depositAmount = const Value.absent(),
+                Value<String?> depositCurrency = const Value.absent(),
+                Value<int?> noticeDays = const Value.absent(),
+                Value<String?> endedOn = const Value.absent(),
+                Value<bool> acknowledged = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LeasesCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                unitId: unitId,
+                tenantId: tenantId,
+                startDate: startDate,
+                endDate: endDate,
+                rentAmount: rentAmount,
+                rentCurrency: rentCurrency,
+                rentPeriodMonths: rentPeriodMonths,
+                dueDay: dueDay,
+                depositAmount: depositAmount,
+                depositCurrency: depositCurrency,
+                noticeDays: noticeDays,
+                endedOn: endedOn,
+                acknowledged: acknowledged,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LeasesTable, LocalLease>(table),
+                  BaseReferences<_$AppDatabase, $LeasesTable, LocalLease>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LeasesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LeasesTable,
+      LocalLease,
+      $$LeasesTableFilterComposer,
+      $$LeasesTableOrderingComposer,
+      $$LeasesTableAnnotationComposer,
+      $$LeasesTableCreateCompanionBuilder,
+      $$LeasesTableUpdateCompanionBuilder,
+      (LocalLease, BaseReferences<_$AppDatabase, $LeasesTable, LocalLease>),
+      LocalLease,
+      PrefetchHooks Function()
+    >;
+typedef $$DepositEntriesTableCreateCompanionBuilder =
+    DepositEntriesCompanion Function({
+      required String id,
+      required String organisationId,
+      required String leaseId,
+      required String kind,
+      required String amount,
+      required String currency,
+      required String entryDate,
+      Value<String> reason,
+      Value<int> rowid,
+    });
+typedef $$DepositEntriesTableUpdateCompanionBuilder =
+    DepositEntriesCompanion Function({
+      Value<String> id,
+      Value<String> organisationId,
+      Value<String> leaseId,
+      Value<String> kind,
+      Value<String> amount,
+      Value<String> currency,
+      Value<String> entryDate,
+      Value<String> reason,
+      Value<int> rowid,
+    });
+
+class $$DepositEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $DepositEntriesTable> {
+  $$DepositEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get leaseId => $composableBuilder(
+    column: $table.leaseId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entryDate => $composableBuilder(
+    column: $table.entryDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$DepositEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $DepositEntriesTable> {
+  $$DepositEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get leaseId => $composableBuilder(
+    column: $table.leaseId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entryDate => $composableBuilder(
+    column: $table.entryDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$DepositEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DepositEntriesTable> {
+  $$DepositEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get leaseId =>
+      $composableBuilder(column: $table.leaseId, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<String> get entryDate =>
+      $composableBuilder(column: $table.entryDate, builder: (column) => column);
+
+  GeneratedColumn<String> get reason =>
+      $composableBuilder(column: $table.reason, builder: (column) => column);
+}
+
+class $$DepositEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DepositEntriesTable,
+          LocalDepositEntry,
+          $$DepositEntriesTableFilterComposer,
+          $$DepositEntriesTableOrderingComposer,
+          $$DepositEntriesTableAnnotationComposer,
+          $$DepositEntriesTableCreateCompanionBuilder,
+          $$DepositEntriesTableUpdateCompanionBuilder,
+          (
+            LocalDepositEntry,
+            BaseReferences<
+              _$AppDatabase,
+              $DepositEntriesTable,
+              LocalDepositEntry
+            >,
+          ),
+          LocalDepositEntry,
+          PrefetchHooks Function()
+        > {
+  $$DepositEntriesTableTableManager(
+    _$AppDatabase db,
+    $DepositEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DepositEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DepositEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DepositEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String> leaseId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> amount = const Value.absent(),
+                Value<String> currency = const Value.absent(),
+                Value<String> entryDate = const Value.absent(),
+                Value<String> reason = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DepositEntriesCompanion(
+                id: id,
+                organisationId: organisationId,
+                leaseId: leaseId,
+                kind: kind,
+                amount: amount,
+                currency: currency,
+                entryDate: entryDate,
+                reason: reason,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                required String leaseId,
+                required String kind,
+                required String amount,
+                required String currency,
+                required String entryDate,
+                Value<String> reason = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DepositEntriesCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                leaseId: leaseId,
+                kind: kind,
+                amount: amount,
+                currency: currency,
+                entryDate: entryDate,
+                reason: reason,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DepositEntriesTable, LocalDepositEntry>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $DepositEntriesTable,
+                    LocalDepositEntry
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$DepositEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DepositEntriesTable,
+      LocalDepositEntry,
+      $$DepositEntriesTableFilterComposer,
+      $$DepositEntriesTableOrderingComposer,
+      $$DepositEntriesTableAnnotationComposer,
+      $$DepositEntriesTableCreateCompanionBuilder,
+      $$DepositEntriesTableUpdateCompanionBuilder,
+      (
+        LocalDepositEntry,
+        BaseReferences<_$AppDatabase, $DepositEntriesTable, LocalDepositEntry>,
+      ),
+      LocalDepositEntry,
+      PrefetchHooks Function()
+    >;
+typedef $$LeaseDocumentsTableCreateCompanionBuilder =
+    LeaseDocumentsCompanion Function({
+      required String id,
+      required String organisationId,
+      required String leaseId,
+      required String kind,
+      required int pages,
+      required int sizeBytes,
+      required int position,
+      Value<int> rowid,
+    });
+typedef $$LeaseDocumentsTableUpdateCompanionBuilder =
+    LeaseDocumentsCompanion Function({
+      Value<String> id,
+      Value<String> organisationId,
+      Value<String> leaseId,
+      Value<String> kind,
+      Value<int> pages,
+      Value<int> sizeBytes,
+      Value<int> position,
+      Value<int> rowid,
+    });
+
+class $$LeaseDocumentsTableFilterComposer
+    extends Composer<_$AppDatabase, $LeaseDocumentsTable> {
+  $$LeaseDocumentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get leaseId => $composableBuilder(
+    column: $table.leaseId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get pages => $composableBuilder(
+    column: $table.pages,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sizeBytes => $composableBuilder(
+    column: $table.sizeBytes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LeaseDocumentsTableOrderingComposer
+    extends Composer<_$AppDatabase, $LeaseDocumentsTable> {
+  $$LeaseDocumentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get leaseId => $composableBuilder(
+    column: $table.leaseId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get pages => $composableBuilder(
+    column: $table.pages,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sizeBytes => $composableBuilder(
+    column: $table.sizeBytes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LeaseDocumentsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LeaseDocumentsTable> {
+  $$LeaseDocumentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get leaseId =>
+      $composableBuilder(column: $table.leaseId, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<int> get pages =>
+      $composableBuilder(column: $table.pages, builder: (column) => column);
+
+  GeneratedColumn<int> get sizeBytes =>
+      $composableBuilder(column: $table.sizeBytes, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+}
+
+class $$LeaseDocumentsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LeaseDocumentsTable,
+          LocalLeaseDocument,
+          $$LeaseDocumentsTableFilterComposer,
+          $$LeaseDocumentsTableOrderingComposer,
+          $$LeaseDocumentsTableAnnotationComposer,
+          $$LeaseDocumentsTableCreateCompanionBuilder,
+          $$LeaseDocumentsTableUpdateCompanionBuilder,
+          (
+            LocalLeaseDocument,
+            BaseReferences<
+              _$AppDatabase,
+              $LeaseDocumentsTable,
+              LocalLeaseDocument
+            >,
+          ),
+          LocalLeaseDocument,
+          PrefetchHooks Function()
+        > {
+  $$LeaseDocumentsTableTableManager(
+    _$AppDatabase db,
+    $LeaseDocumentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LeaseDocumentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LeaseDocumentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LeaseDocumentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String> leaseId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<int> pages = const Value.absent(),
+                Value<int> sizeBytes = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LeaseDocumentsCompanion(
+                id: id,
+                organisationId: organisationId,
+                leaseId: leaseId,
+                kind: kind,
+                pages: pages,
+                sizeBytes: sizeBytes,
+                position: position,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                required String leaseId,
+                required String kind,
+                required int pages,
+                required int sizeBytes,
+                required int position,
+                Value<int> rowid = const Value.absent(),
+              }) => LeaseDocumentsCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                leaseId: leaseId,
+                kind: kind,
+                pages: pages,
+                sizeBytes: sizeBytes,
+                position: position,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LeaseDocumentsTable, LocalLeaseDocument>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $LeaseDocumentsTable,
+                    LocalLeaseDocument
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LeaseDocumentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LeaseDocumentsTable,
+      LocalLeaseDocument,
+      $$LeaseDocumentsTableFilterComposer,
+      $$LeaseDocumentsTableOrderingComposer,
+      $$LeaseDocumentsTableAnnotationComposer,
+      $$LeaseDocumentsTableCreateCompanionBuilder,
+      $$LeaseDocumentsTableUpdateCompanionBuilder,
+      (
+        LocalLeaseDocument,
+        BaseReferences<_$AppDatabase, $LeaseDocumentsTable, LocalLeaseDocument>,
+      ),
+      LocalLeaseDocument,
+      PrefetchHooks Function()
+    >;
 typedef $$OutboxTableCreateCompanionBuilder = OutboxCompanion Function({
   Value<int> sequence,
   required String changeId,
@@ -7953,6 +11610,14 @@ class $AppDatabaseManager {
       $$PropertyPhotosTableTableManager(_db, _db.propertyPhotos);
   $$ReplacedIdsTableTableManager get replacedIds =>
       $$ReplacedIdsTableTableManager(_db, _db.replacedIds);
+  $$TenantsTableTableManager get tenants =>
+      $$TenantsTableTableManager(_db, _db.tenants);
+  $$LeasesTableTableManager get leases =>
+      $$LeasesTableTableManager(_db, _db.leases);
+  $$DepositEntriesTableTableManager get depositEntries =>
+      $$DepositEntriesTableTableManager(_db, _db.depositEntries);
+  $$LeaseDocumentsTableTableManager get leaseDocuments =>
+      $$LeaseDocumentsTableTableManager(_db, _db.leaseDocuments);
   $$OutboxTableTableManager get outbox =>
       $$OutboxTableTableManager(_db, _db.outbox);
   $$ParkedChangesTableTableManager get parkedChanges =>

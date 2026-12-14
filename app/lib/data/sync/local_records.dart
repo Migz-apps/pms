@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:pms/data/local/app_database.dart';
 import 'package:pms/data/services/sync_api.dart';
 import 'package:pms/data/sync/property_records.dart';
+import 'package:pms/data/sync/tenancy_records.dart';
 
 /// How synced records of one kind are saved in the phone database. Field
 /// names follow the server's JSON.
@@ -20,17 +21,19 @@ Map<String, LocalRecords> localRecords(AppDatabase database) => {
   'organisations': _Organisations(database),
   'memberships': _Memberships(database),
   ...propertyRecords(database),
+  ...tenancyRecords(database),
 };
 
-/// Removes organisations the user no longer belongs to, with their members
-/// and properties, except ones created on the phone that the server has not
-/// seen yet.
+/// Removes organisations the user no longer belongs to, with their members,
+/// properties and tenancies, except ones created on the phone that the server
+/// has not seen yet.
 Future<void> keepOnlyOrganisations(
   AppDatabase database,
   Set<String> allowed,
   Set<String> unsent,
 ) async {
   final keep = {...allowed, ...unsent};
+  await keepOnlyTenanciesOf(database, keep);
   await keepOnlyPropertiesOf(database, keep);
   await (database.delete(
     database.memberships,

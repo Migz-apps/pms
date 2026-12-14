@@ -173,11 +173,19 @@ class _Units implements LocalRecords {
     )..where((row) => row.id.equals(id))).go();
   }
 
+  /// Leases and tenants created offline may name the unit by its temporary ID.
   @override
-  Future<void> replaceId(String temporaryId, String realId) =>
-      (_database.update(_database.units)
-            ..where((row) => row.id.equals(temporaryId)))
-          .write(UnitsCompanion(id: Value(realId)));
+  Future<void> replaceId(String temporaryId, String realId) async {
+    await (_database.update(_database.units)
+          ..where((row) => row.id.equals(temporaryId)))
+        .write(UnitsCompanion(id: Value(realId)));
+    await (_database.update(_database.leases)
+          ..where((row) => row.unitId.equals(temporaryId)))
+        .write(LeasesCompanion(unitId: Value(realId)));
+    await (_database.update(_database.tenants)
+          ..where((row) => row.currentUnitId.equals(temporaryId)))
+        .write(TenantsCompanion(currentUnitId: Value(realId)));
+  }
 }
 
 /// Read only: photos are added and removed online.
