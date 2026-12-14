@@ -816,4 +816,524 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get deleteFloorText => 'Ibice byayo bigumye mu nyubako, nta gorofa.';
+
+  @override
+  String get needsAttention => 'Ibikeneye kwitabwaho';
+
+  @override
+  String reminderEndsIn(int days, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Amasezerano arangira mu minsi $days, ku ya $date',
+      one: 'Amasezerano arangira ejo, ku ya $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reminderEndsToday => 'Amasezerano arangira uyu munsi';
+
+  @override
+  String reminderEnded(int days, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'Itariki irangiriraho yarenze hashize iminsi $days ($date): soza cyangwa uhindure amasezerano.',
+      one:
+          'Itariki irangiriraho yarenze ejo ($date): soza cyangwa uhindure amasezerano.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderNoticeIn(int days, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'Umunsi wa nyuma wo gutanga integuza ni mu minsi $days, ku ya $date',
+      one: 'Umunsi wa nyuma wo gutanga integuza ni ejo, ku ya $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reminderNoticeToday =>
+      'Uyu munsi ni wo munsi wa nyuma wo gutanga integuza';
+
+  @override
+  String seeAll(int count) {
+    return 'Reba byose ($count)';
+  }
+
+  @override
+  String get noTenants => 'Nta bapangayi uragira';
+
+  @override
+  String get noTenantsText =>
+      'Ongeraho abantu bakodesha iwawe. Ntibakeneye porogaramu; ushobora kuzayibatumiramo nyuma.';
+
+  @override
+  String get addTenant => 'Ongeraho umupangayi';
+
+  @override
+  String get editTenant => 'Hindura umupangayi';
+
+  @override
+  String get tenantName => 'Amazina yombi';
+
+  @override
+  String get tenantPhone => 'Telefone (si ngombwa)';
+
+  @override
+  String get tenantEmail => 'Imeyili (si ngombwa)';
+
+  @override
+  String get tenantContactHelp =>
+      'Afite nimero ya telefone cyangwa imeyili, ashobora kuzajya muri porogaramu nyuma.';
+
+  @override
+  String get tenantContactInUse => 'Undi mupangayi asanzwe abifite.';
+
+  @override
+  String get noActiveLease => 'Nta masezerano ari gukora';
+
+  @override
+  String get usesTheApp => 'Akoresha porogaramu';
+
+  @override
+  String get notInTheApp => 'Ntarajya muri porogaramu';
+
+  @override
+  String get tenantGone => 'Uyu mupangayi ntakiriho.';
+
+  @override
+  String get contactTitle => 'Uko wamubona';
+
+  @override
+  String get leasesTitle => 'Amasezerano';
+
+  @override
+  String get noLeases => 'Nta masezerano arajyaho.';
+
+  @override
+  String leaseActiveSince(String date) {
+    return 'Guhera ku ya $date';
+  }
+
+  @override
+  String leaseEndedOn(String start, String end) {
+    return 'Kuva ku ya $start kugeza ku ya $end';
+  }
+
+  @override
+  String get archiveTenantTitle => 'Bika uyu mupangayi?';
+
+  @override
+  String get deleteTenantTitle => 'Siba uyu mupangayi?';
+
+  @override
+  String get deleteTenantText =>
+      'Arasibwa kuri bose. Ntibishobora gusubizwa inyuma.';
+
+  @override
+  String get inviteToApp => 'Mutumire muri porogaramu';
+
+  @override
+  String inviteTitle(String name) {
+    return 'Tumira $name muri porogaramu';
+  }
+
+  @override
+  String inviteValidUntil(String date) {
+    return 'Ikora rimwe, kugeza ku ya $date.';
+  }
+
+  @override
+  String inviteHowTo(String choice) {
+    return 'Muhe iyi kode. Muri porogaramu, ahitamo “$choice” akayandika. Kode nshya isimbura iyi.';
+  }
+
+  @override
+  String get copyCode => 'Kopa kode';
+
+  @override
+  String get codeCopied => 'Kode yakopowe';
+
+  @override
+  String get sameContact => 'Telefone cyangwa imeyili ni bimwe';
+
+  @override
+  String linkRequestTitle(String name) {
+    return '$name ni nde?';
+  }
+
+  @override
+  String get linkRequestText =>
+      'Niba wari waramwongeyeho nk\'umupangayi, hitamo umwirondoro we kugira ngo amasezerano ye agaragare muri porogaramu ye.';
+
+  @override
+  String get newTenantRecord => 'Umupangayi mushya';
+
+  @override
+  String get unitTenancyTitle => 'Umupangayi';
+
+  @override
+  String get addLease => 'Ongeraho amasezerano';
+
+  @override
+  String get editLease => 'Hindura amasezerano';
+
+  @override
+  String get leaseTitle => 'Amasezerano y\'ubukode';
+
+  @override
+  String get leaseGone => 'Aya masezerano ntakiriho.';
+
+  @override
+  String get leaseUnit => 'Igice';
+
+  @override
+  String get leaseTenant => 'Umupangayi';
+
+  @override
+  String get leaseStart => 'Itariki itangiriraho';
+
+  @override
+  String get leaseEnd => 'Itariki irangiriraho';
+
+  @override
+  String get leaseEndOptional => 'Itariki irangiriraho (si ngombwa)';
+
+  @override
+  String get leaseNoEnd => 'Nta tariki irangiriraho';
+
+  @override
+  String get leaseRent => 'Amafaranga y\'ubukode';
+
+  @override
+  String get leasePeriod => 'Ubukode bwishyurwa';
+
+  @override
+  String get rentPeriodMonthly => 'Buri kwezi';
+
+  @override
+  String get rentPeriodQuarterly => 'Buri mezi 3';
+
+  @override
+  String get rentPeriodHalfYearly => 'Buri mezi 6';
+
+  @override
+  String get rentPeriodYearly => 'Buri mwaka';
+
+  @override
+  String get leaseDueDay => 'Umunsi wo kwishyura';
+
+  @override
+  String dueDayValue(int day) {
+    return 'Ku ya $day';
+  }
+
+  @override
+  String get dueDayHelp =>
+      'Kugeza ku ya 28, kugira ngo uwo munsi ubeho buri kwezi.';
+
+  @override
+  String get leaseDeposit => 'Ingwate';
+
+  @override
+  String get leaseDepositOptional => 'Ingwate (si ngombwa)';
+
+  @override
+  String get leaseNoDeposit => 'Nta yo';
+
+  @override
+  String get leaseNotice => 'Integuza';
+
+  @override
+  String get leaseNoticeOptional => 'Integuza mu minsi (si ngombwa)';
+
+  @override
+  String get noticeHelp =>
+      'Igihe umwe mu mpande zombi agomba kubimenyesha mbere yo kugenda. Ibyibutsa birabikoresha.';
+
+  @override
+  String noticeDaysValue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Iminsi $days',
+      one: 'Umunsi 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get amountInvalid => 'Andika amafaranga aruta zeru, urugero: 150000.';
+
+  @override
+  String get leaseStartNeeded => 'Andika itariki itangiriraho.';
+
+  @override
+  String get leaseEndAfterStart =>
+      'Itariki irangiriraho igomba kuza nyuma y\'itariki itangiriraho.';
+
+  @override
+  String get noFreeUnits =>
+      'Nta gice kidakodeshwa. Banza wongereho igice cyangwa usoze amasezerano.';
+
+  @override
+  String get noTenantsToChoose =>
+      'Nta mupangayi uragira. Banza wongereho umwe.';
+
+  @override
+  String get changeAsksConfirmation =>
+      'Umupangayi yemeje aya masezerano. Guhindura itariki cyangwa amafaranga bizamusaba kongera kuyemeza.';
+
+  @override
+  String get readFromDocument => 'Soma mu nyandiko';
+
+  @override
+  String get readingLease => 'Irasoma inyandiko…';
+
+  @override
+  String get readFromDocumentHelp =>
+      'Telefone isoma PDF cyangwa amafoto y\'amasezerano, nta interineti, ikakwereka ibyo ibonye.';
+
+  @override
+  String get choosePdf => 'Hitamo PDF';
+
+  @override
+  String get choosePhotos => 'Hitamo amafoto mu yo ufite';
+
+  @override
+  String get foundInLeaseTitle => 'Ibyabonetse mu masezerano';
+
+  @override
+  String get foundInLeaseText =>
+      'Genzura buri kintu mu masezerano. Kuramo akamenyetso ku bitari byo; uzashobora guhindura byose nyuma.';
+
+  @override
+  String get useTheseValues => 'Koresha ibi';
+
+  @override
+  String get nothingFoundInLease =>
+      'Nta bikubiye mu masezerano byabonetse muri iyi nyandiko. Byuzuze wowe ubwawe.';
+
+  @override
+  String get leaseReadFailed =>
+      'Inyandiko ntiyashoboye gusomwa. Uzuza ibikubiye mu masezerano wowe ubwawe.';
+
+  @override
+  String get leaseActive => 'Arakora';
+
+  @override
+  String leaseEndedBadge(String date) {
+    return 'Yarangiye ku ya $date';
+  }
+
+  @override
+  String get confirmedByTenant => 'Byemejwe n\'umupangayi';
+
+  @override
+  String get notConfirmedYet => 'Umupangayi ntarayemeza';
+
+  @override
+  String get leaseTermsTitle => 'Ibikubiye mu masezerano';
+
+  @override
+  String get endLease => 'Soza amasezerano';
+
+  @override
+  String get endLeaseOn => 'Umunsi wa nyuma w\'amasezerano';
+
+  @override
+  String get endLeaseTitle => 'Soza aya masezerano?';
+
+  @override
+  String endLeaseText(String date) {
+    return 'Amasezerano arangira ku ya $date. Agumya mu mateka y\'umupangayi, kandi igice kikaba kidakodeshwa.';
+  }
+
+  @override
+  String get deleteLeaseTitle => 'Siba aya masezerano?';
+
+  @override
+  String get leaseHasEnded => 'Aya masezerano yarangiye.';
+
+  @override
+  String get depositTitle => 'Ingwate';
+
+  @override
+  String get depositHeld => 'Ayo ufite ubu';
+
+  @override
+  String depositHeldNow(String amount) {
+    return 'Ayo ufite ubu: $amount';
+  }
+
+  @override
+  String get recordDeposit => 'Andika ingwate';
+
+  @override
+  String get depositKind => 'Icyabaye';
+
+  @override
+  String get depositReceived => 'Yakiriwe';
+
+  @override
+  String get depositDeduction => 'Yakaswe';
+
+  @override
+  String get depositRefund => 'Yasubijwe';
+
+  @override
+  String get depositAmount => 'Amafaranga';
+
+  @override
+  String get depositDate => 'Itariki';
+
+  @override
+  String get depositReason => 'Impamvu yakaswe';
+
+  @override
+  String get depositReasonOptional => 'Icyitonderwa (si ngombwa)';
+
+  @override
+  String get depositReasonNeeded => 'Vuga impamvu aya mafaranga akaswe.';
+
+  @override
+  String get moreThanHeld => 'Aya arenze ingwate ufite.';
+
+  @override
+  String get documentsTitle => 'Inyandiko';
+
+  @override
+  String get noDocument => 'Nta nyandiko yometseho';
+
+  @override
+  String get addDocument => 'Ongeraho inyandiko';
+
+  @override
+  String get documentPdf => 'Amasezerano (PDF)';
+
+  @override
+  String documentPhoto(int number) {
+    return 'Ifoto ya $number';
+  }
+
+  @override
+  String documentPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Amapaji $count',
+      one: 'Ipaji 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get documentNeedsConnection =>
+      'Kongeraho cyangwa gusiba inyandiko bisaba interineti.';
+
+  @override
+  String get deleteDocumentTitle => 'Siba iyi nyandiko?';
+
+  @override
+  String get documentInvalid =>
+      'Iyi dosiye ntishobora kongerwamo. Ohereza PDF isanzwe, cyangwa ifoto ya JPEG, PNG cyangwa WebP.';
+
+  @override
+  String get documentTooLarge =>
+      'Iyi PDF ni nini cyane: ntigomba kurenza MB 15 n\'amapaji 30.';
+
+  @override
+  String get pdfEncrypted => 'Ohereza PDF idafite ijambobanga.';
+
+  @override
+  String get tooManyDocuments =>
+      'Amasezerano ashobora kugira inyandiko 20 gusa.';
+
+  @override
+  String get notSyncedYet =>
+      'Ibi ntibiragera kuri seriveri. Tegereza ko telefone yohereza amakuru, hanyuma wongere ugerageze.';
+
+  @override
+  String get tenantAlreadyLinked =>
+      'Uyu mupangayi asanzwe akoresha porogaramu.';
+
+  @override
+  String get alreadyTenant =>
+      'Uyu muntu asanzwe ari umupangayi w\'uyu nyir\'inzu.';
+
+  @override
+  String get tenantContactTaken =>
+      'Umwe mu bapangayi bawe asanzwe afite iyi telefone cyangwa imeyili. Hitamo uwo.';
+
+  @override
+  String get invitationCodeChoice => 'Mfite kode y\'ubutumire';
+
+  @override
+  String get invitationCodeChoiceText =>
+      'Nyir\'inzu yaguhaye kode: muhuze ako kanya.';
+
+  @override
+  String get invitationCodeTitle => 'Injira ukoresheje kode';
+
+  @override
+  String get invitationCodeIntro =>
+      'Andika kode nyir\'inzu yaguhaye. Ikora rimwe, mu minsi 7.';
+
+  @override
+  String get invitationCodeLabel => 'Kode y\'ubutumire';
+
+  @override
+  String get invitationCodeLength => 'Kode igizwe n\'inyuguti n\'imibare 8.';
+
+  @override
+  String get joinLandlord => 'Injira';
+
+  @override
+  String get invitationInvalid =>
+      'Iyi kode ntikora. Yigenzure, cyangwa usabe nyir\'inzu indi nshya.';
+
+  @override
+  String get invitationTooManyTries =>
+      'Kode zitari zo zabaye nyinshi. Ongera ugerageze nyuma y\'isaha imwe.';
+
+  @override
+  String get noLeaseYet => 'Nta masezerano arajyaho';
+
+  @override
+  String get noLeaseYetText =>
+      'Nyir\'inzu namara kongeramo amasezerano yawe, uzayasoma unayemeze hano.';
+
+  @override
+  String get youConfirmed => 'Wemeje aya masezerano';
+
+  @override
+  String get pleaseConfirm => 'Soma kandi wemeze';
+
+  @override
+  String get confirmLease => 'Emeza amasezerano';
+
+  @override
+  String get confirmLeaseTitle => 'Wemeza aya masezerano?';
+
+  @override
+  String confirmLeaseText(String landlord) {
+    return 'Wemeza ko ibikubiye muri aya masezerano n\'inyandiko ari byo mwumvikanyeho na $landlord.';
+  }
+
+  @override
+  String get placeTitle => 'Aho ukodesha';
+
+  @override
+  String get landlord => 'Nyir\'inzu';
+
+  @override
+  String get landmark => 'Ikimenyetso kiyiranga';
 }

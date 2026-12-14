@@ -7,6 +7,7 @@ import 'package:pms/data/services/sync_api.dart';
 class TenantLease {
   const new({
     required this.id,
+    required this.organisationId,
     required this.organisationName,
     required this.unit,
     required this.building,
@@ -28,6 +29,7 @@ class TenantLease {
     final place = json['place'] as Json;
     return TenantLease(
       id: json['id'] as String,
+      organisationId: json['organisation'] as String,
       organisationName: json['organisation_name'] as String,
       unit: place['unit'] as String,
       building: place['building'] as String,
@@ -55,6 +57,7 @@ class TenantLease {
   }
 
   final String id;
+  final String organisationId;
   final String organisationName;
   final String unit;
   final String building;

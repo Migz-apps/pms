@@ -28,7 +28,7 @@ final today = DateTime(2027, 1, 10);
 void main() {
   test('the warning grows with the rent period', () {
     // 20 days before the end: inside a quarterly lease's 30 days only.
-    final ends = '2027-01-30';
+    const ends = '2027-01-30';
 
     expect(leaseReminders([lease(endDate: ends)], today), isEmpty);
     expect(

@@ -25,6 +25,19 @@ class LeaseRepository {
   final OfflineChanges _changes;
   final Map<String, LocalRecords> _records;
 
+  /// The currency of the organisation's country: new leases are in it. Null
+  /// until the country has synced.
+  Stream<String?> watchCurrency(String organisationId) {
+    final organisations = _database.organisations;
+    final countries = _database.countries;
+    final query = _database.select(organisations).join([
+      innerJoin(countries, countries.code.equalsExp(organisations.country)),
+    ])..where(organisations.id.equals(organisationId));
+    return query
+        .map((row) => row.readTable(countries).currency)
+        .watchSingleOrNull();
+  }
+
   /// Every lease of the organisation, newest first (for reminders and lists).
   Stream<List<LocalLease>> watchLeases(String organisationId) {
     final query = _database.select(_database.leases)

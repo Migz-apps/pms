@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pms/config/app_config.dart';
@@ -47,6 +49,19 @@ class TenancyApi {
   /// A landlord's document file; fetching it needs the organisation headers.
   static String documentUrl(String documentId) =>
       '$apiBaseUrl/api/v1/lease-documents/$documentId/file';
+
+  /// The file at [url] ([documentUrl] or [myDocumentUrl]), with the
+  /// organisation header a landlord's documents need.
+  Future<Uint8List> documentFile(String url, {String? organisationId}) async {
+    final response = await _dio.get<List<int>>(
+      url,
+      options: Options(
+        responseType: ResponseType.bytes,
+        headers: {'X-Organisation-ID': ?organisationId},
+      ),
+    );
+    return Uint8List.fromList(response.data!);
+  }
 
   /// A new code for the tenant (shown once); any earlier one stops working.
   Future<Invitation> createInvitation(

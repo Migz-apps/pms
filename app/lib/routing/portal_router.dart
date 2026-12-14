@@ -2,7 +2,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/account/profile_screen.dart';
-import 'package:pms/ui/account/tenant_requests_page.dart';
 import 'package:pms/ui/core/shell/adaptive_shell.dart';
 import 'package:pms/ui/core/shell/more_page.dart';
 import 'package:pms/ui/core/shell/placeholder_page.dart';
@@ -12,6 +11,9 @@ import 'package:pms/ui/properties/properties_page.dart';
 import 'package:pms/ui/properties/property_providers.dart';
 import 'package:pms/ui/properties/unit_screen.dart';
 import 'package:pms/ui/settings/settings_screen.dart';
+import 'package:pms/ui/tenants/my_lease_page.dart';
+import 'package:pms/ui/tenants/tenant_screen.dart';
+import 'package:pms/ui/tenants/tenants_page.dart';
 
 /// The account page, outside the portal's sections.
 const profilePath = '/profile';
@@ -20,7 +22,8 @@ const profilePath = '/profile';
 /// `/more/reports`...). Each section keeps its own page history, so leaving a
 /// section and coming back returns to the same page. [organisationId] is the
 /// organisation the portal is open for (none for the console);
-/// [canManageProperties] lets the person add and change its properties.
+/// [canManageProperties] lets the person add and change its properties and
+/// tenants.
 GoRouter buildPortalRouter(
   Portal portal, {
   String? organisationId,
@@ -55,6 +58,7 @@ GoRouter buildPortalRouter(
                   organisationId,
                   canManageProperties: canManageProperties,
                 ),
+                canManage: canManageProperties,
               ),
             ],
           ),
@@ -87,19 +91,41 @@ GoRoute _route(
   Portal portal,
   Destination destination,
   String? organisationId,
-  PropertyAccess? properties,
-) => GoRoute(
+  PropertyAccess? properties, {
+  required bool canManage,
+}) => GoRoute(
   path: '/${destination.segment}',
-  builder: (context, state) =>
-      _page(context, portal, destination, organisationId, properties),
+  builder: (context, state) => _page(
+    context,
+    portal,
+    destination,
+    organisationId,
+    properties,
+    canManage: canManage,
+  ),
   routes: [
     if (destination == Destination.more)
       for (final page in Portal.moreDestinations)
         GoRoute(
           path: page.segment,
-          builder: (context, state) =>
-              _page(context, portal, page, organisationId, null),
+          builder: (context, state) => _page(
+            context,
+            portal,
+            page,
+            organisationId,
+            null,
+            canManage: canManage,
+          ),
         ),
+    if (_isTenantsSection(portal, destination, organisationId))
+      GoRoute(
+        path: ':tenantId',
+        builder: (context, state) => TenantScreen(
+          organisationId: organisationId!,
+          tenantId: state.pathParameters['tenantId']!,
+          canEdit: canManage,
+        ),
+      ),
     if (properties != null)
       GoRoute(
         path: ':buildingId',
@@ -120,6 +146,16 @@ GoRoute _route(
   ],
 );
 
+/// The landlord portal's Tenants section (staff see tenants on units).
+bool _isTenantsSection(
+  Portal portal,
+  Destination destination,
+  String? organisationId,
+) =>
+    portal == Portal.landlord &&
+    destination == Destination.tenants &&
+    organisationId != null;
+
 /// The page for each destination. Later roadmap steps replace the
 /// placeholders with their screens here.
 Widget _page(
@@ -127,8 +163,9 @@ Widget _page(
   Portal portal,
   Destination destination,
   String? organisationId,
-  PropertyAccess? properties,
-) {
+  PropertyAccess? properties, {
+  required bool canManage,
+}) {
   final texts = AppLocalizations.of(context);
   return switch (destination) {
     _ when properties != null => PropertiesPage(
@@ -136,8 +173,14 @@ Widget _page(
       title: destination.label(texts),
     ),
     Destination.tenants
-        when portal == Portal.landlord && organisationId != null =>
-      TenantRequestsPage(organisationId: organisationId),
+        when _isTenantsSection(portal, destination, organisationId) =>
+      TenantsPage(
+        organisationId: organisationId!,
+        title: destination.label(texts),
+        canEdit: canManage,
+      ),
+    Destination.lease when portal == Portal.tenant && organisationId != null =>
+      MyLeasePage(organisationId: organisationId),
     Destination.settings => SettingsScreen(showSync: portal != Portal.console),
     Destination.more => MorePage(
       destinations: Portal.moreDestinations,

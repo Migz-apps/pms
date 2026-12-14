@@ -817,4 +817,520 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get deleteFloorText =>
       'Ses unités restent dans le bâtiment, sans étage.';
+
+  @override
+  String get needsAttention => 'À traiter';
+
+  @override
+  String reminderEndsIn(int days, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Le bail se termine dans $days jours, le $date',
+      one: 'Le bail se termine demain, le $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reminderEndsToday => 'Le bail se termine aujourd\'hui';
+
+  @override
+  String reminderEnded(int days, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'La date de fin est passée il y a $days jours ($date) : terminez ou modifiez le bail.',
+      one:
+          'La date de fin est passée hier ($date) : terminez ou modifiez le bail.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderNoticeIn(int days, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Dernier jour pour donner le préavis dans $days jours, le $date',
+      one: 'Dernier jour pour donner le préavis : demain, le $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reminderNoticeToday =>
+      'Aujourd\'hui est le dernier jour pour donner le préavis';
+
+  @override
+  String seeAll(int count) {
+    return 'Tout voir ($count)';
+  }
+
+  @override
+  String get noTenants => 'Aucun locataire pour l\'instant';
+
+  @override
+  String get noTenantsText =>
+      'Ajoutez les personnes qui vous louent. Elles n\'ont pas besoin de l\'application ; vous pourrez les y inviter plus tard.';
+
+  @override
+  String get addTenant => 'Ajouter un locataire';
+
+  @override
+  String get editTenant => 'Modifier le locataire';
+
+  @override
+  String get tenantName => 'Nom complet';
+
+  @override
+  String get tenantPhone => 'Téléphone (facultatif)';
+
+  @override
+  String get tenantEmail => 'E-mail (facultatif)';
+
+  @override
+  String get tenantContactHelp =>
+      'Avec un numéro ou un e-mail, il pourra rejoindre l\'application plus tard.';
+
+  @override
+  String get tenantContactInUse => 'Un autre locataire l\'a déjà.';
+
+  @override
+  String get noActiveLease => 'Aucun bail en cours';
+
+  @override
+  String get usesTheApp => 'Utilise l\'application';
+
+  @override
+  String get notInTheApp => 'Pas encore dans l\'application';
+
+  @override
+  String get tenantGone => 'Ce locataire n\'existe plus.';
+
+  @override
+  String get contactTitle => 'Contact';
+
+  @override
+  String get leasesTitle => 'Baux';
+
+  @override
+  String get noLeases => 'Aucun bail pour l\'instant.';
+
+  @override
+  String leaseActiveSince(String date) {
+    return 'Depuis le $date';
+  }
+
+  @override
+  String leaseEndedOn(String start, String end) {
+    return 'Du $start au $end';
+  }
+
+  @override
+  String get archiveTenantTitle => 'Archiver ce locataire ?';
+
+  @override
+  String get deleteTenantTitle => 'Supprimer ce locataire ?';
+
+  @override
+  String get deleteTenantText =>
+      'Il est effacé pour tout le monde. Cette action est irréversible.';
+
+  @override
+  String get inviteToApp => 'Inviter dans l\'application';
+
+  @override
+  String inviteTitle(String name) {
+    return 'Inviter $name dans l\'application';
+  }
+
+  @override
+  String inviteValidUntil(String date) {
+    return 'Valable une fois, jusqu\'au $date.';
+  }
+
+  @override
+  String inviteHowTo(String choice) {
+    return 'Donnez-lui ce code. Dans l\'application, il choisit « $choice » et le saisit. Un nouveau code remplace celui-ci.';
+  }
+
+  @override
+  String get copyCode => 'Copier le code';
+
+  @override
+  String get codeCopied => 'Code copié';
+
+  @override
+  String get sameContact => 'Même téléphone ou e-mail';
+
+  @override
+  String linkRequestTitle(String name) {
+    return 'Qui est $name ?';
+  }
+
+  @override
+  String get linkRequestText =>
+      'Si vous l\'avez déjà ajouté comme locataire, choisissez sa fiche : ses baux apparaîtront dans son application.';
+
+  @override
+  String get newTenantRecord => 'Un nouveau locataire';
+
+  @override
+  String get unitTenancyTitle => 'Locataire';
+
+  @override
+  String get addLease => 'Ajouter un bail';
+
+  @override
+  String get editLease => 'Modifier le bail';
+
+  @override
+  String get leaseTitle => 'Bail';
+
+  @override
+  String get leaseGone => 'Ce bail n\'existe plus.';
+
+  @override
+  String get leaseUnit => 'Unité';
+
+  @override
+  String get leaseTenant => 'Locataire';
+
+  @override
+  String get leaseStart => 'Date de début';
+
+  @override
+  String get leaseEnd => 'Date de fin';
+
+  @override
+  String get leaseEndOptional => 'Date de fin (facultatif)';
+
+  @override
+  String get leaseNoEnd => 'Sans date de fin';
+
+  @override
+  String get leaseRent => 'Loyer';
+
+  @override
+  String get leasePeriod => 'Paiement du loyer';
+
+  @override
+  String get rentPeriodMonthly => 'Chaque mois';
+
+  @override
+  String get rentPeriodQuarterly => 'Tous les 3 mois';
+
+  @override
+  String get rentPeriodHalfYearly => 'Tous les 6 mois';
+
+  @override
+  String get rentPeriodYearly => 'Chaque année';
+
+  @override
+  String get leaseDueDay => 'Jour d\'échéance';
+
+  @override
+  String dueDayValue(int day) {
+    return 'Le $day';
+  }
+
+  @override
+  String get dueDayHelp => 'Jusqu\'au 28, pour que ce jour existe chaque mois.';
+
+  @override
+  String get leaseDeposit => 'Caution';
+
+  @override
+  String get leaseDepositOptional => 'Caution (facultatif)';
+
+  @override
+  String get leaseNoDeposit => 'Aucune';
+
+  @override
+  String get leaseNotice => 'Préavis';
+
+  @override
+  String get leaseNoticeOptional => 'Préavis en jours (facultatif)';
+
+  @override
+  String get noticeHelp =>
+      'Délai pour annoncer un départ, de part et d\'autre. Les rappels l\'utilisent.';
+
+  @override
+  String noticeDaysValue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '1 jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get amountInvalid =>
+      'Saisissez un montant supérieur à zéro, ex. 150000.';
+
+  @override
+  String get leaseStartNeeded => 'Indiquez la date de début.';
+
+  @override
+  String get leaseEndAfterStart =>
+      'La date de fin doit suivre la date de début.';
+
+  @override
+  String get noFreeUnits =>
+      'Aucune unité libre. Ajoutez une unité ou terminez d\'abord un bail.';
+
+  @override
+  String get noTenantsToChoose => 'Aucun locataire. Ajoutez-en un d\'abord.';
+
+  @override
+  String get changeAsksConfirmation =>
+      'Le locataire a confirmé ce bail. Changer une date ou un montant lui demande de le confirmer à nouveau.';
+
+  @override
+  String get readFromDocument => 'Lire depuis un document';
+
+  @override
+  String get readingLease => 'Lecture du document…';
+
+  @override
+  String get readFromDocumentHelp =>
+      'Le téléphone lit un PDF ou des photos du bail, sans internet, et propose ce qu\'il trouve.';
+
+  @override
+  String get choosePdf => 'Choisir un PDF';
+
+  @override
+  String get choosePhotos => 'Choisir des photos dans la galerie';
+
+  @override
+  String get foundInLeaseTitle => 'Trouvé dans le bail';
+
+  @override
+  String get foundInLeaseText =>
+      'Vérifiez chaque valeur dans le bail. Décochez ce qui est faux ; vous pourrez tout modifier ensuite.';
+
+  @override
+  String get useTheseValues => 'Utiliser ces valeurs';
+
+  @override
+  String get nothingFoundInLease =>
+      'Aucune condition trouvée dans ce document. Remplissez-les vous-même.';
+
+  @override
+  String get leaseReadFailed =>
+      'Le document n\'a pas pu être lu. Remplissez les conditions vous-même.';
+
+  @override
+  String get leaseActive => 'En cours';
+
+  @override
+  String leaseEndedBadge(String date) {
+    return 'Terminé le $date';
+  }
+
+  @override
+  String get confirmedByTenant => 'Confirmé par le locataire';
+
+  @override
+  String get notConfirmedYet => 'Pas encore confirmé par le locataire';
+
+  @override
+  String get leaseTermsTitle => 'Conditions';
+
+  @override
+  String get endLease => 'Terminer le bail';
+
+  @override
+  String get endLeaseOn => 'Dernier jour du bail';
+
+  @override
+  String get endLeaseTitle => 'Terminer ce bail ?';
+
+  @override
+  String endLeaseText(String date) {
+    return 'Le bail prend fin le $date. Il reste dans l\'historique du locataire et l\'unité devient libre.';
+  }
+
+  @override
+  String get deleteLeaseTitle => 'Supprimer ce bail ?';
+
+  @override
+  String get leaseHasEnded => 'Ce bail est terminé.';
+
+  @override
+  String get depositTitle => 'Caution';
+
+  @override
+  String get depositHeld => 'Détenu actuellement';
+
+  @override
+  String depositHeldNow(String amount) {
+    return 'Détenu actuellement : $amount';
+  }
+
+  @override
+  String get recordDeposit => 'Enregistrer la caution';
+
+  @override
+  String get depositKind => 'Mouvement';
+
+  @override
+  String get depositReceived => 'Reçue';
+
+  @override
+  String get depositDeduction => 'Retenue';
+
+  @override
+  String get depositRefund => 'Remboursée';
+
+  @override
+  String get depositAmount => 'Montant';
+
+  @override
+  String get depositDate => 'Date';
+
+  @override
+  String get depositReason => 'Motif de la retenue';
+
+  @override
+  String get depositReasonOptional => 'Note (facultatif)';
+
+  @override
+  String get depositReasonNeeded => 'Indiquez pourquoi ce montant est retenu.';
+
+  @override
+  String get moreThanHeld => 'C\'est plus que la caution détenue.';
+
+  @override
+  String get documentsTitle => 'Documents';
+
+  @override
+  String get noDocument => 'Aucun document joint';
+
+  @override
+  String get addDocument => 'Ajouter un document';
+
+  @override
+  String get documentPdf => 'Bail (PDF)';
+
+  @override
+  String documentPhoto(int number) {
+    return 'Photo $number';
+  }
+
+  @override
+  String documentPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get documentNeedsConnection =>
+      'Ajouter ou supprimer des documents nécessite une connexion.';
+
+  @override
+  String get deleteDocumentTitle => 'Supprimer ce document ?';
+
+  @override
+  String get documentInvalid =>
+      'Ce fichier ne peut pas être ajouté. Envoyez un PDF simple, ou une photo JPEG, PNG ou WebP.';
+
+  @override
+  String get documentTooLarge =>
+      'Ce PDF est trop lourd : 15 Mo et 30 pages au plus.';
+
+  @override
+  String get pdfEncrypted => 'Envoyez le PDF sans mot de passe.';
+
+  @override
+  String get tooManyDocuments => 'Un bail peut avoir 20 documents au plus.';
+
+  @override
+  String get notSyncedYet =>
+      'Ce n\'est pas encore sur le serveur. Attendez la synchronisation, puis réessayez.';
+
+  @override
+  String get tenantAlreadyLinked => 'Ce locataire utilise déjà l\'application.';
+
+  @override
+  String get alreadyTenant =>
+      'Cette personne est déjà locataire de ce bailleur.';
+
+  @override
+  String get tenantContactTaken =>
+      'Une de vos fiches de locataire a déjà ce téléphone ou cet e-mail. Choisissez plutôt cette fiche.';
+
+  @override
+  String get invitationCodeChoice => 'J\'ai un code d\'invitation';
+
+  @override
+  String get invitationCodeChoiceText =>
+      'Votre bailleur vous a donné un code : rejoignez-le directement.';
+
+  @override
+  String get invitationCodeTitle => 'Rejoindre avec un code';
+
+  @override
+  String get invitationCodeIntro =>
+      'Saisissez le code que votre bailleur vous a donné. Il fonctionne une fois, pendant 7 jours.';
+
+  @override
+  String get invitationCodeLabel => 'Code d\'invitation';
+
+  @override
+  String get invitationCodeLength => 'Le code compte 8 lettres et chiffres.';
+
+  @override
+  String get joinLandlord => 'Rejoindre';
+
+  @override
+  String get invitationInvalid =>
+      'Ce code ne fonctionne pas. Vérifiez-le ou demandez-en un nouveau à votre bailleur.';
+
+  @override
+  String get invitationTooManyTries =>
+      'Trop de codes erronés. Réessayez dans une heure.';
+
+  @override
+  String get noLeaseYet => 'Pas encore de bail';
+
+  @override
+  String get noLeaseYetText =>
+      'Quand votre bailleur ajoutera votre bail, vous pourrez le lire et le confirmer ici.';
+
+  @override
+  String get youConfirmed => 'Vous avez confirmé ce bail';
+
+  @override
+  String get pleaseConfirm => 'À lire et confirmer';
+
+  @override
+  String get confirmLease => 'Confirmer le bail';
+
+  @override
+  String get confirmLeaseTitle => 'Confirmer ce bail ?';
+
+  @override
+  String confirmLeaseText(String landlord) {
+    return 'Vous confirmez que ces conditions et documents sont ceux convenus avec $landlord.';
+  }
+
+  @override
+  String get placeTitle => 'Logement';
+
+  @override
+  String get landlord => 'Bailleur';
+
+  @override
+  String get landmark => 'Point de repère';
 }

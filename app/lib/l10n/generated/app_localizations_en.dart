@@ -813,4 +813,515 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteFloorText =>
       'Its units stay in the building, without a floor.';
+
+  @override
+  String get needsAttention => 'Needs attention';
+
+  @override
+  String reminderEndsIn(int days, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Lease ends in $days days, on $date',
+      one: 'Lease ends tomorrow, on $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reminderEndsToday => 'Lease ends today';
+
+  @override
+  String reminderEnded(int days, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'The end date passed $days days ago ($date): end or change the lease.',
+      one: 'The end date passed yesterday ($date): end or change the lease.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderNoticeIn(int days, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Last day to give notice in $days days, on $date',
+      one: 'Last day to give notice is tomorrow, $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reminderNoticeToday => 'Today is the last day to give notice';
+
+  @override
+  String seeAll(int count) {
+    return 'See all ($count)';
+  }
+
+  @override
+  String get noTenants => 'No tenants yet';
+
+  @override
+  String get noTenantsText =>
+      'Add the people who rent from you. They don\'t need the app; you can invite them to it later.';
+
+  @override
+  String get addTenant => 'Add tenant';
+
+  @override
+  String get editTenant => 'Edit tenant';
+
+  @override
+  String get tenantName => 'Full name';
+
+  @override
+  String get tenantPhone => 'Phone number (optional)';
+
+  @override
+  String get tenantEmail => 'Email (optional)';
+
+  @override
+  String get tenantContactHelp =>
+      'With a phone number or email, they can join the app later.';
+
+  @override
+  String get tenantContactInUse => 'Another tenant already has this.';
+
+  @override
+  String get noActiveLease => 'No active lease';
+
+  @override
+  String get usesTheApp => 'Uses the app';
+
+  @override
+  String get notInTheApp => 'Not in the app yet';
+
+  @override
+  String get tenantGone => 'This tenant is no longer here.';
+
+  @override
+  String get contactTitle => 'Contact';
+
+  @override
+  String get leasesTitle => 'Leases';
+
+  @override
+  String get noLeases => 'No lease yet.';
+
+  @override
+  String leaseActiveSince(String date) {
+    return 'Since $date';
+  }
+
+  @override
+  String leaseEndedOn(String start, String end) {
+    return '$start to $end';
+  }
+
+  @override
+  String get archiveTenantTitle => 'Archive this tenant?';
+
+  @override
+  String get deleteTenantTitle => 'Delete this tenant?';
+
+  @override
+  String get deleteTenantText =>
+      'They are erased for everyone. This cannot be undone.';
+
+  @override
+  String get inviteToApp => 'Invite to the app';
+
+  @override
+  String inviteTitle(String name) {
+    return 'Invite $name to the app';
+  }
+
+  @override
+  String inviteValidUntil(String date) {
+    return 'Works once, until $date.';
+  }
+
+  @override
+  String inviteHowTo(String choice) {
+    return 'Give them this code. In the app, they choose “$choice” and type it. A new code replaces this one.';
+  }
+
+  @override
+  String get copyCode => 'Copy the code';
+
+  @override
+  String get codeCopied => 'Code copied';
+
+  @override
+  String get sameContact => 'Same phone or email';
+
+  @override
+  String linkRequestTitle(String name) {
+    return 'Who is $name?';
+  }
+
+  @override
+  String get linkRequestText =>
+      'If you already added them as a tenant, choose their record so their leases show in their app.';
+
+  @override
+  String get newTenantRecord => 'A new tenant';
+
+  @override
+  String get unitTenancyTitle => 'Tenant';
+
+  @override
+  String get addLease => 'Add lease';
+
+  @override
+  String get editLease => 'Edit lease';
+
+  @override
+  String get leaseTitle => 'Lease';
+
+  @override
+  String get leaseGone => 'This lease is no longer here.';
+
+  @override
+  String get leaseUnit => 'Unit';
+
+  @override
+  String get leaseTenant => 'Tenant';
+
+  @override
+  String get leaseStart => 'Start date';
+
+  @override
+  String get leaseEnd => 'End date';
+
+  @override
+  String get leaseEndOptional => 'End date (optional)';
+
+  @override
+  String get leaseNoEnd => 'No end date';
+
+  @override
+  String get leaseRent => 'Rent';
+
+  @override
+  String get leasePeriod => 'Rent paid';
+
+  @override
+  String get rentPeriodMonthly => 'Every month';
+
+  @override
+  String get rentPeriodQuarterly => 'Every 3 months';
+
+  @override
+  String get rentPeriodHalfYearly => 'Every 6 months';
+
+  @override
+  String get rentPeriodYearly => 'Every year';
+
+  @override
+  String get leaseDueDay => 'Rent due day';
+
+  @override
+  String dueDayValue(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String get dueDayHelp => 'Up to the 28th, so the day exists in every month.';
+
+  @override
+  String get leaseDeposit => 'Deposit';
+
+  @override
+  String get leaseDepositOptional => 'Deposit (optional)';
+
+  @override
+  String get leaseNoDeposit => 'None';
+
+  @override
+  String get leaseNotice => 'Notice';
+
+  @override
+  String get leaseNoticeOptional => 'Notice in days (optional)';
+
+  @override
+  String get noticeHelp =>
+      'How long before leaving either side must say so. Reminders use it.';
+
+  @override
+  String noticeDaysValue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get amountInvalid => 'Enter an amount above zero, e.g. 150000.';
+
+  @override
+  String get leaseStartNeeded => 'Enter the start date.';
+
+  @override
+  String get leaseEndAfterStart => 'The end date must be after the start date.';
+
+  @override
+  String get noFreeUnits => 'No free unit. Add a unit or end a lease first.';
+
+  @override
+  String get noTenantsToChoose => 'No tenant yet. Add one first.';
+
+  @override
+  String get changeAsksConfirmation =>
+      'The tenant confirmed this lease. Changing a date or an amount asks them to confirm it again.';
+
+  @override
+  String get readFromDocument => 'Read from a document';
+
+  @override
+  String get readingLease => 'Reading the document…';
+
+  @override
+  String get readFromDocumentHelp =>
+      'The phone reads a PDF or photos of the lease, without the internet, and suggests what it finds.';
+
+  @override
+  String get choosePdf => 'Choose a PDF';
+
+  @override
+  String get choosePhotos => 'Choose photos from the gallery';
+
+  @override
+  String get foundInLeaseTitle => 'Found in the lease';
+
+  @override
+  String get foundInLeaseText =>
+      'Check each value against the lease. Untick what is wrong; you can still change everything afterwards.';
+
+  @override
+  String get useTheseValues => 'Use these values';
+
+  @override
+  String get nothingFoundInLease =>
+      'No terms were found in this document. Fill them in yourself.';
+
+  @override
+  String get leaseReadFailed =>
+      'The document could not be read. Fill in the terms yourself.';
+
+  @override
+  String get leaseActive => 'Active';
+
+  @override
+  String leaseEndedBadge(String date) {
+    return 'Ended on $date';
+  }
+
+  @override
+  String get confirmedByTenant => 'Confirmed by the tenant';
+
+  @override
+  String get notConfirmedYet => 'Not confirmed by the tenant yet';
+
+  @override
+  String get leaseTermsTitle => 'Terms';
+
+  @override
+  String get endLease => 'End lease';
+
+  @override
+  String get endLeaseOn => 'Last day of the lease';
+
+  @override
+  String get endLeaseTitle => 'End this lease?';
+
+  @override
+  String endLeaseText(String date) {
+    return 'The lease ends on $date. It stays in the tenant\'s history, and the unit becomes free.';
+  }
+
+  @override
+  String get deleteLeaseTitle => 'Delete this lease?';
+
+  @override
+  String get leaseHasEnded => 'This lease has ended.';
+
+  @override
+  String get depositTitle => 'Deposit';
+
+  @override
+  String get depositHeld => 'Held now';
+
+  @override
+  String depositHeldNow(String amount) {
+    return 'Held now: $amount';
+  }
+
+  @override
+  String get recordDeposit => 'Record deposit';
+
+  @override
+  String get depositKind => 'What happened';
+
+  @override
+  String get depositReceived => 'Received';
+
+  @override
+  String get depositDeduction => 'Kept (deduction)';
+
+  @override
+  String get depositRefund => 'Refunded';
+
+  @override
+  String get depositAmount => 'Amount';
+
+  @override
+  String get depositDate => 'Date';
+
+  @override
+  String get depositReason => 'Why it is kept';
+
+  @override
+  String get depositReasonOptional => 'Note (optional)';
+
+  @override
+  String get depositReasonNeeded => 'Say why this amount is kept.';
+
+  @override
+  String get moreThanHeld => 'This is more than the deposit held.';
+
+  @override
+  String get documentsTitle => 'Documents';
+
+  @override
+  String get noDocument => 'No document attached';
+
+  @override
+  String get addDocument => 'Add document';
+
+  @override
+  String get documentPdf => 'Lease (PDF)';
+
+  @override
+  String documentPhoto(int number) {
+    return 'Photo $number';
+  }
+
+  @override
+  String documentPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get documentNeedsConnection =>
+      'Adding or removing documents needs a connection.';
+
+  @override
+  String get deleteDocumentTitle => 'Delete this document?';
+
+  @override
+  String get documentInvalid =>
+      'This file cannot be added. Send a plain PDF, or a JPEG, PNG or WebP photo.';
+
+  @override
+  String get documentTooLarge =>
+      'This PDF is too large: up to 15 MB and 30 pages.';
+
+  @override
+  String get pdfEncrypted => 'Send the PDF without its password.';
+
+  @override
+  String get tooManyDocuments => 'A lease can have at most 20 documents.';
+
+  @override
+  String get notSyncedYet =>
+      'This is not on the server yet. Wait for the phone to sync, then try again.';
+
+  @override
+  String get tenantAlreadyLinked => 'This tenant already uses the app.';
+
+  @override
+  String get alreadyTenant =>
+      'This person is already a tenant of this landlord.';
+
+  @override
+  String get tenantContactTaken =>
+      'One of your tenant records already has this person\'s phone or email. Choose that record instead.';
+
+  @override
+  String get invitationCodeChoice => 'I have an invitation code';
+
+  @override
+  String get invitationCodeChoiceText =>
+      'Your landlord gave you a code: join them straight away.';
+
+  @override
+  String get invitationCodeTitle => 'Join with a code';
+
+  @override
+  String get invitationCodeIntro =>
+      'Type the code your landlord gave you. It works once, for 7 days.';
+
+  @override
+  String get invitationCodeLabel => 'Invitation code';
+
+  @override
+  String get invitationCodeLength => 'The code has 8 letters and digits.';
+
+  @override
+  String get joinLandlord => 'Join';
+
+  @override
+  String get invitationInvalid =>
+      'This code does not work. Check it, or ask your landlord for a new one.';
+
+  @override
+  String get invitationTooManyTries =>
+      'Too many wrong codes. Try again in an hour.';
+
+  @override
+  String get noLeaseYet => 'No lease yet';
+
+  @override
+  String get noLeaseYetText =>
+      'When your landlord adds your lease, you can read and confirm it here.';
+
+  @override
+  String get youConfirmed => 'You confirmed this lease';
+
+  @override
+  String get pleaseConfirm => 'Please read and confirm';
+
+  @override
+  String get confirmLease => 'Confirm the lease';
+
+  @override
+  String get confirmLeaseTitle => 'Confirm this lease?';
+
+  @override
+  String confirmLeaseText(String landlord) {
+    return 'You confirm that these terms and documents are the ones you agreed with $landlord.';
+  }
+
+  @override
+  String get placeTitle => 'Place';
+
+  @override
+  String get landlord => 'Landlord';
+
+  @override
+  String get landmark => 'Landmark';
 }

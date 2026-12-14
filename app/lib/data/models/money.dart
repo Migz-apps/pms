@@ -65,6 +65,11 @@ class Money implements Comparable<Money> {
     return '${hundredths < 0 ? '-' : ''}$units.$cents';
   }
 
+  /// As people type it in a field: "150000", or "150000.50" with cents.
+  String get editText => hundredths % _hundredthsPerUnit == 0
+      ? '${hundredths ~/ _hundredthsPerUnit}'
+      : amountText;
+
   Json toApi() => {'amount': amountText, 'currency': currency};
 
   /// For people: "RWF 150,000" (decimals only when not zero), grouped the way

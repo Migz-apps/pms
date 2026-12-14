@@ -81,6 +81,7 @@ class TenantLeaseSerializer(serializers.ModelSerializer):
         model = Lease
         fields = (
             "id",
+            "organisation",
             "organisation_name",
             "place",
             "start_date",

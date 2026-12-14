@@ -20,10 +20,12 @@ import 'package:pms/ui/core/ui/status_badge.dart';
 import 'package:pms/ui/properties/photo_section.dart';
 import 'package:pms/ui/properties/property_providers.dart';
 import 'package:pms/ui/properties/unit_form_screen.dart';
+import 'package:pms/ui/tenants/unit_tenancy_section.dart';
 
 enum _UnitAction { archive, restore, delete }
 
-/// One unit: its type and the facts of that type, and its optional photos.
+/// One unit: its type and the facts of that type, who rents it, and its
+/// optional photos.
 class UnitScreen extends ConsumerWidget {
   const new({required this.access, required this.unitId, super.key});
 
@@ -158,6 +160,10 @@ class UnitScreen extends ConsumerWidget {
         SectionCard(
           title: texts.unitDetailsTitle,
           child: Column(children: _facts(texts, unit, floorName)),
+        ),
+        SectionCard(
+          title: texts.unitTenancyTitle,
+          child: UnitTenancySection(unit: unit, canEdit: access.canEdit),
         ),
         SectionCard(
           title: texts.photosTitle,
