@@ -1,11 +1,13 @@
 """Tenant, lease and deposit changes, shared by the API views and offline sync so both apply
 the same rules, audit log and change events. Each runs in one transaction."""
 
+from django.core.files.storage import default_storage
 from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from rest_framework.exceptions import PermissionDenied, ValidationError
 
+from audit import actions
 from organisations.permissions import MANAGERS_ONLY
 from organisations.roles import Permission
 from organisations.services import managers_of
@@ -44,7 +46,7 @@ def create(request, actor, serializer, **extra):
     require_tenant_manager(actor)
     instance = serializer.save(organisation=actor.organisation, **extra)
     audit.created(request, instance)
-    _event(request, instance, ChangeEvent.Kind.CREATED, audit.snapshot(instance))
+    notify(request, instance, ChangeEvent.Kind.CREATED, audit.snapshot(instance))
     if isinstance(instance, Lease):
         _touch_tenant(instance.tenant_id)
     return instance
@@ -63,7 +65,7 @@ def update(request, actor, serializer):
             instance.save(update_fields=["acknowledged_at", "acknowledged_by", "updated_at"])
     changes = audit.updated(request, instance, before)
     if changes:
-        _event(request, instance, ChangeEvent.Kind.UPDATED, changes)
+        notify(request, instance, ChangeEvent.Kind.UPDATED, changes)
         if isinstance(instance, Lease) and "ended_on" in changes:
             _touch_tenant(instance.tenant_id)
     return instance
@@ -76,11 +78,42 @@ def delete(request, actor, instance):
     require_tenant_manager(actor)
     _check_can_delete(instance)
     tenant_id = instance.tenant_id if isinstance(instance, Lease) else None
+    files = _files_of(instance)
     audit.deleted(request, instance)
-    _event(request, instance, ChangeEvent.Kind.DELETED, audit.snapshot(instance))
+    notify(request, instance, ChangeEvent.Kind.DELETED, audit.snapshot(instance))
     instance.delete()
+    transaction.on_commit(lambda: remove_files(files))
     if tenant_id is not None:
         _touch_tenant(tenant_id)
+
+
+def _files_of(instance):
+    """Stored files that go with a record: a document's, or a lease's documents'."""
+    if isinstance(instance, LeaseDocument):
+        return [instance.file.name]
+    if isinstance(instance, Lease):
+        return [document.file.name for document in instance.documents.all()]
+    return []
+
+
+def remove_files(names):
+    for name in names:
+        default_storage.delete(name)
+
+
+@transaction.atomic
+def acknowledge(request, lease):
+    """The tenant confirms the lease as it stands: its terms and documents."""
+    lease = Lease.objects.select_for_update().get(pk=lease.pk)
+    if lease.ended_on is not None:
+        raise ValidationError({"lease": _("This lease has ended.")}, code="lease_ended")
+    if lease.acknowledged_at is None:
+        lease.acknowledged_at = timezone.now()
+        lease.acknowledged_by = request.user
+        lease.save(update_fields=["acknowledged_at", "acknowledged_by", "updated_at"])
+        audit.event(actions.LEASE_ACKNOWLEDGED, request, lease)
+        notify(request, lease, ChangeEvent.Kind.UPDATED, ["acknowledged"])
+    return lease
 
 
 def _check_can_delete(instance):
@@ -125,7 +158,7 @@ def involved(instance):
     return recipients
 
 
-def _event(request, instance, kind, fields):
+def notify(request, instance, kind, fields):
     record_change(
         request,
         ENTITIES[type(instance)],

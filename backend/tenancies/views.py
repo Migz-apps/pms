@@ -1,25 +1,37 @@
-from django.db.models import OuterRef, Subquery
-from rest_framework import mixins, viewsets
+from django.http import FileResponse
+from rest_framework import mixins, status, viewsets
+from rest_framework.decorators import action
 from rest_framework.permissions import SAFE_METHODS, BasePermission, IsAuthenticated
+from rest_framework.response import Response
 
 from core.api.idempotency import IdempotentCreateMixin
 from organisations.permissions import MANAGERS_ONLY
 from organisations.roles import Permission
 from organisations.scoping import OrganisationScopedMixin, get_active_membership
-from tenancies import services
-from tenancies.models import DepositEntry, Lease, Tenant
+from tenancies import documents, invitations, services
+from tenancies.models import DepositEntry, Lease, LeaseDocument, Tenant, TenantInvitation
+from tenancies.rules import with_current_unit
 from tenancies.serializers import (
     DepositEntrySerializer,
     LeaseSerializer,
     StaffTenantSerializer,
     TenantSerializer,
 )
+from tenancies.tenant_serializers import (
+    DocumentUploadSerializer,
+    InvitationSerializer,
+    LeaseDocumentSerializer,
+)
 
 
-def with_current_unit(tenants):
-    """Tenants with the unit of their active lease, in the same query."""
-    active = Lease.objects.filter(tenant=OuterRef("pk"), ended_on__isnull=True)
-    return tenants.annotate(current_unit_id=Subquery(active.values("unit_id")[:1]))
+def document_response(document):
+    """The file, for the people allowed to see it only; never cached by shared caches."""
+    content_type = "application/pdf" if document.kind == LeaseDocument.Kind.PDF else "image/jpeg"
+    response = FileResponse(document.file.open("rb"), content_type=content_type)
+    response["Content-Disposition"] = "attachment"
+    response["X-Content-Type-Options"] = "nosniff"
+    response["Cache-Control"] = "private, max-age=31536000, immutable"
+    return response
 
 
 class CanManageTenantsForWrites(BasePermission):
@@ -112,3 +124,73 @@ class DepositEntryViewSet(
         services.create(
             self.request, self.active_membership, serializer, recorded_by=self.request.user
         )
+
+
+class DocumentUploadMixin:
+    """Below IdempotentCreateMixin, which wraps this upload."""
+
+    def create(self, request, *args, **kwargs):
+        upload = DocumentUploadSerializer(data=request.data, context=self.get_serializer_context())
+        upload.is_valid(raise_exception=True)
+        document = documents.add(
+            request,
+            self.active_membership,
+            upload.validated_data["lease"],
+            upload.validated_data["file"],
+        )
+        return Response(LeaseDocumentSerializer(document).data, status=status.HTTP_201_CREATED)
+
+
+class LeaseDocumentViewSet(
+    TenancyRecordViewSet,
+    DocumentUploadMixin,
+    mixins.ListModelMixin,
+    mixins.RetrieveModelMixin,
+    mixins.DestroyModelMixin,
+):
+    """Documents of the active organisation's leases. Adding one is optional and needs a
+    connection; send it as multipart form data (lease, file), with an Idempotency-Key so
+    a retried upload is stored once."""
+
+    queryset = LeaseDocument.objects.all()
+    serializer_class = LeaseDocumentSerializer
+    permission_classes = (IsAuthenticated, CanSeeLeases)
+    list_filters = ("lease",)
+
+    @action(detail=True, methods=["get"])
+    def file(self, request, pk=None):
+        return document_response(self.get_object())
+
+
+class TenantInvitationViewSet(
+    OrganisationScopedMixin,
+    mixins.CreateModelMixin,
+    mixins.DestroyModelMixin,
+    viewsets.GenericViewSet,
+):
+    """POST {tenant}: a new invitation code for that tenant, shown once (any earlier code
+    stops working). DELETE: cancels a code that was not used yet."""
+
+    queryset = TenantInvitation.objects.all()
+    serializer_class = InvitationSerializer
+    permission_classes = (IsAuthenticated, CanManageTenantsForWrites)
+
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        if self.request is not None and self.request.user.is_authenticated:
+            context["organisation"] = self.active_membership.organisation
+        return context
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        invitation, code = invitations.create(
+            request, self.active_membership, serializer.validated_data["tenant"]
+        )
+        return Response(
+            {"id": str(invitation.pk), "code": code, "expires_at": invitation.expires_at},
+            status=status.HTTP_201_CREATED,
+        )
+
+    def perform_destroy(self, instance):
+        invitations.cancel(self.request, self.active_membership, instance)

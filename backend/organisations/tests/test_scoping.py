@@ -5,6 +5,7 @@ from django.urls import URLResolver, get_resolver, reverse
 
 from organisations.models import OrganisationOwnedModel, Role
 from organisations.scoping import OrganisationScopedMixin
+from tenancies.tenant_views import TenantScopedMixin
 
 MEMBERS_URL = reverse("membership-list")
 
@@ -35,11 +36,14 @@ def test_every_view_of_organisation_data_is_scoped():
         if model is None or not issubclass(model, OrganisationOwnedModel):
             continue
         checked.add(view_class.__name__)
-        if not issubclass(view_class, OrganisationScopedMixin):
+        if not issubclass(view_class, (OrganisationScopedMixin, TenantScopedMixin)):
             unscoped.add(view_class.__name__)
 
     assert "MembershipViewSet" in checked
-    assert not unscoped, f"Views of organisation data without OrganisationScopedMixin: {unscoped}"
+    assert not unscoped, (
+        f"Views of organisation data without OrganisationScopedMixin or TenantScopedMixin: "
+        f"{unscoped}"
+    )
 
 
 @pytest.mark.django_db

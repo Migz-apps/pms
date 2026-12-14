@@ -5,6 +5,7 @@ import pytest
 from django.urls import reverse
 
 from organisations.models import LandlordApplication, Membership, Role, TenantRequest
+from tenancies.models import Tenant
 
 ROWS = 3
 
@@ -68,6 +69,7 @@ def tenant_of_three(make_user, make_organisation):
         TenantRequest.objects.create(
             user=tenant, organisation=organisation, status=TenantRequest.Status.ACCEPTED
         )
+        Tenant.objects.create(organisation=organisation, user=tenant, full_name="Aline")
     return tenant
 
 

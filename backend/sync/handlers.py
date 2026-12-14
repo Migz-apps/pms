@@ -20,6 +20,12 @@ from properties.sync_handlers import (
     UnitHandler,
 )
 from sync.handler_base import Handler, organisation_id_from
+from tenancies.sync_handlers import (
+    DepositEntryHandler,
+    LeaseDocumentHandler,
+    LeaseHandler,
+    TenantHandler,
+)
 
 
 class CountryHandler(Handler):
@@ -105,5 +111,9 @@ HANDLERS = {
         FloorHandler(),
         UnitHandler(),
         PropertyPhotoHandler(),
+        TenantHandler(),
+        LeaseHandler(),
+        DepositEntryHandler(),
+        LeaseDocumentHandler(),
     )
 }
