@@ -1,7 +1,7 @@
 """Who may do what in an organisation: one table for every role, read by every check.
 
-Tenants are not members of the organisation: until their own pages arrive (steps 6 and 9)
-they can only see and withdraw their own requests to join.
+Tenants are not members of the organisation: they reach only their own leases, through the
+tenant pages (tenancies.tenant_views), until their full view arrives in step 9.
 """
 
 from django.db import models
@@ -20,6 +20,9 @@ class Permission(models.TextChoices):
     GIVE_OWNER_ROLE = "give_owner_role"
     DECIDE_TENANT_REQUESTS = "decide_tenant_requests"
     MANAGE_PROPERTIES = "manage_properties"
+    MANAGE_TENANTS = "manage_tenants"
+    # Lease terms, deposits and lease documents: money and contracts, not for staff.
+    VIEW_LEASES = "view_leases"
 
 
 ROLE_PERMISSIONS = {
