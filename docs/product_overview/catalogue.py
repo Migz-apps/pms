@@ -38,19 +38,19 @@ def add():
 
     h2("6.3 Tenants and onboarding")
     features([
-        ("Invite tenants", "Tenants join their unit with an invitation code or link. Delivery by SMS is added later.", "Landlords, tenants", "Phase 1"),
+        ("Invite tenants", "Tenants join their landlord with an invitation code typed in the app. A link follows with the website, and delivery by SMS later.", "Landlords, tenants", "Available"),
         ("Spreadsheet import", "Import tenants and balances from a CSV or Excel file.", "Landlords", "Phase 1"),
         ("Photo capture import", "Photograph a rent notebook, receipts or a tenant list. The app reads the text, fills the fields and highlights uncertain ones; nothing is saved until the landlord confirms or corrects it.", "Landlords", "Phase 1"),
-        ("Tenant profile and documents", "Contact details, ID copy, lease, payment history and notes in one place.", "Landlords, tenants", "Phase 1"),
+        ("Tenant profile and documents", "Contact details, leases and notes in one place, kept offline; payment history follows with billing.", "Landlords", "Available"),
     ])
 
     h2("6.4 Leases")
     features([
-        ("Lease upload", "Landlords upload their own lease as a PDF or photos. The platform provides no lease templates.", "Landlords", "Phase 1"),
-        ("Key term reading", "Rent, deposit, start and end dates and due day are read from the document and confirmed by the landlord.", "Landlords", "Phase 1"),
-        ("Tenant acknowledgment", "The tenant confirms the lease in the app; the date and time are recorded.", "Tenants", "Phase 1"),
-        ("Renewal and notice reminders", "Reminders before a lease ends or a notice period starts.", "Landlords, tenants", "Phase 1"),
-        ("Deposit tracking", "Deposit received, held and refunded, with any deductions explained.", "Landlords, tenants", "Phase 1"),
+        ("Lease upload", "Landlords who wish to can upload their own lease as a PDF or photos. The platform provides no lease templates.", "Landlords", "Available"),
+        ("Key term reading", "Rent, deposit, start and end dates, due day and notice are read from the document on the phone, without a connection, and each one is confirmed by the landlord.", "Landlords", "Available"),
+        ("Tenant acknowledgment", "The tenant confirms the lease in the app; the date and time are recorded. Changing a term asks for a new confirmation.", "Tenants", "Available"),
+        ("Renewal and notice reminders", "Reminders in the app before a lease ends and before the last day to give notice, earlier for longer rent periods. Phone notifications follow.", "Landlords", "Available"),
+        ("Deposit tracking", "Deposit received, held and refunded, with any deductions explained. Records are never changed; mistakes are corrected with a new record.", "Landlords", "Available"),
     ])
 
     h2("6.5 Billing and the ledger")
