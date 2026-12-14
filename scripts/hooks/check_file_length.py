@@ -1,4 +1,7 @@
-"""Fail when a code file is longer than the repo limit (300 lines)."""
+"""Fail when a code file is longer than the repo limit (300 lines).
+
+Paths come as arguments, or one per line on stdin when the only argument is "-"
+(scripts/check.ps1: the whole repo's paths are longer than a Windows command line)."""
 
 import sys
 from pathlib import Path
@@ -20,4 +23,9 @@ def main(paths: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    args = sys.argv[1:]
+    if args == ["-"]:
+        # PowerShell starts piped text with a byte order mark.
+        sys.stdin.reconfigure(encoding="utf-8-sig")
+        args = [line.strip() for line in sys.stdin if line.strip()]
+    sys.exit(main(args))

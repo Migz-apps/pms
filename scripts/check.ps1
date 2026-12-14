@@ -27,7 +27,7 @@ function Get-CodeFiles {
 
 Invoke-Check 'Secrets in uncommitted changes' '.' { gitleaks git --pre-commit --redact --no-banner }
 Invoke-Check 'Secrets in branch commits' '.' { gitleaks git --redact --no-banner --log-opts="origin/main..HEAD" }
-Invoke-Check 'Max 300 lines per code file' '.' { python scripts/hooks/check_file_length.py @(Get-CodeFiles) }
+Invoke-Check 'Max 300 lines per code file' '.' { Get-CodeFiles | python scripts/hooks/check_file_length.py - }
 
 Invoke-Check 'Backend lint (ruff)' 'backend' { uv run --frozen ruff check . }
 Invoke-Check 'Backend format (ruff)' 'backend' { uv run --frozen ruff format --check . }
