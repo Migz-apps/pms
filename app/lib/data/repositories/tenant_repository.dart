@@ -4,6 +4,7 @@ import 'package:pms/data/local/app_database.dart';
 import 'package:pms/data/models/tenant.dart';
 import 'package:pms/data/sync/local_records.dart';
 import 'package:pms/data/sync/offline_changes.dart';
+import 'package:pms/data/sync/outbox_repository.dart';
 import 'package:pms/data/sync/property_records.dart';
 import 'package:pms/data/sync/sync_scheduler.dart';
 import 'package:pms/data/sync/tenancy_records.dart';
@@ -81,6 +82,10 @@ class TenantRepository {
     recordId: tenant.id,
     remove: () => _records[_tenants]!.remove(tenant.id),
   );
+
+  /// IDs of tenants made on the phone that the server does not have yet.
+  Future<Set<String>> unsentTenantIds() =>
+      OutboxRepository(_database).unsentCreations(_tenants);
 
   Future<void> _write(String id, TenantsCompanion values) => (_database.update(
     _database.tenants,
