@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pms/app.dart';
 import 'package:pms/data/models/access.dart';
 import 'package:pms/data/repositories/auth_repository.dart';
@@ -79,6 +80,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(api.calls, contains('accept:req-1'));
+
+    // The Tenants page watches the phone database: close it before the end.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
   });
 
   testWidgets('the profile lists devices and signs out', (tester) async {

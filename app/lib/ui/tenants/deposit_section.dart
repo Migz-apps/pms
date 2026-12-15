@@ -1,0 +1,196 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pms/data/local/app_database.dart';
+import 'package:pms/data/models/lease.dart';
+import 'package:pms/data/models/money.dart';
+import 'package:pms/data/repositories/lease_repository.dart';
+import 'package:pms/l10n/generated/app_localizations.dart';
+import 'package:pms/ui/core/themes/dimensions.dart';
+import 'package:pms/ui/core/ui/amount_field.dart';
+import 'package:pms/ui/core/ui/date_field.dart';
+import 'package:pms/ui/core/ui/fact_row.dart';
+import 'package:pms/ui/tenants/tenancy_providers.dart';
+
+/// The deposit held for a lease, and every movement of it. Entries are never
+/// changed: a mistake is corrected with a new entry.
+class DepositSection extends StatelessWidget {
+  const new({
+    required this.lease,
+    required this.entries,
+    required this.canEdit,
+    super.key,
+  });
+
+  final LocalLease lease;
+  final List<LocalDepositEntry> entries;
+  final bool canEdit;
+
+  @override
+  Widget build(BuildContext context) {
+    final texts = AppLocalizations.of(context);
+    final held = depositHeld(lease.rentCurrency, entries);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        FactRow(label: texts.depositHeld, value: moneyText(context, held)),
+        for (final entry in entries)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(
+              [
+                depositKindLabel(texts, DepositKind.fromValue(entry.kind)),
+                moneyText(
+                  context,
+                  Money.fromText(entry.amount, entry.currency),
+                ),
+              ].join(' · '),
+            ),
+            subtitle: Text(
+              [
+                dayText(parseDate(entry.entryDate)),
+                if (entry.reason.isNotEmpty) entry.reason,
+              ].join(' · '),
+            ),
+          ),
+        if (canEdit)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: () => showDialog<void>(
+                context: context,
+                builder: (_) => _DepositDialog(lease: lease, held: held),
+              ),
+              icon: const Icon(Icons.add),
+              label: Text(texts.recordDeposit),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _DepositDialog extends ConsumerStatefulWidget {
+  const new({required this.lease, required this.held});
+
+  final LocalLease lease;
+  final Money held;
+
+  @override
+  ConsumerState<_DepositDialog> createState() => _DepositDialogState();
+}
+
+class _DepositDialogState extends ConsumerState<_DepositDialog> {
+  final _form = GlobalKey<FormState>();
+  final _amount = TextEditingController();
+  final _reason = TextEditingController();
+  // Money comes back only once some was received.
+  late DepositKind _kind = widget.held.isPositive
+      ? DepositKind.refund
+      : DepositKind.received;
+  DateTime? _day = DateUtils.dateOnly(DateTime.now());
+  var _saving = false;
+
+  @override
+  void dispose() {
+    _amount.dispose();
+    _reason.dispose();
+    super.dispose();
+  }
+
+  String? _checkAmount(String? value, AppLocalizations texts) {
+    final amount = Money.tryParse(value ?? '', widget.lease.rentCurrency);
+    if (amount == null || !amount.isPositive) return texts.amountInvalid;
+    final paidOut = _kind != DepositKind.received;
+    return paidOut && amount.compareTo(widget.held) > 0
+        ? texts.moreThanHeld
+        : null;
+  }
+
+  Future<void> _save() async {
+    final day = _day;
+    if (!_form.currentState!.validate() || day == null) return;
+    setState(() => _saving = true);
+    await ref
+        .read(leaseRepositoryProvider)
+        .recordDeposit(
+          widget.lease,
+          kind: _kind,
+          amount: Money.tryParse(_amount.text, widget.lease.rentCurrency)!,
+          day: day,
+          reason: _reason.text,
+        );
+    if (mounted) Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final texts = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(texts.recordDeposit),
+      scrollable: true,
+      content: Form(
+        key: _form,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            DropdownButtonFormField<DepositKind>(
+              initialValue: _kind,
+              isExpanded: true,
+              decoration: InputDecoration(labelText: texts.depositKind),
+              items: [
+                for (final kind in DepositKind.values)
+                  DropdownMenuItem(
+                    value: kind,
+                    child: Text(depositKindLabel(texts, kind)),
+                  ),
+              ],
+              onChanged: (kind) => setState(() => _kind = kind ?? _kind),
+            ),
+            const SizedBox(height: Spacing.lg),
+            AmountField(
+              controller: _amount,
+              label: texts.depositAmount,
+              currency: widget.lease.rentCurrency,
+              helperText: texts.depositHeldNow(moneyText(context, widget.held)),
+              validator: (value) => _checkAmount(value, texts),
+            ),
+            const SizedBox(height: Spacing.lg),
+            DateField(
+              label: texts.depositDate,
+              initialDate: _day,
+              onChanged: (day) => setState(() => _day = day),
+            ),
+            const SizedBox(height: Spacing.lg),
+            TextFormField(
+              controller: _reason,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(
+                labelText: _kind == DepositKind.deduction
+                    ? texts.depositReason
+                    : texts.depositReasonOptional,
+                errorMaxLines: 3,
+              ),
+              validator: (value) =>
+                  _kind == DepositKind.deduction && (value ?? '').trim().isEmpty
+                  ? texts.depositReasonNeeded
+                  : null,
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(texts.cancel),
+        ),
+        FilledButton(
+          onPressed: _saving ? null : () => unawaited(_save()),
+          child: Text(texts.save),
+        ),
+      ],
+    );
+  }
+}

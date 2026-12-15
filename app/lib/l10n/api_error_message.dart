@@ -28,6 +28,21 @@ String apiErrorMessage(Object error, AppLocalizations texts) {
     'contact_in_use': texts.contactInUse,
     'already_member': texts.alreadyMember,
     'transfer_ownership_first': texts.transferOwnershipFirst,
+    'invalid_invitation': texts.invitationInvalid,
+    'too_many_invitation_tries': texts.invitationTooManyTries,
+    'already_tenant': texts.alreadyTenant,
+    'already_linked': texts.tenantAlreadyLinked,
+    'contact_taken': texts.tenantContactTaken,
+    // A record made offline that the server has not received yet.
+    'does_not_exist': texts.notSyncedYet,
+    'invalid_document': texts.documentInvalid,
+    'invalid_pdf': texts.documentInvalid,
+    'pdf_active_content': texts.documentInvalid,
+    'pdf_encrypted': texts.pdfEncrypted,
+    'document_too_large': texts.documentTooLarge,
+    'too_many_pages': texts.documentTooLarge,
+    'too_many_documents': texts.tooManyDocuments,
+    'lease_ended': texts.leaseHasEnded,
   }.entries) {
     if (codes.contains(code)) return message;
   }

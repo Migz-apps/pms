@@ -12,6 +12,7 @@ from properties import audit, photos
 from properties.models import Building, Floor, PropertyPhoto, Unit
 from sync.events import record_change
 from sync.models import ChangeEvent
+from tenancies.models import Lease
 
 # Sync entity names, as phones know them.
 ENTITIES = {
@@ -51,15 +52,32 @@ def update(request, actor, serializer):
 def delete(request, actor, instance):
     """Deleting a building also deletes its floors, units and photos.
 
-    Allowed while nothing depends on the record. Later steps (leases, payments) add their
-    checks here; from then on, records with history can only be archived.
+    Allowed while nothing depends on the record. Later steps (payments) add their checks
+    here; from then on, records with history can only be archived.
     """
     require_property_manager(actor)
+    _check_no_leases(instance)
     files = photos.files_of(instance)
     audit.deleted(request, instance)
     _event(request, instance, ChangeEvent.Kind.DELETED, audit.snapshot(instance))
     instance.delete()
     transaction.on_commit(lambda: photos.remove_files(files))
+
+
+def _check_no_leases(instance):
+    """A building or unit that has been let keeps its history: archive it instead."""
+    leases = (
+        Lease.objects.filter(unit=instance)
+        if isinstance(instance, Unit)
+        else Lease.objects.filter(unit__building=instance)
+        if isinstance(instance, Building)
+        else Lease.objects.none()
+    )
+    if leases.exists():
+        field = "unit" if isinstance(instance, Unit) else "building"
+        raise ValidationError(
+            {field: _("This place has a lease. Archive it instead.")}, code="has_leases"
+        )
 
 
 def add_photo(request, actor, target, upload):

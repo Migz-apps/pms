@@ -14,6 +14,7 @@ import 'package:pms/ui/core/themes/status_colors.dart';
 import 'package:pms/ui/core/ui/choice_card.dart';
 import 'package:pms/ui/core/ui/section_header.dart';
 import 'package:pms/ui/core/ui/status_badge.dart';
+import 'package:pms/ui/onboarding/invitation_code_screen.dart';
 import 'package:pms/ui/onboarding/landlord_request_screen.dart';
 import 'package:pms/ui/onboarding/name_screen.dart';
 import 'package:pms/ui/onboarding/tenant_request_screen.dart';
@@ -104,6 +105,13 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                 title: texts.roleTenantTitle,
                 text: texts.roleTenantText,
                 onTap: () => unawaited(openTenantRequest(context)),
+              ),
+              const SizedBox(height: Spacing.md),
+              ChoiceCard(
+                icon: Icons.pin_outlined,
+                title: texts.invitationCodeChoice,
+                text: texts.invitationCodeChoiceText,
+                onTap: () => unawaited(openInvitationCode(context)),
               ),
             ],
           ),

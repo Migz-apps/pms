@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     "countries",
     "organisations",
     "properties",
+    "tenancies",
     "audit",
     "sync",
 ]

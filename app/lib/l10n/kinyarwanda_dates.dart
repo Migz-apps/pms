@@ -22,7 +22,8 @@ void registerKinyarwandaDateFormats() {
   _registered = true;
 }
 
-const _months = [
+/// Month names, January first; also read from leases by the lease reader.
+const kinyarwandaMonths = [
   'Mutarama',
   'Gashyantare',
   'Werurwe',
@@ -71,10 +72,10 @@ DateSymbols _kinyarwandaSymbols() => DateSymbols(
   NAME: kinyarwanda,
   ERAS: const ['BCE', 'CE'],
   ERANAMES: const ['Mbere ya Yezu', 'Nyuma ya Yezu'],
-  NARROWMONTHS: _initials(_months),
-  STANDALONENARROWMONTHS: _initials(_months),
-  MONTHS: _months,
-  STANDALONEMONTHS: _months,
+  NARROWMONTHS: _initials(kinyarwandaMonths),
+  STANDALONENARROWMONTHS: _initials(kinyarwandaMonths),
+  MONTHS: kinyarwandaMonths,
+  STANDALONEMONTHS: kinyarwandaMonths,
   SHORTMONTHS: _shortMonths,
   STANDALONESHORTMONTHS: _shortMonths,
   WEEKDAYS: _weekdays,

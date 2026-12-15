@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:pms/data/local/app_database.dart';
 import 'package:pms/data/sync/outbox_repository.dart';
 
@@ -53,7 +55,8 @@ class OfflineChanges {
   }) async {
     final changed = {
       for (final MapEntry(:key, :value) in after.entries)
-        if (before[key] != value) key: {'value': value, 'base': before[key]},
+        if (!_same(before[key], value))
+          key: {'value': value, 'base': before[key]},
     };
     if (changed.isEmpty) return;
     await _database.transaction(() async {
@@ -68,6 +71,11 @@ class OfflineChanges {
     });
     _onChange();
   }
+
+  /// Compared as the server receives them: amounts are maps
+  /// ({"amount", "currency"}), which `==` never finds equal.
+  static bool _same(Object? before, Object? after) =>
+      jsonEncode(before) == jsonEncode(after);
 
   Future<void> delete({
     required String entity,

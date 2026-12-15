@@ -1548,6 +1548,852 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Its units stay in the building, without a floor.'**
   String get deleteFloorText;
+
+  /// No description provided for @needsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get needsAttention;
+
+  /// Reminder: a lease ends soon.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Lease ends tomorrow, on {date}} other{Lease ends in {days} days, on {date}}}'**
+  String reminderEndsIn(int days, String date);
+
+  /// No description provided for @reminderEndsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Lease ends today'**
+  String get reminderEndsToday;
+
+  /// Reminder: a lease is still open after its end date.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{The end date passed yesterday ({date}): end or change the lease.} other{The end date passed {days} days ago ({date}): end or change the lease.}}'**
+  String reminderEnded(int days, String date);
+
+  /// Reminder: the last day either side can give notice before the end date.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Last day to give notice is tomorrow, {date}} other{Last day to give notice in {days} days, on {date}}}'**
+  String reminderNoticeIn(int days, String date);
+
+  /// No description provided for @reminderNoticeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is the last day to give notice'**
+  String get reminderNoticeToday;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all ({count})'**
+  String seeAll(int count);
+
+  /// No description provided for @noTenants.
+  ///
+  /// In en, this message translates to:
+  /// **'No tenants yet'**
+  String get noTenants;
+
+  /// No description provided for @noTenantsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the people who rent from you. They don\'t need the app; you can invite them to it later.'**
+  String get noTenantsText;
+
+  /// No description provided for @addTenant.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tenant'**
+  String get addTenant;
+
+  /// No description provided for @editTenant.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit tenant'**
+  String get editTenant;
+
+  /// No description provided for @tenantName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get tenantName;
+
+  /// No description provided for @tenantPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number (optional)'**
+  String get tenantPhone;
+
+  /// No description provided for @tenantEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email (optional)'**
+  String get tenantEmail;
+
+  /// No description provided for @tenantContactHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'With a phone number or email, they can join the app later.'**
+  String get tenantContactHelp;
+
+  /// No description provided for @tenantContactInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Another tenant already has this.'**
+  String get tenantContactInUse;
+
+  /// No description provided for @noActiveLease.
+  ///
+  /// In en, this message translates to:
+  /// **'No active lease'**
+  String get noActiveLease;
+
+  /// No description provided for @usesTheApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses the app'**
+  String get usesTheApp;
+
+  /// No description provided for @notInTheApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the app yet'**
+  String get notInTheApp;
+
+  /// No description provided for @tenantGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This tenant is no longer here.'**
+  String get tenantGone;
+
+  /// No description provided for @contactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get contactTitle;
+
+  /// No description provided for @leasesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leases'**
+  String get leasesTitle;
+
+  /// No description provided for @noLeases.
+  ///
+  /// In en, this message translates to:
+  /// **'No lease yet.'**
+  String get noLeases;
+
+  /// No description provided for @leaseActiveSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}'**
+  String leaseActiveSince(String date);
+
+  /// The dates of a lease that has ended.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String leaseEndedOn(String start, String end);
+
+  /// No description provided for @archiveTenantTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive this tenant?'**
+  String get archiveTenantTitle;
+
+  /// No description provided for @deleteTenantTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this tenant?'**
+  String get deleteTenantTitle;
+
+  /// No description provided for @deleteTenantText.
+  ///
+  /// In en, this message translates to:
+  /// **'They are erased for everyone. This cannot be undone.'**
+  String get deleteTenantText;
+
+  /// No description provided for @inviteToApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite to the app'**
+  String get inviteToApp;
+
+  /// No description provided for @inviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite {name} to the app'**
+  String inviteTitle(String name);
+
+  /// No description provided for @inviteValidUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Works once, until {date}.'**
+  String inviteValidUntil(String date);
+
+  /// How a tenant uses an invitation code; choice is the button they tap.
+  ///
+  /// In en, this message translates to:
+  /// **'Give them this code. In the app, they choose “{choice}” and type it. A new code replaces this one.'**
+  String inviteHowTo(String choice);
+
+  /// No description provided for @copyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the code'**
+  String get copyCode;
+
+  /// No description provided for @codeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get codeCopied;
+
+  /// No description provided for @sameContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Same phone or email'**
+  String get sameContact;
+
+  /// No description provided for @linkRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is {name}?'**
+  String linkRequestTitle(String name);
+
+  /// No description provided for @linkRequestText.
+  ///
+  /// In en, this message translates to:
+  /// **'If you already added them as a tenant, choose their record so their leases show in their app.'**
+  String get linkRequestText;
+
+  /// No description provided for @newTenantRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'A new tenant'**
+  String get newTenantRecord;
+
+  /// No description provided for @unitTenancyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tenant'**
+  String get unitTenancyTitle;
+
+  /// No description provided for @addLease.
+  ///
+  /// In en, this message translates to:
+  /// **'Add lease'**
+  String get addLease;
+
+  /// No description provided for @editLease.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit lease'**
+  String get editLease;
+
+  /// No description provided for @leaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lease'**
+  String get leaseTitle;
+
+  /// No description provided for @leaseGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This lease is no longer here.'**
+  String get leaseGone;
+
+  /// No description provided for @leaseUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get leaseUnit;
+
+  /// No description provided for @leaseTenant.
+  ///
+  /// In en, this message translates to:
+  /// **'Tenant'**
+  String get leaseTenant;
+
+  /// No description provided for @leaseStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get leaseStart;
+
+  /// No description provided for @leaseEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End date'**
+  String get leaseEnd;
+
+  /// No description provided for @leaseEndOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'End date (optional)'**
+  String get leaseEndOptional;
+
+  /// No description provided for @leaseNoEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'No end date'**
+  String get leaseNoEnd;
+
+  /// No description provided for @leaseRent.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent'**
+  String get leaseRent;
+
+  /// No description provided for @leasePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent paid'**
+  String get leasePeriod;
+
+  /// No description provided for @rentPeriodMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get rentPeriodMonthly;
+
+  /// No description provided for @rentPeriodQuarterly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 3 months'**
+  String get rentPeriodQuarterly;
+
+  /// No description provided for @rentPeriodHalfYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 6 months'**
+  String get rentPeriodHalfYearly;
+
+  /// No description provided for @rentPeriodYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every year'**
+  String get rentPeriodYearly;
+
+  /// No description provided for @leaseDueDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent due day'**
+  String get leaseDueDay;
+
+  /// The day of the month rent is due.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String dueDayValue(int day);
+
+  /// No description provided for @dueDayHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to the 28th, so the day exists in every month.'**
+  String get dueDayHelp;
+
+  /// No description provided for @leaseDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit'**
+  String get leaseDeposit;
+
+  /// No description provided for @leaseDepositOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit (optional)'**
+  String get leaseDepositOptional;
+
+  /// No description provided for @leaseNoDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get leaseNoDeposit;
+
+  /// No description provided for @leaseNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice'**
+  String get leaseNotice;
+
+  /// No description provided for @leaseNoticeOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice in days (optional)'**
+  String get leaseNoticeOptional;
+
+  /// No description provided for @noticeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How long before leaving either side must say so. Reminders use it.'**
+  String get noticeHelp;
+
+  /// No description provided for @noticeDaysValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}}'**
+  String noticeDaysValue(int days);
+
+  /// No description provided for @amountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above zero, e.g. 150000.'**
+  String get amountInvalid;
+
+  /// No description provided for @leaseStartNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the start date.'**
+  String get leaseStartNeeded;
+
+  /// No description provided for @leaseEndAfterStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The end date must be after the start date.'**
+  String get leaseEndAfterStart;
+
+  /// No description provided for @noFreeUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'No free unit. Add a unit or end a lease first.'**
+  String get noFreeUnits;
+
+  /// No description provided for @noTenantsToChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'No tenant yet. Add one first.'**
+  String get noTenantsToChoose;
+
+  /// No description provided for @changeAsksConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'The tenant confirmed this lease. Changing a date or an amount asks them to confirm it again.'**
+  String get changeAsksConfirmation;
+
+  /// No description provided for @readFromDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Read from a document'**
+  String get readFromDocument;
+
+  /// No description provided for @readingLease.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the document…'**
+  String get readingLease;
+
+  /// No description provided for @readFromDocumentHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone reads a PDF or photos of the lease, without the internet, and suggests what it finds.'**
+  String get readFromDocumentHelp;
+
+  /// No description provided for @choosePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PDF'**
+  String get choosePdf;
+
+  /// No description provided for @choosePhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose photos from the gallery'**
+  String get choosePhotos;
+
+  /// No description provided for @foundInLeaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Found in the lease'**
+  String get foundInLeaseTitle;
+
+  /// No description provided for @foundInLeaseText.
+  ///
+  /// In en, this message translates to:
+  /// **'Check each value against the lease. Untick what is wrong; you can still change everything afterwards.'**
+  String get foundInLeaseText;
+
+  /// No description provided for @useTheseValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these values'**
+  String get useTheseValues;
+
+  /// No description provided for @nothingFoundInLease.
+  ///
+  /// In en, this message translates to:
+  /// **'No terms were found in this document. Fill them in yourself.'**
+  String get nothingFoundInLease;
+
+  /// No description provided for @leaseReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The document could not be read. Fill in the terms yourself.'**
+  String get leaseReadFailed;
+
+  /// No description provided for @leaseActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get leaseActive;
+
+  /// No description provided for @leaseEndedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended on {date}'**
+  String leaseEndedBadge(String date);
+
+  /// No description provided for @confirmedByTenant.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by the tenant'**
+  String get confirmedByTenant;
+
+  /// No description provided for @notConfirmedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed by the tenant yet'**
+  String get notConfirmedYet;
+
+  /// No description provided for @leaseTermsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get leaseTermsTitle;
+
+  /// No description provided for @endLease.
+  ///
+  /// In en, this message translates to:
+  /// **'End lease'**
+  String get endLease;
+
+  /// No description provided for @endLeaseOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Last day of the lease'**
+  String get endLeaseOn;
+
+  /// No description provided for @endLeaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'End this lease?'**
+  String get endLeaseTitle;
+
+  /// No description provided for @endLeaseText.
+  ///
+  /// In en, this message translates to:
+  /// **'The lease ends on {date}. It stays in the tenant\'s history, and the unit becomes free.'**
+  String endLeaseText(String date);
+
+  /// No description provided for @deleteLeaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this lease?'**
+  String get deleteLeaseTitle;
+
+  /// No description provided for @leaseHasEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'This lease has ended.'**
+  String get leaseHasEnded;
+
+  /// No description provided for @depositTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit'**
+  String get depositTitle;
+
+  /// No description provided for @depositHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Held now'**
+  String get depositHeld;
+
+  /// No description provided for @depositHeldNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Held now: {amount}'**
+  String depositHeldNow(String amount);
+
+  /// No description provided for @recordDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Record deposit'**
+  String get recordDeposit;
+
+  /// No description provided for @depositKind.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened'**
+  String get depositKind;
+
+  /// No description provided for @depositReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get depositReceived;
+
+  /// No description provided for @depositDeduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept (deduction)'**
+  String get depositDeduction;
+
+  /// No description provided for @depositRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get depositRefund;
+
+  /// No description provided for @depositAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get depositAmount;
+
+  /// No description provided for @depositDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get depositDate;
+
+  /// No description provided for @depositReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Why it is kept'**
+  String get depositReason;
+
+  /// No description provided for @depositReasonOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get depositReasonOptional;
+
+  /// No description provided for @depositReasonNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Say why this amount is kept.'**
+  String get depositReasonNeeded;
+
+  /// No description provided for @moreThanHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'This is more than the deposit held.'**
+  String get moreThanHeld;
+
+  /// No description provided for @documentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get documentsTitle;
+
+  /// No description provided for @noDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'No document attached'**
+  String get noDocument;
+
+  /// No description provided for @addDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Add document'**
+  String get addDocument;
+
+  /// No description provided for @documentPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Lease (PDF)'**
+  String get documentPdf;
+
+  /// No description provided for @documentPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {number}'**
+  String documentPhoto(int number);
+
+  /// No description provided for @documentPages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 page} other{{count} pages}}'**
+  String documentPages(int count);
+
+  /// No description provided for @documentNeedsConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding or removing documents needs a connection.'**
+  String get documentNeedsConnection;
+
+  /// No description provided for @deleteDocumentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this document?'**
+  String get deleteDocumentTitle;
+
+  /// No description provided for @documentInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This file cannot be added. Send a plain PDF, or a JPEG, PNG or WebP photo.'**
+  String get documentInvalid;
+
+  /// No description provided for @documentTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF is too large: up to 15 MB and 30 pages.'**
+  String get documentTooLarge;
+
+  /// No description provided for @pdfEncrypted.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the PDF without its password.'**
+  String get pdfEncrypted;
+
+  /// No description provided for @tooManyDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'A lease can have at most 20 documents.'**
+  String get tooManyDocuments;
+
+  /// No description provided for @notSyncedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not on the server yet. Wait for the phone to sync, then try again.'**
+  String get notSyncedYet;
+
+  /// No description provided for @tenantAlreadyLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'This tenant already uses the app.'**
+  String get tenantAlreadyLinked;
+
+  /// No description provided for @alreadyTenant.
+  ///
+  /// In en, this message translates to:
+  /// **'This person is already a tenant of this landlord.'**
+  String get alreadyTenant;
+
+  /// No description provided for @tenantContactTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'One of your tenant records already has this person\'s phone or email. Choose that record instead.'**
+  String get tenantContactTaken;
+
+  /// No description provided for @invitationCodeChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'I have an invitation code'**
+  String get invitationCodeChoice;
+
+  /// No description provided for @invitationCodeChoiceText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your landlord gave you a code: join them straight away.'**
+  String get invitationCodeChoiceText;
+
+  /// No description provided for @invitationCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with a code'**
+  String get invitationCodeTitle;
+
+  /// No description provided for @invitationCodeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the code your landlord gave you. It works once, for 7 days.'**
+  String get invitationCodeIntro;
+
+  /// No description provided for @invitationCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation code'**
+  String get invitationCodeLabel;
+
+  /// No description provided for @invitationCodeLength.
+  ///
+  /// In en, this message translates to:
+  /// **'The code has 8 letters and digits.'**
+  String get invitationCodeLength;
+
+  /// No description provided for @joinLandlord.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get joinLandlord;
+
+  /// No description provided for @invitationInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This code does not work. Check it, or ask your landlord for a new one.'**
+  String get invitationInvalid;
+
+  /// No description provided for @invitationTooManyTries.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong codes. Try again in an hour.'**
+  String get invitationTooManyTries;
+
+  /// No description provided for @noLeaseYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No lease yet'**
+  String get noLeaseYet;
+
+  /// No description provided for @noLeaseYetText.
+  ///
+  /// In en, this message translates to:
+  /// **'When your landlord adds your lease, you can read and confirm it here.'**
+  String get noLeaseYetText;
+
+  /// No description provided for @youConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'You confirmed this lease'**
+  String get youConfirmed;
+
+  /// No description provided for @pleaseConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Please read and confirm'**
+  String get pleaseConfirm;
+
+  /// No description provided for @confirmLease.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the lease'**
+  String get confirmLease;
+
+  /// No description provided for @confirmLeaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm this lease?'**
+  String get confirmLeaseTitle;
+
+  /// No description provided for @confirmLeaseText.
+  ///
+  /// In en, this message translates to:
+  /// **'You confirm that these terms and documents are the ones you agreed with {landlord}.'**
+  String confirmLeaseText(String landlord);
+
+  /// No description provided for @placeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get placeTitle;
+
+  /// No description provided for @landlord.
+  ///
+  /// In en, this message translates to:
+  /// **'Landlord'**
+  String get landlord;
+
+  /// No description provided for @landmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Landmark'**
+  String get landmark;
 }
 
 class _AppLocalizationsDelegate

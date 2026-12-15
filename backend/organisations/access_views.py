@@ -1,5 +1,6 @@
 """Getting access: landlord requests, tenant requests and the caller's roles."""
 
+from django.db import transaction
 from rest_framework import mixins, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import BasePermission, IsAuthenticated
@@ -18,6 +19,9 @@ from organisations.models import LandlordApplication, Membership, TenantRequest
 from organisations.permissions import MANAGERS_ONLY
 from organisations.roles import MANAGING_ROLES, Permission, Role
 from organisations.scoping import OrganisationScopedMixin
+from tenancies import linking
+from tenancies.models import Tenant
+from tenancies.tenant_serializers import AcceptSerializer
 
 # The portal each membership role opens in the app.
 PORTAL_OF_ROLE = {Role.OWNER: "landlord", Role.MANAGER: "landlord", Role.STAFF: "staff"}
@@ -97,7 +101,19 @@ class TenantRequestViewSet(OrganisationScopedMixin, mixins.ListModelMixin, views
 
     @action(detail=True, methods=["post"])
     def accept(self, request, pk=None):
-        return self._decide(request, accept=True)
+        """Optional body {tenant}: the landlord's tenant record to link the person to; without
+        it, a new record is made from their details."""
+        choice = AcceptSerializer(data=request.data)
+        choice.is_valid(raise_exception=True)
+        with transaction.atomic():
+            response = self._decide(request, accept=True)
+            linking.link_accepted_request(
+                request,
+                self.active_membership,
+                self.get_object(),
+                choice.validated_data.get("tenant"),
+            )
+        return response
 
     @action(detail=True, methods=["post"])
     def decline(self, request, pk=None):
@@ -118,14 +134,15 @@ class MyRolesView(APIView):
         memberships = Membership.objects.filter(
             user=request.user, organisation__closed_at__isnull=True
         ).select_related("organisation")
-        tenancies = TenantRequest.objects.filter(
+        # A tenant role comes from the landlord's tenant record linked to this account.
+        rentals = Tenant.objects.filter(
             user=request.user,
-            status=TenantRequest.Status.ACCEPTED,
+            archived_at__isnull=True,
             organisation__closed_at__isnull=True,
         ).select_related("organisation")
         roles = [
             self._role(PORTAL_OF_ROLE[m.role], m.organisation, m.role) for m in memberships
-        ] + [self._role("tenant", t.organisation, "tenant") for t in tenancies]
+        ] + [self._role("tenant", t.organisation, "tenant") for t in rentals]
         application = (
             LandlordApplication.objects.filter(user=request.user).order_by("-created_at").first()
         )

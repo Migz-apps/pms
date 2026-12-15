@@ -15,8 +15,8 @@ def add():
         "Adds a building: its location pinned on the map, a landmark description, photos, then its floors and units (residential or commercial).",
         "Brings in current tenants: types them in, imports a spreadsheet, or photographs an existing rent notebook or receipts. "
         "The app reads the photo, fills in names, units, rent amounts and last payments, and the landlord corrects anything before saving.",
-        "Uploads each tenant's existing lease (PDF or photos). The app reads the key terms (rent, deposit, start date, due day) to set up billing.",
-        "Tenants receive an SMS invitation and get access to their own tenant view.",
+        "Enters each lease's key terms, and can upload the existing lease (PDF or photos): the phone reads the rent, deposit, dates and due day for the landlord to confirm.",
+        "Tenants receive an invitation code (by SMS once SMS is connected), join in the app and confirm their lease.",
         "From then on, invoices, reminders, receipts and statements run automatically.",
     ])
     h2("5.2 A tenant's monthly cycle")

@@ -26,6 +26,7 @@ from organisations.models import (
 from organisations.services import MEMBERSHIPS, managers_of
 from sync.events import record_change
 from sync.models import ChangeEvent
+from tenancies import linking
 
 logger = logging.getLogger(__name__)
 
@@ -90,6 +91,8 @@ def complete_deletion(user):
     TenantRequest.objects.filter(
         user=user, status__in=(TenantRequest.Status.PENDING, TenantRequest.Status.ACCEPTED)
     ).update(status=TenantRequest.Status.WITHDRAWN, updated_at=now)
+    # Landlords keep their own tenant records (leases and money stay), without the account.
+    linking.unlink_account(user)
     # Stored responses and codes may hold personal details.
     IdempotencyRecord.objects.filter(user=user).delete()
     SignInCode.objects.filter(user=user).delete()

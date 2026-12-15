@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pms/data/local/tables.dart';
+import 'package:pms/data/local/tenancy_tables.dart';
 
 part 'app_database.g.dart';
 
@@ -19,6 +20,10 @@ const _databaseName = 'pms';
     Units,
     PropertyPhotos,
     ReplacedIds,
+    Tenants,
+    Leases,
+    DepositEntries,
+    LeaseDocuments,
     Outbox,
     ParkedChanges,
     Settings,
@@ -28,7 +33,7 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -45,6 +50,16 @@ class AppDatabase extends _$AppDatabase {
         }
       }
       if (from < 4) await migrator.createTable(replacedIds);
+      if (from < 5) {
+        for (final table in <TableInfo<Table, dynamic>>[
+          tenants,
+          leases,
+          depositEntries,
+          leaseDocuments,
+        ]) {
+          await migrator.createTable(table);
+        }
+      }
     },
   );
 }

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pms-backend\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 18:46+0200\n"
+"POT-Creation-Date: 2026-12-14 10:40+0200\n"
 "Language: rw\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -175,7 +175,8 @@ msgid "Give both the latitude and the longitude, or neither."
 msgstr "Andika latitude na longitude byombi, cyangwa ntiwandike na kimwe."
 
 msgid "Give an address or building name, or the coordinates."
-msgstr "Andika aderesi cyangwa izina ry'inyubako, cyangwa aho iherereye ku ikarita."
+msgstr ""
+"Andika aderesi cyangwa izina ry'inyubako, cyangwa aho iherereye ku ikarita."
 
 msgid "This building already has a floor at this level."
 msgstr "Iyi nyubako isanzwe ifite igorofa kuri uru rwego."
@@ -191,6 +192,9 @@ msgstr "Iyi nyubako isanzwe ifite igice gifite iri zina."
 
 msgid "Send either a building or a unit."
 msgstr "Ohereza inyubako cyangwa igice, kimwe gusa."
+
+msgid "This place has a lease. Archive it instead."
+msgstr "Aha hantu hafite amasezerano y'ubukode. Habike aho kuhasiba."
 
 #, python-format
 msgid "A place can have at most %(count)s photos."
@@ -213,3 +217,94 @@ msgstr "Iki gihinduka kiri gushyirwamo."
 
 msgid "Use the cursor from the previous pull."
 msgstr "Koresha cursor yo mu guhuza amakuru guheruka."
+
+msgid "Send a PDF, or a JPEG, PNG or WebP photo."
+msgstr "Ohereza PDF, cyangwa ifoto ya JPEG, PNG cyangwa WebP."
+
+msgid "A PDF can be at most 15 MB."
+msgstr "PDF ntishobora kurenza MB 15."
+
+msgid "Send the PDF without its password."
+msgstr "Ohereza PDF idafite ijambobanga."
+
+msgid "This PDF cannot be read. Send another copy."
+msgstr "Iyi PDF ntisomeka. Ohereza indi kopi."
+
+msgid "A PDF can have at most 30 pages."
+msgstr "PDF ntishobora kurenza impapuro 30."
+
+msgid "This PDF contains scripts or attachments. Save it again as a plain PDF."
+msgstr "Iyi PDF irimo porogaramu cyangwa imigereka. Yibike bundi bushya nka PDF isanzwe."
+
+#, python-format
+msgid "A lease can have at most %(count)s documents."
+msgstr "Amasezerano y'ubukode ntashobora kugira inyandiko zirenze %(count)s."
+
+msgid "This code does not work. Check it, or ask your landlord for a new one."
+msgstr "Iyi kode ntikora. Yisuzume, cyangwa usabe nyir'inzu indi nshya."
+
+msgid "Too many wrong codes. Try again later."
+msgstr "Kode zitari zo zabaye nyinshi. Ongera ugerageze nyuma."
+
+msgid "This tenant already uses the app."
+msgstr "Uyu mupangayi asanzwe akoresha porogaramu."
+
+msgid "Restore this tenant first."
+msgstr "Banza ugarure uyu mupangayi."
+
+msgid "This tenant record is already used by someone else."
+msgstr "Iyi fishi y'umupangayi isanzwe ikoreshwa n'undi muntu."
+
+msgid "This person is already one of your tenants."
+msgstr "Uyu muntu asanzwe ari umwe mu bapangayi bawe."
+
+msgid "This tenant was not found."
+msgstr "Uyu mupangayi ntiyabonetse."
+
+msgid ""
+"A tenant record already has this person's phone number or email. Link that "
+"record instead."
+msgstr "Hari fishi y'umupangayi isanzwe ifite nimero cyangwa imeyili by'uyu muntu. Huza iyo fishi ahubwo."
+
+msgid "Another tenant already has this phone number."
+msgstr "Undi mupangayi asanzwe afite iyi nimero ya telefone."
+
+msgid "Another tenant already has this email address."
+msgstr "Undi mupangayi asanzwe afite iyi imeyili."
+
+msgid "This tenant has an active lease. End it first."
+msgstr "Uyu mupangayi afite amasezerano y'ubukode akiri gukurikizwa. Banza uyarangize."
+
+msgid "Restore the unit and the tenant before adding a lease."
+msgstr "Garura igice n'umupangayi mbere yo kongeraho amasezerano y'ubukode."
+
+msgid "This date is before the lease starts."
+msgstr "Iyi tariki iri mbere y'uko amasezerano atangira."
+
+msgid "This unit already has an active lease. End it first."
+msgstr "Iki gice gisanzwe gifite amasezerano y'ubukode akiri gukurikizwa. Banza uyarangize."
+
+#, python-format
+msgid "This amount must be in %(currency)s."
+msgstr "Aya mafaranga agomba kuba ari mu %(currency)s."
+
+msgid "Enter an amount above zero."
+msgstr "Andika amafaranga aruta zeru."
+
+msgid "Say why this amount is kept."
+msgstr "Vuga impamvu aya mafaranga agumishwa."
+
+msgid "This is more than the deposit held."
+msgstr "Ibi birenze ingwate ifashwe."
+
+msgid "This lease has ended."
+msgstr "Aya masezerano y'ubukode yarangiye."
+
+msgid "This tenant has a lease. Archive them instead."
+msgstr "Uyu mupangayi afite amasezerano y'ubukode. Mubike aho kumusiba."
+
+msgid "This lease was confirmed or has deposit records. End it instead."
+msgstr "Aya masezerano yemejwe cyangwa afite ibyanditswe by'ingwate. Ayarangize aho kuyasiba."
+
+msgid "Deposit records cannot be removed. Add a correction."
+msgstr "Ibyanditswe by'ingwate ntibishobora gusibwa. Ongeraho ikosora."

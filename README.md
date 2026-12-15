@@ -106,7 +106,7 @@ The hooks refuse commits and pushes to `main`, scan staged changes for secrets, 
 
 `run-app.ps1` uses `adb reverse` so the phone reaches the API at `127.0.0.1:8000` over the cable. Debug builds allow plain HTTP to localhost only; release builds are HTTPS-only.
 
-### Maps, addresses and photos
+### Maps, addresses, photos and lease documents
 
 | What | How it works | Settings |
 |---|---|---|
@@ -114,6 +114,8 @@ The hooks refuse commits and pushes to `main`, scan staged changes for secrets, 
 | "Find" an address or building name | The backend asks OpenStreetMap's search (Nominatim): one request a second for the whole app, answers kept 30 days, 30 searches per person an hour. Production with many users runs its own copy. | `ADDRESS_LOOKUP=nominatim` or `off`, `ADDRESS_LOOKUP_USER_AGENT` in `backend/.env` |
 | "Open in Google Maps" | A plain Google Maps link to the coordinates or the address: no key, no cost. | none |
 | Property photos (optional) | Uploaded online only, re-saved by the backend without their metadata (no GPS position), in two sizes, and served only to members of the organisation. Development keeps them in the git-ignored `backend/media/`. | `MEDIA_ROOT` in `backend/.env` |
+| Lease documents (optional) | A PDF (up to 15 MB and 30 pages) or photos of the pages, uploaded online only. The backend checks each PDF with pypdf and refuses encrypted ones and ones with scripts or attachments, then stores the original unchanged; photos are re-saved without metadata. Files are served only to owners and managers, and to the lease's own tenant. | `MEDIA_ROOT` in `backend/.env` |
+| "Read from a document" (lease terms) | Google ML Kit text recognition runs on the phone, with its Latin model inside the app (about 4 MB): no connection, no account, nothing sent anywhere. PDF pages are drawn with Android's own PDF renderer (pdfx). It only suggests the rent, deposit, dates, due day and notice; the landlord ticks what is right. Phone app only: the web console never loads it. | none |
 
 Android builds compile SQLite from source, because the usual prebuilt download comes from github.com, which the development network blocks. `run-app.ps1` runs `scripts/get_sqlite.py` first: it downloads a pinned version from sqlite.org, checks its SHA3-256 hash and saves it in the git-ignored `app/third_party/sqlite/`. Windows test runs use Windows' built-in SQLite; CI uses the normal download.
 
