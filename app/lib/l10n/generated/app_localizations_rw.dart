@@ -90,7 +90,7 @@ class AppLocalizationsRw extends AppLocalizations {
   String get rentVacant => 'Ntawuyirimo';
 
   @override
-  String get cancel => 'Kureka';
+  String get cancel => 'Bireke';
 
   @override
   String get datePick => 'Hitamo itariki';
@@ -1199,7 +1199,7 @@ class AppLocalizationsRw extends AppLocalizations {
   String get depositReason => 'Impamvu yakaswe';
 
   @override
-  String get depositReasonOptional => 'Icyitonderwa (si ngombwa)';
+  String get depositReasonOptional => 'Impamvu (si ngombwa)';
 
   @override
   String get depositReasonNeeded => 'Vuga impamvu aya mafaranga akaswe.';
