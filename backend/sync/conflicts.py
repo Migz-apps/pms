@@ -3,9 +3,11 @@
 Phone clocks cannot be trusted, so the server never uses the phone's time of day. The phone
 sends when each edit was made and when it sent the batch, both by its own clock; only the
 difference (how long ago the edit was made) is used, measured back from the server's clock.
-The newer edit wins, field by field. Server-wins fields (money, roles) only change when the
-server still has the value the phone started from; the same applies when the phone's
-timing does not add up, so a doubtful edit never overrides someone else's change.
+The newer edit wins, field by field; a record created offline dates from that offline
+creation, so edits its phone made before syncing are newer. Server-wins fields (money,
+roles) only change when the server still has the value the phone started from; the same
+applies when the phone's timing does not add up, so a doubtful edit never overrides
+someone else's change.
 """
 
 from contextlib import contextmanager
