@@ -59,6 +59,13 @@ class DepositEntries extends Table {
   TextColumn get entryDate => text()();
   TextColumn get reason => text().withDefault(const Constant(''))();
 
+  /// For a reversal: the entry it undoes (version 6).
+  TextColumn get reverses => text().nullable()();
+
+  /// When the entry was made, in milliseconds since 1970, as the server counts
+  /// it for the reversal window (version 6). Null until known.
+  IntColumn get madeAt => integer().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }

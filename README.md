@@ -119,6 +119,20 @@ The hooks refuse commits and pushes to `main`, scan staged changes for secrets, 
 
 Android builds compile SQLite from source, because the usual prebuilt download comes from github.com, which the development network blocks. `run-app.ps1` runs `scripts/get_sqlite.py` first: it downloads a pinned version from sqlite.org, checks its SHA3-256 hash and saves it in the git-ignored `app/third_party/sqlite/`. Windows test runs use Windows' built-in SQLite; CI uses the normal download.
 
+### Money and the ledger
+
+Every money event is recorded in the double-entry ledger (`backend/ledger/`), on the server only. Deposits are posted there today; billing and payments will be.
+
+| Rule | How it is kept |
+|---|---|
+| Every transaction balances (debits equal credits) and has at least two lines | Checked by the database when the transaction commits |
+| Nothing is changed or deleted | Database triggers refuse UPDATE, DELETE and TRUNCATE (tests that need to empty the tables set `pms.allow_ledger_truncate`) |
+| A mistake is undone by a reversal: a new transaction, the exact opposite, dated the day it is made, at most once | Checked by the database; owners only, within 7 days of the entry being made. After that, the platform team reverses it from the admin pages ("Deposit entries", superusers, with a reason) |
+| A money event is never recorded twice | Each ledger transaction names the record that caused it (unique), and entries made offline keep the phone's own ID (unique) |
+| Every money event is in the audit log | With its amount, its status (recorded or reversed) and its ledger transaction |
+
+Balances (what tenants owe, deposits held) per tenant, unit, building or organisation: `GET /api/v1/balances?by=tenant|unit|building|organisation`, for owners and managers. Ledger pages in the admin are read only.
+
 ### Generated code and translations
 
 | Change | Then run (in `app/` or `backend/`) |

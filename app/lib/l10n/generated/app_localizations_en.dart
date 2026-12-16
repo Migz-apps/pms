@@ -1195,6 +1195,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depositReasonNeeded => 'Say why this amount is kept.';
 
   @override
+  String get depositReversal => 'Reversal';
+
+  @override
+  String get depositReverse => 'Reverse';
+
+  @override
+  String get depositReverseTitle => 'Reverse this entry?';
+
+  @override
+  String depositReverseText(String amount) {
+    return 'This records a reversal of $amount, dated today. The entry stays, marked as reversed. After 7 days, only the platform team can reverse an entry.';
+  }
+
+  @override
+  String get depositReverseReason => 'Why it is reversed';
+
+  @override
+  String get depositReverseReasonNeeded => 'Say why this entry is reversed.';
+
+  @override
+  String get depositReversed => 'Reversed';
+
+  @override
+  String depositReversedOn(String date, String reason) {
+    return 'Reversed on $date: $reason';
+  }
+
+  @override
+  String get depositReverseAskPlatform =>
+      'To reverse it now, ask the platform team.';
+
+  @override
   String get moreThanHeld => 'This is more than the deposit held.';
 
   @override

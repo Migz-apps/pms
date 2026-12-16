@@ -126,4 +126,5 @@ def add():
         ("0.5", "9 December 2026", "Accounts available: sign-in with a code, landlord approval, joining a landlord, roles, encrypted phone numbers and emails, account deletion. National ID checks moved to Later."),
         ("0.6", "11 December 2026", "Properties and units available: buildings, floors, unit types, location by address or map, optional photos. Maps use free OpenStreetMap data during development."),
         ("0.7", "14 December 2026", "Tenants and leases available: tenant records, invitation codes, optional lease documents, key terms read on the phone, tenant acknowledgment, deposit records and lease reminders. ID copies removed from the tenant profile."),
+        ("0.8", "16 December 2026", "Double-entry ledger available: every deposit recorded in it, mistakes undone by visible reversals (owners within 7 days, then the platform team), no money event counted twice, balances per tenant, unit, building and owner."),
     ], (2.0, 3.6, 10.8))

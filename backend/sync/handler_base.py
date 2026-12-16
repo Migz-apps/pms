@@ -35,6 +35,9 @@ class Handler:
     # Fields holding the ID of another synced record. A record created offline is named by
     # its temporary ID until the server creates it, so push swaps in the real one.
     references = frozenset()
+    # Money records keep the phone's temporary ID as values["client_id"] on create, so the
+    # same record is never created twice, even after the change IDs have expired.
+    keeps_client_id = False
 
     def queryset(self, user, organisation_ids):
         raise NotImplementedError

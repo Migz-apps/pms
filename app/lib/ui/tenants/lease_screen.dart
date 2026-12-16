@@ -208,6 +208,7 @@ class LeaseScreen extends ConsumerWidget {
             lease: lease,
             entries: deposits,
             canEdit: canEdit,
+            canReverse: canEdit && ref.watch(canReverseMoneyProvider),
           ),
         ),
         SectionCard(

@@ -93,22 +93,56 @@ class LeaseTerms {
 }
 
 /// The money held as a deposit: received, less deductions and refunds.
-Money depositHeld(String currency, Iterable<LocalDepositEntry> entries) =>
-    entries.fold(Money.zero(currency), (held, entry) {
-      final amount = Money.fromText(entry.amount, entry.currency);
-      return entry.kind == DepositKind.received.value
-          ? held + amount
-          : held - amount;
-    });
+/// Reversed entries count for nothing, as on the server's ledger.
+Money depositHeld(String currency, Iterable<LocalDepositEntry> entries) {
+  final reversed = reversedEntries(entries);
+  return entries.fold(Money.zero(currency), (held, entry) {
+    if (entry.kind == DepositKind.reversal.value ||
+        reversed.containsKey(entry.id)) {
+      return held;
+    }
+    final amount = Money.fromText(entry.amount, entry.currency);
+    return entry.kind == DepositKind.received.value
+        ? held + amount
+        : held - amount;
+  });
+}
+
+/// The reversals among [entries], by the ID of the entry each undoes.
+Map<String, LocalDepositEntry> reversedEntries(
+  Iterable<LocalDepositEntry> entries,
+) => {
+  for (final entry in entries)
+    if (entry.kind == DepositKind.reversal.value && entry.reverses != null)
+      entry.reverses!: entry,
+};
+
+/// How long an owner can reverse an entry; after that only the platform team
+/// can (backend tenancies/deposits.py, REVERSAL_WINDOW).
+const depositReversalWindow = Duration(days: 7);
+
+/// Whether [entry] can still be reversed by its owner at [now]. Entries made
+/// on this phone know when; one whose time is not known yet counts as too old,
+/// so the phone never offers what the server would refuse.
+bool withinReversalWindow(LocalDepositEntry entry, DateTime now) {
+  final madeAt = entry.madeAt;
+  return madeAt != null &&
+      now.millisecondsSinceEpoch - madeAt <=
+          depositReversalWindow.inMilliseconds;
+}
 
 enum DepositKind {
   received('received'),
   deduction('deduction'),
-  refund('refund');
+  refund('refund'),
+  reversal('reversal');
 
   new(this.value);
 
   final String value;
+
+  /// What people record; reversals are made from an existing entry.
+  static const List<DepositKind> recordable = [received, deduction, refund];
 
   static DepositKind fromValue(String value) =>
       values.firstWhere((kind) => kind.value == value);

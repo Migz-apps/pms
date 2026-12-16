@@ -23,11 +23,14 @@ class Permission(models.TextChoices):
     MANAGE_TENANTS = "manage_tenants"
     # Lease terms, deposits and lease documents: money and contracts, not for staff.
     VIEW_LEASES = "view_leases"
+    # Undoing a recorded money event: owners only, so whoever records money cannot also
+    # quietly undo it.
+    REVERSE_MONEY = "reverse_money"
 
 
 ROLE_PERMISSIONS = {
     Role.OWNER: frozenset(Permission),
-    Role.MANAGER: frozenset(Permission) - {Permission.GIVE_OWNER_ROLE},
+    Role.MANAGER: frozenset(Permission) - {Permission.GIVE_OWNER_ROLE, Permission.REVERSE_MONEY},
     Role.STAFF: frozenset({Permission.VIEW_ORGANISATION}),
 }
 

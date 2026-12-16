@@ -8,11 +8,11 @@ from core.api.idempotency import IdempotentCreateMixin
 from organisations.permissions import MANAGERS_ONLY
 from organisations.roles import Permission
 from organisations.scoping import OrganisationScopedMixin, get_active_membership
-from tenancies import documents, invitations, services
+from tenancies import deposits, documents, invitations, services
+from tenancies.deposit_serializers import DepositEntrySerializer
 from tenancies.models import DepositEntry, Lease, LeaseDocument, Tenant, TenantInvitation
 from tenancies.rules import with_current_unit
 from tenancies.serializers import (
-    DepositEntrySerializer,
     LeaseSerializer,
     StaffTenantSerializer,
     TenantSerializer,
@@ -113,7 +113,7 @@ class DepositEntryViewSet(
     TenancyRecordViewSet, mixins.ListModelMixin, mixins.CreateModelMixin, mixins.RetrieveModelMixin
 ):
     """Deposit money of the active organisation's leases. Entries are never changed or
-    removed: a mistake is corrected with a new entry."""
+    removed: a mistake is undone by a reversal, itself a new entry."""
 
     queryset = DepositEntry.objects.select_related("lease")
     serializer_class = DepositEntrySerializer
@@ -121,9 +121,7 @@ class DepositEntryViewSet(
     list_filters = ("lease",)
 
     def perform_create(self, serializer):
-        services.create(
-            self.request, self.active_membership, serializer, recorded_by=self.request.user
-        )
+        deposits.record(self.request, self.active_membership, serializer)
 
 
 class DocumentUploadMixin:

@@ -49,6 +49,15 @@ def split_fields(instance, current, fields, edit_ms, server_wins):
     return accepted, refused
 
 
+def current_edit_ms():
+    """The server time (ms) of the offline edit sync is applying now, or None outside sync
+    or when the phone's timing did not add up."""
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT nullif(current_setting('pms.sync_edit_ms', true), '')")
+        value = cursor.fetchone()[0]
+    return None if value is None else int(value)
+
+
 @contextmanager
 def edit_time(edit_ms):
     """Make the database stamp changed fields with the offline edit time (see sync.triggers)."""

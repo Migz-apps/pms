@@ -92,7 +92,15 @@ String depositKindLabel(AppLocalizations texts, DepositKind kind) =>
       DepositKind.received => texts.depositReceived,
       DepositKind.deduction => texts.depositDeduction,
       DepositKind.refund => texts.depositRefund,
+      DepositKind.reversal => texts.depositReversal,
     };
+
+/// Whether the person may reverse money entries: owners only, set by the
+/// portal for its role (the server checks it again). No one by default.
+final Provider<bool> canReverseMoneyProvider = Provider<bool>(
+  (ref) => false,
+  dependencies: const [],
+);
 
 /// "Kigali Heights · A1", or the unit alone when its building is unknown.
 String placeLabel(LocalUnit? unit, List<LocalBuilding> buildings) {

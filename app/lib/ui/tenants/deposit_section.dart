@@ -8,18 +8,22 @@ import 'package:pms/data/models/money.dart';
 import 'package:pms/data/repositories/lease_repository.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/core/themes/dimensions.dart';
+import 'package:pms/ui/core/themes/status_colors.dart';
 import 'package:pms/ui/core/ui/amount_field.dart';
 import 'package:pms/ui/core/ui/date_field.dart';
 import 'package:pms/ui/core/ui/fact_row.dart';
+import 'package:pms/ui/core/ui/status_badge.dart';
+import 'package:pms/ui/tenants/deposit_reversal.dart';
 import 'package:pms/ui/tenants/tenancy_providers.dart';
 
 /// The deposit held for a lease, and every movement of it. Entries are never
-/// changed: a mistake is corrected with a new entry.
+/// changed: a mistake is undone by a reversal, shown on the entry it undoes.
 class DepositSection extends StatelessWidget {
   const new({
     required this.lease,
     required this.entries,
     required this.canEdit,
+    this.canReverse = false,
     super.key,
   });
 
@@ -27,33 +31,25 @@ class DepositSection extends StatelessWidget {
   final List<LocalDepositEntry> entries;
   final bool canEdit;
 
+  /// Owners may reverse entries made in the last 7 days.
+  final bool canReverse;
+
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
     final held = depositHeld(lease.rentCurrency, entries);
+    final reversals = reversedEntries(entries);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         FactRow(label: texts.depositHeld, value: moneyText(context, held)),
         for (final entry in entries)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(
-              [
-                depositKindLabel(texts, DepositKind.fromValue(entry.kind)),
-                moneyText(
-                  context,
-                  Money.fromText(entry.amount, entry.currency),
-                ),
-              ].join(' · '),
+          if (entry.kind != DepositKind.reversal.value)
+            _EntryTile(
+              entry: entry,
+              reversal: reversals[entry.id],
+              canReverse: canReverse,
             ),
-            subtitle: Text(
-              [
-                dayText(parseDate(entry.entryDate)),
-                if (entry.reason.isNotEmpty) entry.reason,
-              ].join(' · '),
-            ),
-          ),
         if (canEdit)
           Align(
             alignment: AlignmentDirectional.centerStart,
@@ -67,6 +63,71 @@ class DepositSection extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+class _EntryTile extends StatelessWidget {
+  const new({
+    required this.entry,
+    required this.reversal,
+    required this.canReverse,
+  });
+
+  final LocalDepositEntry entry;
+  final LocalDepositEntry? reversal;
+  final bool canReverse;
+
+  @override
+  Widget build(BuildContext context) {
+    final texts = AppLocalizations.of(context);
+    final reversal = this.reversal;
+    final reversible = reversal == null && canReverse;
+    final inTime = withinReversalWindow(entry, DateTime.now());
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(
+        [
+          depositKindLabel(texts, DepositKind.fromValue(entry.kind)),
+          moneyText(context, Money.fromText(entry.amount, entry.currency)),
+        ].join(' · '),
+      ),
+      // The badge sits under the text, so it never crowds a narrow row in a
+      // language with a long word for it.
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            [
+              [
+                dayText(parseDate(entry.entryDate)),
+                if (entry.reason.isNotEmpty) entry.reason,
+              ].join(' · '),
+              if (reversal != null)
+                texts.depositReversedOn(
+                  dayText(parseDate(reversal.entryDate)),
+                  reversal.reason,
+                ),
+              if (reversible && !inTime) texts.depositReverseAskPlatform,
+            ].join('\n'),
+          ),
+          if (reversal != null)
+            Padding(
+              padding: const EdgeInsets.only(top: Spacing.xs),
+              child: StatusBadge(
+                label: texts.depositReversed,
+                tone: StatusTone.neutral,
+              ),
+            ),
+        ],
+      ),
+      trailing: reversible && inTime
+          ? IconButton(
+              icon: const Icon(Icons.undo),
+              tooltip: texts.depositReverse,
+              onPressed: () => unawaited(showDepositReversal(context, entry)),
+            )
+          : null,
     );
   }
 }
@@ -141,7 +202,7 @@ class _DepositDialogState extends ConsumerState<_DepositDialog> {
               isExpanded: true,
               decoration: InputDecoration(labelText: texts.depositKind),
               items: [
-                for (final kind in DepositKind.values)
+                for (final kind in DepositKind.recordable)
                   DropdownMenuItem(
                     value: kind,
                     child: Text(depositKindLabel(texts, kind)),

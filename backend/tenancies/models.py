@@ -146,13 +146,15 @@ class Lease(OrganisationOwnedModel):
 
 class DepositEntry(OrganisationOwnedModel):
     """Money held as a deposit: received, deducted (with the reason) or refunded. Entries
-    are never changed or deleted, which the database enforces; a mistake is corrected with
-    a new entry, as in the ledger."""
+    are never changed or deleted, which the database enforces; a mistake is undone by a
+    reversal, a new entry naming it, once and with a reason. Each entry is posted to the
+    ledger (see tenancies.deposits)."""
 
     class Kind(models.TextChoices):
         RECEIVED = "received", "Received"
         DEDUCTION = "deduction", "Deduction"
         REFUND = "refund", "Refund"
+        REVERSAL = "reversal", "Reversal"
 
     lease = models.ForeignKey(Lease, on_delete=models.PROTECT, related_name="deposit_entries")
     kind = models.CharField(max_length=16, choices=Kind.choices)
@@ -161,6 +163,13 @@ class DepositEntry(OrganisationOwnedModel):
     amount = MoneyAttribute()
     entry_date = models.DateField()
     reason = models.CharField(max_length=300, blank=True)
+    # The entry a reversal undoes; an entry is reversed at most once.
+    reverses = models.OneToOneField(
+        "self", on_delete=models.PROTECT, null=True, blank=True, related_name="reversal"
+    )
+    # The ID the phone gave the entry when it was made offline: the same entry is never
+    # recorded twice, however late a phone sends it again.
+    client_id = models.CharField(max_length=64, null=True, blank=True, editable=False)  # noqa: DJ001
     recorded_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+"
     )
@@ -173,8 +182,18 @@ class DepositEntry(OrganisationOwnedModel):
                 condition=Q(amount_hundredths__gt=0), name="deposit_entry_amount_positive"
             ),
             models.CheckConstraint(
-                condition=~Q(kind="deduction") | ~Q(reason=""),
-                name="deposit_deduction_has_reason",
+                condition=~Q(kind__in=("deduction", "reversal")) | ~Q(reason=""),
+                name="deposit_deduction_or_reversal_has_reason",
+            ),
+            models.CheckConstraint(
+                condition=Q(kind="reversal", reverses__isnull=False)
+                | (~Q(kind="reversal") & Q(reverses__isnull=True)),
+                name="deposit_reversal_names_its_entry",
+            ),
+            models.UniqueConstraint(
+                fields=("organisation", "client_id"),
+                condition=Q(client_id__isnull=False),
+                name="deposit_entry_recorded_once",
             ),
         )
 
