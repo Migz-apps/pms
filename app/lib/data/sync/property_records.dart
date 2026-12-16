@@ -83,9 +83,7 @@ class _Buildings implements LocalRecords {
 
   @override
   Future<void> replaceId(String temporaryId, String realId) async {
-    await (_database.update(_database.buildings)
-          ..where((row) => row.id.equals(temporaryId)))
-        .write(BuildingsCompanion(id: Value(realId)));
+    await giveRealId(_database, _database.buildings, temporaryId, realId);
     await (_database.update(_database.floors)
           ..where((row) => row.buildingId.equals(temporaryId)))
         .write(FloorsCompanion(buildingId: Value(realId)));
@@ -126,9 +124,7 @@ class _Floors implements LocalRecords {
 
   @override
   Future<void> replaceId(String temporaryId, String realId) async {
-    await (_database.update(_database.floors)
-          ..where((row) => row.id.equals(temporaryId)))
-        .write(FloorsCompanion(id: Value(realId)));
+    await giveRealId(_database, _database.floors, temporaryId, realId);
     await (_database.update(_database.units)
           ..where((row) => row.floorId.equals(temporaryId)))
         .write(UnitsCompanion(floorId: Value(realId)));
@@ -176,9 +172,7 @@ class _Units implements LocalRecords {
   /// Leases and tenants created offline may name the unit by its temporary ID.
   @override
   Future<void> replaceId(String temporaryId, String realId) async {
-    await (_database.update(_database.units)
-          ..where((row) => row.id.equals(temporaryId)))
-        .write(UnitsCompanion(id: Value(realId)));
+    await giveRealId(_database, _database.units, temporaryId, realId);
     await (_database.update(_database.leases)
           ..where((row) => row.unitId.equals(temporaryId)))
         .write(LeasesCompanion(unitId: Value(realId)));

@@ -15,6 +15,37 @@ abstract interface class LocalRecords {
   Future<void> replaceId(String temporaryId, String realId);
 }
 
+/// Gives the phone's row [temporaryId] of [table] the server's [realId].
+///
+/// When the server's answer to the creation was lost, a pull may already have
+/// saved the same record under [realId]. That duplicate row of the same
+/// record is removed first. This decides no values: the server's current
+/// version is saved right after (SyncService), and edits still queued on the
+/// phone are decided on the server, newer edit first. Nothing is removed when
+/// the phone has no row [temporaryId].
+Future<void> giveRealId(
+  AppDatabase database,
+  TableInfo<Table, dynamic> table,
+  String temporaryId,
+  String realId,
+) async {
+  final name = table.actualTableName;
+  final ids = [Variable.withString(realId), Variable.withString(temporaryId)];
+  await database.customUpdate(
+    'DELETE FROM $name WHERE id = ?1 '
+    'AND EXISTS (SELECT 1 FROM $name WHERE id = ?2)',
+    variables: ids,
+    updates: {table},
+    updateKind: UpdateKind.delete,
+  );
+  await database.customUpdate(
+    'UPDATE $name SET id = ?1 WHERE id = ?2',
+    variables: ids,
+    updates: {table},
+    updateKind: UpdateKind.update,
+  );
+}
+
 /// Local records by sync entity name, as the server names them.
 Map<String, LocalRecords> localRecords(AppDatabase database) => {
   'countries': _Countries(database),
@@ -105,9 +136,7 @@ class _Organisations implements LocalRecords {
 
   @override
   Future<void> replaceId(String temporaryId, String realId) async {
-    await (_database.update(_database.organisations)
-          ..where((row) => row.id.equals(temporaryId)))
-        .write(OrganisationsCompanion(id: Value(realId)));
+    await giveRealId(_database, _database.organisations, temporaryId, realId);
     await (_database.update(_database.memberships)
           ..where((row) => row.organisationId.equals(temporaryId)))
         .write(MembershipsCompanion(organisationId: Value(realId)));
@@ -141,7 +170,5 @@ class _Memberships implements LocalRecords {
 
   @override
   Future<void> replaceId(String temporaryId, String realId) =>
-      (_database.update(_database.memberships)
-            ..where((row) => row.id.equals(temporaryId)))
-          .write(MembershipsCompanion(id: Value(realId)));
+      giveRealId(_database, _database.memberships, temporaryId, realId);
 }

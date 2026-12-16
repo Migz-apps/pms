@@ -63,9 +63,7 @@ class _Tenants implements LocalRecords {
 
   @override
   Future<void> replaceId(String temporaryId, String realId) async {
-    await (_database.update(_database.tenants)
-          ..where((row) => row.id.equals(temporaryId)))
-        .write(TenantsCompanion(id: Value(realId)));
+    await giveRealId(_database, _database.tenants, temporaryId, realId);
     await (_database.update(_database.leases)
           ..where((row) => row.tenantId.equals(temporaryId)))
         .write(LeasesCompanion(tenantId: Value(realId)));
@@ -120,9 +118,7 @@ class _Leases implements LocalRecords {
 
   @override
   Future<void> replaceId(String temporaryId, String realId) async {
-    await (_database.update(_database.leases)
-          ..where((row) => row.id.equals(temporaryId)))
-        .write(LeasesCompanion(id: Value(realId)));
+    await giveRealId(_database, _database.leases, temporaryId, realId);
     await (_database.update(_database.depositEntries)
           ..where((row) => row.leaseId.equals(temporaryId)))
         .write(DepositEntriesCompanion(leaseId: Value(realId)));
@@ -163,9 +159,7 @@ class _DepositEntries implements LocalRecords {
   /// A reversal made before its entry was sent names the temporary ID too.
   @override
   Future<void> replaceId(String temporaryId, String realId) async {
-    await (_database.update(_database.depositEntries)
-          ..where((row) => row.id.equals(temporaryId)))
-        .write(DepositEntriesCompanion(id: Value(realId)));
+    await giveRealId(_database, _database.depositEntries, temporaryId, realId);
     await (_database.update(_database.depositEntries)
           ..where((row) => row.reverses.equals(temporaryId)))
         .write(DepositEntriesCompanion(reverses: Value(realId)));
