@@ -1205,6 +1205,39 @@ class AppLocalizationsRw extends AppLocalizations {
   String get depositReasonNeeded => 'Vuga impamvu aya mafaranga akaswe.';
 
   @override
+  String get depositReversal => 'Iseswa';
+
+  @override
+  String get depositReverse => 'Sesa';
+
+  @override
+  String get depositReverseTitle => 'Usesa iki cyanditswe?';
+
+  @override
+  String depositReverseText(String amount) {
+    return 'Ibi byandika iseswa rya $amount, ry\'uyu munsi. Icyanditswe kigumaho, kigaragazwa ko cyaseswe. Nyuma y\'iminsi 7, itsinda rya porogaramu ni ryo ryonyine rishobora gusesa icyanditswe.';
+  }
+
+  @override
+  String get depositReverseReason => 'Impamvu giseswa';
+
+  @override
+  String get depositReverseReasonNeeded =>
+      'Vuga impamvu iki cyanditswe giseswa.';
+
+  @override
+  String get depositReversed => 'Cyaseswe';
+
+  @override
+  String depositReversedOn(String date, String reason) {
+    return 'Cyaseswe ku wa $date: $reason';
+  }
+
+  @override
+  String get depositReverseAskPlatform =>
+      'Kugisesa ubu, saba itsinda rya porogaramu.';
+
+  @override
   String get moreThanHeld => 'Aya arenze ingwate ufite.';
 
   @override

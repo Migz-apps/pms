@@ -149,6 +149,8 @@ class _DepositEntries implements LocalRecords {
             currency: currency!,
             entryDate: record['entry_date'] as String,
             reason: Value(record['reason'] as String? ?? ''),
+            reverses: Value(record['reverses'] as String?),
+            madeAt: Value(record['made_at'] as int?),
           ),
         );
   }
@@ -158,11 +160,16 @@ class _DepositEntries implements LocalRecords {
     _database.depositEntries,
   )..where((row) => row.id.equals(id))).go();
 
+  /// A reversal made before its entry was sent names the temporary ID too.
   @override
-  Future<void> replaceId(String temporaryId, String realId) =>
-      (_database.update(_database.depositEntries)
-            ..where((row) => row.id.equals(temporaryId)))
-          .write(DepositEntriesCompanion(id: Value(realId)));
+  Future<void> replaceId(String temporaryId, String realId) async {
+    await (_database.update(_database.depositEntries)
+          ..where((row) => row.id.equals(temporaryId)))
+        .write(DepositEntriesCompanion(id: Value(realId)));
+    await (_database.update(_database.depositEntries)
+          ..where((row) => row.reverses.equals(temporaryId)))
+        .write(DepositEntriesCompanion(reverses: Value(realId)));
+  }
 }
 
 /// Read only: documents are added and removed online.

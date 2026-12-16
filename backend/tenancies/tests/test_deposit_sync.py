@@ -112,3 +112,14 @@ def test_managers_cannot_reverse_offline(landlord, lease, add_member, client_for
 
     assert result["status"] == "rejected"
     assert result["error"]["code"] == "role_not_allowed"
+
+
+@pytest.mark.django_db
+def test_phones_learn_when_an_entry_was_made(landlord, lease):
+    """The time it was made on the phone, from which the 7 days for a reversal count."""
+    (created,) = push(landlord.client, received(lease, minutes_ago=3 * DAY_MINUTES))
+
+    made_at = created["record"]["made_at"]
+    entry = DepositEntry.objects.get(pk=created["record_id"])
+    assert made_at == min(entry.field_changed_at.values())
+    assert made_at < int(entry.created_at.timestamp() * 1000) - 2 * DAY_MINUTES * 60_000

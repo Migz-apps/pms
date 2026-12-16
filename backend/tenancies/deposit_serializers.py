@@ -3,7 +3,7 @@ from rest_framework import serializers
 
 from core.fields import MoneyField
 from properties.serializers import OrganisationRecordsMixin
-from tenancies.deposits import check_held, check_reversible
+from tenancies.deposits import check_held, check_reversible, made_ms
 from tenancies.models import DepositEntry
 from tenancies.serializers import MoneyAttributesMixin
 
@@ -26,6 +26,8 @@ class DepositEntrySerializer(
     reverses = serializers.PrimaryKeyRelatedField(
         queryset=DepositEntry.objects.all(), required=False, allow_null=True
     )
+    # When it was made (ms), so phones offer a reversal only while the server accepts one.
+    made_at = serializers.SerializerMethodField()
 
     class Meta:
         model = DepositEntry
@@ -40,8 +42,12 @@ class DepositEntrySerializer(
             "reverses",
             "recorded_by",
             "created_at",
+            "made_at",
         )
         read_only_fields = ("recorded_by",)
+
+    def get_made_at(self, entry):
+        return made_ms(entry)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

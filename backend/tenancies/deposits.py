@@ -44,9 +44,9 @@ def check_held(lease, kind, amount, reverses=None):
         )
 
 
-def _made_ms(entry):
-    """When the entry was made: on the phone for an entry made offline (sync dates it from
-    then), otherwise when the server saved it."""
+def made_ms(entry):
+    """When the entry was made (ms): on the phone for an entry made offline (sync dates it
+    from then), otherwise when the server saved it. The reversal window counts from it."""
     return min(entry.field_changed_at.values(), default=None) or to_ms(entry.created_at)
 
 
@@ -73,7 +73,7 @@ def _check_reversal(actor, reversed_entry, by_platform):
         raise PermissionDenied(OWNERS_ONLY, code="role_not_allowed")
     # Again with the lease locked: two reversals sent at the same moment.
     check_reversible(reversed_entry)
-    too_late = _now_ms() - _made_ms(reversed_entry) > REVERSAL_WINDOW.total_seconds() * 1000
+    too_late = _now_ms() - made_ms(reversed_entry) > REVERSAL_WINDOW.total_seconds() * 1000
     if too_late and not by_platform:
         raise ValidationError(
             {"reverses": _("Entries older than 7 days are reversed by the platform team.")},

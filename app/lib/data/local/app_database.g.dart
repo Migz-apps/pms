@@ -5433,6 +5433,26 @@ class $DepositEntriesTable extends DepositEntries
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
+  static const VerificationMeta _reversesMeta = const VerificationMeta(
+    'reverses',
+  );
+  @override
+  late final GeneratedColumn<String> reverses = GeneratedColumn<String>(
+    'reverses',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _madeAtMeta = const VerificationMeta('madeAt');
+  @override
+  late final GeneratedColumn<int> madeAt = GeneratedColumn<int>(
+    'made_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -5443,6 +5463,8 @@ class $DepositEntriesTable extends DepositEntries
     currency,
     entryDate,
     reason,
+    reverses,
+    madeAt,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -5518,6 +5540,18 @@ class $DepositEntriesTable extends DepositEntries
         reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta),
       );
     }
+    if (data.containsKey('reverses')) {
+      context.handle(
+        _reversesMeta,
+        reverses.isAcceptableOrUnknown(data['reverses']!, _reversesMeta),
+      );
+    }
+    if (data.containsKey('made_at')) {
+      context.handle(
+        _madeAtMeta,
+        madeAt.isAcceptableOrUnknown(data['made_at']!, _madeAtMeta),
+      );
+    }
     return context;
   }
 
@@ -5559,6 +5593,14 @@ class $DepositEntriesTable extends DepositEntries
         DriftSqlType.string,
         data['${effectivePrefix}reason'],
       )!,
+      reverses: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reverses'],
+      ),
+      madeAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}made_at'],
+      ),
     );
   }
 
@@ -5578,6 +5620,13 @@ class LocalDepositEntry extends DataClass
   final String currency;
   final String entryDate;
   final String reason;
+
+  /// For a reversal: the entry it undoes (version 6).
+  final String? reverses;
+
+  /// When the entry was made, in milliseconds since 1970, as the server counts
+  /// it for the reversal window (version 6). Null until known.
+  final int? madeAt;
   const LocalDepositEntry({
     required this.id,
     required this.organisationId,
@@ -5587,6 +5636,8 @@ class LocalDepositEntry extends DataClass
     required this.currency,
     required this.entryDate,
     required this.reason,
+    this.reverses,
+    this.madeAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -5599,6 +5650,12 @@ class LocalDepositEntry extends DataClass
     map['currency'] = Variable<String>(currency);
     map['entry_date'] = Variable<String>(entryDate);
     map['reason'] = Variable<String>(reason);
+    if (!nullToAbsent || reverses != null) {
+      map['reverses'] = Variable<String>(reverses);
+    }
+    if (!nullToAbsent || madeAt != null) {
+      map['made_at'] = Variable<int>(madeAt);
+    }
     return map;
   }
 
@@ -5612,6 +5669,12 @@ class LocalDepositEntry extends DataClass
       currency: Value(currency),
       entryDate: Value(entryDate),
       reason: Value(reason),
+      reverses: reverses == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reverses),
+      madeAt: madeAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(madeAt),
     );
   }
 
@@ -5629,6 +5692,8 @@ class LocalDepositEntry extends DataClass
       currency: serializer.fromJson<String>(json['currency']),
       entryDate: serializer.fromJson<String>(json['entryDate']),
       reason: serializer.fromJson<String>(json['reason']),
+      reverses: serializer.fromJson<String?>(json['reverses']),
+      madeAt: serializer.fromJson<int?>(json['madeAt']),
     );
   }
   @override
@@ -5643,6 +5708,8 @@ class LocalDepositEntry extends DataClass
       'currency': serializer.toJson<String>(currency),
       'entryDate': serializer.toJson<String>(entryDate),
       'reason': serializer.toJson<String>(reason),
+      'reverses': serializer.toJson<String?>(reverses),
+      'madeAt': serializer.toJson<int?>(madeAt),
     };
   }
 
@@ -5655,6 +5722,8 @@ class LocalDepositEntry extends DataClass
     String? currency,
     String? entryDate,
     String? reason,
+    Value<String?> reverses = const Value.absent(),
+    Value<int?> madeAt = const Value.absent(),
   }) => LocalDepositEntry(
     id: id ?? this.id,
     organisationId: organisationId ?? this.organisationId,
@@ -5664,6 +5733,8 @@ class LocalDepositEntry extends DataClass
     currency: currency ?? this.currency,
     entryDate: entryDate ?? this.entryDate,
     reason: reason ?? this.reason,
+    reverses: reverses.present ? reverses.value : this.reverses,
+    madeAt: madeAt.present ? madeAt.value : this.madeAt,
   );
   LocalDepositEntry copyWithCompanion(DepositEntriesCompanion data) {
     return LocalDepositEntry(
@@ -5677,6 +5748,8 @@ class LocalDepositEntry extends DataClass
       currency: data.currency.present ? data.currency.value : this.currency,
       entryDate: data.entryDate.present ? data.entryDate.value : this.entryDate,
       reason: data.reason.present ? data.reason.value : this.reason,
+      reverses: data.reverses.present ? data.reverses.value : this.reverses,
+      madeAt: data.madeAt.present ? data.madeAt.value : this.madeAt,
     );
   }
 
@@ -5690,7 +5763,9 @@ class LocalDepositEntry extends DataClass
           ..write('amount: $amount, ')
           ..write('currency: $currency, ')
           ..write('entryDate: $entryDate, ')
-          ..write('reason: $reason')
+          ..write('reason: $reason, ')
+          ..write('reverses: $reverses, ')
+          ..write('madeAt: $madeAt')
           ..write(')'))
         .toString();
   }
@@ -5705,6 +5780,8 @@ class LocalDepositEntry extends DataClass
     currency,
     entryDate,
     reason,
+    reverses,
+    madeAt,
   );
   @override
   bool operator ==(Object other) =>
@@ -5717,7 +5794,9 @@ class LocalDepositEntry extends DataClass
           other.amount == this.amount &&
           other.currency == this.currency &&
           other.entryDate == this.entryDate &&
-          other.reason == this.reason);
+          other.reason == this.reason &&
+          other.reverses == this.reverses &&
+          other.madeAt == this.madeAt);
 }
 
 class DepositEntriesCompanion extends UpdateCompanion<LocalDepositEntry> {
@@ -5729,6 +5808,8 @@ class DepositEntriesCompanion extends UpdateCompanion<LocalDepositEntry> {
   final Value<String> currency;
   final Value<String> entryDate;
   final Value<String> reason;
+  final Value<String?> reverses;
+  final Value<int?> madeAt;
   final Value<int> rowid;
   const DepositEntriesCompanion({
     this.id = const Value.absent(),
@@ -5739,6 +5820,8 @@ class DepositEntriesCompanion extends UpdateCompanion<LocalDepositEntry> {
     this.currency = const Value.absent(),
     this.entryDate = const Value.absent(),
     this.reason = const Value.absent(),
+    this.reverses = const Value.absent(),
+    this.madeAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   DepositEntriesCompanion.insert({
@@ -5750,6 +5833,8 @@ class DepositEntriesCompanion extends UpdateCompanion<LocalDepositEntry> {
     required String currency,
     required String entryDate,
     this.reason = const Value.absent(),
+    this.reverses = const Value.absent(),
+    this.madeAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        organisationId = Value(organisationId),
@@ -5767,6 +5852,8 @@ class DepositEntriesCompanion extends UpdateCompanion<LocalDepositEntry> {
     Expression<String>? currency,
     Expression<String>? entryDate,
     Expression<String>? reason,
+    Expression<String>? reverses,
+    Expression<int>? madeAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -5778,6 +5865,8 @@ class DepositEntriesCompanion extends UpdateCompanion<LocalDepositEntry> {
       if (currency != null) 'currency': currency,
       if (entryDate != null) 'entry_date': entryDate,
       if (reason != null) 'reason': reason,
+      if (reverses != null) 'reverses': reverses,
+      if (madeAt != null) 'made_at': madeAt,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -5791,6 +5880,8 @@ class DepositEntriesCompanion extends UpdateCompanion<LocalDepositEntry> {
     Value<String>? currency,
     Value<String>? entryDate,
     Value<String>? reason,
+    Value<String?>? reverses,
+    Value<int?>? madeAt,
     Value<int>? rowid,
   }) {
     return DepositEntriesCompanion(
@@ -5802,6 +5893,8 @@ class DepositEntriesCompanion extends UpdateCompanion<LocalDepositEntry> {
       currency: currency ?? this.currency,
       entryDate: entryDate ?? this.entryDate,
       reason: reason ?? this.reason,
+      reverses: reverses ?? this.reverses,
+      madeAt: madeAt ?? this.madeAt,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -5833,6 +5926,12 @@ class DepositEntriesCompanion extends UpdateCompanion<LocalDepositEntry> {
     if (reason.present) {
       map['reason'] = Variable<String>(reason.value);
     }
+    if (reverses.present) {
+      map['reverses'] = Variable<String>(reverses.value);
+    }
+    if (madeAt.present) {
+      map['made_at'] = Variable<int>(madeAt.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -5850,6 +5949,8 @@ class DepositEntriesCompanion extends UpdateCompanion<LocalDepositEntry> {
           ..write('currency: $currency, ')
           ..write('entryDate: $entryDate, ')
           ..write('reason: $reason, ')
+          ..write('reverses: $reverses, ')
+          ..write('madeAt: $madeAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -10399,6 +10500,8 @@ typedef $$DepositEntriesTableCreateCompanionBuilder =
       required String currency,
       required String entryDate,
       Value<String> reason,
+      Value<String?> reverses,
+      Value<int?> madeAt,
       Value<int> rowid,
     });
 typedef $$DepositEntriesTableUpdateCompanionBuilder =
@@ -10411,6 +10514,8 @@ typedef $$DepositEntriesTableUpdateCompanionBuilder =
       Value<String> currency,
       Value<String> entryDate,
       Value<String> reason,
+      Value<String?> reverses,
+      Value<int?> madeAt,
       Value<int> rowid,
     });
 
@@ -10460,6 +10565,16 @@ class $$DepositEntriesTableFilterComposer
 
   ColumnFilters<String> get reason => $composableBuilder(
     column: $table.reason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reverses => $composableBuilder(
+    column: $table.reverses,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get madeAt => $composableBuilder(
+    column: $table.madeAt,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -10512,6 +10627,16 @@ class $$DepositEntriesTableOrderingComposer
     column: $table.reason,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get reverses => $composableBuilder(
+    column: $table.reverses,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get madeAt => $composableBuilder(
+    column: $table.madeAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$DepositEntriesTableAnnotationComposer
@@ -10548,6 +10673,12 @@ class $$DepositEntriesTableAnnotationComposer
 
   GeneratedColumn<String> get reason =>
       $composableBuilder(column: $table.reason, builder: (column) => column);
+
+  GeneratedColumn<String> get reverses =>
+      $composableBuilder(column: $table.reverses, builder: (column) => column);
+
+  GeneratedColumn<int> get madeAt =>
+      $composableBuilder(column: $table.madeAt, builder: (column) => column);
 }
 
 class $$DepositEntriesTableTableManager
@@ -10595,6 +10726,8 @@ class $$DepositEntriesTableTableManager
                 Value<String> currency = const Value.absent(),
                 Value<String> entryDate = const Value.absent(),
                 Value<String> reason = const Value.absent(),
+                Value<String?> reverses = const Value.absent(),
+                Value<int?> madeAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => DepositEntriesCompanion(
                 id: id,
@@ -10605,6 +10738,8 @@ class $$DepositEntriesTableTableManager
                 currency: currency,
                 entryDate: entryDate,
                 reason: reason,
+                reverses: reverses,
+                madeAt: madeAt,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -10617,6 +10752,8 @@ class $$DepositEntriesTableTableManager
                 required String currency,
                 required String entryDate,
                 Value<String> reason = const Value.absent(),
+                Value<String?> reverses = const Value.absent(),
+                Value<int?> madeAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => DepositEntriesCompanion.insert(
                 id: id,
@@ -10627,6 +10764,8 @@ class $$DepositEntriesTableTableManager
                 currency: currency,
                 entryDate: entryDate,
                 reason: reason,
+                reverses: reverses,
+                madeAt: madeAt,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

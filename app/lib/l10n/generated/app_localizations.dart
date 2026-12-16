@@ -2179,6 +2179,60 @@ abstract class AppLocalizations {
   /// **'Say why this amount is kept.'**
   String get depositReasonNeeded;
 
+  /// No description provided for @depositReversal.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversal'**
+  String get depositReversal;
+
+  /// No description provided for @depositReverse.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse'**
+  String get depositReverse;
+
+  /// No description provided for @depositReverseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse this entry?'**
+  String get depositReverseTitle;
+
+  /// No description provided for @depositReverseText.
+  ///
+  /// In en, this message translates to:
+  /// **'This records a reversal of {amount}, dated today. The entry stays, marked as reversed. After 7 days, only the platform team can reverse an entry.'**
+  String depositReverseText(String amount);
+
+  /// No description provided for @depositReverseReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Why it is reversed'**
+  String get depositReverseReason;
+
+  /// No description provided for @depositReverseReasonNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Say why this entry is reversed.'**
+  String get depositReverseReasonNeeded;
+
+  /// No description provided for @depositReversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversed'**
+  String get depositReversed;
+
+  /// No description provided for @depositReversedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversed on {date}: {reason}'**
+  String depositReversedOn(String date, String reason);
+
+  /// No description provided for @depositReverseAskPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'To reverse it now, ask the platform team.'**
+  String get depositReverseAskPlatform;
+
   /// No description provided for @moreThanHeld.
   ///
   /// In en, this message translates to:

@@ -13,15 +13,17 @@ const _leases = 'leases';
 const _depositEntries = 'deposit_entries';
 
 /// Leases and their deposit entries, read from the phone database and changed
-/// offline-first. Deposit entries are only ever added: a mistake is corrected
-/// with a new entry.
+/// offline-first. Deposit entries are only ever added: a mistake is undone by
+/// a reversal, itself a new entry.
 class LeaseRepository {
   /// [onChange] is called after each change, to have it sent soon.
   new(this._database, void Function() onChange, {DateTime Function()? clock})
-    : _changes = OfflineChanges(_database, onChange, clock: clock),
+    : _clock = clock ?? DateTime.now,
+      _changes = OfflineChanges(_database, onChange, clock: clock),
       _records = tenancyRecords(_database);
 
   final AppDatabase _database;
+  final DateTime Function() _clock;
   final OfflineChanges _changes;
   final Map<String, LocalRecords> _records;
 
@@ -168,9 +170,50 @@ class LeaseRepository {
             currency: amount.currency,
             entryDate: dateText(day),
             reason: Value(reason.trim()),
+            madeAt: Value(_clock().millisecondsSinceEpoch),
           ),
         ),
   );
+
+  /// Undoes [entry] with a reversal for its whole amount, dated today; the
+  /// entry stays. The server accepts it from owners only, within
+  /// [depositReversalWindow].
+  Future<String> reverseDeposit(
+    LocalDepositEntry entry, {
+    required String reason,
+  }) {
+    final amount = Money.fromText(entry.amount, entry.currency);
+    final now = _clock();
+    final today = dateText(DateTime(now.year, now.month, now.day));
+    return _changes.create(
+      entity: _depositEntries,
+      organisationId: entry.organisationId,
+      values: {
+        'lease': entry.leaseId,
+        'kind': DepositKind.reversal.value,
+        'amount': amount.toApi(),
+        'entry_date': today,
+        'reason': reason.trim(),
+        'reverses': entry.id,
+      },
+      save: (id) => _database
+          .into(_database.depositEntries)
+          .insert(
+            DepositEntriesCompanion.insert(
+              id: id,
+              organisationId: entry.organisationId,
+              leaseId: entry.leaseId,
+              kind: DepositKind.reversal.value,
+              amount: entry.amount,
+              currency: entry.currency,
+              entryDate: today,
+              reason: Value(reason.trim()),
+              reverses: Value(entry.id),
+              madeAt: Value(_clock().millisecondsSinceEpoch),
+            ),
+          ),
+    );
+  }
 
   static const _keyTerms = [
     'start_date',

@@ -20,6 +20,7 @@ import 'package:pms/ui/core/themes/app_theme.dart';
 import 'package:pms/ui/core/ui/page_states.dart';
 import 'package:pms/ui/onboarding/welcome_screen.dart';
 import 'package:pms/ui/settings/settings_screen.dart';
+import 'package:pms/ui/tenants/tenancy_providers.dart';
 
 /// The phone app. What it shows follows where the person is: choosing a
 /// language on first launch, signing in, getting a role, then the portal of
@@ -125,6 +126,9 @@ class _PortalAppState extends ConsumerState<_PortalApp> {
   // The roles allowed to change properties (backend/organisations/roles.py).
   static const _propertyManagers = {'owner', 'manager'};
 
+  // The roles allowed to reverse money entries (REVERSE_MONEY, same file).
+  static const _moneyReversers = {'owner'};
+
   // Roles given or removed while the app was in the background show on
   // return, for example a landlord accepting this person as a tenant.
   late final AppLifecycleListener _lifecycle;
@@ -153,6 +157,17 @@ class _PortalAppState extends ConsumerState<_PortalApp> {
 
   @override
   Widget build(BuildContext context) {
+    return ProviderScope(
+      overrides: [
+        canReverseMoneyProvider.overrideWithValue(
+          _moneyReversers.contains(widget.role.role),
+        ),
+      ],
+      child: _portal(),
+    );
+  }
+
+  Widget _portal() {
     return MaterialApp.router(
       routerConfig: _router,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,

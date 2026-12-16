@@ -1204,6 +1204,39 @@ class AppLocalizationsFr extends AppLocalizations {
   String get depositReasonNeeded => 'Indiquez pourquoi ce montant est retenu.';
 
   @override
+  String get depositReversal => 'Annulation';
+
+  @override
+  String get depositReverse => 'Annuler l\'écriture';
+
+  @override
+  String get depositReverseTitle => 'Annuler cette écriture ?';
+
+  @override
+  String depositReverseText(String amount) {
+    return 'Une annulation de $amount, datée d\'aujourd\'hui, est enregistrée. L\'écriture reste, marquée comme annulée. Après 7 jours, seule l\'équipe de la plateforme peut annuler une écriture.';
+  }
+
+  @override
+  String get depositReverseReason => 'Motif de l\'annulation';
+
+  @override
+  String get depositReverseReasonNeeded =>
+      'Indiquez pourquoi cette écriture est annulée.';
+
+  @override
+  String get depositReversed => 'Annulée';
+
+  @override
+  String depositReversedOn(String date, String reason) {
+    return 'Annulée le $date : $reason';
+  }
+
+  @override
+  String get depositReverseAskPlatform =>
+      'Pour l\'annuler maintenant, adressez-vous à l\'équipe de la plateforme.';
+
+  @override
   String get moreThanHeld => 'C\'est plus que la caution détenue.';
 
   @override
