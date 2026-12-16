@@ -92,12 +92,15 @@ def _apply(batch, mutation):
     handler = HANDLERS[mutation["entity"]]
     request, op = batch.request, mutation["op"]
     fields = _with_real_ids(batch, handler, mutation["fields"])
+    edit_ms = conflicts.edit_time_ms(batch.now_ms, batch.sent_at, mutation["edited_at"])
 
     if op == "create":
         handler.check_fields(fields, handler.creatable)
         values = {name: change.get("value") for name, change in fields.items()}
         organisation_id = batch.resolve(mutation.get("organisation") or "")
-        instance = handler.create(request, values, organisation_id)
+        # Dated from its offline creation, so later edits from the same phone count as newer.
+        with conflicts.edit_time(edit_ms):
+            instance = handler.create(request, values, organisation_id)
         batch.real_ids[mutation["record_id"]] = str(instance.pk)
         return _result(mutation, APPLIED, handler, handler.get(request, instance.pk))
 
@@ -109,7 +112,6 @@ def _apply(batch, mutation):
 
     handler.check_fields(fields, handler.editable)
     current = handler.representation(instance, request)
-    edit_ms = conflicts.edit_time_ms(batch.now_ms, batch.sent_at, mutation["edited_at"])
     accepted, refused = conflicts.split_fields(
         instance, current, fields, edit_ms, handler.server_wins
     )
