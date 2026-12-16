@@ -59,13 +59,27 @@ class SyncScheduler {
 
   Future<void> _run() async {
     _next?.cancel();
-    if (await _sync()) {
+    if (await _syncReportingFaults()) {
       _retryDelay = firstRetry;
       return;
     }
     _schedule(_retryDelay);
     final doubled = _retryDelay * 2;
     _retryDelay = doubled > longestRetry ? longestRetry : doubled;
+  }
+
+  /// A fault other than a lost connection (in the phone's own data, for
+  /// example) is reported and counts as a failed sync, so syncing carries on
+  /// with its usual retries instead of stopping for good.
+  Future<bool> _syncReportingFaults() async {
+    try {
+      return await _sync();
+    } on Object catch (error, stack) {
+      FlutterError.reportError(
+        FlutterErrorDetails(exception: error, stack: stack, library: 'sync'),
+      );
+      return false;
+    }
   }
 
   void dispose() {

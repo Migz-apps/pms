@@ -61,9 +61,13 @@ class SyncService {
     var sent = true;
     try {
       if (!await _pushAll(signedInAs)) return null;
-    } on DioException {
+    } on DioException catch (error) {
       // No connection, or not signed in yet: changes stay queued for later,
-      // and public data can still be received.
+      // and public data can still be received. Signed in but with no answer
+      // at all, the server may have saved changes whose answer was lost: a
+      // pull now would bring those records back beside the phone's own, so
+      // the retry sends them again first.
+      if (signedInAs != null && error.response == null) return false;
       sent = false;
     }
     try {
