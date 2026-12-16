@@ -240,34 +240,34 @@ msgid "Say why this amount is kept."
 msgstr "Indiquez pourquoi ce montant est retenu."
 
 msgid "Only a reversal names another entry."
-msgstr "Seule une annulation désigne une autre écriture."
+msgstr "Seule une contrepassation désigne une autre écriture."
 
 msgid "Choose the entry to reverse."
-msgstr "Choisissez l'écriture à annuler."
+msgstr "Choisissez l'écriture à contrepasser."
 
 msgid "This entry belongs to another lease."
 msgstr "Cette écriture appartient à un autre bail."
 
 msgid "A reversal is for the whole amount of the entry."
-msgstr "Une annulation porte sur le montant total de l'écriture."
+msgstr "Une contrepassation porte sur le montant total de l'écriture."
 
 msgid "Say why this entry is reversed."
-msgstr "Indiquez pourquoi cette écriture est annulée."
+msgstr "Indiquez pourquoi cette écriture est contrepassée."
 
 msgid "Only owners can reverse money records."
-msgstr "Seuls les propriétaires peuvent annuler des écritures d'argent."
+msgstr "Seuls les propriétaires peuvent contrepasser des écritures d'argent."
 
 msgid "This is more than the deposit held."
 msgstr "C'est plus que la caution détenue."
 
 msgid "A reversal cannot be reversed. Record a new entry instead."
-msgstr "Une annulation ne peut pas être annulée. Enregistrez plutôt une nouvelle écriture."
+msgstr "Une contrepassation ne peut pas être contrepassée. Enregistrez plutôt une nouvelle écriture."
 
 msgid "This entry was already reversed."
-msgstr "Cette écriture a déjà été annulée."
+msgstr "Cette écriture a déjà été contrepassée."
 
 msgid "Entries older than 7 days are reversed by the platform team."
-msgstr "Les écritures de plus de 7 jours sont annulées par l'équipe de la plateforme."
+msgstr "Les écritures de plus de 7 jours sont contrepassées par l'équipe de la plateforme."
 
 msgid "Send a PDF, or a JPEG, PNG or WebP photo."
 msgstr "Envoyez un PDF, ou une photo JPEG, PNG ou WebP."

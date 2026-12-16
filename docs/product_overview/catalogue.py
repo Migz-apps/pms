@@ -50,7 +50,7 @@ def add():
         ("Key term reading", "Rent, deposit, start and end dates, due day and notice are read from the document on the phone, without a connection, and each one is confirmed by the landlord.", "Landlords", "Available"),
         ("Tenant acknowledgment", "The tenant confirms the lease in the app; the date and time are recorded. Changing a term asks for a new confirmation.", "Tenants", "Available"),
         ("Renewal and notice reminders", "Reminders in the app before a lease ends and before the last day to give notice, earlier for longer rent periods. Phone notifications follow.", "Landlords", "Available"),
-        ("Deposit tracking", "Deposit received, held and refunded, with any deductions explained. Records are never changed; mistakes are corrected with a new record.", "Landlords", "Available"),
+        ("Deposit tracking", "Deposit received, held and refunded, with any deductions explained. Records are never changed: a mistake is undone by a reversal that stays visible, made only by the owner within 7 days, or by the platform team after that.", "Landlords", "Available"),
     ])
 
     h2("6.5 Billing and the ledger")
@@ -61,7 +61,7 @@ def add():
         ("Late fee rules", "Optional penalties the landlord defines.", "Landlords", "Phase 1"),
         ("Record cash or bank payments", "Payments made outside the app are recorded so the history stays complete.", "Landlords", "Phase 1"),
         ("Arrears tracking", "Who owes what and for how long, per unit, building and owner.", "Landlords", "Phase 1"),
-        ("Double-entry ledger", "Every amount is recorded twice (where it came from, where it went), so every balance can be proven.", "Platform", "Phase 1"),
+        ("Double-entry ledger", "Every amount is recorded twice (where it came from, where it went), so every balance can be proven. Records are never changed: a mistake is undone by a visible reversal, and the same payment can never be counted twice. Balances per tenant, unit, building and owner.", "Platform", "Available"),
     ])
 
     h2("6.6 Payments")
