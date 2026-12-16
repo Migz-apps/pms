@@ -42,7 +42,11 @@ def link_accepted_request(request, actor, tenant_request, tenant_id=None):
     if tenant_id is not None:
         tenant = Tenant.objects.filter(organisation=actor.organisation, pk=tenant_id).first()
         if tenant is None:
-            raise ValidationError({"tenant": _("This tenant was not found.")}, code="not_found")
+            # The code for a linked record the server does not have, such as one made
+            # offline and not sent yet; the app asks to wait for sync.
+            raise ValidationError(
+                {"tenant": _("This tenant was not found.")}, code="does_not_exist"
+            )
         return link(request, tenant, tenant_request.user)
     existing = Tenant.objects.filter(
         organisation=actor.organisation, user=tenant_request.user

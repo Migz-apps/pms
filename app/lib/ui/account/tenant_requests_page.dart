@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/data/local/app_database.dart';
 import 'package:pms/data/models/access.dart';
+import 'package:pms/data/repositories/tenant_repository.dart';
 import 'package:pms/data/services/account_api.dart';
 import 'package:pms/data/services/tenancy_api.dart';
 import 'package:pms/data/sync/sync_scheduler.dart';
@@ -92,6 +93,11 @@ class TenantRequestTile extends ConsumerWidget {
         if (choice == null) return;
         tenantId = choice.tenantId;
       }
+      if (await _waitsForSync(ref, tenantId)) {
+        messenger.showSnackBar(SnackBar(content: Text(texts.notSyncedYet)));
+        ref.read(syncSchedulerProvider).requestSoon();
+        return;
+      }
     }
     try {
       if (tenantId != null) {
@@ -115,6 +121,18 @@ class TenantRequestTile extends ConsumerWidget {
       );
     }
     ref.invalidate(incomingTenantRequestsProvider);
+  }
+
+  /// Whether accepting needs a tenant record the phone has not sent yet: the
+  /// one chosen, or, for a new record, one with the person's phone or email,
+  /// which the server would refuse as a duplicate once it arrives.
+  Future<bool> _waitsForSync(WidgetRef ref, String? tenantId) async {
+    final unsent = await ref.read(tenantRepositoryProvider).unsentTenantIds();
+    if (tenantId != null) return unsent.contains(tenantId);
+    return tenants.any(
+      (tenant) =>
+          unsent.contains(tenant.id) && sameContact(request.contact, tenant),
+    );
   }
 
   @override
