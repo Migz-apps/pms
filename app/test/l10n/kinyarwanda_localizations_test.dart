@@ -52,12 +52,12 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('calendar buttons fall back to English in Kinyarwanda', (
-    tester,
-  ) async {
+  testWidgets('calendar buttons are in Kinyarwanda', (tester) async {
     await _openCalendar(tester, const Locale('rw'));
 
-    expect(find.text('Cancel'), findsOneWidget);
+    expect(find.text('Bireke'), findsOneWidget);
+    expect(find.text('Emeza'), findsOneWidget);
+    expect(find.text('Hitamo itariki'), findsOneWidget);
   });
 
   testWidgets('the calendar is in French in French', (tester) async {
