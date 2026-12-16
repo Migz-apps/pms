@@ -11,11 +11,11 @@ from organisations.models import Membership
 from organisations.roles import Permission, role_can, roles_with
 from organisations.scoping import find_membership
 from sync.handler_base import Handler, organisation_id_from
-from tenancies import services
+from tenancies import deposits, services
+from tenancies.deposit_serializers import DepositEntrySerializer
 from tenancies.models import DepositEntry, Lease, LeaseDocument, Tenant
 from tenancies.rules import with_current_unit
 from tenancies.serializers import (
-    DepositEntrySerializer,
     LeaseSerializer,
     StaffTenantSerializer,
     TenantSerializer,
@@ -64,10 +64,7 @@ class TenancyHandler(Handler):
         actor = find_membership(request.user, organisation_id_from(organisation_id))
         serializer = self._serializer(request, actor.organisation, data=values)
         serializer.is_valid(raise_exception=True)
-        return services.create(request, actor, serializer, **self.created_by(request))
-
-    def created_by(self, request):
-        return {}
+        return services.create(request, actor, serializer)
 
     def update(self, request, instance, values):
         actor = find_membership(request.user, instance.organisation_id)
@@ -117,16 +114,30 @@ class LeaseHandler(TenancyHandler):
 
 
 class DepositEntryHandler(TenancyHandler):
-    """Created offline, never changed: corrections are new entries."""
+    """Created offline, never changed: a mistake is undone by a reversal, itself a new
+    entry (possibly naming an entry not sent yet)."""
 
     entity = "deposit_entries"
     model = DepositEntry
     serializer_class = DepositEntrySerializer
-    creatable = frozenset({"lease", "kind", "amount", "entry_date", "reason"})
-    references = frozenset({"lease"})
+    creatable = frozenset({"lease", "kind", "amount", "entry_date", "reason", "reverses"})
+    references = frozenset({"lease", "reverses"})
+    keeps_client_id = True
 
-    def created_by(self, request):
-        return {"recorded_by": request.user}
+    def create(self, request, values, organisation_id):
+        client_id = values.pop("client_id", None)
+        actor = find_membership(request.user, organisation_id_from(organisation_id))
+        services.require_tenant_manager(actor)
+        if client_id is not None:
+            # Sent again, even long after: the entry already recorded, never a second one.
+            existing = DepositEntry.objects.filter(
+                organisation=actor.organisation, client_id=client_id
+            ).first()
+            if existing is not None:
+                return existing
+        serializer = self._serializer(request, actor.organisation, data=values)
+        serializer.is_valid(raise_exception=True)
+        return deposits.record(request, actor, serializer, client_id=client_id)
 
     def delete(self, request, instance):
         Handler.delete(self, request, instance)

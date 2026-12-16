@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pms-backend\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 10:40+0200\n"
+"POT-Creation-Date: 2026-12-16 09:44+0200\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -103,6 +103,10 @@ msgstr "Utilisez un nom de fuseau horaire IANA, par ex. Africa/Kigali."
 msgid "Enter a valid mobile number, e.g. 0788 123 456 or +250788123456."
 msgstr ""
 "Saisissez un numéro de mobile valide, par ex. 0788 123 456 ou +250788123456."
+
+#, python-format
+msgid "Choose one of: %(groups)s."
+msgstr "Choisissez parmi : %(groups)s."
 
 msgid "You already have landlord access: add organisations from the app."
 msgstr ""
@@ -225,6 +229,46 @@ msgstr "Cette modification est déjà en cours d'application."
 msgid "Use the cursor from the previous pull."
 msgstr "Utilisez le curseur de la synchronisation précédente."
 
+#, python-format
+msgid "This amount must be in %(currency)s."
+msgstr "Ce montant doit être en %(currency)s."
+
+msgid "Enter an amount above zero."
+msgstr "Saisissez un montant supérieur à zéro."
+
+msgid "Say why this amount is kept."
+msgstr "Indiquez pourquoi ce montant est retenu."
+
+msgid "Only a reversal names another entry."
+msgstr "Seule une annulation désigne une autre écriture."
+
+msgid "Choose the entry to reverse."
+msgstr "Choisissez l'écriture à annuler."
+
+msgid "This entry belongs to another lease."
+msgstr "Cette écriture appartient à un autre bail."
+
+msgid "A reversal is for the whole amount of the entry."
+msgstr "Une annulation porte sur le montant total de l'écriture."
+
+msgid "Say why this entry is reversed."
+msgstr "Indiquez pourquoi cette écriture est annulée."
+
+msgid "Only owners can reverse money records."
+msgstr "Seuls les propriétaires peuvent annuler des écritures d'argent."
+
+msgid "This is more than the deposit held."
+msgstr "C'est plus que la caution détenue."
+
+msgid "A reversal cannot be reversed. Record a new entry instead."
+msgstr "Une annulation ne peut pas être annulée. Enregistrez plutôt une nouvelle écriture."
+
+msgid "This entry was already reversed."
+msgstr "Cette écriture a déjà été annulée."
+
+msgid "Entries older than 7 days are reversed by the platform team."
+msgstr "Les écritures de plus de 7 jours sont annulées par l'équipe de la plateforme."
+
 msgid "Send a PDF, or a JPEG, PNG or WebP photo."
 msgstr "Envoyez un PDF, ou une photo JPEG, PNG ou WebP."
 
@@ -241,14 +285,18 @@ msgid "A PDF can have at most 30 pages."
 msgstr "Un PDF peut avoir au plus 30 pages."
 
 msgid "This PDF contains scripts or attachments. Save it again as a plain PDF."
-msgstr "Ce PDF contient des scripts ou des pièces jointes. Enregistrez-le de nouveau en PDF simple."
+msgstr ""
+"Ce PDF contient des scripts ou des pièces jointes. Enregistrez-le de nouveau "
+"en PDF simple."
 
 #, python-format
 msgid "A lease can have at most %(count)s documents."
 msgstr "Un bail peut avoir au plus %(count)s documents."
 
 msgid "This code does not work. Check it, or ask your landlord for a new one."
-msgstr "Ce code ne fonctionne pas. Vérifiez-le, ou demandez-en un nouveau à votre bailleur."
+msgstr ""
+"Ce code ne fonctionne pas. Vérifiez-le, ou demandez-en un nouveau à votre "
+"bailleur."
 
 msgid "Too many wrong codes. Try again later."
 msgstr "Trop de codes erronés. Réessayez plus tard."
@@ -271,7 +319,9 @@ msgstr "Ce locataire est introuvable."
 msgid ""
 "A tenant record already has this person's phone number or email. Link that "
 "record instead."
-msgstr "Une fiche locataire a déjà le numéro ou l'e-mail de cette personne. Liez plutôt cette fiche."
+msgstr ""
+"Une fiche locataire a déjà le numéro ou l'e-mail de cette personne. Liez "
+"plutôt cette fiche."
 
 msgid "Another tenant already has this phone number."
 msgstr "Un autre locataire a déjà ce numéro de téléphone."
@@ -283,26 +333,14 @@ msgid "This tenant has an active lease. End it first."
 msgstr "Ce locataire a un bail en cours. Terminez-le d'abord."
 
 msgid "Restore the unit and the tenant before adding a lease."
-msgstr "Restaurez le logement ou local et le locataire avant d'ajouter un bail."
+msgstr ""
+"Restaurez le logement ou local et le locataire avant d'ajouter un bail."
 
 msgid "This date is before the lease starts."
 msgstr "Cette date est antérieure au début du bail."
 
 msgid "This unit already has an active lease. End it first."
 msgstr "Ce logement ou local a déjà un bail en cours. Terminez-le d'abord."
-
-#, python-format
-msgid "This amount must be in %(currency)s."
-msgstr "Ce montant doit être en %(currency)s."
-
-msgid "Enter an amount above zero."
-msgstr "Saisissez un montant supérieur à zéro."
-
-msgid "Say why this amount is kept."
-msgstr "Indiquez pourquoi ce montant est retenu."
-
-msgid "This is more than the deposit held."
-msgstr "C'est plus que la caution détenue."
 
 msgid "This lease has ended."
 msgstr "Ce bail est terminé."
@@ -311,7 +349,10 @@ msgid "This tenant has a lease. Archive them instead."
 msgstr "Ce locataire a un bail. Archivez-le plutôt."
 
 msgid "This lease was confirmed or has deposit records. End it instead."
-msgstr "Ce bail a été confirmé ou a des mouvements de caution. Terminez-le plutôt."
+msgstr ""
+"Ce bail a été confirmé ou a des mouvements de caution. Terminez-le plutôt."
 
 msgid "Deposit records cannot be removed. Add a correction."
-msgstr "Les mouvements de caution ne peuvent pas être supprimés. Ajoutez une correction."
+msgstr ""
+"Les mouvements de caution ne peuvent pas être supprimés. Ajoutez une "
+"correction."

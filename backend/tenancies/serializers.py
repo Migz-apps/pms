@@ -6,8 +6,8 @@ from accounts.encryption import contact_fingerprint
 from core.fields import MoneyField
 from countries.phone import normalize_phone
 from properties.serializers import ArchivableSerializer, OrganisationRecordsMixin
-from tenancies.models import LAST_DUE_DAY, RENT_PERIOD_MONTHS, DepositEntry, Lease, Tenant
-from tenancies.rules import deposit_held, has_active_lease
+from tenancies.models import LAST_DUE_DAY, RENT_PERIOD_MONTHS, Lease, Tenant
+from tenancies.rules import has_active_lease
 
 TAKEN = {
     "phone": _("Another tenant already has this phone number."),
@@ -184,55 +184,4 @@ class LeaseSerializer(MoneyAttributesMixin, OrganisationRecordsMixin, serializer
                     {"unit": _("This unit already has an active lease. End it first.")},
                     code="unit_has_lease",
                 )
-        return attrs
-
-
-class DepositEntrySerializer(
-    MoneyAttributesMixin, OrganisationRecordsMixin, serializers.ModelSerializer
-):
-    money_fields = ("amount",)
-    organisation = serializers.PrimaryKeyRelatedField(read_only=True)
-    amount = MoneyField()
-
-    class Meta:
-        model = DepositEntry
-        fields = (
-            "id",
-            "organisation",
-            "lease",
-            "kind",
-            "amount",
-            "entry_date",
-            "reason",
-            "recorded_by",
-            "created_at",
-        )
-        read_only_fields = ("recorded_by",)
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.limit_to_organisation("lease")
-
-    def validate(self, attrs):
-        lease, amount, kind = attrs["lease"], attrs["amount"], attrs["kind"]
-        if amount.currency != lease.rent.currency:
-            raise serializers.ValidationError(
-                {
-                    "amount": _("This amount must be in %(currency)s.")
-                    % {"currency": lease.rent.currency}
-                },
-                code="wrong_currency",
-            )
-        if amount.hundredths <= 0:
-            raise serializers.ValidationError(
-                {"amount": _("Enter an amount above zero.")}, code="amount_not_positive"
-            )
-        if kind == DepositEntry.Kind.DEDUCTION and not attrs.get("reason", "").strip():
-            raise serializers.ValidationError(
-                {"reason": _("Say why this amount is kept.")}, code="reason_required"
-            )
-        if kind != DepositEntry.Kind.RECEIVED and amount > deposit_held(lease):
-            raise serializers.ValidationError(
-                {"amount": _("This is more than the deposit held.")}, code="more_than_held"
-            )
         return attrs

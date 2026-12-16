@@ -97,6 +97,8 @@ def _apply(batch, mutation):
     if op == "create":
         handler.check_fields(fields, handler.creatable)
         values = {name: change.get("value") for name, change in fields.items()}
+        if handler.keeps_client_id:
+            values["client_id"] = mutation["record_id"]
         organisation_id = batch.resolve(mutation.get("organisation") or "")
         # Dated from its offline creation, so later edits from the same phone count as newer.
         with conflicts.edit_time(edit_ms):

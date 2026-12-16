@@ -3,16 +3,17 @@
 changed, never what they are."""
 
 from audit import actions
+from audit.models import PaymentStatus
 from audit.services import changes_between, record
 from tenancies.models import DepositEntry, Lease, LeaseDocument, Tenant
 
 HIDDEN = "hidden"
 PERSONAL = frozenset({"full_name", "phone", "email", "notes", "reason"})
 
+# Deposit entries are money events: see deposit().
 ACTIONS = {
     Tenant: (actions.TENANT_CREATED, actions.TENANT_UPDATED, actions.TENANT_DELETED),
     Lease: (actions.LEASE_CREATED, actions.LEASE_UPDATED, actions.LEASE_DELETED),
-    DepositEntry: (actions.DEPOSIT_RECORDED, None, None),
     LeaseDocument: (actions.LEASE_DOCUMENT_ADDED, None, actions.LEASE_DOCUMENT_DELETED),
 }
 
@@ -57,6 +58,7 @@ def snapshot(instance):
             "kind": instance.kind,
             "entry_date": _text(instance.entry_date),
             "reason": instance.reason,
+            "reverses": _text(instance.reverses_id),
         }
     return {"lease": _text(instance.lease_id), "kind": instance.kind, "pages": instance.pages}
 
@@ -80,14 +82,22 @@ def _record(action, request, instance, changes, **money):
 
 
 def created(request, instance):
-    # Money events carry their amount, as the ledger's will.
-    money = {"amount": instance.amount} if isinstance(instance, DepositEntry) else {}
+    _record(ACTIONS[type(instance)][0], request, instance, changes_between({}, snapshot(instance)))
+
+
+def deposit(request, entry, posted):
+    """A deposit entry or its reversal: a money event, with its amount, its status and the
+    ledger transaction it was posted as."""
+    reversal = entry.kind == DepositEntry.Kind.REVERSAL
+    changes = changes_between({}, snapshot(entry))
+    changes["ledger_transaction"] = [None, str(posted.pk)]
     _record(
-        ACTIONS[type(instance)][0],
+        actions.DEPOSIT_REVERSED if reversal else actions.DEPOSIT_RECORDED,
         request,
-        instance,
-        changes_between({}, snapshot(instance)),
-        **money,
+        entry,
+        changes,
+        amount=entry.amount,
+        payment_status=PaymentStatus.REVERSED if reversal else PaymentStatus.RECORDED,
     )
 
 
