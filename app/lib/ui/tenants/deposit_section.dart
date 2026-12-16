@@ -92,23 +92,36 @@ class _EntryTile extends StatelessWidget {
           moneyText(context, Money.fromText(entry.amount, entry.currency)),
         ].join(' · '),
       ),
-      subtitle: Text(
-        [
-          [
-            dayText(parseDate(entry.entryDate)),
-            if (entry.reason.isNotEmpty) entry.reason,
-          ].join(' · '),
+      // The badge sits under the text, so it never crowds a narrow row in a
+      // language with a long word for it.
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            [
+              [
+                dayText(parseDate(entry.entryDate)),
+                if (entry.reason.isNotEmpty) entry.reason,
+              ].join(' · '),
+              if (reversal != null)
+                texts.depositReversedOn(
+                  dayText(parseDate(reversal.entryDate)),
+                  reversal.reason,
+                ),
+              if (reversible && !inTime) texts.depositReverseAskPlatform,
+            ].join('\n'),
+          ),
           if (reversal != null)
-            texts.depositReversedOn(
-              dayText(parseDate(reversal.entryDate)),
-              reversal.reason,
+            Padding(
+              padding: const EdgeInsets.only(top: Spacing.xs),
+              child: StatusBadge(
+                label: texts.depositReversed,
+                tone: StatusTone.neutral,
+              ),
             ),
-          if (reversible && !inTime) texts.depositReverseAskPlatform,
-        ].join('\n'),
+        ],
       ),
-      trailing: reversal != null
-          ? StatusBadge(label: texts.depositReversed, tone: StatusTone.neutral)
-          : reversible && inTime
+      trailing: reversible && inTime
           ? IconButton(
               icon: const Icon(Icons.undo),
               tooltip: texts.depositReverse,
