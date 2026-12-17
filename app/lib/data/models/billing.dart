@@ -83,6 +83,54 @@ Position leasePosition(
   );
 }
 
+/// A lease's billing records and where they stand: what the landlord keeps on
+/// the phone, or what the tenant reads online.
+class BillingRecords {
+  const new({
+    required this.invoices,
+    required this.payments,
+    required this.receipts,
+    required this.reversals,
+    required this.position,
+  });
+
+  /// The reversed ones included (shown as reversed).
+  final List<LocalInvoice> invoices;
+
+  /// The reversed ones included.
+  final List<LocalPayment> payments;
+
+  /// By the ID of the payment each is for.
+  final Map<String, LocalReceipt> receipts;
+
+  /// By the ID of the invoice or payment each undoes.
+  final Map<String, LocalReversal> reversals;
+  final Position position;
+
+  bool get isEmpty => invoices.isEmpty && payments.isEmpty;
+
+  /// Whether something of [invoice] is still to be paid. Reversed charges
+  /// and credits never are.
+  bool isUnpaid(LocalInvoice invoice) =>
+      position.of(invoice.id)?.outstanding.isPositive ?? false;
+
+  /// The charges still to be paid, in the order of [invoices].
+  List<LocalInvoice> get unpaidCharges => [
+    for (final invoice in invoices)
+      if (isUnpaid(invoice)) invoice,
+  ];
+
+  /// The other charges: paid, reversed or credits.
+  List<LocalInvoice> get settledCharges => [
+    for (final invoice in invoices)
+      if (!isUnpaid(invoice)) invoice,
+  ];
+}
+
+/// Which records a billing list shows: the charges still to be paid, or the
+/// payments made and the charges settled.
+enum BillingView { unpaid, paid }
+
 /// Where a let unit's rent stands.
 enum RentStanding { paid, partial, late }
 

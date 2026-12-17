@@ -1640,4 +1640,40 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get owedInAll => 'Asigaye yishyurwa';
+
+  @override
+  String get billingShow => 'Erekana';
+
+  @override
+  String billingUnpaid(int count) {
+    return 'Ntibirishyurwa ($count)';
+  }
+
+  @override
+  String billingPaid(int count) {
+    return 'Byishyuwe ($count)';
+  }
+
+  @override
+  String get billingNothingUnpaid => 'Nta kindi gisigaye cyo kwishyura.';
+
+  @override
+  String get tenantNothingBilled =>
+      'Nyir\'inzu ntarakwishyuza ikintu na kimwe.';
+
+  @override
+  String leaseFrom(String date) {
+    return 'Guhera ku wa $date';
+  }
+
+  @override
+  String nextCharge(String date) {
+    return 'Igikurikira, kwishyura ku wa $date';
+  }
+
+  @override
+  String get seePayments => 'Reba ubwishyu';
+
+  @override
+  String get seeLease => 'Reba amasezerano';
 }

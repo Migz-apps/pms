@@ -1,23 +1,17 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/data/models/tenant_lease.dart';
 import 'package:pms/data/services/tenancy_api.dart';
 import 'package:pms/l10n/api_error_message.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
-import 'package:pms/ui/core/templates/detail_template.dart';
+import 'package:pms/ui/core/templates/list_template.dart';
 import 'package:pms/ui/core/templates/page_app_bar.dart';
-import 'package:pms/ui/core/themes/dimensions.dart';
 import 'package:pms/ui/core/themes/status_colors.dart';
-import 'package:pms/ui/core/ui/confirm_dialog.dart';
-import 'package:pms/ui/core/ui/document_list.dart';
 import 'package:pms/ui/core/ui/empty_state.dart';
-import 'package:pms/ui/core/ui/fact_row.dart';
+import 'package:pms/ui/core/ui/money_record_tile.dart';
 import 'package:pms/ui/core/ui/page_states.dart';
-import 'package:pms/ui/core/ui/section_card.dart';
-import 'package:pms/ui/core/ui/status_badge.dart';
-import 'package:pms/ui/tenants/document_viewer.dart';
+import 'package:pms/ui/tenant_portal/tenant_providers.dart';
+import 'package:pms/ui/tenants/my_lease_details.dart';
 import 'package:pms/ui/tenants/tenancy_providers.dart';
 
 /// The signed-in tenant's leases with every landlord. Online only.
@@ -26,70 +20,21 @@ final FutureProvider<List<TenantLease>> myLeasesProvider =
       (ref) => ref.read(tenancyApiProvider).myLeases(),
     );
 
-/// The tenant portal's Lease section: the lease with this landlord, to read
-/// and confirm, with its documents. The rest of the tenant's pages arrive in
-/// step 9.
+/// The tenant portal's Lease section: with one lease with this landlord, the
+/// lease to read and confirm; with several, a card for each, oldest first.
 class MyLeasePage extends ConsumerWidget {
   const new({required this.organisationId, super.key});
 
   final String organisationId;
 
-  Future<void> _confirm(
-    BuildContext context,
-    WidgetRef ref,
-    TenantLease lease,
-  ) async {
-    final texts = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    if (!await showConfirmDialog(
-      context,
-      title: texts.confirmLeaseTitle,
-      message: texts.confirmLeaseText(lease.organisationName),
-      confirmLabel: texts.confirmLease,
-    )) {
-      return;
-    }
-    try {
-      await ref.read(tenancyApiProvider).acknowledge(lease.id);
-    } on Object catch (error) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(apiErrorMessage(error, texts))),
-      );
-    }
-    ref.invalidate(myLeasesProvider);
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final texts = AppLocalizations.of(context);
     final found = ref.watch(myLeasesProvider);
-    final leases = [
-      for (final lease in found.value ?? const <TenantLease>[])
-        if (lease.organisationId == organisationId) lease,
-    ];
-    // The running lease, or else the latest one.
-    final lease =
-        leases.where((lease) => lease.endedOn == null).firstOrNull ??
-        leases.firstOrNull;
-    if (lease == null) {
-      return Scaffold(
-        appBar: PageAppBar(title: texts.navLease),
-        body: switch (found) {
-          AsyncError(:final error) => ErrorState(
-            message: apiErrorMessage(error, texts),
-            onRetry: () => ref.invalidate(myLeasesProvider),
-          ),
-          AsyncLoading() => const LoadingState(),
-          _ => EmptyState(
-            icon: Icons.description_outlined,
-            title: texts.noLeaseYet,
-            message: texts.noLeaseYetText,
-          ),
-        },
-      );
-    }
-    final canConfirm = !lease.acknowledged && lease.endedOn == null;
-    return DetailTemplate(
+    final leases = leasesWith(found.value ?? const [], organisationId);
+    if (leases.length == 1) return MyLeaseDetails(lease: leases.single);
+    final error = found.error;
+    return ListTemplate(
       title: texts.navLease,
       actions: [
         IconButton(
@@ -98,107 +43,77 @@ class MyLeasePage extends ConsumerWidget {
           onPressed: () => ref.invalidate(myLeasesProvider),
         ),
       ],
-      header: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: lease.acknowledged
-                ? StatusBadge(
-                    label: texts.youConfirmed,
-                    tone: StatusTone.success,
-                    icon: Icons.verified_outlined,
-                  )
-                : StatusBadge(
-                    label: lease.endedOn == null
-                        ? texts.pleaseConfirm
-                        : texts.leaseEndedBadge(dayText(lease.endedOn!)),
-                    tone: StatusTone.info,
-                  ),
-          ),
-          if (canConfirm) ...[
-            const SizedBox(height: Spacing.md),
-            FilledButton(
-              onPressed: () => unawaited(_confirm(context, ref, lease)),
-              child: Text(texts.confirmLease),
-            ),
-          ],
-        ],
+      isLoading: found.isLoading,
+      errorMessage: error == null ? null : apiErrorMessage(error, texts),
+      onRetry: () => ref.invalidate(myLeasesProvider),
+      empty: EmptyState(
+        icon: Icons.description_outlined,
+        title: texts.noLeaseYet,
+        message: texts.noLeaseYetText,
       ),
-      sections: [
-        SectionCard(
-          title: texts.placeTitle,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              FactRow(label: texts.landlord, value: lease.organisationName),
-              FactRow(
-                label: texts.leaseUnit,
-                value: '${lease.building} · ${lease.unit}',
-              ),
-              if (lease.address.isNotEmpty)
-                FactRow(label: texts.buildingAddress, value: lease.address),
-              if (lease.landmark.isNotEmpty)
-                FactRow(label: texts.landmark, value: lease.landmark),
-            ],
-          ),
-        ),
-        SectionCard(
-          title: texts.leaseTermsTitle,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: leaseTermRows(
-              context,
-              texts,
-              startDate: lease.startDate,
-              endDate: lease.endDate,
-              rent: lease.rent,
-              period: lease.period,
-              dueDay: lease.dueDay,
-              deposit: lease.deposit,
-              noticeDays: lease.noticeDays,
+      itemCount: leases.length,
+      itemBuilder: (context, index) {
+        final lease = leases[index];
+        return MoneyRecordTile(
+          icon: Icons.description_outlined,
+          title: lease.place,
+          detail: leaseDates(texts, lease),
+          amount:
+              '${moneyText(context, lease.rent)} · '
+              '${rentPeriodLabel(texts, lease.period)}',
+          status: _confirmation(texts, lease),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => _MyLeaseRoute(leaseId: lease.id),
             ),
           ),
-        ),
-        SectionCard(title: texts.documentsTitle, child: _Documents(lease)),
-      ],
+        );
+      },
     );
+  }
+
+  static MoneyRecordStatus? _confirmation(
+    AppLocalizations texts,
+    TenantLease lease,
+  ) {
+    if (lease.acknowledged) {
+      return MoneyRecordStatus(
+        label: texts.youConfirmed,
+        tone: StatusTone.success,
+        icon: Icons.verified_outlined,
+      );
+    }
+    return lease.endedOn == null
+        ? MoneyRecordStatus(label: texts.pleaseConfirm, tone: StatusTone.info)
+        : null;
   }
 }
 
-class _Documents extends ConsumerWidget {
-  const new(this.lease);
+/// A lease opened from its card; it follows the lease when it is loaded
+/// again, for example after the tenant confirms it.
+class _MyLeaseRoute extends ConsumerWidget {
+  const new({required this.leaseId});
 
-  final TenantLease lease;
+  final String leaseId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final texts = AppLocalizations.of(context);
-    String title(int index) => lease.documents[index].isPdf
-        ? texts.documentPdf
-        : texts.documentPhoto(index + 1);
-    return DocumentList(
-      documents: [
-        for (final (index, document) in lease.documents.indexed)
-          DocumentEntry(
-            title: title(index),
-            detail: documentDetail(texts, document.pages, null),
-            isPdf: document.isPdf,
-          ),
-      ],
-      emptyLabel: texts.noDocument,
-      onOpen: (index) => unawaited(
-        openDocument(
-          context,
-          title: title(index),
-          isPdf: lease.documents[index].isPdf,
-          load: () => ref
-              .read(tenancyApiProvider)
-              .documentFile(
-                TenancyApi.myDocumentUrl(lease.id, lease.documents[index].id),
+    final found = ref.watch(myLeasesProvider);
+    final lease = (found.value ?? const <TenantLease>[])
+        .where((lease) => lease.id == leaseId)
+        .firstOrNull;
+    if (lease == null) {
+      return Scaffold(
+        appBar: PageAppBar(title: texts.navLease),
+        body: found.isLoading
+            ? const LoadingState()
+            : EmptyState(
+                icon: Icons.description_outlined,
+                title: texts.noLeaseYet,
               ),
-        ),
-      ),
-    );
+      );
+    }
+    return MyLeaseDetails(lease: lease, title: lease.place);
   }
 }

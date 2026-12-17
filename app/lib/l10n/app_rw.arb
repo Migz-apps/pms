@@ -469,5 +469,14 @@
   "noPaymentsYet": "Nta bwishyu buraboneka",
   "noPaymentsYetText": "Ubwishyu wanditse, mu ntoki, binyuze kuri banki cyangwa kuri mobile money, bugaragara hano hamwe n'inyemezabwishyu zabwo.",
   "lateInAll": "Byatinze",
-  "owedInAll": "Asigaye yishyurwa"
+  "owedInAll": "Asigaye yishyurwa",
+  "billingShow": "Erekana",
+  "billingUnpaid": "Ntibirishyurwa ({count})",
+  "billingPaid": "Byishyuwe ({count})",
+  "billingNothingUnpaid": "Nta kindi gisigaye cyo kwishyura.",
+  "tenantNothingBilled": "Nyir'inzu ntarakwishyuza ikintu na kimwe.",
+  "leaseFrom": "Guhera ku wa {date}",
+  "nextCharge": "Igikurikira, kwishyura ku wa {date}",
+  "seePayments": "Reba ubwishyu",
+  "seeLease": "Reba amasezerano"
 }

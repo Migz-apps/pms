@@ -129,4 +129,5 @@ def add():
         ("0.7", "14 December 2026", "Tenants and leases available: tenant records, invitation codes, optional lease documents, key terms read on the phone, tenant acknowledgment, deposit records and lease reminders. ID copies removed from the tenant profile."),
         ("0.8", "16 December 2026", "Double-entry ledger available: every deposit recorded in it, mistakes undone by visible reversals (owners within 7 days, then the platform team), no money event counted twice, balances per tenant, unit, building and owner."),
         ("0.9", "17 December 2026", "Billing available: automatic rent invoices, other charges, late fees, payments recorded by hand (cash, bank, mobile money), receipts as PDF, credit and arrears. Invoices combining several charges moved to commercial property."),
+        ("1.0", "17 December 2026", "Tenant view available: what is owed and late, the next charge, unpaid charges and payments with receipts, the lease with its late fee, and the deposit held."),
     ], (2.0, 3.6, 10.8))

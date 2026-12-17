@@ -469,5 +469,14 @@
   "noPaymentsYet": "Aucun paiement pour l'instant",
   "noPaymentsYetText": "Les paiements que vous enregistrez, en espèces, par banque ou par mobile money, apparaissent ici avec leurs reçus.",
   "lateInAll": "En retard",
-  "owedInAll": "Reste dû"
+  "owedInAll": "Reste dû",
+  "billingShow": "Afficher",
+  "billingUnpaid": "Impayés ({count})",
+  "billingPaid": "Payés ({count})",
+  "billingNothingUnpaid": "Plus rien à payer.",
+  "tenantNothingBilled": "Votre propriétaire ne vous a encore rien facturé.",
+  "leaseFrom": "Depuis le {date}",
+  "nextCharge": "Prochains frais, échéance le {date}",
+  "seePayments": "Voir les paiements",
+  "seeLease": "Voir le bail"
 }

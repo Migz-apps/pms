@@ -530,5 +530,18 @@
   "noPaymentsYet": "No payments yet",
   "noPaymentsYetText": "Payments you record, in cash, by bank or by mobile money, appear here with their receipts.",
   "lateInAll": "Late",
-  "owedInAll": "Still owed"
+  "owedInAll": "Still owed",
+  "billingShow": "Show",
+  "billingUnpaid": "Unpaid ({count})",
+  "@billingUnpaid": {"placeholders": {"count": {"type": "int", "example": "2"}}},
+  "billingPaid": "Paid ({count})",
+  "@billingPaid": {"placeholders": {"count": {"type": "int", "example": "12"}}},
+  "billingNothingUnpaid": "Nothing left to pay.",
+  "tenantNothingBilled": "Your landlord has not charged anything yet.",
+  "leaseFrom": "From {date}",
+  "@leaseFrom": {"placeholders": {"date": {"type": "String", "example": "01/01/2027"}}},
+  "nextCharge": "Next charge, due {date}",
+  "@nextCharge": {"placeholders": {"date": {"type": "String", "example": "05/02/2027"}}},
+  "seePayments": "See payments",
+  "seeLease": "See the lease"
 }

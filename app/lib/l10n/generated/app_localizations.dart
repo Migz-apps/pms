@@ -2916,6 +2916,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Still owed'**
   String get owedInAll;
+
+  /// No description provided for @billingShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get billingShow;
+
+  /// No description provided for @billingUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid ({count})'**
+  String billingUnpaid(int count);
+
+  /// No description provided for @billingPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid ({count})'**
+  String billingPaid(int count);
+
+  /// No description provided for @billingNothingUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left to pay.'**
+  String get billingNothingUnpaid;
+
+  /// No description provided for @tenantNothingBilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Your landlord has not charged anything yet.'**
+  String get tenantNothingBilled;
+
+  /// No description provided for @leaseFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {date}'**
+  String leaseFrom(String date);
+
+  /// No description provided for @nextCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Next charge, due {date}'**
+  String nextCharge(String date);
+
+  /// No description provided for @seePayments.
+  ///
+  /// In en, this message translates to:
+  /// **'See payments'**
+  String get seePayments;
+
+  /// No description provided for @seeLease.
+  ///
+  /// In en, this message translates to:
+  /// **'See the lease'**
+  String get seeLease;
 }
 
 class _AppLocalizationsDelegate

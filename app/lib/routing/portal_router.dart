@@ -12,6 +12,8 @@ import 'package:pms/ui/properties/properties_page.dart';
 import 'package:pms/ui/properties/property_providers.dart';
 import 'package:pms/ui/properties/unit_screen.dart';
 import 'package:pms/ui/settings/settings_screen.dart';
+import 'package:pms/ui/tenant_portal/my_payments_page.dart';
+import 'package:pms/ui/tenant_portal/tenant_home_page.dart';
 import 'package:pms/ui/tenants/my_lease_page.dart';
 import 'package:pms/ui/tenants/tenant_screen.dart';
 import 'package:pms/ui/tenants/tenants_page.dart';
@@ -189,6 +191,11 @@ Widget _page(
       ),
     Destination.lease when portal == Portal.tenant && organisationId != null =>
       MyLeasePage(organisationId: organisationId),
+    Destination.payments
+        when portal == Portal.tenant && organisationId != null =>
+      MyPaymentsPage(organisationId: organisationId),
+    Destination.home when portal == Portal.tenant && organisationId != null =>
+      TenantHomePage(organisationId: organisationId),
     Destination.settings => SettingsScreen(showSync: portal != Portal.console),
     Destination.more => MorePage(
       destinations: Portal.moreDestinations,

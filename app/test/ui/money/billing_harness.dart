@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pms/catalogue/sample_map_engine.dart';
 import 'package:pms/data/local/app_database.dart';
 import 'package:pms/data/models/lease.dart';
+import 'package:pms/data/models/tenant_billing.dart';
 import 'package:pms/data/services/billing_api.dart';
 import 'package:pms/data/services/file_sharer.dart';
 import 'package:pms/l10n/app_localization_delegates.dart';
@@ -103,6 +104,26 @@ class FakeBillingApi implements BillingApi {
   @override
   Future<Uint8List> receiptPdf(String organisationId, String receiptId) async {
     calls.add('pdf:$receiptId');
+    return Uint8List.fromList([37, 80, 68, 70]);
+  }
+
+  /// What the signed-in tenant's landlord has billed; empty by default.
+  TenantBilling tenantBilling = const TenantBilling(
+    invoices: [],
+    payments: [],
+    receipts: {},
+    reversals: {},
+  );
+
+  @override
+  Future<TenantBilling> myBilling(String organisationId) async {
+    calls.add('my-billing:$organisationId');
+    return tenantBilling;
+  }
+
+  @override
+  Future<Uint8List> myReceiptPdf(String receiptId) async {
+    calls.add('my-pdf:$receiptId');
     return Uint8List.fromList([37, 80, 68, 70]);
   }
 }
