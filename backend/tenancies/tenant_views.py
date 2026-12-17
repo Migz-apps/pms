@@ -10,35 +10,45 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from tenancies import invitations, services
-from tenancies.models import Lease, LeaseDocument
+from tenancies.models import DepositEntry, Lease, LeaseDocument
 from tenancies.tenant_serializers import RedeemSerializer, TenantLeaseSerializer
 from tenancies.views import document_response
+
+
+def scoped_to_tenant(queryset, user, path="tenant"):
+    """Only records of `user`'s own tenant records (reached through `path`), in
+    organisations still open."""
+    return queryset.filter(
+        **{
+            f"{path}__user": user,
+            f"{path}__archived_at__isnull": True,
+            "organisation__closed_at__isnull": True,
+        }
+    )
 
 
 class TenantScopedMixin:
     """For views of organisation data that tenants reach: only records of the caller's own
     tenant records, in organisations still open, are ever returned."""
 
+    # How the records reach their tenant record, e.g. "payment__lease__tenant".
+    tenant_path = "tenant"
+
     def get_queryset(self):
-        return (
-            super()
-            .get_queryset()
-            .filter(
-                tenant__user=self.request.user,
-                tenant__archived_at__isnull=True,
-                organisation__closed_at__isnull=True,
-            )
-        )
+        return scoped_to_tenant(super().get_queryset(), self.request.user, self.tenant_path)
 
 
 class MyLeaseViewSet(
     TenantScopedMixin, mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet
 ):
-    """The caller's leases, newest first, with what they confirm."""
+    """The caller's leases, newest first, with what they confirm and their deposit."""
 
     queryset = (
         Lease.objects.select_related("organisation", "unit__building")
-        .prefetch_related(Prefetch("documents", LeaseDocument.objects.order_by("position")))
+        .prefetch_related(
+            Prefetch("documents", LeaseDocument.objects.order_by("position")),
+            Prefetch("deposit_entries", DepositEntry.objects.order_by("entry_date", "created_at")),
+        )
         .order_by("-start_date")
     )
     serializer_class = TenantLeaseSerializer

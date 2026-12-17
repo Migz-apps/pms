@@ -38,18 +38,14 @@ class DepositSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
     final held = depositHeld(lease.rentCurrency, entries);
-    final reversals = reversedEntries(entries);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        FactRow(label: texts.depositHeld, value: moneyText(context, held)),
-        for (final entry in entries)
-          if (entry.kind != DepositKind.reversal.value)
-            _EntryTile(
-              entry: entry,
-              reversal: reversals[entry.id],
-              canReverse: canReverse,
-            ),
+        DepositEntries(
+          currency: lease.rentCurrency,
+          entries: entries,
+          canReverse: canReverse,
+        ),
         if (canEdit)
           Align(
             alignment: AlignmentDirectional.centerStart,
@@ -62,6 +58,43 @@ class DepositSection extends StatelessWidget {
               label: Text(texts.recordDeposit),
             ),
           ),
+      ],
+    );
+  }
+}
+
+/// The deposit held and each entry, a reversal shown on the entry it undoes.
+/// Read only, as tenants see it, unless owners may [canReverse].
+class DepositEntries extends StatelessWidget {
+  const new({
+    required this.currency,
+    required this.entries,
+    this.canReverse = false,
+    super.key,
+  });
+
+  final String currency;
+  final List<LocalDepositEntry> entries;
+  final bool canReverse;
+
+  @override
+  Widget build(BuildContext context) {
+    final texts = AppLocalizations.of(context);
+    final reversals = reversedEntries(entries);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        FactRow(
+          label: texts.depositHeld,
+          value: moneyText(context, depositHeld(currency, entries)),
+        ),
+        for (final entry in entries)
+          if (entry.kind != DepositKind.reversal.value)
+            _EntryTile(
+              entry: entry,
+              reversal: reversals[entry.id],
+              canReverse: canReverse,
+            ),
       ],
     );
   }

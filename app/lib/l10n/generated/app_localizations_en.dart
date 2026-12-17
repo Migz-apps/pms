@@ -1626,4 +1626,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get owedInAll => 'Still owed';
+
+  @override
+  String get billingShow => 'Show';
+
+  @override
+  String billingUnpaid(int count) {
+    return 'Unpaid ($count)';
+  }
+
+  @override
+  String billingPaid(int count) {
+    return 'Paid ($count)';
+  }
+
+  @override
+  String get billingNothingUnpaid => 'Nothing left to pay.';
+
+  @override
+  String get tenantNothingBilled =>
+      'Your landlord has not charged anything yet.';
+
+  @override
+  String leaseFrom(String date) {
+    return 'From $date';
+  }
+
+  @override
+  String nextCharge(String date) {
+    return 'Next charge, due $date';
+  }
+
+  @override
+  String get seePayments => 'See payments';
+
+  @override
+  String get seeLease => 'See the lease';
 }

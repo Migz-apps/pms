@@ -78,14 +78,17 @@ class ReceiptViewSet(BillingViewSet):
 
     @action(detail=True, methods=["get"])
     def pdf(self, request, pk=None):
-        """The receipt as a PDF, in the reader's language: the one the app asks for
-        (Accept-Language), since the saved preferred language only changes at sign-in."""
-        receipt = self.get_object()
-        response = HttpResponse(receipt_pdf(receipt), content_type="application/pdf")
-        response["Content-Disposition"] = f'attachment; filename="{receipt.number}.pdf"'
-        response["X-Content-Type-Options"] = "nosniff"
-        response["Cache-Control"] = "private, no-store"
-        return response
+        return receipt_response(self.get_object())
+
+
+def receipt_response(receipt):
+    """The receipt as a PDF, in the reader's language: the one the app asks for
+    (Accept-Language), since the saved preferred language only changes at sign-in."""
+    response = HttpResponse(receipt_pdf(receipt), content_type="application/pdf")
+    response["Content-Disposition"] = f'attachment; filename="{receipt.number}.pdf"'
+    response["X-Content-Type-Options"] = "nosniff"
+    response["Cache-Control"] = "private, no-store"
+    return response
 
 
 class ReversalViewSet(IdempotentCreateMixin, BillingViewSet, mixins.CreateModelMixin):

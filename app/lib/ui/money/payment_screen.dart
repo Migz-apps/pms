@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pms/data/local/app_database.dart';
 import 'package:pms/data/models/billing.dart';
 import 'package:pms/data/models/lease.dart';
-import 'package:pms/data/models/money.dart';
 import 'package:pms/data/services/billing_api.dart';
 import 'package:pms/data/services/file_sharer.dart';
 import 'package:pms/l10n/api_error_message.dart';
@@ -22,6 +21,7 @@ import 'package:pms/ui/core/ui/section_card.dart';
 import 'package:pms/ui/core/ui/status_badge.dart';
 import 'package:pms/ui/money/billing_providers.dart';
 import 'package:pms/ui/money/billing_reversal.dart';
+import 'package:pms/ui/money/billing_tiles.dart';
 import 'package:pms/ui/properties/property_providers.dart';
 import 'package:pms/ui/tenants/document_viewer.dart';
 import 'package:pms/ui/tenants/tenancy_providers.dart';
@@ -165,7 +165,7 @@ class PaymentScreen extends ConsumerWidget {
                 amount: moneyText(context, paymentAmount(payment)),
                 emphasis: true,
               ),
-              if (receipt != null) _balanceRow(context, texts, receipt),
+              if (receipt != null) receiptBalanceRow(context, receipt),
             ],
           ),
         ),
@@ -205,23 +205,6 @@ class PaymentScreen extends ConsumerWidget {
             ],
           ),
       ],
-    );
-  }
-
-  Widget _balanceRow(
-    BuildContext context,
-    AppLocalizations texts,
-    LocalReceipt receipt,
-  ) {
-    final balance = Money.fromText(receipt.balanceAfter, receipt.currency);
-    final credit = balance.hundredths < 0;
-    return AmountRow(
-      label: credit ? texts.creditAfterPayment : texts.owedAfterPayment,
-      amount: moneyText(
-        context,
-        credit ? Money.zero(balance.currency) - balance : balance,
-      ),
-      tone: credit ? StatusTone.success : null,
     );
   }
 }

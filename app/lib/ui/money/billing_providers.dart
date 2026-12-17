@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/data/local/app_database.dart';
-import 'package:pms/data/models/allocation.dart';
 import 'package:pms/data/models/billing.dart';
 import 'package:pms/data/models/lease.dart';
 import 'package:pms/data/repositories/billing_repository.dart';
@@ -41,31 +40,19 @@ final StreamProviderFamily<LocalPayment?, String> paymentProvider =
       (ref, id) => ref.watch(billingRepositoryProvider).watchPayment(id),
     );
 
-/// Everything billed and paid on one lease, and where it stands.
-class LeaseBilling {
+/// Everything billed and paid on one of the organisation's leases, and where
+/// it stands: invoices by due date, payments newest first.
+class LeaseBilling extends BillingRecords {
   const new({
     required this.lease,
-    required this.invoices,
-    required this.payments,
-    required this.receipts,
-    required this.reversals,
-    required this.position,
+    required super.invoices,
+    required super.payments,
+    required super.receipts,
+    required super.reversals,
+    required super.position,
   });
 
   final LocalLease lease;
-
-  /// By due date, the reversed ones included (shown as reversed).
-  final List<LocalInvoice> invoices;
-
-  /// Newest first, the reversed ones included.
-  final List<LocalPayment> payments;
-  final Map<String, LocalReceipt> receipts;
-
-  /// By the ID of the invoice or payment each undoes.
-  final Map<String, LocalReversal> reversals;
-  final Position position;
-
-  bool get isEmpty => invoices.isEmpty && payments.isEmpty;
 }
 
 /// The billing of every lease of the organisation, by lease ID: the Money
@@ -164,7 +151,7 @@ String invoiceTitle(AppLocalizations texts, LocalInvoice invoice) {
 /// The badge of a charge: reversed, paid, late, partly paid or unpaid.
 MoneyRecordStatus? invoiceStatus(
   AppLocalizations texts,
-  LeaseBilling billing,
+  BillingRecords billing,
   LocalInvoice invoice,
 ) {
   if (billing.reversals.containsKey(invoice.id)) {

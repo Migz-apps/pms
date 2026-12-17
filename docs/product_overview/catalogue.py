@@ -61,12 +61,13 @@ def add():
         ("Late fee rules", "Optional penalties the landlord sets per lease, as their lease says: a fixed amount or a percentage of what is unpaid, after a number of grace days.", "Landlords", "Available"),
         ("Record cash, bank and mobile money payments", "Payments made outside the app are recorded, also without a connection, so the history stays complete. A mistake is undone by a visible reversal.", "Landlords", "Available"),
         ("Arrears tracking", "Who owes what and for how long, with a rent status (paid, partly paid, late) on each unit.", "Landlords", "Available"),
+        ("Tenant view", "Tenants see what they owe and what is late, the next charge, their unpaid charges (oldest first) and their payments with receipts, their lease with its late fee, and the deposit the landlord holds.", "Tenants", "Available"),
         ("Double-entry ledger", "Every amount is recorded twice (where it came from, where it went), so every balance can be proven. Records are never changed: a mistake is undone by a visible reversal, and the same payment can never be counted twice. Balances per tenant, unit, building and owner.", "Platform", "Available"),
     ])
 
     h2("6.6 Payments")
     features([
-        ("Instant receipts", "A numbered receipt for every payment, as a PDF in the reader's language that the landlord can share (for example on WhatsApp). Tenants see theirs in the app with the tenant view.", "Tenants, landlords", "Available"),
+        ("Instant receipts", "A numbered receipt for every payment, as a PDF in the reader's language that the landlord and the tenant can share (for example on WhatsApp). Tenants see theirs in the app.", "Tenants, landlords", "Available"),
         ("Mobile money payments", "Pay rent from the app with a mobile money prompt on the phone.", "Tenants", "Later"),
         ("Card and bank transfer", "Alternatives for tenants and owners who prefer them.", "Tenants", "Later"),
         ("Direct payout to landlords", "Payments go through a licensed payment provider straight to the landlord's account; the platform does not hold rent money.", "Landlords", "Later"),

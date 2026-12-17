@@ -62,8 +62,8 @@ def test_my_leases(three_leases, make_user, client_for, django_assert_num_querie
     three_leases[0].tenant.user = renter
     three_leases[0].tenant.save()
 
-    # The leases with their places, then their documents.
-    with django_assert_num_queries(2):
+    # The leases with their places, then their documents, then their deposit entries.
+    with django_assert_num_queries(3):
         response = client_for(renter).get(reverse("my-lease-list"))
 
     assert len(response.json()["results"]) == ROWS
