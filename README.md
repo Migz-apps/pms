@@ -140,12 +140,12 @@ Billing lives in `backend/billing/` and, on the phone, in `app/lib/ui/money/`. I
 
 | What | How it works |
 |---|---|
-| Rent invoices | Issued by the server ahead of each due date (15 days for monthly rent, 30 quarterly, 45 half-yearly, 60 yearly), one per rent period, from the lease's billing start: its start date for a new lease, its next due day for one already running when it was recorded. Partial first and last periods are charged by day. Issued when a lease is saved and by the daily `run_billing` command, which can run any number of times |
+| Rent invoices | Issued by the server ahead of each due date (15 days for monthly rent, 30 quarterly, 45 half-yearly, 60 yearly), one per rent period, from the lease's billing start: its start date for a new lease, its next due day for one already running when it was recorded. Partial first and last periods are charged by day, rounded up to a whole franc (every amount billing works out is). Issued when a lease is saved and by the daily `run_billing` command, which can run any number of times |
 | Ending a lease early | Rent already invoiced for the days after its last day is given back as a credit |
 | Other charges | Service charges, utilities, other charges and what was owed before (opening balance, kept out of income) are added by owners and managers, also offline |
 | Payments | Cash, bank or mobile money paid outside the app, recorded by owners and managers, also offline (the phone's ID keeps a payment from being recorded twice). Each pays the charges due first; money paid beyond them is the tenant's credit |
-| Receipts | Made by the server with each payment, numbered per organisation and year (`RCT-2027-000001`). The PDF (`GET /api/v1/receipts/<id>/pdf`) is made with fpdf2 in the reader's language and says it is not an EBM tax invoice |
-| Late fees | Only when a lease sets one: once per late charge after its grace days, a fixed amount or a percentage of what is unpaid, added by `run_billing`. An owner waives one by reversing it |
+| Receipts | Made by the server with each payment, numbered per organisation and year (`RCT-2027-000001`). The PDF (`GET /api/v1/receipts/<id>/pdf`) is made with fpdf2 in the language the app asks for (`Accept-Language`) and says it is not an EBM tax invoice |
+| Late fees | Only when a lease sets one: once per late charge after its grace days, a fixed amount or a percentage of what is unpaid (rounded up to a whole franc), added by `run_billing`. An owner waives one by reversing it |
 | Same rules on the phone | The schedule and how payments are matched to charges are written twice (`backend/billing/schedule.py`, `allocation.py`; `app/lib/data/models/rent_schedule.dart`, `allocation.dart`) and both are tested with the cases in `backend/billing/tests/*_cases.json`: change both together |
 
 In development nothing runs `run_billing` daily: run it after `migrate`, or edit a lease, to see the invoices now due.
