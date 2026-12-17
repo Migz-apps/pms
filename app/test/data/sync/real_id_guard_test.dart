@@ -15,7 +15,12 @@ import 'fakes.dart';
 import 'property_fakes.dart';
 
 // Records only ever received from the server: the phone never creates them.
-const _readOnly = {'countries', 'property_photos', 'lease_documents'};
+const _readOnly = {
+  'countries',
+  'property_photos',
+  'lease_documents',
+  'receipts',
+};
 
 const _rent = Money(15000000, 'RWF');
 
@@ -48,6 +53,32 @@ final Map<String, Json Function(String id)> _records = {
     'kind': 'received',
     'amount': _rent.toApi(),
     'entry_date': '2027-01-01',
+  },
+  'invoices': (id) => {
+    'id': id,
+    'organisation': 'org-1',
+    'lease': 'l1',
+    'kind': 'utilities',
+    'amount': _rent.toApi(),
+    'issue_date': '2027-01-01',
+    'due_date': '2027-01-10',
+    'created_at': '2027-01-01T08:00:00Z',
+  },
+  'payments': (id) => {
+    'id': id,
+    'organisation': 'org-1',
+    'lease': 'l1',
+    'amount': _rent.toApi(),
+    'paid_on': '2027-01-06',
+    'method': 'cash',
+    'created_at': '2027-01-06T08:00:00Z',
+  },
+  'reversals': (id) => {
+    'id': id,
+    'organisation': 'org-1',
+    'payment': 'p1',
+    'reason': 'Typed twice',
+    'reversed_on': '2027-01-07',
   },
 };
 
