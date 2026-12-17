@@ -36,7 +36,7 @@ def test_rent_is_issued_fifteen_days_before_it_is_due(new_lease):
         date("2027-03-10"),
         date("2027-04-04"),
     )
-    assert first.amount == rwf("125806.45")
+    assert first.amount == rwf("125807.00")
     assert first.issue_date == date("2027-02-23")
     assert first.recorded_by is None
 
@@ -104,7 +104,7 @@ def test_a_known_end_date_charges_only_the_days_the_lease_lasts(unit, tenant, ma
 
     assert [(invoice.due_date, invoice.amount) for invoice in issued] == [
         (date("2027-01-05"), rwf(150_000)),
-        (date("2027-02-05"), rwf("85714.29")),
+        (date("2027-02-05"), rwf("85715.00")),
     ]
 
 

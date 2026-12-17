@@ -48,6 +48,16 @@ def test_a_percentage_is_of_what_is_still_unpaid(billed_lease):
 
 
 @pytest.mark.django_db
+def test_a_percentage_fee_is_rounded_up_to_a_whole_franc(billed_lease):
+    with_fee(billed_lease, late_fee_kind="percent", late_fee_percent=Decimal("1.50"))
+    make_payment(billed_lease, amount=100_001)
+
+    (fee,) = late_fees.apply(billed_lease, day_after_grace())
+
+    assert fee.amount == rwf(750)  # 1.5 % of 49,999 is 749.985
+
+
+@pytest.mark.django_db
 def test_nothing_is_added_when_the_charge_is_paid_or_the_lease_has_no_fee(billed_lease):
     assert late_fees.apply(billed_lease, day_after_grace(10)) == []
 

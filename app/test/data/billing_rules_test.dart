@@ -141,6 +141,15 @@ void main() {
       expect(standing([_rent('mar', '2027-03-05', 1000)], 0), isNull);
     });
 
+    test('nothing paid on what is due today has no standing', () {
+      final charges = [
+        _rent('jan', '2027-01-05', 1000),
+        _rent('feb', '2027-02-05', 1000),
+      ];
+
+      expect(standing(charges, 1000), isNull);
+    });
+
     test('paid, partly paid today, then late', () {
       final charges = [
         _rent('jan', '2027-01-05', 1000),

@@ -1,13 +1,16 @@
 """Late fees, as each lease sets them (most set none): once a charge is still unpaid after
 its due date and the grace days, one fee is added for it, a fixed amount or a percentage of
-what is unpaid then. Run every day by `run_billing`; an owner can waive a fee by reversing
-it. Fees are not charged on fees, credits or opening balances."""
+what is unpaid then, rounded up to a whole unit. Run every day by `run_billing`; an owner
+can waive a fee by reversing it. Fees are not charged on fees, credits or opening
+balances."""
 
 import datetime
+from fractions import Fraction
 
 from billing import issuing, numbers
 from billing.models import Invoice
 from billing.position import position_of
+from billing.schedule import rounded_up
 from tenancies.late_fee_terms import LateFeeKind
 
 # The charges a late fee can be added to.
@@ -17,7 +20,9 @@ FEE_BEARING = frozenset({"rent", "service_charge", "utilities", "other"})
 def fee_for(lease, unpaid):
     if lease.late_fee_kind == LateFeeKind.FIXED:
         return lease.late_fee_amount
-    return unpaid.percentage(lease.late_fee_percent)
+    return rounded_up(
+        Fraction(unpaid.hundredths) * Fraction(lease.late_fee_percent) / 100, unpaid.currency
+    )
 
 
 def apply(lease, today, request=None):

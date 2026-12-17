@@ -5,13 +5,16 @@ app/lib/data/models/rent_schedule.dart (change both together).
 Rent is paid in advance: a period starts on its due date and lasts until the day before
 the next one, every `rent_period_months` months on the lease's due day. A lease starting
 between due days first pays for the days until the first due day; one ending mid-period
-pays for the days it lasts. Partial periods are worked out by day, rounded half up.
+pays for the days it lasts. Partial periods are worked out by day, rounded up to a whole
+unit (francs are not split in practice), like every amount billing works out.
 """
 
 import datetime
+import math
 from dataclasses import dataclass
+from fractions import Fraction
 
-from core.money import Money
+from core.money import HUNDREDTHS_PER_UNIT, Money
 
 ONE_DAY = datetime.timedelta(days=1)
 
@@ -51,10 +54,15 @@ def billing_start(start_date, recorded_on, due_day):
     return first_due_on_or_after(recorded_on, due_day)
 
 
+def rounded_up(hundredths, currency):
+    """An exact amount in hundredths (int, Fraction or Decimal), rounded up to a whole unit."""
+    units = math.ceil(Fraction(hundredths) / HUNDREDTHS_PER_UNIT)
+    return Money(units * HUNDREDTHS_PER_UNIT, currency)
+
+
 def prorated(amount, days, of_days):
-    """`days` days' worth of an amount charged for `of_days` days, rounded half up."""
-    hundredths = (2 * amount.hundredths * days + of_days) // (2 * of_days)
-    return Money(hundredths, amount.currency)
+    """`days` days' worth of an amount charged for `of_days` days, rounded up."""
+    return rounded_up(Fraction(amount.hundredths * days, of_days), amount.currency)
 
 
 def _period(start, end, full_days, rent, last_day):

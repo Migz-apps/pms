@@ -8,7 +8,8 @@ import 'package:pms/data/models/money.dart';
 // Rent is paid in advance: a period starts on its due date and lasts until the
 // day before the next one. A lease starting between due days first pays for
 // the days until the first due day; one ending mid-period pays for the days it
-// lasts. Partial periods are worked out by day, rounded half up.
+// lasts. Partial periods are worked out by day, rounded up to a whole unit
+// (francs are not split in practice).
 
 /// How many days before its due date a rent invoice is issued, by rent period
 /// in months (the same lead as the lease reminders).
@@ -64,11 +65,13 @@ DateTime firstDueOnOrAfter(DateTime day, int dueDay) {
 DateTime billingStart(DateTime start, DateTime recordedOn, int dueDay) =>
     start.isBefore(recordedOn) ? firstDueOnOrAfter(recordedOn, dueDay) : start;
 
-/// [days] days' worth of an amount charged for [ofDays] days, half up.
-Money prorated(Money amount, int days, int ofDays) => Money(
-  (2 * amount.hundredths * days + ofDays) ~/ (2 * ofDays),
-  amount.currency,
-);
+/// [days] days' worth of an amount charged for [ofDays] days, rounded up to a
+/// whole unit.
+Money prorated(Money amount, int days, int ofDays) {
+  final perUnit = ofDays * hundredthsPerUnit;
+  final units = (amount.hundredths * days + perUnit - 1) ~/ perUnit;
+  return Money(units * hundredthsPerUnit, amount.currency);
+}
 
 RentPeriodDue _period(
   DateTime start,
