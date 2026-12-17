@@ -105,6 +105,7 @@ def add():
     h1("13. Glossary")
     table(["Term", "Meaning"], [
         ("Arrears", "Rent that is due and not yet paid."),
+        ("Opening balance", "What a tenant already owed when the landlord started using the platform; recorded once, and not counted as income of that year."),
         ("Double-entry ledger", "An accounting record where every amount appears twice, as where it came from and where it went, so totals always balance."),
         ("Reconciliation", "Checking the platform's records against the payment provider's records to confirm they match."),
         ("Service charge", "A tenant's share of shared building costs such as security, cleaning or lifts."),
@@ -127,4 +128,5 @@ def add():
         ("0.6", "11 December 2026", "Properties and units available: buildings, floors, unit types, location by address or map, optional photos. Maps use free OpenStreetMap data during development."),
         ("0.7", "14 December 2026", "Tenants and leases available: tenant records, invitation codes, optional lease documents, key terms read on the phone, tenant acknowledgment, deposit records and lease reminders. ID copies removed from the tenant profile."),
         ("0.8", "16 December 2026", "Double-entry ledger available: every deposit recorded in it, mistakes undone by visible reversals (owners within 7 days, then the platform team), no money event counted twice, balances per tenant, unit, building and owner."),
+        ("0.9", "17 December 2026", "Billing available: automatic rent invoices, other charges, late fees, payments recorded by hand (cash, bank, mobile money), receipts as PDF, credit and arrears. Invoices combining several charges moved to commercial property."),
     ], (2.0, 3.6, 10.8))

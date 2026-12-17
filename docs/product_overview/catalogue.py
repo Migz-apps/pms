@@ -55,18 +55,18 @@ def add():
 
     h2("6.5 Billing and the ledger")
     features([
-        ("Automatic invoices", "Generated per lease: monthly, quarterly or several months upfront.", "Landlords, tenants", "Phase 1"),
-        ("Charge types", "Rent, service charges, utilities, penalties and other charges on the same invoice.", "Landlords", "Phase 1"),
-        ("Partial payments and credit", "Part payments reduce the balance; overpayments become credit for the next invoice.", "Tenants, landlords", "Phase 1"),
-        ("Late fee rules", "Optional penalties the landlord defines.", "Landlords", "Phase 1"),
-        ("Record cash or bank payments", "Payments made outside the app are recorded so the history stays complete.", "Landlords", "Phase 1"),
-        ("Arrears tracking", "Who owes what and for how long, per unit, building and owner.", "Landlords", "Phase 1"),
+        ("Automatic invoices", "Generated per lease ahead of each due date: monthly, quarterly, every six months or yearly. A lease starting or ending between due dates is charged by day, and days already invoiced after an early end are given back.", "Landlords, tenants", "Available"),
+        ("Charge types", "Rent, service charges, utilities, late fees, other charges and what was owed before joining, each listed with the tenant's balance. Several charges on one invoice come with commercial property.", "Landlords", "Available"),
+        ("Partial payments and credit", "Part payments reduce the balance, oldest charge first; overpayments become credit for the next charge.", "Tenants, landlords", "Available"),
+        ("Late fee rules", "Optional penalties the landlord sets per lease, as their lease says: a fixed amount or a percentage of what is unpaid, after a number of grace days.", "Landlords", "Available"),
+        ("Record cash, bank and mobile money payments", "Payments made outside the app are recorded, also without a connection, so the history stays complete. A mistake is undone by a visible reversal.", "Landlords", "Available"),
+        ("Arrears tracking", "Who owes what and for how long, with a rent status (paid, partly paid, late) on each unit.", "Landlords", "Available"),
         ("Double-entry ledger", "Every amount is recorded twice (where it came from, where it went), so every balance can be proven. Records are never changed: a mistake is undone by a visible reversal, and the same payment can never be counted twice. Balances per tenant, unit, building and owner.", "Platform", "Available"),
     ])
 
     h2("6.6 Payments")
     features([
-        ("Instant receipts", "Receipt in the app after every payment, downloadable as PDF.", "Tenants, landlords", "Phase 1"),
+        ("Instant receipts", "A numbered receipt for every payment, as a PDF in the reader's language that the landlord can share (for example on WhatsApp). Tenants see theirs in the app with the tenant view.", "Tenants, landlords", "Available"),
         ("Mobile money payments", "Pay rent from the app with a mobile money prompt on the phone.", "Tenants", "Later"),
         ("Card and bank transfer", "Alternatives for tenants and owners who prefer them.", "Tenants", "Later"),
         ("Direct payout to landlords", "Payments go through a licensed payment provider straight to the landlord's account; the platform does not hold rent money.", "Landlords", "Later"),
