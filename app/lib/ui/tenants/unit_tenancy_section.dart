@@ -8,6 +8,7 @@ import 'package:pms/data/models/money.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/core/ui/fact_row.dart';
 import 'package:pms/ui/core/ui/rent_status_badge.dart';
+import 'package:pms/ui/money/billing_providers.dart';
 import 'package:pms/ui/tenants/lease_form_screen.dart';
 import 'package:pms/ui/tenants/lease_screen.dart';
 import 'package:pms/ui/tenants/tenancy_providers.dart';
@@ -65,15 +66,26 @@ class UnitTenancySection extends ConsumerWidget {
         .firstOrNull;
     final rent = Money.fromText(lease.rentAmount, lease.rentCurrency);
     final period = RentPeriod.fromMonths(lease.rentPeriodMonths);
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: const Icon(Icons.person_outline),
-      title: Text(name ?? ''),
-      subtitle: Text(
-        '${moneyText(context, rent)} · ${rentPeriodLabel(texts, period)}',
-      ),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => unawaited(openLeaseScreen(context, lease.id, canEdit: true)),
+    final status = rentStatusOf(
+      ref.watch(billingByLeaseProvider(unit.organisationId))[lease.id],
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Where the rent stands, before anything else about the tenant.
+        if (status != null) RentStatusBadge(status: status),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.person_outline),
+          title: Text(name ?? ''),
+          subtitle: Text(
+            '${moneyText(context, rent)} · ${rentPeriodLabel(texts, period)}',
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () =>
+              unawaited(openLeaseScreen(context, lease.id, canEdit: true)),
+        ),
+      ],
     );
   }
 }

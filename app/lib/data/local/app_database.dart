@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pms/data/local/billing_tables.dart';
 import 'package:pms/data/local/tables.dart';
 import 'package:pms/data/local/tenancy_tables.dart';
 import 'package:pms/data/sync/sync_service.dart' show cursorKey;
@@ -25,6 +26,10 @@ const _databaseName = 'pms';
     Leases,
     DepositEntries,
     LeaseDocuments,
+    Invoices,
+    Payments,
+    Receipts,
+    Reversals,
     Outbox,
     ParkedChanges,
     Settings,
@@ -34,7 +39,7 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -67,12 +72,52 @@ class AppDatabase extends _$AppDatabase {
         await migrator.addColumn(depositEntries, depositEntries.madeAt);
         // The next sync receives every record again, with when each deposit
         // entry was made.
-        await (delete(
-          settings,
-        )..where((row) => row.key.equals(cursorKey))).go();
+        await _forgetSyncPosition();
+      }
+      if (from < 7) {
+        for (final table in <TableInfo<Table, dynamic>>[
+          invoices,
+          payments,
+          receipts,
+          reversals,
+        ]) {
+          await migrator.createTable(table);
+        }
+      }
+      // Phones from version 5 have the leases table; older ones got it whole.
+      if (from == 5 || from == 6) {
+        for (final column in <GeneratedColumn<Object>>[
+          leases.lateFeeKind,
+          leases.lateFeeAmount,
+          leases.lateFeeCurrency,
+          leases.lateFeePercent,
+          leases.lateFeeGraceDays,
+          leases.billingStartsOn,
+        ]) {
+          await _addColumnIfMissing(migrator, leases, column);
+        }
+        // The next sync receives every lease again, with its billing start.
+        await _forgetSyncPosition();
       }
     },
   );
+
+  Future<void> _addColumnIfMissing(
+    Migrator migrator,
+    TableInfo<Table, dynamic> table,
+    GeneratedColumn<Object> column,
+  ) async {
+    final existing = await customSelect(
+      'SELECT name FROM pragma_table_info(?)',
+      variables: [Variable.withString(table.actualTableName)],
+    ).map((row) => row.read<String>('name')).get();
+    if (!existing.contains(column.name)) {
+      await migrator.addColumn(table, column);
+    }
+  }
+
+  Future<void> _forgetSyncPosition() =>
+      (delete(settings)..where((row) => row.key.equals(cursorKey))).go();
 }
 
 final Provider<AppDatabase> appDatabaseProvider = Provider<AppDatabase>((ref) {

@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     "properties",
     "tenancies",
     "ledger",
+    "billing",
     "audit",
     "sync",
 ]

@@ -49,6 +49,10 @@ def snapshot(instance):
             "due_day": instance.due_day,
             "deposit": _money(instance.deposit),
             "notice_days": instance.notice_days,
+            "late_fee_kind": instance.late_fee_kind,
+            "late_fee_amount": _money(instance.late_fee_amount),
+            "late_fee_percent": _text(instance.late_fee_percent),
+            "late_fee_grace_days": instance.late_fee_grace_days,
             "ended_on": _text(instance.ended_on),
             "acknowledged": instance.acknowledged_at is not None,
         }

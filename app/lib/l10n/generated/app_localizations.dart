@@ -2448,6 +2448,474 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Landmark'**
   String get landmark;
+
+  /// No description provided for @chargeRent.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent'**
+  String get chargeRent;
+
+  /// No description provided for @chargeServiceCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Service charge'**
+  String get chargeServiceCharge;
+
+  /// No description provided for @chargeUtilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities'**
+  String get chargeUtilities;
+
+  /// No description provided for @chargeLateFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Late fee'**
+  String get chargeLateFee;
+
+  /// No description provided for @chargeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get chargeOther;
+
+  /// No description provided for @chargeOpeningBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed before'**
+  String get chargeOpeningBalance;
+
+  /// No description provided for @chargeCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Days given back'**
+  String get chargeCredit;
+
+  /// No description provided for @paymentCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get paymentCash;
+
+  /// No description provided for @paymentBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get paymentBank;
+
+  /// No description provided for @paymentMobileMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile money'**
+  String get paymentMobileMoney;
+
+  /// No description provided for @reversedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversed'**
+  String get reversedBadge;
+
+  /// No description provided for @unpaidBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid'**
+  String get unpaidBadge;
+
+  /// No description provided for @reverseInvoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse this charge?'**
+  String get reverseInvoiceTitle;
+
+  /// No description provided for @reversePaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse this payment?'**
+  String get reversePaymentTitle;
+
+  /// No description provided for @billingReverseText.
+  ///
+  /// In en, this message translates to:
+  /// **'This records a reversal of {amount}, dated today. The record stays, marked as reversed. After 7 days, only the platform team can reverse it.'**
+  String billingReverseText(String amount);
+
+  /// No description provided for @billingReverseReasonNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Say why this is reversed.'**
+  String get billingReverseReasonNeeded;
+
+  /// No description provided for @recordPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record payment'**
+  String get recordPayment;
+
+  /// No description provided for @paymentAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount paid'**
+  String get paymentAmount;
+
+  /// No description provided for @stillOwedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Still owed now: {amount}'**
+  String stillOwedNow(String amount);
+
+  /// No description provided for @paidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on'**
+  String get paidOn;
+
+  /// No description provided for @paidOnFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'This date has not come yet.'**
+  String get paidOnFuture;
+
+  /// No description provided for @paidBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by'**
+  String get paidBy;
+
+  /// No description provided for @paymentMethodNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how it was paid.'**
+  String get paymentMethodNeeded;
+
+  /// No description provided for @paymentReferenceOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference (optional)'**
+  String get paymentReferenceOptional;
+
+  /// No description provided for @paymentReferenceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'For example the mobile money transaction ID or the bank reference.'**
+  String get paymentReferenceHelp;
+
+  /// No description provided for @noteOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get noteOptional;
+
+  /// No description provided for @leaseEndedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'ended'**
+  String get leaseEndedShort;
+
+  /// No description provided for @addCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Add charge'**
+  String get addCharge;
+
+  /// No description provided for @chargeKind.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is for'**
+  String get chargeKind;
+
+  /// No description provided for @openingBalanceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'What the tenant already owed before you started using the app. It is not counted as this year\'s income.'**
+  String get openingBalanceHelp;
+
+  /// No description provided for @chargeAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get chargeAmount;
+
+  /// No description provided for @chargeDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due on'**
+  String get chargeDueDate;
+
+  /// No description provided for @chargeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is'**
+  String get chargeNote;
+
+  /// No description provided for @chargeNoteNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what this charge is for.'**
+  String get chargeNoteNeeded;
+
+  /// No description provided for @paymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get paymentTitle;
+
+  /// No description provided for @paymentGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment is no longer here'**
+  String get paymentGone;
+
+  /// No description provided for @receiptAfterSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt after sync'**
+  String get receiptAfterSync;
+
+  /// No description provided for @receiptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get receiptTitle;
+
+  /// No description provided for @receiptNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get receiptNumber;
+
+  /// No description provided for @numberAfterSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Number after sync'**
+  String get numberAfterSync;
+
+  /// No description provided for @receivedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Received from'**
+  String get receivedFrom;
+
+  /// No description provided for @paymentReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get paymentReference;
+
+  /// No description provided for @note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get note;
+
+  /// No description provided for @openReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the receipt'**
+  String get openReceipt;
+
+  /// No description provided for @shareReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareReceipt;
+
+  /// No description provided for @creditAfterPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit after this payment'**
+  String get creditAfterPayment;
+
+  /// No description provided for @owedAfterPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Still owed after this payment'**
+  String get owedAfterPayment;
+
+  /// No description provided for @billingNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent is charged once this lease reaches the server.'**
+  String get billingNotStarted;
+
+  /// No description provided for @billingStartsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent is charged from {date}, ahead of each due day.'**
+  String billingStartsOn(String date);
+
+  /// No description provided for @chargesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Charges'**
+  String get chargesTitle;
+
+  /// No description provided for @paymentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get paymentsTitle;
+
+  /// No description provided for @showAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get showAll;
+
+  /// No description provided for @lateSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Late since {date}'**
+  String lateSince(String date);
+
+  /// No description provided for @tenantCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in advance'**
+  String get tenantCredit;
+
+  /// No description provided for @stillOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'Still owed'**
+  String get stillOwed;
+
+  /// No description provided for @dueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String dueOn(String date);
+
+  /// No description provided for @paidOnDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {date}'**
+  String paidOnDay(String date);
+
+  /// No description provided for @lateFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Late fee'**
+  String get lateFee;
+
+  /// No description provided for @lateFeeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if your lease sets one. It is added once to each charge still unpaid after the grace days.'**
+  String get lateFeeHelp;
+
+  /// No description provided for @lateFeeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get lateFeeNone;
+
+  /// No description provided for @lateFeeFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'A fixed amount'**
+  String get lateFeeFixed;
+
+  /// No description provided for @lateFeePercent.
+  ///
+  /// In en, this message translates to:
+  /// **'A percentage of what is unpaid'**
+  String get lateFeePercent;
+
+  /// No description provided for @lateFeeAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Late fee amount'**
+  String get lateFeeAmount;
+
+  /// No description provided for @lateFeePercentOfUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Percentage of what is unpaid'**
+  String get lateFeePercentOfUnpaid;
+
+  /// No description provided for @lateFeePercentInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a percentage above 0, up to 100.'**
+  String get lateFeePercentInvalid;
+
+  /// No description provided for @lateFeeGraceDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Grace days'**
+  String get lateFeeGraceDays;
+
+  /// No description provided for @lateFeeGraceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Days after the due day before the fee is added.'**
+  String get lateFeeGraceHelp;
+
+  /// No description provided for @percentOfUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of what is unpaid'**
+  String percentOfUnpaid(String percent);
+
+  /// No description provided for @lateFeeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{fee} after {days, plural, =1{1 day} other{{days} days}}'**
+  String lateFeeValue(String fee, int days);
+
+  /// No description provided for @billingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent and payments'**
+  String get billingTitle;
+
+  /// No description provided for @moneySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'In all'**
+  String get moneySummary;
+
+  /// No description provided for @arrearsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is late'**
+  String get arrearsTitle;
+
+  /// No description provided for @arrearsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} late for {days, plural, =1{1 day} other{{days} days}}'**
+  String arrearsDetail(String amount, int days);
+
+  /// No description provided for @recentPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent payments'**
+  String get recentPayments;
+
+  /// No description provided for @noPaymentsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments yet'**
+  String get noPaymentsYet;
+
+  /// No description provided for @noPaymentsYetText.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments you record, in cash, by bank or by mobile money, appear here with their receipts.'**
+  String get noPaymentsYetText;
+
+  /// No description provided for @lateInAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get lateInAll;
+
+  /// No description provided for @owedInAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Still owed'**
+  String get owedInAll;
 }
 
 class _AppLocalizationsDelegate

@@ -8,6 +8,7 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework.exceptions import PermissionDenied, ValidationError
 
 from audit import actions
+from billing import issuing
 from organisations.permissions import MANAGERS_ONLY
 from organisations.roles import Permission
 from organisations.services import managers_of
@@ -33,6 +34,10 @@ KEY_TERMS = (
     "due_day",
     "deposit",
     "notice_days",
+    "late_fee_kind",
+    "late_fee_amount",
+    "late_fee_percent",
+    "late_fee_grace_days",
 )
 
 
@@ -44,11 +49,14 @@ def require_tenant_manager(actor):
 @transaction.atomic
 def create(request, actor, serializer, **extra):
     require_tenant_manager(actor)
+    if serializer.Meta.model is Lease:
+        extra.setdefault("billing_starts_on", issuing.billing_start_for(serializer.validated_data))
     instance = serializer.save(organisation=actor.organisation, **extra)
     audit.created(request, instance)
     notify(request, instance, ChangeEvent.Kind.CREATED, audit.snapshot(instance))
     if isinstance(instance, Lease):
         _touch_tenant(instance.tenant_id)
+        issuing.lease_saved(request, instance)
     return instance
 
 
@@ -68,6 +76,8 @@ def update(request, actor, serializer):
         notify(request, instance, ChangeEvent.Kind.UPDATED, changes)
         if isinstance(instance, Lease) and "ended_on" in changes:
             _touch_tenant(instance.tenant_id)
+    if isinstance(instance, Lease):
+        issuing.lease_saved(request, instance, changes)
     return instance
 
 
@@ -127,6 +137,11 @@ def _check_can_delete(instance):
     ):
         raise ValidationError(
             {"lease": _("This lease was confirmed or has deposit records. End it instead.")},
+            code="has_history",
+        )
+    if isinstance(instance, Lease) and (instance.invoices.exists() or instance.payments.exists()):
+        raise ValidationError(
+            {"lease": _("This lease has invoices or payments. End it instead.")},
             code="has_history",
         )
     if isinstance(instance, DepositEntry):

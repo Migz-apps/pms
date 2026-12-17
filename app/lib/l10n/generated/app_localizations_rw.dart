@@ -1369,4 +1369,275 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get landmark => 'Ikimenyetso kiyiranga';
+
+  @override
+  String get chargeRent => 'Ubukode';
+
+  @override
+  String get chargeServiceCharge => 'Amafaranga ya serivisi';
+
+  @override
+  String get chargeUtilities => 'Amazi n\'amashanyarazi';
+
+  @override
+  String get chargeLateFee => 'Amande y\'ubukererwe';
+
+  @override
+  String get chargeOther => 'Ibindi';
+
+  @override
+  String get chargeOpeningBalance => 'Ibyari bisanzwe bibereyemo';
+
+  @override
+  String get chargeCredit => 'Iminsi isubijwe';
+
+  @override
+  String get paymentCash => 'Amafaranga mu ntoki';
+
+  @override
+  String get paymentBank => 'Banki';
+
+  @override
+  String get paymentMobileMoney => 'Mobile money';
+
+  @override
+  String get reversedBadge => 'Byaseswe';
+
+  @override
+  String get unpaidBadge => 'Ntibirishyurwa';
+
+  @override
+  String get reverseInvoiceTitle => 'Gusesa iki giciro?';
+
+  @override
+  String get reversePaymentTitle => 'Gusesa ubu bwishyu?';
+
+  @override
+  String billingReverseText(String amount) {
+    return 'Ibi byandika iseswa rya $amount, ry\'uyu munsi. Icyanditswe kigumaho, kigaragazwa ko cyaseswe. Nyuma y\'iminsi 7, itsinda rya porogaramu ni ryo ryonyine rishobora kugisesa.';
+  }
+
+  @override
+  String get billingReverseReasonNeeded => 'Vuga impamvu ibi biseswa.';
+
+  @override
+  String get recordPayment => 'Andika ubwishyu';
+
+  @override
+  String get paymentAmount => 'Amafaranga yishyuwe';
+
+  @override
+  String stillOwedNow(String amount) {
+    return 'Asigaye yishyurwa ubu: $amount';
+  }
+
+  @override
+  String get paidOn => 'Yishyuwe ku itariki';
+
+  @override
+  String get paidOnFuture => 'Iyi tariki ntiragera.';
+
+  @override
+  String get paidBy => 'Uburyo bwo kwishyura';
+
+  @override
+  String get paymentMethodNeeded => 'Hitamo uko byishyuwe.';
+
+  @override
+  String get paymentReferenceOptional => 'Indango (si ngombwa)';
+
+  @override
+  String get paymentReferenceHelp =>
+      'Urugero: nimero y\'igikorwa cya mobile money cyangwa indango ya banki.';
+
+  @override
+  String get noteOptional => 'Icyitonderwa (si ngombwa)';
+
+  @override
+  String get leaseEndedShort => 'ryarangiye';
+
+  @override
+  String get addCharge => 'Ongeraho igiciro';
+
+  @override
+  String get chargeKind => 'Icyo kigenewe';
+
+  @override
+  String get openingBalanceHelp =>
+      'Ibyo umupangayi yari asanzwe abereyemo mbere y\'uko utangira gukoresha porogaramu. Ntibibarwa nk\'inyungu y\'uyu mwaka.';
+
+  @override
+  String get chargeAmount => 'Amafaranga';
+
+  @override
+  String get chargeDueDate => 'Igihe cyo kwishyura';
+
+  @override
+  String get chargeNote => 'Icyo ari cyo';
+
+  @override
+  String get chargeNoteNeeded => 'Vuga icyo iki giciro kigenewe.';
+
+  @override
+  String get paymentTitle => 'Ubwishyu';
+
+  @override
+  String get paymentGone => 'Ubu bwishyu ntibukiri hano';
+
+  @override
+  String get receiptAfterSync => 'Inyemezabwishyu nyuma yo guhuza';
+
+  @override
+  String get receiptTitle => 'Inyemezabwishyu';
+
+  @override
+  String get receiptNumber => 'Nimero';
+
+  @override
+  String get numberAfterSync => 'Nimero nyuma yo guhuza';
+
+  @override
+  String get receivedFrom => 'Yishyuwe na';
+
+  @override
+  String get paymentReference => 'Indango';
+
+  @override
+  String get note => 'Icyitonderwa';
+
+  @override
+  String get openReceipt => 'Fungura inyemezabwishyu';
+
+  @override
+  String get shareReceipt => 'Sangiza';
+
+  @override
+  String get creditAfterPayment => 'Amafaranga yarenzeho nyuma y\'iri yishyura';
+
+  @override
+  String get owedAfterPayment => 'Asigaye yishyurwa nyuma y\'iri yishyura';
+
+  @override
+  String get billingNotStarted =>
+      'Ubukode butangira kwishyuzwa iyo aya masezerano ageze kuri seriveri.';
+
+  @override
+  String billingStartsOn(String date) {
+    return 'Ubukode bwishyuzwa guhera ku wa $date, mbere ya buri gihe cyo kwishyura.';
+  }
+
+  @override
+  String get chargesTitle => 'Ibiciro';
+
+  @override
+  String get paymentsTitle => 'Ubwishyu';
+
+  @override
+  String get showAll => 'Erekana byose';
+
+  @override
+  String lateSince(String date) {
+    return 'Byatinze kuva ku wa $date';
+  }
+
+  @override
+  String get tenantCredit => 'Byishyuwe mbere';
+
+  @override
+  String get stillOwed => 'Asigaye yishyurwa';
+
+  @override
+  String dueOn(String date) {
+    return 'Kwishyura ku wa $date';
+  }
+
+  @override
+  String paidOnDay(String date) {
+    return 'Yishyuwe ku wa $date';
+  }
+
+  @override
+  String get lateFee => 'Amande y\'ubukererwe';
+
+  @override
+  String get lateFeeHelp =>
+      'Niba amasezerano yawe ayiteganya gusa. Yongerwa rimwe kuri buri giciro kitarishyurwa nyuma y\'iminsi y\'imbabazi.';
+
+  @override
+  String get lateFeeNone => 'Nta yo';
+
+  @override
+  String get lateFeeFixed => 'Amafaranga adahinduka';
+
+  @override
+  String get lateFeePercent => 'Ijanisha ry\'ibitarishyurwa';
+
+  @override
+  String get lateFeeAmount => 'Amafaranga y\'amande';
+
+  @override
+  String get lateFeePercentOfUnpaid => 'Ijanisha ry\'ibitarishyurwa';
+
+  @override
+  String get lateFeePercentInvalid =>
+      'Andika ijanisha riruta 0, ritarenze 100.';
+
+  @override
+  String get lateFeeGraceDays => 'Iminsi y\'imbabazi';
+
+  @override
+  String get lateFeeGraceHelp =>
+      'Iminsi nyuma y\'igihe cyo kwishyura mbere y\'uko amande yongerwaho.';
+
+  @override
+  String percentOfUnpaid(String percent) {
+    return '$percent% by\'ibitarishyurwa';
+  }
+
+  @override
+  String lateFeeValue(String fee, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'iminsi $days',
+      one: 'umunsi 1',
+    );
+    return '$fee nyuma y\'$_temp0';
+  }
+
+  @override
+  String get billingTitle => 'Ubukode n\'ubwishyu';
+
+  @override
+  String get moneySummary => 'Byose hamwe';
+
+  @override
+  String get arrearsTitle => 'Abatinze kwishyura';
+
+  @override
+  String arrearsDetail(String amount, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'iminsi $days',
+      one: 'umunsi 1',
+    );
+    return '$amount byatinze $_temp0';
+  }
+
+  @override
+  String get recentPayments => 'Ubwishyu bwa vuba';
+
+  @override
+  String get noPaymentsYet => 'Nta bwishyu buraboneka';
+
+  @override
+  String get noPaymentsYetText =>
+      'Ubwishyu wanditse, mu ntoki, binyuze kuri banki cyangwa kuri mobile money, bugaragara hano hamwe n\'inyemezabwishyu zabwo.';
+
+  @override
+  String get lateInAll => 'Byatinze';
+
+  @override
+  String get owedInAll => 'Asigaye yishyurwa';
 }

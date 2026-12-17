@@ -223,6 +223,10 @@ class LeaseRepository {
     'due_day',
     'deposit',
     'notice_days',
+    'late_fee_kind',
+    'late_fee_amount',
+    'late_fee_percent',
+    'late_fee_grace_days',
   ];
 
   bool _sameTerms(Map<String, Object?> before, Map<String, Object?> after) =>

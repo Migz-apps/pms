@@ -23,6 +23,8 @@ class Permission(models.TextChoices):
     MANAGE_TENANTS = "manage_tenants"
     # Lease terms, deposits and lease documents: money and contracts, not for staff.
     VIEW_LEASES = "view_leases"
+    # Recording by hand what tenants paid, and charges beyond the rent: owners and managers.
+    RECORD_MONEY = "record_money"
     # Undoing a recorded money event: owners only, so whoever records money cannot also
     # quietly undo it.
     REVERSE_MONEY = "reverse_money"

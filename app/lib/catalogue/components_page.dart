@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:pms/catalogue/billing_samples.dart';
 import 'package:pms/catalogue/property_samples.dart';
 import 'package:pms/catalogue/tenancy_samples.dart';
 import 'package:pms/ui/core/shell/account_menu.dart';
@@ -134,6 +135,8 @@ class ComponentsPage extends StatelessWidget {
         const PropertySamples(),
         const SectionHeader('Tenancies: amounts, attention, documents'),
         const TenancySamples(),
+        const SectionHeader('Billing: amounts, invoices and payments, choices'),
+        const BillingSamples(),
         const SectionHeader('Dialogs'),
         _wrap([
           OutlinedButton(

@@ -117,6 +117,7 @@ class _EntryTile extends StatelessWidget {
               child: StatusBadge(
                 label: texts.depositReversed,
                 tone: StatusTone.neutral,
+                icon: Icons.undo,
               ),
             ),
         ],

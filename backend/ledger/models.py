@@ -25,11 +25,17 @@ class Account(BaseModel):
         DEPOSIT_DEDUCTIONS = chart.DEPOSIT_DEDUCTIONS, "Deposit deductions kept"
         TENANTS_OWE = chart.TENANTS_OWE, "Tenants owe"
         RENT_INCOME = chart.RENT_INCOME, "Rent income"
+        SERVICE_CHARGE_INCOME = chart.SERVICE_CHARGE_INCOME, "Service charge income"
+        UTILITIES_INCOME = chart.UTILITIES_INCOME, "Utilities income"
+        LATE_FEE_INCOME = chart.LATE_FEE_INCOME, "Late fee income"
+        OTHER_INCOME = chart.OTHER_INCOME, "Other income"
+        OPENING_BALANCES = chart.OPENING_BALANCES, "Opening balances"
 
     class Type(models.TextChoices):
         ASSET = "asset", "Asset"
         LIABILITY = "liability", "Liability"
         INCOME = "income", "Income"
+        EQUITY = "equity", "Equity"
 
     organisation = models.ForeignKey(
         Organisation, on_delete=models.PROTECT, related_name="ledger_accounts"
@@ -55,6 +61,9 @@ class LedgerTransaction(BaseModel):
         DEPOSIT_RECEIVED = "deposit_received", "Deposit received"
         DEPOSIT_DEDUCTION = "deposit_deduction", "Deposit deduction"
         DEPOSIT_REFUND = "deposit_refund", "Deposit refund"
+        INVOICE = "invoice", "Invoice"
+        CREDIT = "credit", "Credit"
+        PAYMENT = "payment", "Payment"
         REVERSAL = "reversal", "Reversal"
 
     organisation = models.ForeignKey(

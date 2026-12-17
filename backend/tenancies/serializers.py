@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
@@ -6,8 +8,12 @@ from accounts.encryption import contact_fingerprint
 from core.fields import MoneyField
 from countries.phone import normalize_phone
 from properties.serializers import ArchivableSerializer, OrganisationRecordsMixin
+from tenancies.late_fee_terms import LateFeeKind
 from tenancies.models import LAST_DUE_DAY, RENT_PERIOD_MONTHS, Lease, Tenant
 from tenancies.rules import has_active_lease
+
+# Longest wait before a late fee: a year.
+MAX_GRACE_DAYS = 365
 
 TAKEN = {
     "phone": _("Another tenant already has this phone number."),
@@ -112,13 +118,28 @@ class StaffTenantSerializer(TenantSerializer):
 
 
 class LeaseSerializer(MoneyAttributesMixin, OrganisationRecordsMixin, serializers.ModelSerializer):
-    money_fields = ("rent", "deposit")
+    money_fields = ("rent", "deposit", "late_fee_amount")
     organisation = serializers.PrimaryKeyRelatedField(read_only=True)
     rent = MoneyField()
     deposit = MoneyField(required=False, allow_null=True)
     rent_period_months = serializers.ChoiceField(choices=RENT_PERIOD_MONTHS)
     due_day = serializers.IntegerField(min_value=1, max_value=LAST_DUE_DAY)
     notice_days = serializers.IntegerField(min_value=0, required=False, allow_null=True)
+    late_fee_kind = serializers.ChoiceField(
+        choices=LateFeeKind.choices, allow_blank=True, required=False
+    )
+    late_fee_amount = MoneyField(required=False, allow_null=True)
+    late_fee_percent = serializers.DecimalField(
+        max_digits=5,
+        decimal_places=2,
+        min_value=Decimal("0.01"),
+        max_value=Decimal(100),
+        required=False,
+        allow_null=True,
+    )
+    late_fee_grace_days = serializers.IntegerField(
+        min_value=0, max_value=MAX_GRACE_DAYS, required=False, allow_null=True
+    )
     acknowledged = serializers.SerializerMethodField()
 
     class Meta:
@@ -135,13 +156,18 @@ class LeaseSerializer(MoneyAttributesMixin, OrganisationRecordsMixin, serializer
             "due_day",
             "deposit",
             "notice_days",
+            "late_fee_kind",
+            "late_fee_amount",
+            "late_fee_percent",
+            "late_fee_grace_days",
+            "billing_starts_on",
             "ended_on",
             "acknowledged",
             "acknowledged_at",
             "created_at",
             "updated_at",
         )
-        read_only_fields = ("acknowledged_at",)
+        read_only_fields = ("acknowledged_at", "billing_starts_on")
         validators = ()
 
     def __init__(self, *args, **kwargs):
@@ -153,6 +179,7 @@ class LeaseSerializer(MoneyAttributesMixin, OrganisationRecordsMixin, serializer
             currency = organisation.country.currency
             self.fields["rent"].expected_currency = currency
             self.fields["deposit"].expected_currency = currency
+            self.fields["late_fee_amount"].expected_currency = currency
         if self.instance is not None:
             self.fields["unit"].read_only = True
             self.fields["tenant"].read_only = True
@@ -184,4 +211,31 @@ class LeaseSerializer(MoneyAttributesMixin, OrganisationRecordsMixin, serializer
                     {"unit": _("This unit already has an active lease. End it first.")},
                     code="unit_has_lease",
                 )
+        return self._late_fee(attrs, current)
+
+    @staticmethod
+    def _late_fee(attrs, current):
+        """No late fee, or a complete one: the values of the other kind are cleared."""
+        kind = current("late_fee_kind") or ""
+        attrs["late_fee_kind"] = kind
+        if kind == "":
+            for name in ("late_fee_amount", "late_fee_percent", "late_fee_grace_days"):
+                attrs[name] = None
+            return attrs
+        needed, cleared = (
+            ("late_fee_amount", "late_fee_percent")
+            if kind == LateFeeKind.FIXED
+            else ("late_fee_percent", "late_fee_amount")
+        )
+        attrs[cleared] = None
+        for name in (needed, "late_fee_grace_days"):
+            if current(name) is None:
+                raise serializers.ValidationError(
+                    {name: _("Complete the late fee, or remove it.")}, code="late_fee_incomplete"
+                )
+        amount = current("late_fee_amount")
+        if amount is not None and amount.hundredths <= 0:
+            raise serializers.ValidationError(
+                {"late_fee_amount": _("Enter an amount above zero.")}, code="amount_not_positive"
+            )
         return attrs

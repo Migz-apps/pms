@@ -6,6 +6,7 @@ import 'package:pms/ui/core/shell/adaptive_shell.dart';
 import 'package:pms/ui/core/shell/more_page.dart';
 import 'package:pms/ui/core/shell/placeholder_page.dart';
 import 'package:pms/ui/core/shell/portal.dart';
+import 'package:pms/ui/money/money_page.dart';
 import 'package:pms/ui/properties/building_screen.dart';
 import 'package:pms/ui/properties/properties_page.dart';
 import 'package:pms/ui/properties/property_providers.dart';
@@ -176,6 +177,13 @@ Widget _page(
         when _isTenantsSection(portal, destination, organisationId) =>
       TenantsPage(
         organisationId: organisationId!,
+        title: destination.label(texts),
+        canEdit: canManage,
+      ),
+    Destination.money
+        when portal == Portal.landlord && organisationId != null =>
+      MoneyPage(
+        organisationId: organisationId,
         title: destination.label(texts),
         canEdit: canManage,
       ),

@@ -1,0 +1,79 @@
+{
+  "periods": [
+    {
+      "name": "a lease starting between due days first pays for the days until the due day",
+      "rent": "150000.00",
+      "months": 1,
+      "due_day": 5,
+      "start": "2027-03-10",
+      "last_day": null,
+      "take": 3,
+      "expect": [
+        ["2027-03-10", "2027-04-04", "125807.00"],
+        ["2027-04-05", "2027-05-04", "150000.00"],
+        ["2027-05-05", "2027-06-04", "150000.00"]
+      ]
+    },
+    {
+      "name": "quarterly rent starting on its due day",
+      "rent": "450000.00",
+      "months": 3,
+      "due_day": 1,
+      "start": "2027-01-01",
+      "last_day": null,
+      "take": 2,
+      "expect": [
+        ["2027-01-01", "2027-03-31", "450000.00"],
+        ["2027-04-01", "2027-06-30", "450000.00"]
+      ]
+    },
+    {
+      "name": "a lease ending mid-period pays for the days it lasts",
+      "rent": "150000.00",
+      "months": 1,
+      "due_day": 5,
+      "start": "2027-01-05",
+      "last_day": "2027-02-20",
+      "take": 10,
+      "expect": [
+        ["2027-01-05", "2027-02-04", "150000.00"],
+        ["2027-02-05", "2027-02-20", "85715.00"]
+      ]
+    },
+    {
+      "name": "a quarterly lease starting between due days, across a year end",
+      "rent": "450000.00",
+      "months": 3,
+      "due_day": 10,
+      "start": "2027-02-01",
+      "last_day": null,
+      "take": 2,
+      "expect": [
+        ["2027-02-01", "2027-02-09", "44022.00"],
+        ["2027-02-10", "2027-05-09", "450000.00"]
+      ]
+    },
+    {
+      "name": "nothing after the lease's last day",
+      "rent": "150000.00",
+      "months": 1,
+      "due_day": 5,
+      "start": "2027-03-05",
+      "last_day": "2027-03-01",
+      "take": 10,
+      "expect": []
+    }
+  ],
+  "billing_start": [
+    {"name": "a new lease is charged from its start", "start": "2027-03-10", "recorded": "2027-03-01", "due_day": 5, "expect": "2027-03-10"},
+    {"name": "a running lease is charged from its next due day", "start": "2026-06-01", "recorded": "2027-03-10", "due_day": 5, "expect": "2027-04-05"},
+    {"name": "a running lease recorded on its due day starts that day", "start": "2026-06-01", "recorded": "2027-03-05", "due_day": 5, "expect": "2027-03-05"},
+    {"name": "the next due day can be in the next year", "start": "2026-06-01", "recorded": "2027-12-20", "due_day": 5, "expect": "2028-01-05"}
+  ],
+  "unused_part": [
+    {"name": "days after the last day are given back", "amount": "150000.00", "start": "2027-04-05", "end": "2027-05-04", "last_day": "2027-04-14", "expect": "100000.00"},
+    {"name": "a period after the last day is given back whole", "amount": "150000.00", "start": "2027-04-05", "end": "2027-05-04", "last_day": "2027-04-01", "expect": "150000.00"},
+    {"name": "the days used are rounded up, so what is given back is a whole amount", "amount": "150000.00", "start": "2027-05-05", "end": "2027-06-04", "last_day": "2027-05-14", "expect": "101612.00"},
+    {"name": "nothing back when the lease lasts the whole period", "amount": "150000.00", "start": "2027-04-05", "end": "2027-05-04", "last_day": "2027-05-04", "expect": "0.00"}
+  ]
+}

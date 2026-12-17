@@ -39,6 +39,17 @@ class Leases extends Table {
   TextColumn get depositAmount => text().nullable()();
   TextColumn get depositCurrency => text().nullable()();
   IntColumn get noticeDays => integer().nullable()();
+
+  /// Optional late fee (version 7): "fixed" with an amount, or "percent" of
+  /// what is unpaid; null or empty for none.
+  TextColumn get lateFeeKind => text().nullable()();
+  TextColumn get lateFeeAmount => text().nullable()();
+  TextColumn get lateFeeCurrency => text().nullable()();
+  TextColumn get lateFeePercent => text().nullable()();
+  IntColumn get lateFeeGraceDays => integer().nullable()();
+
+  /// The first day rent is charged, set by the server (version 7).
+  TextColumn get billingStartsOn => text().nullable()();
   TextColumn get endedOn => text().nullable()();
   // The tenant confirmed these terms in the app.
   BoolColumn get acknowledged => boolean().withDefault(const Constant(false))();

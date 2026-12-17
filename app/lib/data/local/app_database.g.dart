@@ -4601,6 +4601,72 @@ class $LeasesTable extends Leases with TableInfo<$LeasesTable, LocalLease> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _lateFeeKindMeta = const VerificationMeta(
+    'lateFeeKind',
+  );
+  @override
+  late final GeneratedColumn<String> lateFeeKind = GeneratedColumn<String>(
+    'late_fee_kind',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lateFeeAmountMeta = const VerificationMeta(
+    'lateFeeAmount',
+  );
+  @override
+  late final GeneratedColumn<String> lateFeeAmount = GeneratedColumn<String>(
+    'late_fee_amount',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lateFeeCurrencyMeta = const VerificationMeta(
+    'lateFeeCurrency',
+  );
+  @override
+  late final GeneratedColumn<String> lateFeeCurrency = GeneratedColumn<String>(
+    'late_fee_currency',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lateFeePercentMeta = const VerificationMeta(
+    'lateFeePercent',
+  );
+  @override
+  late final GeneratedColumn<String> lateFeePercent = GeneratedColumn<String>(
+    'late_fee_percent',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lateFeeGraceDaysMeta = const VerificationMeta(
+    'lateFeeGraceDays',
+  );
+  @override
+  late final GeneratedColumn<int> lateFeeGraceDays = GeneratedColumn<int>(
+    'late_fee_grace_days',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _billingStartsOnMeta = const VerificationMeta(
+    'billingStartsOn',
+  );
+  @override
+  late final GeneratedColumn<String> billingStartsOn = GeneratedColumn<String>(
+    'billing_starts_on',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _endedOnMeta = const VerificationMeta(
     'endedOn',
   );
@@ -4642,6 +4708,12 @@ class $LeasesTable extends Leases with TableInfo<$LeasesTable, LocalLease> {
     depositAmount,
     depositCurrency,
     noticeDays,
+    lateFeeKind,
+    lateFeeAmount,
+    lateFeeCurrency,
+    lateFeePercent,
+    lateFeeGraceDays,
+    billingStartsOn,
     endedOn,
     acknowledged,
   ];
@@ -4765,6 +4837,60 @@ class $LeasesTable extends Leases with TableInfo<$LeasesTable, LocalLease> {
         noticeDays.isAcceptableOrUnknown(data['notice_days']!, _noticeDaysMeta),
       );
     }
+    if (data.containsKey('late_fee_kind')) {
+      context.handle(
+        _lateFeeKindMeta,
+        lateFeeKind.isAcceptableOrUnknown(
+          data['late_fee_kind']!,
+          _lateFeeKindMeta,
+        ),
+      );
+    }
+    if (data.containsKey('late_fee_amount')) {
+      context.handle(
+        _lateFeeAmountMeta,
+        lateFeeAmount.isAcceptableOrUnknown(
+          data['late_fee_amount']!,
+          _lateFeeAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('late_fee_currency')) {
+      context.handle(
+        _lateFeeCurrencyMeta,
+        lateFeeCurrency.isAcceptableOrUnknown(
+          data['late_fee_currency']!,
+          _lateFeeCurrencyMeta,
+        ),
+      );
+    }
+    if (data.containsKey('late_fee_percent')) {
+      context.handle(
+        _lateFeePercentMeta,
+        lateFeePercent.isAcceptableOrUnknown(
+          data['late_fee_percent']!,
+          _lateFeePercentMeta,
+        ),
+      );
+    }
+    if (data.containsKey('late_fee_grace_days')) {
+      context.handle(
+        _lateFeeGraceDaysMeta,
+        lateFeeGraceDays.isAcceptableOrUnknown(
+          data['late_fee_grace_days']!,
+          _lateFeeGraceDaysMeta,
+        ),
+      );
+    }
+    if (data.containsKey('billing_starts_on')) {
+      context.handle(
+        _billingStartsOnMeta,
+        billingStartsOn.isAcceptableOrUnknown(
+          data['billing_starts_on']!,
+          _billingStartsOnMeta,
+        ),
+      );
+    }
     if (data.containsKey('ended_on')) {
       context.handle(
         _endedOnMeta,
@@ -4841,6 +4967,30 @@ class $LeasesTable extends Leases with TableInfo<$LeasesTable, LocalLease> {
         DriftSqlType.int,
         data['${effectivePrefix}notice_days'],
       ),
+      lateFeeKind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}late_fee_kind'],
+      ),
+      lateFeeAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}late_fee_amount'],
+      ),
+      lateFeeCurrency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}late_fee_currency'],
+      ),
+      lateFeePercent: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}late_fee_percent'],
+      ),
+      lateFeeGraceDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}late_fee_grace_days'],
+      ),
+      billingStartsOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}billing_starts_on'],
+      ),
       endedOn: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}ended_on'],
@@ -4872,6 +5022,17 @@ class LocalLease extends DataClass implements Insertable<LocalLease> {
   final String? depositAmount;
   final String? depositCurrency;
   final int? noticeDays;
+
+  /// Optional late fee (version 7): "fixed" with an amount, or "percent" of
+  /// what is unpaid; null or empty for none.
+  final String? lateFeeKind;
+  final String? lateFeeAmount;
+  final String? lateFeeCurrency;
+  final String? lateFeePercent;
+  final int? lateFeeGraceDays;
+
+  /// The first day rent is charged, set by the server (version 7).
+  final String? billingStartsOn;
   final String? endedOn;
   final bool acknowledged;
   const LocalLease({
@@ -4888,6 +5049,12 @@ class LocalLease extends DataClass implements Insertable<LocalLease> {
     this.depositAmount,
     this.depositCurrency,
     this.noticeDays,
+    this.lateFeeKind,
+    this.lateFeeAmount,
+    this.lateFeeCurrency,
+    this.lateFeePercent,
+    this.lateFeeGraceDays,
+    this.billingStartsOn,
     this.endedOn,
     required this.acknowledged,
   });
@@ -4914,6 +5081,24 @@ class LocalLease extends DataClass implements Insertable<LocalLease> {
     }
     if (!nullToAbsent || noticeDays != null) {
       map['notice_days'] = Variable<int>(noticeDays);
+    }
+    if (!nullToAbsent || lateFeeKind != null) {
+      map['late_fee_kind'] = Variable<String>(lateFeeKind);
+    }
+    if (!nullToAbsent || lateFeeAmount != null) {
+      map['late_fee_amount'] = Variable<String>(lateFeeAmount);
+    }
+    if (!nullToAbsent || lateFeeCurrency != null) {
+      map['late_fee_currency'] = Variable<String>(lateFeeCurrency);
+    }
+    if (!nullToAbsent || lateFeePercent != null) {
+      map['late_fee_percent'] = Variable<String>(lateFeePercent);
+    }
+    if (!nullToAbsent || lateFeeGraceDays != null) {
+      map['late_fee_grace_days'] = Variable<int>(lateFeeGraceDays);
+    }
+    if (!nullToAbsent || billingStartsOn != null) {
+      map['billing_starts_on'] = Variable<String>(billingStartsOn);
     }
     if (!nullToAbsent || endedOn != null) {
       map['ended_on'] = Variable<String>(endedOn);
@@ -4945,6 +5130,24 @@ class LocalLease extends DataClass implements Insertable<LocalLease> {
       noticeDays: noticeDays == null && nullToAbsent
           ? const Value.absent()
           : Value(noticeDays),
+      lateFeeKind: lateFeeKind == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lateFeeKind),
+      lateFeeAmount: lateFeeAmount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lateFeeAmount),
+      lateFeeCurrency: lateFeeCurrency == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lateFeeCurrency),
+      lateFeePercent: lateFeePercent == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lateFeePercent),
+      lateFeeGraceDays: lateFeeGraceDays == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lateFeeGraceDays),
+      billingStartsOn: billingStartsOn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(billingStartsOn),
       endedOn: endedOn == null && nullToAbsent
           ? const Value.absent()
           : Value(endedOn),
@@ -4971,6 +5174,12 @@ class LocalLease extends DataClass implements Insertable<LocalLease> {
       depositAmount: serializer.fromJson<String?>(json['depositAmount']),
       depositCurrency: serializer.fromJson<String?>(json['depositCurrency']),
       noticeDays: serializer.fromJson<int?>(json['noticeDays']),
+      lateFeeKind: serializer.fromJson<String?>(json['lateFeeKind']),
+      lateFeeAmount: serializer.fromJson<String?>(json['lateFeeAmount']),
+      lateFeeCurrency: serializer.fromJson<String?>(json['lateFeeCurrency']),
+      lateFeePercent: serializer.fromJson<String?>(json['lateFeePercent']),
+      lateFeeGraceDays: serializer.fromJson<int?>(json['lateFeeGraceDays']),
+      billingStartsOn: serializer.fromJson<String?>(json['billingStartsOn']),
       endedOn: serializer.fromJson<String?>(json['endedOn']),
       acknowledged: serializer.fromJson<bool>(json['acknowledged']),
     );
@@ -4992,6 +5201,12 @@ class LocalLease extends DataClass implements Insertable<LocalLease> {
       'depositAmount': serializer.toJson<String?>(depositAmount),
       'depositCurrency': serializer.toJson<String?>(depositCurrency),
       'noticeDays': serializer.toJson<int?>(noticeDays),
+      'lateFeeKind': serializer.toJson<String?>(lateFeeKind),
+      'lateFeeAmount': serializer.toJson<String?>(lateFeeAmount),
+      'lateFeeCurrency': serializer.toJson<String?>(lateFeeCurrency),
+      'lateFeePercent': serializer.toJson<String?>(lateFeePercent),
+      'lateFeeGraceDays': serializer.toJson<int?>(lateFeeGraceDays),
+      'billingStartsOn': serializer.toJson<String?>(billingStartsOn),
       'endedOn': serializer.toJson<String?>(endedOn),
       'acknowledged': serializer.toJson<bool>(acknowledged),
     };
@@ -5011,6 +5226,12 @@ class LocalLease extends DataClass implements Insertable<LocalLease> {
     Value<String?> depositAmount = const Value.absent(),
     Value<String?> depositCurrency = const Value.absent(),
     Value<int?> noticeDays = const Value.absent(),
+    Value<String?> lateFeeKind = const Value.absent(),
+    Value<String?> lateFeeAmount = const Value.absent(),
+    Value<String?> lateFeeCurrency = const Value.absent(),
+    Value<String?> lateFeePercent = const Value.absent(),
+    Value<int?> lateFeeGraceDays = const Value.absent(),
+    Value<String?> billingStartsOn = const Value.absent(),
     Value<String?> endedOn = const Value.absent(),
     bool? acknowledged,
   }) => LocalLease(
@@ -5031,6 +5252,22 @@ class LocalLease extends DataClass implements Insertable<LocalLease> {
         ? depositCurrency.value
         : this.depositCurrency,
     noticeDays: noticeDays.present ? noticeDays.value : this.noticeDays,
+    lateFeeKind: lateFeeKind.present ? lateFeeKind.value : this.lateFeeKind,
+    lateFeeAmount: lateFeeAmount.present
+        ? lateFeeAmount.value
+        : this.lateFeeAmount,
+    lateFeeCurrency: lateFeeCurrency.present
+        ? lateFeeCurrency.value
+        : this.lateFeeCurrency,
+    lateFeePercent: lateFeePercent.present
+        ? lateFeePercent.value
+        : this.lateFeePercent,
+    lateFeeGraceDays: lateFeeGraceDays.present
+        ? lateFeeGraceDays.value
+        : this.lateFeeGraceDays,
+    billingStartsOn: billingStartsOn.present
+        ? billingStartsOn.value
+        : this.billingStartsOn,
     endedOn: endedOn.present ? endedOn.value : this.endedOn,
     acknowledged: acknowledged ?? this.acknowledged,
   );
@@ -5063,6 +5300,24 @@ class LocalLease extends DataClass implements Insertable<LocalLease> {
       noticeDays: data.noticeDays.present
           ? data.noticeDays.value
           : this.noticeDays,
+      lateFeeKind: data.lateFeeKind.present
+          ? data.lateFeeKind.value
+          : this.lateFeeKind,
+      lateFeeAmount: data.lateFeeAmount.present
+          ? data.lateFeeAmount.value
+          : this.lateFeeAmount,
+      lateFeeCurrency: data.lateFeeCurrency.present
+          ? data.lateFeeCurrency.value
+          : this.lateFeeCurrency,
+      lateFeePercent: data.lateFeePercent.present
+          ? data.lateFeePercent.value
+          : this.lateFeePercent,
+      lateFeeGraceDays: data.lateFeeGraceDays.present
+          ? data.lateFeeGraceDays.value
+          : this.lateFeeGraceDays,
+      billingStartsOn: data.billingStartsOn.present
+          ? data.billingStartsOn.value
+          : this.billingStartsOn,
       endedOn: data.endedOn.present ? data.endedOn.value : this.endedOn,
       acknowledged: data.acknowledged.present
           ? data.acknowledged.value
@@ -5086,6 +5341,12 @@ class LocalLease extends DataClass implements Insertable<LocalLease> {
           ..write('depositAmount: $depositAmount, ')
           ..write('depositCurrency: $depositCurrency, ')
           ..write('noticeDays: $noticeDays, ')
+          ..write('lateFeeKind: $lateFeeKind, ')
+          ..write('lateFeeAmount: $lateFeeAmount, ')
+          ..write('lateFeeCurrency: $lateFeeCurrency, ')
+          ..write('lateFeePercent: $lateFeePercent, ')
+          ..write('lateFeeGraceDays: $lateFeeGraceDays, ')
+          ..write('billingStartsOn: $billingStartsOn, ')
           ..write('endedOn: $endedOn, ')
           ..write('acknowledged: $acknowledged')
           ..write(')'))
@@ -5093,7 +5354,7 @@ class LocalLease extends DataClass implements Insertable<LocalLease> {
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     id,
     organisationId,
     unitId,
@@ -5107,9 +5368,15 @@ class LocalLease extends DataClass implements Insertable<LocalLease> {
     depositAmount,
     depositCurrency,
     noticeDays,
+    lateFeeKind,
+    lateFeeAmount,
+    lateFeeCurrency,
+    lateFeePercent,
+    lateFeeGraceDays,
+    billingStartsOn,
     endedOn,
     acknowledged,
-  );
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -5127,6 +5394,12 @@ class LocalLease extends DataClass implements Insertable<LocalLease> {
           other.depositAmount == this.depositAmount &&
           other.depositCurrency == this.depositCurrency &&
           other.noticeDays == this.noticeDays &&
+          other.lateFeeKind == this.lateFeeKind &&
+          other.lateFeeAmount == this.lateFeeAmount &&
+          other.lateFeeCurrency == this.lateFeeCurrency &&
+          other.lateFeePercent == this.lateFeePercent &&
+          other.lateFeeGraceDays == this.lateFeeGraceDays &&
+          other.billingStartsOn == this.billingStartsOn &&
           other.endedOn == this.endedOn &&
           other.acknowledged == this.acknowledged);
 }
@@ -5145,6 +5418,12 @@ class LeasesCompanion extends UpdateCompanion<LocalLease> {
   final Value<String?> depositAmount;
   final Value<String?> depositCurrency;
   final Value<int?> noticeDays;
+  final Value<String?> lateFeeKind;
+  final Value<String?> lateFeeAmount;
+  final Value<String?> lateFeeCurrency;
+  final Value<String?> lateFeePercent;
+  final Value<int?> lateFeeGraceDays;
+  final Value<String?> billingStartsOn;
   final Value<String?> endedOn;
   final Value<bool> acknowledged;
   final Value<int> rowid;
@@ -5162,6 +5441,12 @@ class LeasesCompanion extends UpdateCompanion<LocalLease> {
     this.depositAmount = const Value.absent(),
     this.depositCurrency = const Value.absent(),
     this.noticeDays = const Value.absent(),
+    this.lateFeeKind = const Value.absent(),
+    this.lateFeeAmount = const Value.absent(),
+    this.lateFeeCurrency = const Value.absent(),
+    this.lateFeePercent = const Value.absent(),
+    this.lateFeeGraceDays = const Value.absent(),
+    this.billingStartsOn = const Value.absent(),
     this.endedOn = const Value.absent(),
     this.acknowledged = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -5180,6 +5465,12 @@ class LeasesCompanion extends UpdateCompanion<LocalLease> {
     this.depositAmount = const Value.absent(),
     this.depositCurrency = const Value.absent(),
     this.noticeDays = const Value.absent(),
+    this.lateFeeKind = const Value.absent(),
+    this.lateFeeAmount = const Value.absent(),
+    this.lateFeeCurrency = const Value.absent(),
+    this.lateFeePercent = const Value.absent(),
+    this.lateFeeGraceDays = const Value.absent(),
+    this.billingStartsOn = const Value.absent(),
     this.endedOn = const Value.absent(),
     this.acknowledged = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -5206,6 +5497,12 @@ class LeasesCompanion extends UpdateCompanion<LocalLease> {
     Expression<String>? depositAmount,
     Expression<String>? depositCurrency,
     Expression<int>? noticeDays,
+    Expression<String>? lateFeeKind,
+    Expression<String>? lateFeeAmount,
+    Expression<String>? lateFeeCurrency,
+    Expression<String>? lateFeePercent,
+    Expression<int>? lateFeeGraceDays,
+    Expression<String>? billingStartsOn,
     Expression<String>? endedOn,
     Expression<bool>? acknowledged,
     Expression<int>? rowid,
@@ -5224,6 +5521,12 @@ class LeasesCompanion extends UpdateCompanion<LocalLease> {
       if (depositAmount != null) 'deposit_amount': depositAmount,
       if (depositCurrency != null) 'deposit_currency': depositCurrency,
       if (noticeDays != null) 'notice_days': noticeDays,
+      if (lateFeeKind != null) 'late_fee_kind': lateFeeKind,
+      if (lateFeeAmount != null) 'late_fee_amount': lateFeeAmount,
+      if (lateFeeCurrency != null) 'late_fee_currency': lateFeeCurrency,
+      if (lateFeePercent != null) 'late_fee_percent': lateFeePercent,
+      if (lateFeeGraceDays != null) 'late_fee_grace_days': lateFeeGraceDays,
+      if (billingStartsOn != null) 'billing_starts_on': billingStartsOn,
       if (endedOn != null) 'ended_on': endedOn,
       if (acknowledged != null) 'acknowledged': acknowledged,
       if (rowid != null) 'rowid': rowid,
@@ -5244,6 +5547,12 @@ class LeasesCompanion extends UpdateCompanion<LocalLease> {
     Value<String?>? depositAmount,
     Value<String?>? depositCurrency,
     Value<int?>? noticeDays,
+    Value<String?>? lateFeeKind,
+    Value<String?>? lateFeeAmount,
+    Value<String?>? lateFeeCurrency,
+    Value<String?>? lateFeePercent,
+    Value<int?>? lateFeeGraceDays,
+    Value<String?>? billingStartsOn,
     Value<String?>? endedOn,
     Value<bool>? acknowledged,
     Value<int>? rowid,
@@ -5262,6 +5571,12 @@ class LeasesCompanion extends UpdateCompanion<LocalLease> {
       depositAmount: depositAmount ?? this.depositAmount,
       depositCurrency: depositCurrency ?? this.depositCurrency,
       noticeDays: noticeDays ?? this.noticeDays,
+      lateFeeKind: lateFeeKind ?? this.lateFeeKind,
+      lateFeeAmount: lateFeeAmount ?? this.lateFeeAmount,
+      lateFeeCurrency: lateFeeCurrency ?? this.lateFeeCurrency,
+      lateFeePercent: lateFeePercent ?? this.lateFeePercent,
+      lateFeeGraceDays: lateFeeGraceDays ?? this.lateFeeGraceDays,
+      billingStartsOn: billingStartsOn ?? this.billingStartsOn,
       endedOn: endedOn ?? this.endedOn,
       acknowledged: acknowledged ?? this.acknowledged,
       rowid: rowid ?? this.rowid,
@@ -5310,6 +5625,24 @@ class LeasesCompanion extends UpdateCompanion<LocalLease> {
     if (noticeDays.present) {
       map['notice_days'] = Variable<int>(noticeDays.value);
     }
+    if (lateFeeKind.present) {
+      map['late_fee_kind'] = Variable<String>(lateFeeKind.value);
+    }
+    if (lateFeeAmount.present) {
+      map['late_fee_amount'] = Variable<String>(lateFeeAmount.value);
+    }
+    if (lateFeeCurrency.present) {
+      map['late_fee_currency'] = Variable<String>(lateFeeCurrency.value);
+    }
+    if (lateFeePercent.present) {
+      map['late_fee_percent'] = Variable<String>(lateFeePercent.value);
+    }
+    if (lateFeeGraceDays.present) {
+      map['late_fee_grace_days'] = Variable<int>(lateFeeGraceDays.value);
+    }
+    if (billingStartsOn.present) {
+      map['billing_starts_on'] = Variable<String>(billingStartsOn.value);
+    }
     if (endedOn.present) {
       map['ended_on'] = Variable<String>(endedOn.value);
     }
@@ -5338,6 +5671,12 @@ class LeasesCompanion extends UpdateCompanion<LocalLease> {
           ..write('depositAmount: $depositAmount, ')
           ..write('depositCurrency: $depositCurrency, ')
           ..write('noticeDays: $noticeDays, ')
+          ..write('lateFeeKind: $lateFeeKind, ')
+          ..write('lateFeeAmount: $lateFeeAmount, ')
+          ..write('lateFeeCurrency: $lateFeeCurrency, ')
+          ..write('lateFeePercent: $lateFeePercent, ')
+          ..write('lateFeeGraceDays: $lateFeeGraceDays, ')
+          ..write('billingStartsOn: $billingStartsOn, ')
           ..write('endedOn: $endedOn, ')
           ..write('acknowledged: $acknowledged, ')
           ..write('rowid: $rowid')
@@ -6417,6 +6756,2600 @@ class LeaseDocumentsCompanion extends UpdateCompanion<LocalLeaseDocument> {
           ..write('pages: $pages, ')
           ..write('sizeBytes: $sizeBytes, ')
           ..write('position: $position, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $InvoicesTable extends Invoices
+    with TableInfo<$InvoicesTable, LocalInvoice> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $InvoicesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _leaseIdMeta = const VerificationMeta(
+    'leaseId',
+  );
+  @override
+  late final GeneratedColumn<String> leaseId = GeneratedColumn<String>(
+    'lease_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _numberMeta = const VerificationMeta('number');
+  @override
+  late final GeneratedColumn<String> number = GeneratedColumn<String>(
+    'number',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<String> amount = GeneratedColumn<String>(
+    'amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta(
+    'currency',
+  );
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _issueDateMeta = const VerificationMeta(
+    'issueDate',
+  );
+  @override
+  late final GeneratedColumn<String> issueDate = GeneratedColumn<String>(
+    'issue_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dueDateMeta = const VerificationMeta(
+    'dueDate',
+  );
+  @override
+  late final GeneratedColumn<String> dueDate = GeneratedColumn<String>(
+    'due_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _periodStartMeta = const VerificationMeta(
+    'periodStart',
+  );
+  @override
+  late final GeneratedColumn<String> periodStart = GeneratedColumn<String>(
+    'period_start',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _periodEndMeta = const VerificationMeta(
+    'periodEnd',
+  );
+  @override
+  late final GeneratedColumn<String> periodEnd = GeneratedColumn<String>(
+    'period_end',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _creditsMeta = const VerificationMeta(
+    'credits',
+  );
+  @override
+  late final GeneratedColumn<String> credits = GeneratedColumn<String>(
+    'credits',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lateFeeForMeta = const VerificationMeta(
+    'lateFeeFor',
+  );
+  @override
+  late final GeneratedColumn<String> lateFeeFor = GeneratedColumn<String>(
+    'late_fee_for',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _madeAtMeta = const VerificationMeta('madeAt');
+  @override
+  late final GeneratedColumn<int> madeAt = GeneratedColumn<int>(
+    'made_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    leaseId,
+    kind,
+    number,
+    amount,
+    currency,
+    issueDate,
+    dueDate,
+    periodStart,
+    periodEnd,
+    note,
+    credits,
+    lateFeeFor,
+    madeAt,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'invoices';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalInvoice> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('lease_id')) {
+      context.handle(
+        _leaseIdMeta,
+        leaseId.isAcceptableOrUnknown(data['lease_id']!, _leaseIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_leaseIdMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('number')) {
+      context.handle(
+        _numberMeta,
+        number.isAcceptableOrUnknown(data['number']!, _numberMeta),
+      );
+    }
+    if (data.containsKey('amount')) {
+      context.handle(
+        _amountMeta,
+        amount.isAcceptableOrUnknown(data['amount']!, _amountMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_amountMeta);
+    }
+    if (data.containsKey('currency')) {
+      context.handle(
+        _currencyMeta,
+        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_currencyMeta);
+    }
+    if (data.containsKey('issue_date')) {
+      context.handle(
+        _issueDateMeta,
+        issueDate.isAcceptableOrUnknown(data['issue_date']!, _issueDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_issueDateMeta);
+    }
+    if (data.containsKey('due_date')) {
+      context.handle(
+        _dueDateMeta,
+        dueDate.isAcceptableOrUnknown(data['due_date']!, _dueDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dueDateMeta);
+    }
+    if (data.containsKey('period_start')) {
+      context.handle(
+        _periodStartMeta,
+        periodStart.isAcceptableOrUnknown(
+          data['period_start']!,
+          _periodStartMeta,
+        ),
+      );
+    }
+    if (data.containsKey('period_end')) {
+      context.handle(
+        _periodEndMeta,
+        periodEnd.isAcceptableOrUnknown(data['period_end']!, _periodEndMeta),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('credits')) {
+      context.handle(
+        _creditsMeta,
+        credits.isAcceptableOrUnknown(data['credits']!, _creditsMeta),
+      );
+    }
+    if (data.containsKey('late_fee_for')) {
+      context.handle(
+        _lateFeeForMeta,
+        lateFeeFor.isAcceptableOrUnknown(
+          data['late_fee_for']!,
+          _lateFeeForMeta,
+        ),
+      );
+    }
+    if (data.containsKey('made_at')) {
+      context.handle(
+        _madeAtMeta,
+        madeAt.isAcceptableOrUnknown(data['made_at']!, _madeAtMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalInvoice map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalInvoice(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      leaseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lease_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      number: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}number'],
+      ),
+      amount: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}amount'],
+      )!,
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      )!,
+      issueDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}issue_date'],
+      )!,
+      dueDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}due_date'],
+      )!,
+      periodStart: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}period_start'],
+      ),
+      periodEnd: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}period_end'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      )!,
+      credits: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}credits'],
+      ),
+      lateFeeFor: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}late_fee_for'],
+      ),
+      madeAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}made_at'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $InvoicesTable createAlias(String alias) {
+    return $InvoicesTable(attachedDatabase, alias);
+  }
+}
+
+class LocalInvoice extends DataClass implements Insertable<LocalInvoice> {
+  final String id;
+  final String organisationId;
+  final String leaseId;
+  final String kind;
+  final String? number;
+  final String amount;
+  final String currency;
+  final String issueDate;
+  final String dueDate;
+  final String? periodStart;
+  final String? periodEnd;
+  final String note;
+  final String? credits;
+  final String? lateFeeFor;
+
+  /// When it was made, in milliseconds since 1970, as the server counts it
+  /// for the reversal window. Null until known.
+  final int? madeAt;
+
+  /// When it was saved (ms): orders charges due the same day.
+  final int createdAt;
+  const LocalInvoice({
+    required this.id,
+    required this.organisationId,
+    required this.leaseId,
+    required this.kind,
+    this.number,
+    required this.amount,
+    required this.currency,
+    required this.issueDate,
+    required this.dueDate,
+    this.periodStart,
+    this.periodEnd,
+    required this.note,
+    this.credits,
+    this.lateFeeFor,
+    this.madeAt,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    map['lease_id'] = Variable<String>(leaseId);
+    map['kind'] = Variable<String>(kind);
+    if (!nullToAbsent || number != null) {
+      map['number'] = Variable<String>(number);
+    }
+    map['amount'] = Variable<String>(amount);
+    map['currency'] = Variable<String>(currency);
+    map['issue_date'] = Variable<String>(issueDate);
+    map['due_date'] = Variable<String>(dueDate);
+    if (!nullToAbsent || periodStart != null) {
+      map['period_start'] = Variable<String>(periodStart);
+    }
+    if (!nullToAbsent || periodEnd != null) {
+      map['period_end'] = Variable<String>(periodEnd);
+    }
+    map['note'] = Variable<String>(note);
+    if (!nullToAbsent || credits != null) {
+      map['credits'] = Variable<String>(credits);
+    }
+    if (!nullToAbsent || lateFeeFor != null) {
+      map['late_fee_for'] = Variable<String>(lateFeeFor);
+    }
+    if (!nullToAbsent || madeAt != null) {
+      map['made_at'] = Variable<int>(madeAt);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  InvoicesCompanion toCompanion(bool nullToAbsent) {
+    return InvoicesCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      leaseId: Value(leaseId),
+      kind: Value(kind),
+      number: number == null && nullToAbsent
+          ? const Value.absent()
+          : Value(number),
+      amount: Value(amount),
+      currency: Value(currency),
+      issueDate: Value(issueDate),
+      dueDate: Value(dueDate),
+      periodStart: periodStart == null && nullToAbsent
+          ? const Value.absent()
+          : Value(periodStart),
+      periodEnd: periodEnd == null && nullToAbsent
+          ? const Value.absent()
+          : Value(periodEnd),
+      note: Value(note),
+      credits: credits == null && nullToAbsent
+          ? const Value.absent()
+          : Value(credits),
+      lateFeeFor: lateFeeFor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lateFeeFor),
+      madeAt: madeAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(madeAt),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory LocalInvoice.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalInvoice(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      leaseId: serializer.fromJson<String>(json['leaseId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      number: serializer.fromJson<String?>(json['number']),
+      amount: serializer.fromJson<String>(json['amount']),
+      currency: serializer.fromJson<String>(json['currency']),
+      issueDate: serializer.fromJson<String>(json['issueDate']),
+      dueDate: serializer.fromJson<String>(json['dueDate']),
+      periodStart: serializer.fromJson<String?>(json['periodStart']),
+      periodEnd: serializer.fromJson<String?>(json['periodEnd']),
+      note: serializer.fromJson<String>(json['note']),
+      credits: serializer.fromJson<String?>(json['credits']),
+      lateFeeFor: serializer.fromJson<String?>(json['lateFeeFor']),
+      madeAt: serializer.fromJson<int?>(json['madeAt']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'leaseId': serializer.toJson<String>(leaseId),
+      'kind': serializer.toJson<String>(kind),
+      'number': serializer.toJson<String?>(number),
+      'amount': serializer.toJson<String>(amount),
+      'currency': serializer.toJson<String>(currency),
+      'issueDate': serializer.toJson<String>(issueDate),
+      'dueDate': serializer.toJson<String>(dueDate),
+      'periodStart': serializer.toJson<String?>(periodStart),
+      'periodEnd': serializer.toJson<String?>(periodEnd),
+      'note': serializer.toJson<String>(note),
+      'credits': serializer.toJson<String?>(credits),
+      'lateFeeFor': serializer.toJson<String?>(lateFeeFor),
+      'madeAt': serializer.toJson<int?>(madeAt),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  LocalInvoice copyWith({
+    String? id,
+    String? organisationId,
+    String? leaseId,
+    String? kind,
+    Value<String?> number = const Value.absent(),
+    String? amount,
+    String? currency,
+    String? issueDate,
+    String? dueDate,
+    Value<String?> periodStart = const Value.absent(),
+    Value<String?> periodEnd = const Value.absent(),
+    String? note,
+    Value<String?> credits = const Value.absent(),
+    Value<String?> lateFeeFor = const Value.absent(),
+    Value<int?> madeAt = const Value.absent(),
+    int? createdAt,
+  }) => LocalInvoice(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    leaseId: leaseId ?? this.leaseId,
+    kind: kind ?? this.kind,
+    number: number.present ? number.value : this.number,
+    amount: amount ?? this.amount,
+    currency: currency ?? this.currency,
+    issueDate: issueDate ?? this.issueDate,
+    dueDate: dueDate ?? this.dueDate,
+    periodStart: periodStart.present ? periodStart.value : this.periodStart,
+    periodEnd: periodEnd.present ? periodEnd.value : this.periodEnd,
+    note: note ?? this.note,
+    credits: credits.present ? credits.value : this.credits,
+    lateFeeFor: lateFeeFor.present ? lateFeeFor.value : this.lateFeeFor,
+    madeAt: madeAt.present ? madeAt.value : this.madeAt,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  LocalInvoice copyWithCompanion(InvoicesCompanion data) {
+    return LocalInvoice(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      leaseId: data.leaseId.present ? data.leaseId.value : this.leaseId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      number: data.number.present ? data.number.value : this.number,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      issueDate: data.issueDate.present ? data.issueDate.value : this.issueDate,
+      dueDate: data.dueDate.present ? data.dueDate.value : this.dueDate,
+      periodStart: data.periodStart.present
+          ? data.periodStart.value
+          : this.periodStart,
+      periodEnd: data.periodEnd.present ? data.periodEnd.value : this.periodEnd,
+      note: data.note.present ? data.note.value : this.note,
+      credits: data.credits.present ? data.credits.value : this.credits,
+      lateFeeFor: data.lateFeeFor.present
+          ? data.lateFeeFor.value
+          : this.lateFeeFor,
+      madeAt: data.madeAt.present ? data.madeAt.value : this.madeAt,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalInvoice(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('leaseId: $leaseId, ')
+          ..write('kind: $kind, ')
+          ..write('number: $number, ')
+          ..write('amount: $amount, ')
+          ..write('currency: $currency, ')
+          ..write('issueDate: $issueDate, ')
+          ..write('dueDate: $dueDate, ')
+          ..write('periodStart: $periodStart, ')
+          ..write('periodEnd: $periodEnd, ')
+          ..write('note: $note, ')
+          ..write('credits: $credits, ')
+          ..write('lateFeeFor: $lateFeeFor, ')
+          ..write('madeAt: $madeAt, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    leaseId,
+    kind,
+    number,
+    amount,
+    currency,
+    issueDate,
+    dueDate,
+    periodStart,
+    periodEnd,
+    note,
+    credits,
+    lateFeeFor,
+    madeAt,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalInvoice &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.leaseId == this.leaseId &&
+          other.kind == this.kind &&
+          other.number == this.number &&
+          other.amount == this.amount &&
+          other.currency == this.currency &&
+          other.issueDate == this.issueDate &&
+          other.dueDate == this.dueDate &&
+          other.periodStart == this.periodStart &&
+          other.periodEnd == this.periodEnd &&
+          other.note == this.note &&
+          other.credits == this.credits &&
+          other.lateFeeFor == this.lateFeeFor &&
+          other.madeAt == this.madeAt &&
+          other.createdAt == this.createdAt);
+}
+
+class InvoicesCompanion extends UpdateCompanion<LocalInvoice> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String> leaseId;
+  final Value<String> kind;
+  final Value<String?> number;
+  final Value<String> amount;
+  final Value<String> currency;
+  final Value<String> issueDate;
+  final Value<String> dueDate;
+  final Value<String?> periodStart;
+  final Value<String?> periodEnd;
+  final Value<String> note;
+  final Value<String?> credits;
+  final Value<String?> lateFeeFor;
+  final Value<int?> madeAt;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const InvoicesCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.leaseId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.number = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.issueDate = const Value.absent(),
+    this.dueDate = const Value.absent(),
+    this.periodStart = const Value.absent(),
+    this.periodEnd = const Value.absent(),
+    this.note = const Value.absent(),
+    this.credits = const Value.absent(),
+    this.lateFeeFor = const Value.absent(),
+    this.madeAt = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  InvoicesCompanion.insert({
+    required String id,
+    required String organisationId,
+    required String leaseId,
+    required String kind,
+    this.number = const Value.absent(),
+    required String amount,
+    required String currency,
+    required String issueDate,
+    required String dueDate,
+    this.periodStart = const Value.absent(),
+    this.periodEnd = const Value.absent(),
+    this.note = const Value.absent(),
+    this.credits = const Value.absent(),
+    this.lateFeeFor = const Value.absent(),
+    this.madeAt = const Value.absent(),
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       leaseId = Value(leaseId),
+       kind = Value(kind),
+       amount = Value(amount),
+       currency = Value(currency),
+       issueDate = Value(issueDate),
+       dueDate = Value(dueDate),
+       createdAt = Value(createdAt);
+  static Insertable<LocalInvoice> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? leaseId,
+    Expression<String>? kind,
+    Expression<String>? number,
+    Expression<String>? amount,
+    Expression<String>? currency,
+    Expression<String>? issueDate,
+    Expression<String>? dueDate,
+    Expression<String>? periodStart,
+    Expression<String>? periodEnd,
+    Expression<String>? note,
+    Expression<String>? credits,
+    Expression<String>? lateFeeFor,
+    Expression<int>? madeAt,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (leaseId != null) 'lease_id': leaseId,
+      if (kind != null) 'kind': kind,
+      if (number != null) 'number': number,
+      if (amount != null) 'amount': amount,
+      if (currency != null) 'currency': currency,
+      if (issueDate != null) 'issue_date': issueDate,
+      if (dueDate != null) 'due_date': dueDate,
+      if (periodStart != null) 'period_start': periodStart,
+      if (periodEnd != null) 'period_end': periodEnd,
+      if (note != null) 'note': note,
+      if (credits != null) 'credits': credits,
+      if (lateFeeFor != null) 'late_fee_for': lateFeeFor,
+      if (madeAt != null) 'made_at': madeAt,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  InvoicesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String>? leaseId,
+    Value<String>? kind,
+    Value<String?>? number,
+    Value<String>? amount,
+    Value<String>? currency,
+    Value<String>? issueDate,
+    Value<String>? dueDate,
+    Value<String?>? periodStart,
+    Value<String?>? periodEnd,
+    Value<String>? note,
+    Value<String?>? credits,
+    Value<String?>? lateFeeFor,
+    Value<int?>? madeAt,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return InvoicesCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      leaseId: leaseId ?? this.leaseId,
+      kind: kind ?? this.kind,
+      number: number ?? this.number,
+      amount: amount ?? this.amount,
+      currency: currency ?? this.currency,
+      issueDate: issueDate ?? this.issueDate,
+      dueDate: dueDate ?? this.dueDate,
+      periodStart: periodStart ?? this.periodStart,
+      periodEnd: periodEnd ?? this.periodEnd,
+      note: note ?? this.note,
+      credits: credits ?? this.credits,
+      lateFeeFor: lateFeeFor ?? this.lateFeeFor,
+      madeAt: madeAt ?? this.madeAt,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (leaseId.present) {
+      map['lease_id'] = Variable<String>(leaseId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (number.present) {
+      map['number'] = Variable<String>(number.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<String>(amount.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (issueDate.present) {
+      map['issue_date'] = Variable<String>(issueDate.value);
+    }
+    if (dueDate.present) {
+      map['due_date'] = Variable<String>(dueDate.value);
+    }
+    if (periodStart.present) {
+      map['period_start'] = Variable<String>(periodStart.value);
+    }
+    if (periodEnd.present) {
+      map['period_end'] = Variable<String>(periodEnd.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (credits.present) {
+      map['credits'] = Variable<String>(credits.value);
+    }
+    if (lateFeeFor.present) {
+      map['late_fee_for'] = Variable<String>(lateFeeFor.value);
+    }
+    if (madeAt.present) {
+      map['made_at'] = Variable<int>(madeAt.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InvoicesCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('leaseId: $leaseId, ')
+          ..write('kind: $kind, ')
+          ..write('number: $number, ')
+          ..write('amount: $amount, ')
+          ..write('currency: $currency, ')
+          ..write('issueDate: $issueDate, ')
+          ..write('dueDate: $dueDate, ')
+          ..write('periodStart: $periodStart, ')
+          ..write('periodEnd: $periodEnd, ')
+          ..write('note: $note, ')
+          ..write('credits: $credits, ')
+          ..write('lateFeeFor: $lateFeeFor, ')
+          ..write('madeAt: $madeAt, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PaymentsTable extends Payments
+    with TableInfo<$PaymentsTable, LocalPayment> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PaymentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _leaseIdMeta = const VerificationMeta(
+    'leaseId',
+  );
+  @override
+  late final GeneratedColumn<String> leaseId = GeneratedColumn<String>(
+    'lease_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<String> amount = GeneratedColumn<String>(
+    'amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta(
+    'currency',
+  );
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paidOnMeta = const VerificationMeta('paidOn');
+  @override
+  late final GeneratedColumn<String> paidOn = GeneratedColumn<String>(
+    'paid_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _methodMeta = const VerificationMeta('method');
+  @override
+  late final GeneratedColumn<String> method = GeneratedColumn<String>(
+    'method',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _referenceMeta = const VerificationMeta(
+    'reference',
+  );
+  @override
+  late final GeneratedColumn<String> reference = GeneratedColumn<String>(
+    'reference',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _channelMeta = const VerificationMeta(
+    'channel',
+  );
+  @override
+  late final GeneratedColumn<String> channel = GeneratedColumn<String>(
+    'channel',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('by_hand'),
+  );
+  static const VerificationMeta _madeAtMeta = const VerificationMeta('madeAt');
+  @override
+  late final GeneratedColumn<int> madeAt = GeneratedColumn<int>(
+    'made_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    leaseId,
+    amount,
+    currency,
+    paidOn,
+    method,
+    reference,
+    note,
+    channel,
+    madeAt,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'payments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalPayment> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('lease_id')) {
+      context.handle(
+        _leaseIdMeta,
+        leaseId.isAcceptableOrUnknown(data['lease_id']!, _leaseIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_leaseIdMeta);
+    }
+    if (data.containsKey('amount')) {
+      context.handle(
+        _amountMeta,
+        amount.isAcceptableOrUnknown(data['amount']!, _amountMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_amountMeta);
+    }
+    if (data.containsKey('currency')) {
+      context.handle(
+        _currencyMeta,
+        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_currencyMeta);
+    }
+    if (data.containsKey('paid_on')) {
+      context.handle(
+        _paidOnMeta,
+        paidOn.isAcceptableOrUnknown(data['paid_on']!, _paidOnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_paidOnMeta);
+    }
+    if (data.containsKey('method')) {
+      context.handle(
+        _methodMeta,
+        method.isAcceptableOrUnknown(data['method']!, _methodMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_methodMeta);
+    }
+    if (data.containsKey('reference')) {
+      context.handle(
+        _referenceMeta,
+        reference.isAcceptableOrUnknown(data['reference']!, _referenceMeta),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('channel')) {
+      context.handle(
+        _channelMeta,
+        channel.isAcceptableOrUnknown(data['channel']!, _channelMeta),
+      );
+    }
+    if (data.containsKey('made_at')) {
+      context.handle(
+        _madeAtMeta,
+        madeAt.isAcceptableOrUnknown(data['made_at']!, _madeAtMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalPayment map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalPayment(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      leaseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lease_id'],
+      )!,
+      amount: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}amount'],
+      )!,
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      )!,
+      paidOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}paid_on'],
+      )!,
+      method: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}method'],
+      )!,
+      reference: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reference'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      )!,
+      channel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}channel'],
+      )!,
+      madeAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}made_at'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PaymentsTable createAlias(String alias) {
+    return $PaymentsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalPayment extends DataClass implements Insertable<LocalPayment> {
+  final String id;
+  final String organisationId;
+  final String leaseId;
+  final String amount;
+  final String currency;
+  final String paidOn;
+  final String method;
+  final String reference;
+  final String note;
+  final String channel;
+  final int? madeAt;
+  final int createdAt;
+  const LocalPayment({
+    required this.id,
+    required this.organisationId,
+    required this.leaseId,
+    required this.amount,
+    required this.currency,
+    required this.paidOn,
+    required this.method,
+    required this.reference,
+    required this.note,
+    required this.channel,
+    this.madeAt,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    map['lease_id'] = Variable<String>(leaseId);
+    map['amount'] = Variable<String>(amount);
+    map['currency'] = Variable<String>(currency);
+    map['paid_on'] = Variable<String>(paidOn);
+    map['method'] = Variable<String>(method);
+    map['reference'] = Variable<String>(reference);
+    map['note'] = Variable<String>(note);
+    map['channel'] = Variable<String>(channel);
+    if (!nullToAbsent || madeAt != null) {
+      map['made_at'] = Variable<int>(madeAt);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  PaymentsCompanion toCompanion(bool nullToAbsent) {
+    return PaymentsCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      leaseId: Value(leaseId),
+      amount: Value(amount),
+      currency: Value(currency),
+      paidOn: Value(paidOn),
+      method: Value(method),
+      reference: Value(reference),
+      note: Value(note),
+      channel: Value(channel),
+      madeAt: madeAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(madeAt),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory LocalPayment.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalPayment(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      leaseId: serializer.fromJson<String>(json['leaseId']),
+      amount: serializer.fromJson<String>(json['amount']),
+      currency: serializer.fromJson<String>(json['currency']),
+      paidOn: serializer.fromJson<String>(json['paidOn']),
+      method: serializer.fromJson<String>(json['method']),
+      reference: serializer.fromJson<String>(json['reference']),
+      note: serializer.fromJson<String>(json['note']),
+      channel: serializer.fromJson<String>(json['channel']),
+      madeAt: serializer.fromJson<int?>(json['madeAt']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'leaseId': serializer.toJson<String>(leaseId),
+      'amount': serializer.toJson<String>(amount),
+      'currency': serializer.toJson<String>(currency),
+      'paidOn': serializer.toJson<String>(paidOn),
+      'method': serializer.toJson<String>(method),
+      'reference': serializer.toJson<String>(reference),
+      'note': serializer.toJson<String>(note),
+      'channel': serializer.toJson<String>(channel),
+      'madeAt': serializer.toJson<int?>(madeAt),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  LocalPayment copyWith({
+    String? id,
+    String? organisationId,
+    String? leaseId,
+    String? amount,
+    String? currency,
+    String? paidOn,
+    String? method,
+    String? reference,
+    String? note,
+    String? channel,
+    Value<int?> madeAt = const Value.absent(),
+    int? createdAt,
+  }) => LocalPayment(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    leaseId: leaseId ?? this.leaseId,
+    amount: amount ?? this.amount,
+    currency: currency ?? this.currency,
+    paidOn: paidOn ?? this.paidOn,
+    method: method ?? this.method,
+    reference: reference ?? this.reference,
+    note: note ?? this.note,
+    channel: channel ?? this.channel,
+    madeAt: madeAt.present ? madeAt.value : this.madeAt,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  LocalPayment copyWithCompanion(PaymentsCompanion data) {
+    return LocalPayment(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      leaseId: data.leaseId.present ? data.leaseId.value : this.leaseId,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      paidOn: data.paidOn.present ? data.paidOn.value : this.paidOn,
+      method: data.method.present ? data.method.value : this.method,
+      reference: data.reference.present ? data.reference.value : this.reference,
+      note: data.note.present ? data.note.value : this.note,
+      channel: data.channel.present ? data.channel.value : this.channel,
+      madeAt: data.madeAt.present ? data.madeAt.value : this.madeAt,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalPayment(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('leaseId: $leaseId, ')
+          ..write('amount: $amount, ')
+          ..write('currency: $currency, ')
+          ..write('paidOn: $paidOn, ')
+          ..write('method: $method, ')
+          ..write('reference: $reference, ')
+          ..write('note: $note, ')
+          ..write('channel: $channel, ')
+          ..write('madeAt: $madeAt, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    leaseId,
+    amount,
+    currency,
+    paidOn,
+    method,
+    reference,
+    note,
+    channel,
+    madeAt,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalPayment &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.leaseId == this.leaseId &&
+          other.amount == this.amount &&
+          other.currency == this.currency &&
+          other.paidOn == this.paidOn &&
+          other.method == this.method &&
+          other.reference == this.reference &&
+          other.note == this.note &&
+          other.channel == this.channel &&
+          other.madeAt == this.madeAt &&
+          other.createdAt == this.createdAt);
+}
+
+class PaymentsCompanion extends UpdateCompanion<LocalPayment> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String> leaseId;
+  final Value<String> amount;
+  final Value<String> currency;
+  final Value<String> paidOn;
+  final Value<String> method;
+  final Value<String> reference;
+  final Value<String> note;
+  final Value<String> channel;
+  final Value<int?> madeAt;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const PaymentsCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.leaseId = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.paidOn = const Value.absent(),
+    this.method = const Value.absent(),
+    this.reference = const Value.absent(),
+    this.note = const Value.absent(),
+    this.channel = const Value.absent(),
+    this.madeAt = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PaymentsCompanion.insert({
+    required String id,
+    required String organisationId,
+    required String leaseId,
+    required String amount,
+    required String currency,
+    required String paidOn,
+    required String method,
+    this.reference = const Value.absent(),
+    this.note = const Value.absent(),
+    this.channel = const Value.absent(),
+    this.madeAt = const Value.absent(),
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       leaseId = Value(leaseId),
+       amount = Value(amount),
+       currency = Value(currency),
+       paidOn = Value(paidOn),
+       method = Value(method),
+       createdAt = Value(createdAt);
+  static Insertable<LocalPayment> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? leaseId,
+    Expression<String>? amount,
+    Expression<String>? currency,
+    Expression<String>? paidOn,
+    Expression<String>? method,
+    Expression<String>? reference,
+    Expression<String>? note,
+    Expression<String>? channel,
+    Expression<int>? madeAt,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (leaseId != null) 'lease_id': leaseId,
+      if (amount != null) 'amount': amount,
+      if (currency != null) 'currency': currency,
+      if (paidOn != null) 'paid_on': paidOn,
+      if (method != null) 'method': method,
+      if (reference != null) 'reference': reference,
+      if (note != null) 'note': note,
+      if (channel != null) 'channel': channel,
+      if (madeAt != null) 'made_at': madeAt,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PaymentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String>? leaseId,
+    Value<String>? amount,
+    Value<String>? currency,
+    Value<String>? paidOn,
+    Value<String>? method,
+    Value<String>? reference,
+    Value<String>? note,
+    Value<String>? channel,
+    Value<int?>? madeAt,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return PaymentsCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      leaseId: leaseId ?? this.leaseId,
+      amount: amount ?? this.amount,
+      currency: currency ?? this.currency,
+      paidOn: paidOn ?? this.paidOn,
+      method: method ?? this.method,
+      reference: reference ?? this.reference,
+      note: note ?? this.note,
+      channel: channel ?? this.channel,
+      madeAt: madeAt ?? this.madeAt,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (leaseId.present) {
+      map['lease_id'] = Variable<String>(leaseId.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<String>(amount.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (paidOn.present) {
+      map['paid_on'] = Variable<String>(paidOn.value);
+    }
+    if (method.present) {
+      map['method'] = Variable<String>(method.value);
+    }
+    if (reference.present) {
+      map['reference'] = Variable<String>(reference.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (channel.present) {
+      map['channel'] = Variable<String>(channel.value);
+    }
+    if (madeAt.present) {
+      map['made_at'] = Variable<int>(madeAt.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PaymentsCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('leaseId: $leaseId, ')
+          ..write('amount: $amount, ')
+          ..write('currency: $currency, ')
+          ..write('paidOn: $paidOn, ')
+          ..write('method: $method, ')
+          ..write('reference: $reference, ')
+          ..write('note: $note, ')
+          ..write('channel: $channel, ')
+          ..write('madeAt: $madeAt, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ReceiptsTable extends Receipts
+    with TableInfo<$ReceiptsTable, LocalReceipt> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ReceiptsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paymentIdMeta = const VerificationMeta(
+    'paymentId',
+  );
+  @override
+  late final GeneratedColumn<String> paymentId = GeneratedColumn<String>(
+    'payment_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _leaseIdMeta = const VerificationMeta(
+    'leaseId',
+  );
+  @override
+  late final GeneratedColumn<String> leaseId = GeneratedColumn<String>(
+    'lease_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _numberMeta = const VerificationMeta('number');
+  @override
+  late final GeneratedColumn<String> number = GeneratedColumn<String>(
+    'number',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _balanceAfterMeta = const VerificationMeta(
+    'balanceAfter',
+  );
+  @override
+  late final GeneratedColumn<String> balanceAfter = GeneratedColumn<String>(
+    'balance_after',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta(
+    'currency',
+  );
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _issuedOnMeta = const VerificationMeta(
+    'issuedOn',
+  );
+  @override
+  late final GeneratedColumn<String> issuedOn = GeneratedColumn<String>(
+    'issued_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    paymentId,
+    leaseId,
+    number,
+    balanceAfter,
+    currency,
+    issuedOn,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'receipts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalReceipt> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('payment_id')) {
+      context.handle(
+        _paymentIdMeta,
+        paymentId.isAcceptableOrUnknown(data['payment_id']!, _paymentIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_paymentIdMeta);
+    }
+    if (data.containsKey('lease_id')) {
+      context.handle(
+        _leaseIdMeta,
+        leaseId.isAcceptableOrUnknown(data['lease_id']!, _leaseIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_leaseIdMeta);
+    }
+    if (data.containsKey('number')) {
+      context.handle(
+        _numberMeta,
+        number.isAcceptableOrUnknown(data['number']!, _numberMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_numberMeta);
+    }
+    if (data.containsKey('balance_after')) {
+      context.handle(
+        _balanceAfterMeta,
+        balanceAfter.isAcceptableOrUnknown(
+          data['balance_after']!,
+          _balanceAfterMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_balanceAfterMeta);
+    }
+    if (data.containsKey('currency')) {
+      context.handle(
+        _currencyMeta,
+        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_currencyMeta);
+    }
+    if (data.containsKey('issued_on')) {
+      context.handle(
+        _issuedOnMeta,
+        issuedOn.isAcceptableOrUnknown(data['issued_on']!, _issuedOnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_issuedOnMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalReceipt map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalReceipt(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      paymentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_id'],
+      )!,
+      leaseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lease_id'],
+      )!,
+      number: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}number'],
+      )!,
+      balanceAfter: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}balance_after'],
+      )!,
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      )!,
+      issuedOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}issued_on'],
+      )!,
+    );
+  }
+
+  @override
+  $ReceiptsTable createAlias(String alias) {
+    return $ReceiptsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalReceipt extends DataClass implements Insertable<LocalReceipt> {
+  final String id;
+  final String organisationId;
+  final String paymentId;
+  final String leaseId;
+  final String number;
+  final String balanceAfter;
+  final String currency;
+  final String issuedOn;
+  const LocalReceipt({
+    required this.id,
+    required this.organisationId,
+    required this.paymentId,
+    required this.leaseId,
+    required this.number,
+    required this.balanceAfter,
+    required this.currency,
+    required this.issuedOn,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    map['payment_id'] = Variable<String>(paymentId);
+    map['lease_id'] = Variable<String>(leaseId);
+    map['number'] = Variable<String>(number);
+    map['balance_after'] = Variable<String>(balanceAfter);
+    map['currency'] = Variable<String>(currency);
+    map['issued_on'] = Variable<String>(issuedOn);
+    return map;
+  }
+
+  ReceiptsCompanion toCompanion(bool nullToAbsent) {
+    return ReceiptsCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      paymentId: Value(paymentId),
+      leaseId: Value(leaseId),
+      number: Value(number),
+      balanceAfter: Value(balanceAfter),
+      currency: Value(currency),
+      issuedOn: Value(issuedOn),
+    );
+  }
+
+  factory LocalReceipt.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalReceipt(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      paymentId: serializer.fromJson<String>(json['paymentId']),
+      leaseId: serializer.fromJson<String>(json['leaseId']),
+      number: serializer.fromJson<String>(json['number']),
+      balanceAfter: serializer.fromJson<String>(json['balanceAfter']),
+      currency: serializer.fromJson<String>(json['currency']),
+      issuedOn: serializer.fromJson<String>(json['issuedOn']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'paymentId': serializer.toJson<String>(paymentId),
+      'leaseId': serializer.toJson<String>(leaseId),
+      'number': serializer.toJson<String>(number),
+      'balanceAfter': serializer.toJson<String>(balanceAfter),
+      'currency': serializer.toJson<String>(currency),
+      'issuedOn': serializer.toJson<String>(issuedOn),
+    };
+  }
+
+  LocalReceipt copyWith({
+    String? id,
+    String? organisationId,
+    String? paymentId,
+    String? leaseId,
+    String? number,
+    String? balanceAfter,
+    String? currency,
+    String? issuedOn,
+  }) => LocalReceipt(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    paymentId: paymentId ?? this.paymentId,
+    leaseId: leaseId ?? this.leaseId,
+    number: number ?? this.number,
+    balanceAfter: balanceAfter ?? this.balanceAfter,
+    currency: currency ?? this.currency,
+    issuedOn: issuedOn ?? this.issuedOn,
+  );
+  LocalReceipt copyWithCompanion(ReceiptsCompanion data) {
+    return LocalReceipt(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      paymentId: data.paymentId.present ? data.paymentId.value : this.paymentId,
+      leaseId: data.leaseId.present ? data.leaseId.value : this.leaseId,
+      number: data.number.present ? data.number.value : this.number,
+      balanceAfter: data.balanceAfter.present
+          ? data.balanceAfter.value
+          : this.balanceAfter,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      issuedOn: data.issuedOn.present ? data.issuedOn.value : this.issuedOn,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalReceipt(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('paymentId: $paymentId, ')
+          ..write('leaseId: $leaseId, ')
+          ..write('number: $number, ')
+          ..write('balanceAfter: $balanceAfter, ')
+          ..write('currency: $currency, ')
+          ..write('issuedOn: $issuedOn')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    paymentId,
+    leaseId,
+    number,
+    balanceAfter,
+    currency,
+    issuedOn,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalReceipt &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.paymentId == this.paymentId &&
+          other.leaseId == this.leaseId &&
+          other.number == this.number &&
+          other.balanceAfter == this.balanceAfter &&
+          other.currency == this.currency &&
+          other.issuedOn == this.issuedOn);
+}
+
+class ReceiptsCompanion extends UpdateCompanion<LocalReceipt> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String> paymentId;
+  final Value<String> leaseId;
+  final Value<String> number;
+  final Value<String> balanceAfter;
+  final Value<String> currency;
+  final Value<String> issuedOn;
+  final Value<int> rowid;
+  const ReceiptsCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.paymentId = const Value.absent(),
+    this.leaseId = const Value.absent(),
+    this.number = const Value.absent(),
+    this.balanceAfter = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.issuedOn = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ReceiptsCompanion.insert({
+    required String id,
+    required String organisationId,
+    required String paymentId,
+    required String leaseId,
+    required String number,
+    required String balanceAfter,
+    required String currency,
+    required String issuedOn,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       paymentId = Value(paymentId),
+       leaseId = Value(leaseId),
+       number = Value(number),
+       balanceAfter = Value(balanceAfter),
+       currency = Value(currency),
+       issuedOn = Value(issuedOn);
+  static Insertable<LocalReceipt> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? paymentId,
+    Expression<String>? leaseId,
+    Expression<String>? number,
+    Expression<String>? balanceAfter,
+    Expression<String>? currency,
+    Expression<String>? issuedOn,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (paymentId != null) 'payment_id': paymentId,
+      if (leaseId != null) 'lease_id': leaseId,
+      if (number != null) 'number': number,
+      if (balanceAfter != null) 'balance_after': balanceAfter,
+      if (currency != null) 'currency': currency,
+      if (issuedOn != null) 'issued_on': issuedOn,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ReceiptsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String>? paymentId,
+    Value<String>? leaseId,
+    Value<String>? number,
+    Value<String>? balanceAfter,
+    Value<String>? currency,
+    Value<String>? issuedOn,
+    Value<int>? rowid,
+  }) {
+    return ReceiptsCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      paymentId: paymentId ?? this.paymentId,
+      leaseId: leaseId ?? this.leaseId,
+      number: number ?? this.number,
+      balanceAfter: balanceAfter ?? this.balanceAfter,
+      currency: currency ?? this.currency,
+      issuedOn: issuedOn ?? this.issuedOn,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (paymentId.present) {
+      map['payment_id'] = Variable<String>(paymentId.value);
+    }
+    if (leaseId.present) {
+      map['lease_id'] = Variable<String>(leaseId.value);
+    }
+    if (number.present) {
+      map['number'] = Variable<String>(number.value);
+    }
+    if (balanceAfter.present) {
+      map['balance_after'] = Variable<String>(balanceAfter.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (issuedOn.present) {
+      map['issued_on'] = Variable<String>(issuedOn.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReceiptsCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('paymentId: $paymentId, ')
+          ..write('leaseId: $leaseId, ')
+          ..write('number: $number, ')
+          ..write('balanceAfter: $balanceAfter, ')
+          ..write('currency: $currency, ')
+          ..write('issuedOn: $issuedOn, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ReversalsTable extends Reversals
+    with TableInfo<$ReversalsTable, LocalReversal> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ReversalsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _invoiceIdMeta = const VerificationMeta(
+    'invoiceId',
+  );
+  @override
+  late final GeneratedColumn<String> invoiceId = GeneratedColumn<String>(
+    'invoice_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _paymentIdMeta = const VerificationMeta(
+    'paymentId',
+  );
+  @override
+  late final GeneratedColumn<String> paymentId = GeneratedColumn<String>(
+    'payment_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  @override
+  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
+    'reason',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _reversedOnMeta = const VerificationMeta(
+    'reversedOn',
+  );
+  @override
+  late final GeneratedColumn<String> reversedOn = GeneratedColumn<String>(
+    'reversed_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _madeAtMeta = const VerificationMeta('madeAt');
+  @override
+  late final GeneratedColumn<int> madeAt = GeneratedColumn<int>(
+    'made_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    invoiceId,
+    paymentId,
+    reason,
+    reversedOn,
+    madeAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'reversals';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalReversal> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('invoice_id')) {
+      context.handle(
+        _invoiceIdMeta,
+        invoiceId.isAcceptableOrUnknown(data['invoice_id']!, _invoiceIdMeta),
+      );
+    }
+    if (data.containsKey('payment_id')) {
+      context.handle(
+        _paymentIdMeta,
+        paymentId.isAcceptableOrUnknown(data['payment_id']!, _paymentIdMeta),
+      );
+    }
+    if (data.containsKey('reason')) {
+      context.handle(
+        _reasonMeta,
+        reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_reasonMeta);
+    }
+    if (data.containsKey('reversed_on')) {
+      context.handle(
+        _reversedOnMeta,
+        reversedOn.isAcceptableOrUnknown(data['reversed_on']!, _reversedOnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_reversedOnMeta);
+    }
+    if (data.containsKey('made_at')) {
+      context.handle(
+        _madeAtMeta,
+        madeAt.isAcceptableOrUnknown(data['made_at']!, _madeAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalReversal map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalReversal(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      invoiceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}invoice_id'],
+      ),
+      paymentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_id'],
+      ),
+      reason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reason'],
+      )!,
+      reversedOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reversed_on'],
+      )!,
+      madeAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}made_at'],
+      ),
+    );
+  }
+
+  @override
+  $ReversalsTable createAlias(String alias) {
+    return $ReversalsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalReversal extends DataClass implements Insertable<LocalReversal> {
+  final String id;
+  final String organisationId;
+  final String? invoiceId;
+  final String? paymentId;
+  final String reason;
+  final String reversedOn;
+  final int? madeAt;
+  const LocalReversal({
+    required this.id,
+    required this.organisationId,
+    this.invoiceId,
+    this.paymentId,
+    required this.reason,
+    required this.reversedOn,
+    this.madeAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    if (!nullToAbsent || invoiceId != null) {
+      map['invoice_id'] = Variable<String>(invoiceId);
+    }
+    if (!nullToAbsent || paymentId != null) {
+      map['payment_id'] = Variable<String>(paymentId);
+    }
+    map['reason'] = Variable<String>(reason);
+    map['reversed_on'] = Variable<String>(reversedOn);
+    if (!nullToAbsent || madeAt != null) {
+      map['made_at'] = Variable<int>(madeAt);
+    }
+    return map;
+  }
+
+  ReversalsCompanion toCompanion(bool nullToAbsent) {
+    return ReversalsCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      invoiceId: invoiceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(invoiceId),
+      paymentId: paymentId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(paymentId),
+      reason: Value(reason),
+      reversedOn: Value(reversedOn),
+      madeAt: madeAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(madeAt),
+    );
+  }
+
+  factory LocalReversal.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalReversal(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      invoiceId: serializer.fromJson<String?>(json['invoiceId']),
+      paymentId: serializer.fromJson<String?>(json['paymentId']),
+      reason: serializer.fromJson<String>(json['reason']),
+      reversedOn: serializer.fromJson<String>(json['reversedOn']),
+      madeAt: serializer.fromJson<int?>(json['madeAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'invoiceId': serializer.toJson<String?>(invoiceId),
+      'paymentId': serializer.toJson<String?>(paymentId),
+      'reason': serializer.toJson<String>(reason),
+      'reversedOn': serializer.toJson<String>(reversedOn),
+      'madeAt': serializer.toJson<int?>(madeAt),
+    };
+  }
+
+  LocalReversal copyWith({
+    String? id,
+    String? organisationId,
+    Value<String?> invoiceId = const Value.absent(),
+    Value<String?> paymentId = const Value.absent(),
+    String? reason,
+    String? reversedOn,
+    Value<int?> madeAt = const Value.absent(),
+  }) => LocalReversal(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    invoiceId: invoiceId.present ? invoiceId.value : this.invoiceId,
+    paymentId: paymentId.present ? paymentId.value : this.paymentId,
+    reason: reason ?? this.reason,
+    reversedOn: reversedOn ?? this.reversedOn,
+    madeAt: madeAt.present ? madeAt.value : this.madeAt,
+  );
+  LocalReversal copyWithCompanion(ReversalsCompanion data) {
+    return LocalReversal(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      invoiceId: data.invoiceId.present ? data.invoiceId.value : this.invoiceId,
+      paymentId: data.paymentId.present ? data.paymentId.value : this.paymentId,
+      reason: data.reason.present ? data.reason.value : this.reason,
+      reversedOn: data.reversedOn.present
+          ? data.reversedOn.value
+          : this.reversedOn,
+      madeAt: data.madeAt.present ? data.madeAt.value : this.madeAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalReversal(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('invoiceId: $invoiceId, ')
+          ..write('paymentId: $paymentId, ')
+          ..write('reason: $reason, ')
+          ..write('reversedOn: $reversedOn, ')
+          ..write('madeAt: $madeAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    invoiceId,
+    paymentId,
+    reason,
+    reversedOn,
+    madeAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalReversal &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.invoiceId == this.invoiceId &&
+          other.paymentId == this.paymentId &&
+          other.reason == this.reason &&
+          other.reversedOn == this.reversedOn &&
+          other.madeAt == this.madeAt);
+}
+
+class ReversalsCompanion extends UpdateCompanion<LocalReversal> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String?> invoiceId;
+  final Value<String?> paymentId;
+  final Value<String> reason;
+  final Value<String> reversedOn;
+  final Value<int?> madeAt;
+  final Value<int> rowid;
+  const ReversalsCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.invoiceId = const Value.absent(),
+    this.paymentId = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.reversedOn = const Value.absent(),
+    this.madeAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ReversalsCompanion.insert({
+    required String id,
+    required String organisationId,
+    this.invoiceId = const Value.absent(),
+    this.paymentId = const Value.absent(),
+    required String reason,
+    required String reversedOn,
+    this.madeAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       reason = Value(reason),
+       reversedOn = Value(reversedOn);
+  static Insertable<LocalReversal> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? invoiceId,
+    Expression<String>? paymentId,
+    Expression<String>? reason,
+    Expression<String>? reversedOn,
+    Expression<int>? madeAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (invoiceId != null) 'invoice_id': invoiceId,
+      if (paymentId != null) 'payment_id': paymentId,
+      if (reason != null) 'reason': reason,
+      if (reversedOn != null) 'reversed_on': reversedOn,
+      if (madeAt != null) 'made_at': madeAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ReversalsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String?>? invoiceId,
+    Value<String?>? paymentId,
+    Value<String>? reason,
+    Value<String>? reversedOn,
+    Value<int?>? madeAt,
+    Value<int>? rowid,
+  }) {
+    return ReversalsCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      invoiceId: invoiceId ?? this.invoiceId,
+      paymentId: paymentId ?? this.paymentId,
+      reason: reason ?? this.reason,
+      reversedOn: reversedOn ?? this.reversedOn,
+      madeAt: madeAt ?? this.madeAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (invoiceId.present) {
+      map['invoice_id'] = Variable<String>(invoiceId.value);
+    }
+    if (paymentId.present) {
+      map['payment_id'] = Variable<String>(paymentId.value);
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (reversedOn.present) {
+      map['reversed_on'] = Variable<String>(reversedOn.value);
+    }
+    if (madeAt.present) {
+      map['made_at'] = Variable<int>(madeAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReversalsCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('invoiceId: $invoiceId, ')
+          ..write('paymentId: $paymentId, ')
+          ..write('reason: $reason, ')
+          ..write('reversedOn: $reversedOn, ')
+          ..write('madeAt: $madeAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -7714,6 +10647,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $LeasesTable leases = $LeasesTable(this);
   late final $DepositEntriesTable depositEntries = $DepositEntriesTable(this);
   late final $LeaseDocumentsTable leaseDocuments = $LeaseDocumentsTable(this);
+  late final $InvoicesTable invoices = $InvoicesTable(this);
+  late final $PaymentsTable payments = $PaymentsTable(this);
+  late final $ReceiptsTable receipts = $ReceiptsTable(this);
+  late final $ReversalsTable reversals = $ReversalsTable(this);
   late final $OutboxTable outbox = $OutboxTable(this);
   late final $ParkedChangesTable parkedChanges = $ParkedChangesTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
@@ -7734,6 +10671,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     leases,
     depositEntries,
     leaseDocuments,
+    invoices,
+    payments,
+    receipts,
+    reversals,
     outbox,
     parkedChanges,
     settings,
@@ -10097,6 +13038,12 @@ typedef $$LeasesTableCreateCompanionBuilder = LeasesCompanion Function({
   Value<String?> depositAmount,
   Value<String?> depositCurrency,
   Value<int?> noticeDays,
+  Value<String?> lateFeeKind,
+  Value<String?> lateFeeAmount,
+  Value<String?> lateFeeCurrency,
+  Value<String?> lateFeePercent,
+  Value<int?> lateFeeGraceDays,
+  Value<String?> billingStartsOn,
   Value<String?> endedOn,
   Value<bool> acknowledged,
   Value<int> rowid,
@@ -10115,6 +13062,12 @@ typedef $$LeasesTableUpdateCompanionBuilder = LeasesCompanion Function({
   Value<String?> depositAmount,
   Value<String?> depositCurrency,
   Value<int?> noticeDays,
+  Value<String?> lateFeeKind,
+  Value<String?> lateFeeAmount,
+  Value<String?> lateFeeCurrency,
+  Value<String?> lateFeePercent,
+  Value<int?> lateFeeGraceDays,
+  Value<String?> billingStartsOn,
   Value<String?> endedOn,
   Value<bool> acknowledged,
   Value<int> rowid,
@@ -10191,6 +13144,36 @@ class $$LeasesTableFilterComposer
 
   ColumnFilters<int> get noticeDays => $composableBuilder(
     column: $table.noticeDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lateFeeKind => $composableBuilder(
+    column: $table.lateFeeKind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lateFeeAmount => $composableBuilder(
+    column: $table.lateFeeAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lateFeeCurrency => $composableBuilder(
+    column: $table.lateFeeCurrency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lateFeePercent => $composableBuilder(
+    column: $table.lateFeePercent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lateFeeGraceDays => $composableBuilder(
+    column: $table.lateFeeGraceDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get billingStartsOn => $composableBuilder(
+    column: $table.billingStartsOn,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -10279,6 +13262,36 @@ class $$LeasesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get lateFeeKind => $composableBuilder(
+    column: $table.lateFeeKind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lateFeeAmount => $composableBuilder(
+    column: $table.lateFeeAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lateFeeCurrency => $composableBuilder(
+    column: $table.lateFeeCurrency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lateFeePercent => $composableBuilder(
+    column: $table.lateFeePercent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lateFeeGraceDays => $composableBuilder(
+    column: $table.lateFeeGraceDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get billingStartsOn => $composableBuilder(
+    column: $table.billingStartsOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get endedOn => $composableBuilder(
     column: $table.endedOn,
     builder: (column) => ColumnOrderings(column),
@@ -10352,6 +13365,36 @@ class $$LeasesTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get lateFeeKind => $composableBuilder(
+    column: $table.lateFeeKind,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get lateFeeAmount => $composableBuilder(
+    column: $table.lateFeeAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get lateFeeCurrency => $composableBuilder(
+    column: $table.lateFeeCurrency,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get lateFeePercent => $composableBuilder(
+    column: $table.lateFeePercent,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lateFeeGraceDays => $composableBuilder(
+    column: $table.lateFeeGraceDays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get billingStartsOn => $composableBuilder(
+    column: $table.billingStartsOn,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get endedOn =>
       $composableBuilder(column: $table.endedOn, builder: (column) => column);
 
@@ -10402,6 +13445,12 @@ class $$LeasesTableTableManager
                 Value<String?> depositAmount = const Value.absent(),
                 Value<String?> depositCurrency = const Value.absent(),
                 Value<int?> noticeDays = const Value.absent(),
+                Value<String?> lateFeeKind = const Value.absent(),
+                Value<String?> lateFeeAmount = const Value.absent(),
+                Value<String?> lateFeeCurrency = const Value.absent(),
+                Value<String?> lateFeePercent = const Value.absent(),
+                Value<int?> lateFeeGraceDays = const Value.absent(),
+                Value<String?> billingStartsOn = const Value.absent(),
                 Value<String?> endedOn = const Value.absent(),
                 Value<bool> acknowledged = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -10419,6 +13468,12 @@ class $$LeasesTableTableManager
                 depositAmount: depositAmount,
                 depositCurrency: depositCurrency,
                 noticeDays: noticeDays,
+                lateFeeKind: lateFeeKind,
+                lateFeeAmount: lateFeeAmount,
+                lateFeeCurrency: lateFeeCurrency,
+                lateFeePercent: lateFeePercent,
+                lateFeeGraceDays: lateFeeGraceDays,
+                billingStartsOn: billingStartsOn,
                 endedOn: endedOn,
                 acknowledged: acknowledged,
                 rowid: rowid,
@@ -10438,6 +13493,12 @@ class $$LeasesTableTableManager
                 Value<String?> depositAmount = const Value.absent(),
                 Value<String?> depositCurrency = const Value.absent(),
                 Value<int?> noticeDays = const Value.absent(),
+                Value<String?> lateFeeKind = const Value.absent(),
+                Value<String?> lateFeeAmount = const Value.absent(),
+                Value<String?> lateFeeCurrency = const Value.absent(),
+                Value<String?> lateFeePercent = const Value.absent(),
+                Value<int?> lateFeeGraceDays = const Value.absent(),
+                Value<String?> billingStartsOn = const Value.absent(),
                 Value<String?> endedOn = const Value.absent(),
                 Value<bool> acknowledged = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -10455,6 +13516,12 @@ class $$LeasesTableTableManager
                 depositAmount: depositAmount,
                 depositCurrency: depositCurrency,
                 noticeDays: noticeDays,
+                lateFeeKind: lateFeeKind,
+                lateFeeAmount: lateFeeAmount,
+                lateFeeCurrency: lateFeeCurrency,
+                lateFeePercent: lateFeePercent,
+                lateFeeGraceDays: lateFeeGraceDays,
+                billingStartsOn: billingStartsOn,
                 endedOn: endedOn,
                 acknowledged: acknowledged,
                 rowid: rowid,
@@ -11055,6 +14122,1287 @@ typedef $$LeaseDocumentsTableProcessedTableManager =
         BaseReferences<_$AppDatabase, $LeaseDocumentsTable, LocalLeaseDocument>,
       ),
       LocalLeaseDocument,
+      PrefetchHooks Function()
+    >;
+typedef $$InvoicesTableCreateCompanionBuilder = InvoicesCompanion Function({
+  required String id,
+  required String organisationId,
+  required String leaseId,
+  required String kind,
+  Value<String?> number,
+  required String amount,
+  required String currency,
+  required String issueDate,
+  required String dueDate,
+  Value<String?> periodStart,
+  Value<String?> periodEnd,
+  Value<String> note,
+  Value<String?> credits,
+  Value<String?> lateFeeFor,
+  Value<int?> madeAt,
+  required int createdAt,
+  Value<int> rowid,
+});
+typedef $$InvoicesTableUpdateCompanionBuilder = InvoicesCompanion Function({
+  Value<String> id,
+  Value<String> organisationId,
+  Value<String> leaseId,
+  Value<String> kind,
+  Value<String?> number,
+  Value<String> amount,
+  Value<String> currency,
+  Value<String> issueDate,
+  Value<String> dueDate,
+  Value<String?> periodStart,
+  Value<String?> periodEnd,
+  Value<String> note,
+  Value<String?> credits,
+  Value<String?> lateFeeFor,
+  Value<int?> madeAt,
+  Value<int> createdAt,
+  Value<int> rowid,
+});
+
+class $$InvoicesTableFilterComposer
+    extends Composer<_$AppDatabase, $InvoicesTable> {
+  $$InvoicesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get leaseId => $composableBuilder(
+    column: $table.leaseId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get issueDate => $composableBuilder(
+    column: $table.issueDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dueDate => $composableBuilder(
+    column: $table.dueDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get periodStart => $composableBuilder(
+    column: $table.periodStart,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get periodEnd => $composableBuilder(
+    column: $table.periodEnd,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get credits => $composableBuilder(
+    column: $table.credits,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lateFeeFor => $composableBuilder(
+    column: $table.lateFeeFor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get madeAt => $composableBuilder(
+    column: $table.madeAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$InvoicesTableOrderingComposer
+    extends Composer<_$AppDatabase, $InvoicesTable> {
+  $$InvoicesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get leaseId => $composableBuilder(
+    column: $table.leaseId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get issueDate => $composableBuilder(
+    column: $table.issueDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dueDate => $composableBuilder(
+    column: $table.dueDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get periodStart => $composableBuilder(
+    column: $table.periodStart,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get periodEnd => $composableBuilder(
+    column: $table.periodEnd,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get credits => $composableBuilder(
+    column: $table.credits,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lateFeeFor => $composableBuilder(
+    column: $table.lateFeeFor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get madeAt => $composableBuilder(
+    column: $table.madeAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$InvoicesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $InvoicesTable> {
+  $$InvoicesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get leaseId =>
+      $composableBuilder(column: $table.leaseId, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get number =>
+      $composableBuilder(column: $table.number, builder: (column) => column);
+
+  GeneratedColumn<String> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<String> get issueDate =>
+      $composableBuilder(column: $table.issueDate, builder: (column) => column);
+
+  GeneratedColumn<String> get dueDate =>
+      $composableBuilder(column: $table.dueDate, builder: (column) => column);
+
+  GeneratedColumn<String> get periodStart => $composableBuilder(
+    column: $table.periodStart,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get periodEnd =>
+      $composableBuilder(column: $table.periodEnd, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get credits =>
+      $composableBuilder(column: $table.credits, builder: (column) => column);
+
+  GeneratedColumn<String> get lateFeeFor => $composableBuilder(
+    column: $table.lateFeeFor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get madeAt =>
+      $composableBuilder(column: $table.madeAt, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$InvoicesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $InvoicesTable,
+          LocalInvoice,
+          $$InvoicesTableFilterComposer,
+          $$InvoicesTableOrderingComposer,
+          $$InvoicesTableAnnotationComposer,
+          $$InvoicesTableCreateCompanionBuilder,
+          $$InvoicesTableUpdateCompanionBuilder,
+          (
+            LocalInvoice,
+            BaseReferences<_$AppDatabase, $InvoicesTable, LocalInvoice>,
+          ),
+          LocalInvoice,
+          PrefetchHooks Function()
+        > {
+  $$InvoicesTableTableManager(_$AppDatabase db, $InvoicesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$InvoicesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$InvoicesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$InvoicesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String> leaseId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String?> number = const Value.absent(),
+                Value<String> amount = const Value.absent(),
+                Value<String> currency = const Value.absent(),
+                Value<String> issueDate = const Value.absent(),
+                Value<String> dueDate = const Value.absent(),
+                Value<String?> periodStart = const Value.absent(),
+                Value<String?> periodEnd = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<String?> credits = const Value.absent(),
+                Value<String?> lateFeeFor = const Value.absent(),
+                Value<int?> madeAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => InvoicesCompanion(
+                id: id,
+                organisationId: organisationId,
+                leaseId: leaseId,
+                kind: kind,
+                number: number,
+                amount: amount,
+                currency: currency,
+                issueDate: issueDate,
+                dueDate: dueDate,
+                periodStart: periodStart,
+                periodEnd: periodEnd,
+                note: note,
+                credits: credits,
+                lateFeeFor: lateFeeFor,
+                madeAt: madeAt,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                required String leaseId,
+                required String kind,
+                Value<String?> number = const Value.absent(),
+                required String amount,
+                required String currency,
+                required String issueDate,
+                required String dueDate,
+                Value<String?> periodStart = const Value.absent(),
+                Value<String?> periodEnd = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<String?> credits = const Value.absent(),
+                Value<String?> lateFeeFor = const Value.absent(),
+                Value<int?> madeAt = const Value.absent(),
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => InvoicesCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                leaseId: leaseId,
+                kind: kind,
+                number: number,
+                amount: amount,
+                currency: currency,
+                issueDate: issueDate,
+                dueDate: dueDate,
+                periodStart: periodStart,
+                periodEnd: periodEnd,
+                note: note,
+                credits: credits,
+                lateFeeFor: lateFeeFor,
+                madeAt: madeAt,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$InvoicesTable, LocalInvoice>(table),
+                  BaseReferences<_$AppDatabase, $InvoicesTable, LocalInvoice>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$InvoicesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $InvoicesTable,
+      LocalInvoice,
+      $$InvoicesTableFilterComposer,
+      $$InvoicesTableOrderingComposer,
+      $$InvoicesTableAnnotationComposer,
+      $$InvoicesTableCreateCompanionBuilder,
+      $$InvoicesTableUpdateCompanionBuilder,
+      (
+        LocalInvoice,
+        BaseReferences<_$AppDatabase, $InvoicesTable, LocalInvoice>,
+      ),
+      LocalInvoice,
+      PrefetchHooks Function()
+    >;
+typedef $$PaymentsTableCreateCompanionBuilder = PaymentsCompanion Function({
+  required String id,
+  required String organisationId,
+  required String leaseId,
+  required String amount,
+  required String currency,
+  required String paidOn,
+  required String method,
+  Value<String> reference,
+  Value<String> note,
+  Value<String> channel,
+  Value<int?> madeAt,
+  required int createdAt,
+  Value<int> rowid,
+});
+typedef $$PaymentsTableUpdateCompanionBuilder = PaymentsCompanion Function({
+  Value<String> id,
+  Value<String> organisationId,
+  Value<String> leaseId,
+  Value<String> amount,
+  Value<String> currency,
+  Value<String> paidOn,
+  Value<String> method,
+  Value<String> reference,
+  Value<String> note,
+  Value<String> channel,
+  Value<int?> madeAt,
+  Value<int> createdAt,
+  Value<int> rowid,
+});
+
+class $$PaymentsTableFilterComposer
+    extends Composer<_$AppDatabase, $PaymentsTable> {
+  $$PaymentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get leaseId => $composableBuilder(
+    column: $table.leaseId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paidOn => $composableBuilder(
+    column: $table.paidOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get method => $composableBuilder(
+    column: $table.method,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reference => $composableBuilder(
+    column: $table.reference,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get channel => $composableBuilder(
+    column: $table.channel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get madeAt => $composableBuilder(
+    column: $table.madeAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PaymentsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PaymentsTable> {
+  $$PaymentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get leaseId => $composableBuilder(
+    column: $table.leaseId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paidOn => $composableBuilder(
+    column: $table.paidOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get method => $composableBuilder(
+    column: $table.method,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reference => $composableBuilder(
+    column: $table.reference,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get channel => $composableBuilder(
+    column: $table.channel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get madeAt => $composableBuilder(
+    column: $table.madeAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PaymentsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PaymentsTable> {
+  $$PaymentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get leaseId =>
+      $composableBuilder(column: $table.leaseId, builder: (column) => column);
+
+  GeneratedColumn<String> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<String> get paidOn =>
+      $composableBuilder(column: $table.paidOn, builder: (column) => column);
+
+  GeneratedColumn<String> get method =>
+      $composableBuilder(column: $table.method, builder: (column) => column);
+
+  GeneratedColumn<String> get reference =>
+      $composableBuilder(column: $table.reference, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get channel =>
+      $composableBuilder(column: $table.channel, builder: (column) => column);
+
+  GeneratedColumn<int> get madeAt =>
+      $composableBuilder(column: $table.madeAt, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$PaymentsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PaymentsTable,
+          LocalPayment,
+          $$PaymentsTableFilterComposer,
+          $$PaymentsTableOrderingComposer,
+          $$PaymentsTableAnnotationComposer,
+          $$PaymentsTableCreateCompanionBuilder,
+          $$PaymentsTableUpdateCompanionBuilder,
+          (
+            LocalPayment,
+            BaseReferences<_$AppDatabase, $PaymentsTable, LocalPayment>,
+          ),
+          LocalPayment,
+          PrefetchHooks Function()
+        > {
+  $$PaymentsTableTableManager(_$AppDatabase db, $PaymentsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PaymentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PaymentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PaymentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String> leaseId = const Value.absent(),
+                Value<String> amount = const Value.absent(),
+                Value<String> currency = const Value.absent(),
+                Value<String> paidOn = const Value.absent(),
+                Value<String> method = const Value.absent(),
+                Value<String> reference = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<String> channel = const Value.absent(),
+                Value<int?> madeAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PaymentsCompanion(
+                id: id,
+                organisationId: organisationId,
+                leaseId: leaseId,
+                amount: amount,
+                currency: currency,
+                paidOn: paidOn,
+                method: method,
+                reference: reference,
+                note: note,
+                channel: channel,
+                madeAt: madeAt,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                required String leaseId,
+                required String amount,
+                required String currency,
+                required String paidOn,
+                required String method,
+                Value<String> reference = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<String> channel = const Value.absent(),
+                Value<int?> madeAt = const Value.absent(),
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => PaymentsCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                leaseId: leaseId,
+                amount: amount,
+                currency: currency,
+                paidOn: paidOn,
+                method: method,
+                reference: reference,
+                note: note,
+                channel: channel,
+                madeAt: madeAt,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PaymentsTable, LocalPayment>(table),
+                  BaseReferences<_$AppDatabase, $PaymentsTable, LocalPayment>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PaymentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PaymentsTable,
+      LocalPayment,
+      $$PaymentsTableFilterComposer,
+      $$PaymentsTableOrderingComposer,
+      $$PaymentsTableAnnotationComposer,
+      $$PaymentsTableCreateCompanionBuilder,
+      $$PaymentsTableUpdateCompanionBuilder,
+      (
+        LocalPayment,
+        BaseReferences<_$AppDatabase, $PaymentsTable, LocalPayment>,
+      ),
+      LocalPayment,
+      PrefetchHooks Function()
+    >;
+typedef $$ReceiptsTableCreateCompanionBuilder = ReceiptsCompanion Function({
+  required String id,
+  required String organisationId,
+  required String paymentId,
+  required String leaseId,
+  required String number,
+  required String balanceAfter,
+  required String currency,
+  required String issuedOn,
+  Value<int> rowid,
+});
+typedef $$ReceiptsTableUpdateCompanionBuilder = ReceiptsCompanion Function({
+  Value<String> id,
+  Value<String> organisationId,
+  Value<String> paymentId,
+  Value<String> leaseId,
+  Value<String> number,
+  Value<String> balanceAfter,
+  Value<String> currency,
+  Value<String> issuedOn,
+  Value<int> rowid,
+});
+
+class $$ReceiptsTableFilterComposer
+    extends Composer<_$AppDatabase, $ReceiptsTable> {
+  $$ReceiptsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentId => $composableBuilder(
+    column: $table.paymentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get leaseId => $composableBuilder(
+    column: $table.leaseId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get balanceAfter => $composableBuilder(
+    column: $table.balanceAfter,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get issuedOn => $composableBuilder(
+    column: $table.issuedOn,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ReceiptsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ReceiptsTable> {
+  $$ReceiptsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentId => $composableBuilder(
+    column: $table.paymentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get leaseId => $composableBuilder(
+    column: $table.leaseId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get balanceAfter => $composableBuilder(
+    column: $table.balanceAfter,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get issuedOn => $composableBuilder(
+    column: $table.issuedOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ReceiptsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ReceiptsTable> {
+  $$ReceiptsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get paymentId =>
+      $composableBuilder(column: $table.paymentId, builder: (column) => column);
+
+  GeneratedColumn<String> get leaseId =>
+      $composableBuilder(column: $table.leaseId, builder: (column) => column);
+
+  GeneratedColumn<String> get number =>
+      $composableBuilder(column: $table.number, builder: (column) => column);
+
+  GeneratedColumn<String> get balanceAfter => $composableBuilder(
+    column: $table.balanceAfter,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<String> get issuedOn =>
+      $composableBuilder(column: $table.issuedOn, builder: (column) => column);
+}
+
+class $$ReceiptsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ReceiptsTable,
+          LocalReceipt,
+          $$ReceiptsTableFilterComposer,
+          $$ReceiptsTableOrderingComposer,
+          $$ReceiptsTableAnnotationComposer,
+          $$ReceiptsTableCreateCompanionBuilder,
+          $$ReceiptsTableUpdateCompanionBuilder,
+          (
+            LocalReceipt,
+            BaseReferences<_$AppDatabase, $ReceiptsTable, LocalReceipt>,
+          ),
+          LocalReceipt,
+          PrefetchHooks Function()
+        > {
+  $$ReceiptsTableTableManager(_$AppDatabase db, $ReceiptsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ReceiptsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ReceiptsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ReceiptsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String> paymentId = const Value.absent(),
+                Value<String> leaseId = const Value.absent(),
+                Value<String> number = const Value.absent(),
+                Value<String> balanceAfter = const Value.absent(),
+                Value<String> currency = const Value.absent(),
+                Value<String> issuedOn = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ReceiptsCompanion(
+                id: id,
+                organisationId: organisationId,
+                paymentId: paymentId,
+                leaseId: leaseId,
+                number: number,
+                balanceAfter: balanceAfter,
+                currency: currency,
+                issuedOn: issuedOn,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                required String paymentId,
+                required String leaseId,
+                required String number,
+                required String balanceAfter,
+                required String currency,
+                required String issuedOn,
+                Value<int> rowid = const Value.absent(),
+              }) => ReceiptsCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                paymentId: paymentId,
+                leaseId: leaseId,
+                number: number,
+                balanceAfter: balanceAfter,
+                currency: currency,
+                issuedOn: issuedOn,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ReceiptsTable, LocalReceipt>(table),
+                  BaseReferences<_$AppDatabase, $ReceiptsTable, LocalReceipt>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ReceiptsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ReceiptsTable,
+      LocalReceipt,
+      $$ReceiptsTableFilterComposer,
+      $$ReceiptsTableOrderingComposer,
+      $$ReceiptsTableAnnotationComposer,
+      $$ReceiptsTableCreateCompanionBuilder,
+      $$ReceiptsTableUpdateCompanionBuilder,
+      (
+        LocalReceipt,
+        BaseReferences<_$AppDatabase, $ReceiptsTable, LocalReceipt>,
+      ),
+      LocalReceipt,
+      PrefetchHooks Function()
+    >;
+typedef $$ReversalsTableCreateCompanionBuilder = ReversalsCompanion Function({
+  required String id,
+  required String organisationId,
+  Value<String?> invoiceId,
+  Value<String?> paymentId,
+  required String reason,
+  required String reversedOn,
+  Value<int?> madeAt,
+  Value<int> rowid,
+});
+typedef $$ReversalsTableUpdateCompanionBuilder = ReversalsCompanion Function({
+  Value<String> id,
+  Value<String> organisationId,
+  Value<String?> invoiceId,
+  Value<String?> paymentId,
+  Value<String> reason,
+  Value<String> reversedOn,
+  Value<int?> madeAt,
+  Value<int> rowid,
+});
+
+class $$ReversalsTableFilterComposer
+    extends Composer<_$AppDatabase, $ReversalsTable> {
+  $$ReversalsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get invoiceId => $composableBuilder(
+    column: $table.invoiceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentId => $composableBuilder(
+    column: $table.paymentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reversedOn => $composableBuilder(
+    column: $table.reversedOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get madeAt => $composableBuilder(
+    column: $table.madeAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ReversalsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ReversalsTable> {
+  $$ReversalsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get invoiceId => $composableBuilder(
+    column: $table.invoiceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentId => $composableBuilder(
+    column: $table.paymentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reversedOn => $composableBuilder(
+    column: $table.reversedOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get madeAt => $composableBuilder(
+    column: $table.madeAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ReversalsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ReversalsTable> {
+  $$ReversalsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get invoiceId =>
+      $composableBuilder(column: $table.invoiceId, builder: (column) => column);
+
+  GeneratedColumn<String> get paymentId =>
+      $composableBuilder(column: $table.paymentId, builder: (column) => column);
+
+  GeneratedColumn<String> get reason =>
+      $composableBuilder(column: $table.reason, builder: (column) => column);
+
+  GeneratedColumn<String> get reversedOn => $composableBuilder(
+    column: $table.reversedOn,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get madeAt =>
+      $composableBuilder(column: $table.madeAt, builder: (column) => column);
+}
+
+class $$ReversalsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ReversalsTable,
+          LocalReversal,
+          $$ReversalsTableFilterComposer,
+          $$ReversalsTableOrderingComposer,
+          $$ReversalsTableAnnotationComposer,
+          $$ReversalsTableCreateCompanionBuilder,
+          $$ReversalsTableUpdateCompanionBuilder,
+          (
+            LocalReversal,
+            BaseReferences<_$AppDatabase, $ReversalsTable, LocalReversal>,
+          ),
+          LocalReversal,
+          PrefetchHooks Function()
+        > {
+  $$ReversalsTableTableManager(_$AppDatabase db, $ReversalsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ReversalsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ReversalsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ReversalsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String?> invoiceId = const Value.absent(),
+                Value<String?> paymentId = const Value.absent(),
+                Value<String> reason = const Value.absent(),
+                Value<String> reversedOn = const Value.absent(),
+                Value<int?> madeAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ReversalsCompanion(
+                id: id,
+                organisationId: organisationId,
+                invoiceId: invoiceId,
+                paymentId: paymentId,
+                reason: reason,
+                reversedOn: reversedOn,
+                madeAt: madeAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                Value<String?> invoiceId = const Value.absent(),
+                Value<String?> paymentId = const Value.absent(),
+                required String reason,
+                required String reversedOn,
+                Value<int?> madeAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ReversalsCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                invoiceId: invoiceId,
+                paymentId: paymentId,
+                reason: reason,
+                reversedOn: reversedOn,
+                madeAt: madeAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ReversalsTable, LocalReversal>(table),
+                  BaseReferences<_$AppDatabase, $ReversalsTable, LocalReversal>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ReversalsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ReversalsTable,
+      LocalReversal,
+      $$ReversalsTableFilterComposer,
+      $$ReversalsTableOrderingComposer,
+      $$ReversalsTableAnnotationComposer,
+      $$ReversalsTableCreateCompanionBuilder,
+      $$ReversalsTableUpdateCompanionBuilder,
+      (
+        LocalReversal,
+        BaseReferences<_$AppDatabase, $ReversalsTable, LocalReversal>,
+      ),
+      LocalReversal,
       PrefetchHooks Function()
     >;
 typedef $$OutboxTableCreateCompanionBuilder = OutboxCompanion Function({
@@ -11757,6 +16105,14 @@ class $AppDatabaseManager {
       $$DepositEntriesTableTableManager(_db, _db.depositEntries);
   $$LeaseDocumentsTableTableManager get leaseDocuments =>
       $$LeaseDocumentsTableTableManager(_db, _db.leaseDocuments);
+  $$InvoicesTableTableManager get invoices =>
+      $$InvoicesTableTableManager(_db, _db.invoices);
+  $$PaymentsTableTableManager get payments =>
+      $$PaymentsTableTableManager(_db, _db.payments);
+  $$ReceiptsTableTableManager get receipts =>
+      $$ReceiptsTableTableManager(_db, _db.receipts);
+  $$ReversalsTableTableManager get reversals =>
+      $$ReversalsTableTableManager(_db, _db.reversals);
   $$OutboxTableTableManager get outbox =>
       $$OutboxTableTableManager(_db, _db.outbox);
   $$ParkedChangesTableTableManager get parkedChanges =>
