@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:pms/data/local/app_database.dart';
 import 'package:pms/data/services/sync_api.dart';
+import 'package:pms/data/sync/billing_records.dart';
 import 'package:pms/data/sync/local_records.dart';
 
 /// How synced tenants, leases, deposit entries and lease documents are saved
@@ -79,6 +80,7 @@ class _Leases implements LocalRecords {
   Future<void> save(Json record) {
     final (rent, rentCurrency) = _money(record['rent']);
     final (deposit, depositCurrency) = _money(record['deposit']);
+    final (lateFee, lateFeeCurrency) = _money(record['late_fee_amount']);
     return _database
         .into(_database.leases)
         .insertOnConflictUpdate(
@@ -96,15 +98,22 @@ class _Leases implements LocalRecords {
             depositAmount: Value(deposit),
             depositCurrency: Value(depositCurrency),
             noticeDays: Value(record['notice_days'] as int?),
+            lateFeeKind: Value(record['late_fee_kind'] as String?),
+            lateFeeAmount: Value(lateFee),
+            lateFeeCurrency: Value(lateFeeCurrency),
+            lateFeePercent: Value(record['late_fee_percent'] as String?),
+            lateFeeGraceDays: Value(record['late_fee_grace_days'] as int?),
+            billingStartsOn: Value(record['billing_starts_on'] as String?),
             endedOn: Value(record['ended_on'] as String?),
             acknowledged: Value(record['acknowledged'] as bool? ?? false),
           ),
         );
   }
 
-  /// Its deposit entries and documents go with it, as on the server.
+  /// Its deposit entries, documents and billing go with it, as on the server.
   @override
   Future<void> remove(String id) async {
+    await removeBillingOfLease(_database, id);
     await (_database.delete(
       _database.leaseDocuments,
     )..where((row) => row.leaseId.equals(id))).go();
@@ -122,6 +131,7 @@ class _Leases implements LocalRecords {
     await (_database.update(_database.depositEntries)
           ..where((row) => row.leaseId.equals(temporaryId)))
         .write(DepositEntriesCompanion(leaseId: Value(realId)));
+    await giveBillingTheRealLease(_database, temporaryId, realId);
   }
 }
 

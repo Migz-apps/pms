@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart' show Value;
 import 'package:pms/data/local/app_database.dart';
+import 'package:pms/data/models/late_fee.dart';
 import 'package:pms/data/models/money.dart';
 
 /// How often rent is due. The owner chooses it for each lease.
@@ -46,6 +47,7 @@ class LeaseTerms {
     this.endDate,
     this.deposit,
     this.noticeDays,
+    this.lateFee,
   });
 
   factory fromLocal(LocalLease lease) => LeaseTerms(
@@ -58,6 +60,7 @@ class LeaseTerms {
         ? null
         : Money.fromText(lease.depositAmount!, lease.depositCurrency!),
     noticeDays: lease.noticeDays,
+    lateFee: LateFee.fromLocal(lease),
   );
 
   final DateTime startDate;
@@ -68,6 +71,9 @@ class LeaseTerms {
   final Money? deposit;
   final int? noticeDays;
 
+  /// None unless the lease sets one.
+  final LateFee? lateFee;
+
   /// Field values as the server names them.
   Map<String, Object?> toServerFields() => {
     'start_date': dateText(startDate),
@@ -77,6 +83,10 @@ class LeaseTerms {
     'due_day': dueDay,
     'deposit': deposit?.toApi(),
     'notice_days': noticeDays,
+    'late_fee_kind': lateFee?.kind.value ?? '',
+    'late_fee_amount': lateFee?.amount?.toApi(),
+    'late_fee_percent': lateFee?.percent,
+    'late_fee_grace_days': lateFee?.graceDays,
   };
 
   LeasesCompanion toColumns() => LeasesCompanion(
@@ -89,6 +99,11 @@ class LeaseTerms {
     depositAmount: Value(deposit?.amountText),
     depositCurrency: Value(deposit?.currency),
     noticeDays: Value(noticeDays),
+    lateFeeKind: Value(lateFee?.kind.value),
+    lateFeeAmount: Value(lateFee?.amount?.amountText),
+    lateFeeCurrency: Value(lateFee?.amount?.currency),
+    lateFeePercent: Value(lateFee?.percent),
+    lateFeeGraceDays: Value(lateFee?.graceDays),
   );
 }
 
