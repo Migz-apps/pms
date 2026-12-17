@@ -1,0 +1,75 @@
+[
+  {
+    "name": "a payment pays the oldest charge first, the rest goes to the next",
+    "today": "2027-02-10",
+    "charges": [
+      {"id": "jan", "kind": "rent", "due": "2027-01-05", "amount": "150000.00", "order": 1},
+      {"id": "feb", "kind": "rent", "due": "2027-02-05", "amount": "150000.00", "order": 2}
+    ],
+    "payments": ["100000.00", "100000.00"],
+    "expect": {
+      "paid": {"jan": "150000.00", "feb": "50000.00"},
+      "balance": "100000.00",
+      "arrears": "100000.00",
+      "oldest_late": "2027-02-05"
+    }
+  },
+  {
+    "name": "money paid beyond every charge is a credit",
+    "today": "2027-01-10",
+    "charges": [
+      {"id": "jan", "kind": "rent", "due": "2027-01-05", "amount": "150000.00", "order": 1}
+    ],
+    "payments": ["200000.00"],
+    "expect": {
+      "paid": {"jan": "150000.00"},
+      "balance": "-50000.00",
+      "arrears": "0.00",
+      "oldest_late": null
+    }
+  },
+  {
+    "name": "a credit lowers the invoice it gives days back on",
+    "today": "2027-04-20",
+    "charges": [
+      {"id": "apr", "kind": "rent", "due": "2027-04-05", "amount": "150000.00", "order": 1},
+      {"id": "back", "kind": "credit", "due": "2027-04-15", "amount": "100000.00", "order": 2, "credits": "apr"}
+    ],
+    "payments": [],
+    "expect": {
+      "paid": {"apr": "0.00"},
+      "balance": "50000.00",
+      "arrears": "50000.00",
+      "oldest_late": "2027-04-05"
+    }
+  },
+  {
+    "name": "rent is paid before other charges due the same day",
+    "today": "2027-02-11",
+    "charges": [
+      {"id": "fee", "kind": "late_fee", "due": "2027-02-10", "amount": "5000.00", "order": 1},
+      {"id": "rent", "kind": "rent", "due": "2027-02-10", "amount": "150000.00", "order": 2}
+    ],
+    "payments": ["150000.00"],
+    "expect": {
+      "paid": {"rent": "150000.00", "fee": "0.00"},
+      "balance": "5000.00",
+      "arrears": "5000.00",
+      "oldest_late": "2027-02-10"
+    }
+  },
+  {
+    "name": "a charge due today is not late yet",
+    "today": "2027-03-05",
+    "charges": [
+      {"id": "mar", "kind": "rent", "due": "2027-03-05", "amount": "150000.00", "order": 1}
+    ],
+    "payments": [],
+    "expect": {
+      "paid": {"mar": "0.00"},
+      "balance": "150000.00",
+      "arrears": "0.00",
+      "oldest_late": null
+    }
+  }
+]

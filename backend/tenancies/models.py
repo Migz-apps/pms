@@ -15,6 +15,7 @@ from core.models import BaseModel
 from core.money import MoneyAttribute
 from organisations.models import Organisation, OrganisationOwnedModel
 from properties.models import Unit
+from tenancies.late_fee_terms import LATE_FEE_COMPLETE, LateFeeKind
 
 # How often rent is due, in months: monthly, quarterly, twice a year or yearly.
 RENT_PERIOD_MONTHS = (1, 3, 6, 12)
@@ -102,6 +103,18 @@ class Lease(OrganisationOwnedModel):
     deposit = MoneyAttribute()
     # As the lease says: Rwanda sets no single legal default.
     notice_days = models.PositiveSmallIntegerField(null=True, blank=True)
+    # Optional late fee: see tenancies.late_fee_terms.
+    late_fee_kind = models.CharField(max_length=8, choices=LateFeeKind.choices, blank=True)
+    late_fee_amount_hundredths = models.BigIntegerField(null=True, blank=True)
+    late_fee_amount_currency = models.CharField(  # noqa: DJ001
+        max_length=3, null=True, blank=True
+    )
+    late_fee_amount = MoneyAttribute()
+    late_fee_percent = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)
+    late_fee_grace_days = models.PositiveSmallIntegerField(null=True, blank=True)
+    # The first day rent is charged, set by the server (see billing.schedule): the start
+    # for a new lease, the next due day for one already running when it was recorded.
+    billing_starts_on = models.DateField(null=True, blank=True, editable=False)
     ended_on = models.DateField(null=True, blank=True)
     # The tenant confirmed these terms; cleared when a key term changes.
     acknowledged_at = models.DateTimeField(null=True, blank=True)
@@ -138,6 +151,7 @@ class Lease(OrganisationOwnedModel):
                 | Q(deposit_hundredths__gte=0, deposit_currency__isnull=False),
                 name="lease_deposit_with_currency",
             ),
+            models.CheckConstraint(condition=LATE_FEE_COMPLETE, name="lease_late_fee_complete"),
         )
 
     def __str__(self):
