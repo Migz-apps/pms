@@ -4,7 +4,6 @@ managers. Nothing is changed or deleted: a mistake is undone by a reversal."""
 from typing import ClassVar
 
 from django.http import HttpResponse
-from django.utils import translation
 from rest_framework import mixins, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
@@ -79,11 +78,10 @@ class ReceiptViewSet(BillingViewSet):
 
     @action(detail=True, methods=["get"])
     def pdf(self, request, pk=None):
-        """The receipt as a PDF, in the reader's language."""
+        """The receipt as a PDF, in the reader's language: the one the app asks for
+        (Accept-Language), since the saved preferred language only changes at sign-in."""
         receipt = self.get_object()
-        with translation.override(request.user.preferred_language or None):
-            content = receipt_pdf(receipt)
-        response = HttpResponse(content, content_type="application/pdf")
+        response = HttpResponse(receipt_pdf(receipt), content_type="application/pdf")
         response["Content-Disposition"] = f'attachment; filename="{receipt.number}.pdf"'
         response["X-Content-Type-Options"] = "nosniff"
         response["Cache-Control"] = "private, no-store"

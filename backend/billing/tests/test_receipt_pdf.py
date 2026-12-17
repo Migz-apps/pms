@@ -53,10 +53,12 @@ def test_the_receipt_pdf_says_what_was_paid(landlord, receipt):
 
 @pytest.mark.django_db
 def test_the_receipt_pdf_is_in_the_readers_language(landlord, receipt):
-    landlord.owner.preferred_language = "fr"
+    landlord.owner.preferred_language = "rw"
     landlord.owner.save()
 
-    text = text_of(landlord.client.get(reverse("receipt-pdf", args=[receipt.pk])))
+    text = text_of(
+        landlord.client.get(reverse("receipt-pdf", args=[receipt.pk]), HTTP_ACCEPT_LANGUAGE="fr")
+    )
 
     assert "Reçu" in text
 

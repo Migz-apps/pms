@@ -7,6 +7,7 @@ from pathlib import Path
 from django.utils.translation import gettext as _
 from fpdf import FPDF
 from fpdf.enums import XPos, YPos
+from fpdf.fonts import FontFace
 
 from billing.models import Payment
 
@@ -61,11 +62,21 @@ def receipt_pdf(receipt):
     pdf.set_font(FONT, "", 12)
     pdf.cell(text=f"{_('Receipt')} {receipt.number}", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.ln(LINE / 2)
-    for label, value in _rows(receipt):
-        pdf.set_font(FONT, "", 10)
-        pdf.cell(LABEL_WIDTH, LINE, text=label)
-        pdf.set_font(FONT, "B", 10)
-        pdf.multi_cell(0, LINE, text=value, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.set_font(FONT, "", 10)
+    # A table, so a long label (some languages) wraps in its column instead of running
+    # into the value.
+    with pdf.table(
+        col_widths=(LABEL_WIDTH, pdf.epw - LABEL_WIDTH),
+        borders_layout="NONE",
+        first_row_as_headings=False,
+        line_height=LINE / 2,
+        padding=(LINE / 4, LINE / 4, LINE / 4, 0),
+        text_align="LEFT",
+    ) as table:
+        for label, value in _rows(receipt):
+            row = table.row()
+            row.cell(label)
+            row.cell(value, style=FontFace(emphasis="BOLD"))
     if hasattr(payment, "reversal"):
         pdf.ln(LINE / 2)
         pdf.set_font(FONT, "B", 10)
