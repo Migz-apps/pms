@@ -1366,4 +1366,276 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get landmark => 'Point de repère';
+
+  @override
+  String get chargeRent => 'Loyer';
+
+  @override
+  String get chargeServiceCharge => 'Charges de service';
+
+  @override
+  String get chargeUtilities => 'Eau et électricité';
+
+  @override
+  String get chargeLateFee => 'Pénalité de retard';
+
+  @override
+  String get chargeOther => 'Autre';
+
+  @override
+  String get chargeOpeningBalance => 'Dû auparavant';
+
+  @override
+  String get chargeCredit => 'Jours rendus';
+
+  @override
+  String get paymentCash => 'Espèces';
+
+  @override
+  String get paymentBank => 'Banque';
+
+  @override
+  String get paymentMobileMoney => 'Mobile money';
+
+  @override
+  String get reversedBadge => 'Contrepassé';
+
+  @override
+  String get unpaidBadge => 'Impayé';
+
+  @override
+  String get reverseInvoiceTitle => 'Contrepasser ces frais ?';
+
+  @override
+  String get reversePaymentTitle => 'Contrepasser ce paiement ?';
+
+  @override
+  String billingReverseText(String amount) {
+    return 'Une contrepassation de $amount, datée d\'aujourd\'hui, est enregistrée. L\'enregistrement reste, marqué comme contrepassé. Après 7 jours, seule l\'équipe de la plateforme peut le contrepasser.';
+  }
+
+  @override
+  String get billingReverseReasonNeeded =>
+      'Indiquez pourquoi ceci est contrepassé.';
+
+  @override
+  String get recordPayment => 'Enregistrer un paiement';
+
+  @override
+  String get paymentAmount => 'Montant payé';
+
+  @override
+  String stillOwedNow(String amount) {
+    return 'Reste dû maintenant : $amount';
+  }
+
+  @override
+  String get paidOn => 'Payé le';
+
+  @override
+  String get paidOnFuture => 'Cette date n\'est pas encore arrivée.';
+
+  @override
+  String get paidBy => 'Mode de paiement';
+
+  @override
+  String get paymentMethodNeeded => 'Choisissez comment il a été payé.';
+
+  @override
+  String get paymentReferenceOptional => 'Référence (facultatif)';
+
+  @override
+  String get paymentReferenceHelp =>
+      'Par exemple l\'identifiant de la transaction mobile money ou la référence bancaire.';
+
+  @override
+  String get noteOptional => 'Note (facultatif)';
+
+  @override
+  String get leaseEndedShort => 'terminé';
+
+  @override
+  String get addCharge => 'Ajouter des frais';
+
+  @override
+  String get chargeKind => 'Pour quoi';
+
+  @override
+  String get openingBalanceHelp =>
+      'Ce que le locataire devait déjà avant que vous utilisiez l\'application. Ce n\'est pas compté comme revenu de cette année.';
+
+  @override
+  String get chargeAmount => 'Montant';
+
+  @override
+  String get chargeDueDate => 'Échéance';
+
+  @override
+  String get chargeNote => 'Description';
+
+  @override
+  String get chargeNoteNeeded => 'Précisez à quoi correspondent ces frais.';
+
+  @override
+  String get paymentTitle => 'Paiement';
+
+  @override
+  String get paymentGone => 'Ce paiement n\'existe plus';
+
+  @override
+  String get receiptAfterSync => 'Reçu après la synchronisation';
+
+  @override
+  String get receiptTitle => 'Reçu';
+
+  @override
+  String get receiptNumber => 'Numéro';
+
+  @override
+  String get numberAfterSync => 'Numéro après la synchronisation';
+
+  @override
+  String get receivedFrom => 'Reçu de';
+
+  @override
+  String get paymentReference => 'Référence';
+
+  @override
+  String get note => 'Note';
+
+  @override
+  String get openReceipt => 'Ouvrir le reçu';
+
+  @override
+  String get shareReceipt => 'Partager';
+
+  @override
+  String get creditAfterPayment => 'Crédit après ce paiement';
+
+  @override
+  String get owedAfterPayment => 'Reste dû après ce paiement';
+
+  @override
+  String get billingNotStarted =>
+      'Le loyer est facturé dès que ce bail arrive sur le serveur.';
+
+  @override
+  String billingStartsOn(String date) {
+    return 'Le loyer est facturé à partir du $date, avant chaque échéance.';
+  }
+
+  @override
+  String get chargesTitle => 'Frais';
+
+  @override
+  String get paymentsTitle => 'Paiements';
+
+  @override
+  String get showAll => 'Tout afficher';
+
+  @override
+  String lateSince(String date) {
+    return 'En retard depuis le $date';
+  }
+
+  @override
+  String get tenantCredit => 'Payé d\'avance';
+
+  @override
+  String get stillOwed => 'Reste dû';
+
+  @override
+  String dueOn(String date) {
+    return 'Échéance le $date';
+  }
+
+  @override
+  String paidOnDay(String date) {
+    return 'Payé le $date';
+  }
+
+  @override
+  String get lateFee => 'Pénalité de retard';
+
+  @override
+  String get lateFeeHelp =>
+      'Seulement si votre bail en prévoit une. Elle s\'ajoute une fois à chaque frais encore impayé après les jours de grâce.';
+
+  @override
+  String get lateFeeNone => 'Aucune';
+
+  @override
+  String get lateFeeFixed => 'Un montant fixe';
+
+  @override
+  String get lateFeePercent => 'Un pourcentage de l\'impayé';
+
+  @override
+  String get lateFeeAmount => 'Montant de la pénalité';
+
+  @override
+  String get lateFeePercentOfUnpaid => 'Pourcentage de l\'impayé';
+
+  @override
+  String get lateFeePercentInvalid =>
+      'Saisissez un pourcentage supérieur à 0, jusqu\'à 100.';
+
+  @override
+  String get lateFeeGraceDays => 'Jours de grâce';
+
+  @override
+  String get lateFeeGraceHelp =>
+      'Jours après l\'échéance avant que la pénalité s\'ajoute.';
+
+  @override
+  String percentOfUnpaid(String percent) {
+    return '$percent % de l\'impayé';
+  }
+
+  @override
+  String lateFeeValue(String fee, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '1 jour',
+    );
+    return '$fee après $_temp0';
+  }
+
+  @override
+  String get billingTitle => 'Loyer et paiements';
+
+  @override
+  String get moneySummary => 'Au total';
+
+  @override
+  String get arrearsTitle => 'Locataires en retard';
+
+  @override
+  String arrearsDetail(String amount, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '1 jour',
+    );
+    return '$amount en retard depuis $_temp0';
+  }
+
+  @override
+  String get recentPayments => 'Paiements récents';
+
+  @override
+  String get noPaymentsYet => 'Aucun paiement pour l\'instant';
+
+  @override
+  String get noPaymentsYetText =>
+      'Les paiements que vous enregistrez, en espèces, par banque ou par mobile money, apparaissent ici avec leurs reçus.';
+
+  @override
+  String get lateInAll => 'En retard';
+
+  @override
+  String get owedInAll => 'Reste dû';
 }

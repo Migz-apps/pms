@@ -5,6 +5,7 @@ import 'package:pms/data/models/billing.dart';
 import 'package:pms/data/models/lease.dart';
 import 'package:pms/data/models/money.dart';
 import 'package:pms/data/sync/offline_changes.dart';
+import 'package:pms/data/sync/property_records.dart';
 import 'package:pms/data/sync/sync_scheduler.dart';
 
 const _invoices = 'invoices';
@@ -66,6 +67,15 @@ class BillingRepository {
       ]);
     return query.watch();
   }
+
+  /// Null once the payment is gone. [id] may be a temporary ID, also after
+  /// sync.
+  Stream<LocalPayment?> watchPayment(String id) =>
+      (_database.select(_database.payments)..where(
+            (row) =>
+                row.id.equals(id) | row.id.isInQuery(realIdOf(_database, id)),
+          ))
+          .watchSingleOrNull();
 
   Stream<List<LocalReceipt>> watchReceipts(String organisationId) =>
       (_database.select(

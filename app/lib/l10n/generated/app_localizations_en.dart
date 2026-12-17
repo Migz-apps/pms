@@ -1356,4 +1356,274 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get landmark => 'Landmark';
+
+  @override
+  String get chargeRent => 'Rent';
+
+  @override
+  String get chargeServiceCharge => 'Service charge';
+
+  @override
+  String get chargeUtilities => 'Utilities';
+
+  @override
+  String get chargeLateFee => 'Late fee';
+
+  @override
+  String get chargeOther => 'Other';
+
+  @override
+  String get chargeOpeningBalance => 'Owed before';
+
+  @override
+  String get chargeCredit => 'Days given back';
+
+  @override
+  String get paymentCash => 'Cash';
+
+  @override
+  String get paymentBank => 'Bank';
+
+  @override
+  String get paymentMobileMoney => 'Mobile money';
+
+  @override
+  String get reversedBadge => 'Reversed';
+
+  @override
+  String get unpaidBadge => 'Unpaid';
+
+  @override
+  String get reverseInvoiceTitle => 'Reverse this charge?';
+
+  @override
+  String get reversePaymentTitle => 'Reverse this payment?';
+
+  @override
+  String billingReverseText(String amount) {
+    return 'This records a reversal of $amount, dated today. The record stays, marked as reversed. After 7 days, only the platform team can reverse it.';
+  }
+
+  @override
+  String get billingReverseReasonNeeded => 'Say why this is reversed.';
+
+  @override
+  String get recordPayment => 'Record payment';
+
+  @override
+  String get paymentAmount => 'Amount paid';
+
+  @override
+  String stillOwedNow(String amount) {
+    return 'Still owed now: $amount';
+  }
+
+  @override
+  String get paidOn => 'Paid on';
+
+  @override
+  String get paidOnFuture => 'This date has not come yet.';
+
+  @override
+  String get paidBy => 'Paid by';
+
+  @override
+  String get paymentMethodNeeded => 'Choose how it was paid.';
+
+  @override
+  String get paymentReferenceOptional => 'Reference (optional)';
+
+  @override
+  String get paymentReferenceHelp =>
+      'For example the mobile money transaction ID or the bank reference.';
+
+  @override
+  String get noteOptional => 'Note (optional)';
+
+  @override
+  String get leaseEndedShort => 'ended';
+
+  @override
+  String get addCharge => 'Add charge';
+
+  @override
+  String get chargeKind => 'What it is for';
+
+  @override
+  String get openingBalanceHelp =>
+      'What the tenant already owed before you started using the app. It is not counted as this year\'s income.';
+
+  @override
+  String get chargeAmount => 'Amount';
+
+  @override
+  String get chargeDueDate => 'Due on';
+
+  @override
+  String get chargeNote => 'What it is';
+
+  @override
+  String get chargeNoteNeeded => 'Say what this charge is for.';
+
+  @override
+  String get paymentTitle => 'Payment';
+
+  @override
+  String get paymentGone => 'This payment is no longer here';
+
+  @override
+  String get receiptAfterSync => 'Receipt after sync';
+
+  @override
+  String get receiptTitle => 'Receipt';
+
+  @override
+  String get receiptNumber => 'Number';
+
+  @override
+  String get numberAfterSync => 'Number after sync';
+
+  @override
+  String get receivedFrom => 'Received from';
+
+  @override
+  String get paymentReference => 'Reference';
+
+  @override
+  String get note => 'Note';
+
+  @override
+  String get openReceipt => 'Open the receipt';
+
+  @override
+  String get shareReceipt => 'Share';
+
+  @override
+  String get creditAfterPayment => 'Credit after this payment';
+
+  @override
+  String get owedAfterPayment => 'Still owed after this payment';
+
+  @override
+  String get billingNotStarted =>
+      'Rent is charged once this lease reaches the server.';
+
+  @override
+  String billingStartsOn(String date) {
+    return 'Rent is charged from $date, ahead of each due day.';
+  }
+
+  @override
+  String get chargesTitle => 'Charges';
+
+  @override
+  String get paymentsTitle => 'Payments';
+
+  @override
+  String get showAll => 'Show all';
+
+  @override
+  String lateSince(String date) {
+    return 'Late since $date';
+  }
+
+  @override
+  String get tenantCredit => 'Paid in advance';
+
+  @override
+  String get stillOwed => 'Still owed';
+
+  @override
+  String dueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String paidOnDay(String date) {
+    return 'Paid $date';
+  }
+
+  @override
+  String get lateFee => 'Late fee';
+
+  @override
+  String get lateFeeHelp =>
+      'Only if your lease sets one. It is added once to each charge still unpaid after the grace days.';
+
+  @override
+  String get lateFeeNone => 'None';
+
+  @override
+  String get lateFeeFixed => 'A fixed amount';
+
+  @override
+  String get lateFeePercent => 'A percentage of what is unpaid';
+
+  @override
+  String get lateFeeAmount => 'Late fee amount';
+
+  @override
+  String get lateFeePercentOfUnpaid => 'Percentage of what is unpaid';
+
+  @override
+  String get lateFeePercentInvalid => 'Enter a percentage above 0, up to 100.';
+
+  @override
+  String get lateFeeGraceDays => 'Grace days';
+
+  @override
+  String get lateFeeGraceHelp =>
+      'Days after the due day before the fee is added.';
+
+  @override
+  String percentOfUnpaid(String percent) {
+    return '$percent% of what is unpaid';
+  }
+
+  @override
+  String lateFeeValue(String fee, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$fee after $_temp0';
+  }
+
+  @override
+  String get billingTitle => 'Rent and payments';
+
+  @override
+  String get moneySummary => 'In all';
+
+  @override
+  String get arrearsTitle => 'Who is late';
+
+  @override
+  String arrearsDetail(String amount, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$amount late for $_temp0';
+  }
+
+  @override
+  String get recentPayments => 'Recent payments';
+
+  @override
+  String get noPaymentsYet => 'No payments yet';
+
+  @override
+  String get noPaymentsYetText =>
+      'Payments you record, in cash, by bank or by mobile money, appear here with their receipts.';
+
+  @override
+  String get lateInAll => 'Late';
+
+  @override
+  String get owedInAll => 'Still owed';
 }

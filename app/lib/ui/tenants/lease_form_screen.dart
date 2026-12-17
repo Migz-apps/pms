@@ -13,6 +13,7 @@ import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/core/templates/form_template.dart';
 import 'package:pms/ui/core/ui/amount_field.dart';
 import 'package:pms/ui/core/ui/date_field.dart';
+import 'package:pms/ui/tenants/lease_late_fee_fields.dart';
 import 'package:pms/ui/tenants/lease_reading.dart';
 import 'package:pms/ui/tenants/lease_who_fields.dart';
 import 'package:pms/ui/tenants/tenancy_providers.dart';
@@ -77,6 +78,7 @@ class _LeaseFormScreenState extends ConsumerState<LeaseFormScreen> {
   late final _notice = TextEditingController(
     text: _initial?.noticeDays?.toString(),
   );
+  late final _lateFee = LateFeeController(_initial?.lateFee);
   // Date fields keep what was typed; a new key shows dates read from a lease.
   var _datesRead = 0;
   String? _dateError;
@@ -87,6 +89,7 @@ class _LeaseFormScreenState extends ConsumerState<LeaseFormScreen> {
     for (final controller in [_rent, _deposit, _notice]) {
       controller.dispose();
     }
+    _lateFee.dispose();
     super.dispose();
   }
 
@@ -147,6 +150,7 @@ class _LeaseFormScreenState extends ConsumerState<LeaseFormScreen> {
       dueDay: _dueDay!,
       deposit: deposit.isEmpty ? null : Money.tryParse(deposit, _currency),
       noticeDays: notice.isEmpty ? null : int.parse(notice),
+      lateFee: _lateFee.value(_currency),
     );
     setState(() => _saving = true);
     final repository = ref.read(leaseRepositoryProvider);
@@ -264,6 +268,7 @@ class _LeaseFormScreenState extends ConsumerState<LeaseFormScreen> {
             helperMaxLines: 3,
           ),
         ),
+        LateFeeFields(controller: _lateFee, currency: _currency),
       ],
       secondaryAction: OutlinedButton(
         onPressed: () => Navigator.of(context).pop(),

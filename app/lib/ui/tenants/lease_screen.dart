@@ -16,10 +16,13 @@ import 'package:pms/ui/core/ui/fact_row.dart';
 import 'package:pms/ui/core/ui/page_states.dart';
 import 'package:pms/ui/core/ui/section_card.dart';
 import 'package:pms/ui/core/ui/status_badge.dart';
+import 'package:pms/ui/money/billing_providers.dart';
+import 'package:pms/ui/money/lease_billing_section.dart';
 import 'package:pms/ui/properties/property_providers.dart';
 import 'package:pms/ui/tenants/deposit_section.dart';
 import 'package:pms/ui/tenants/lease_documents_section.dart';
 import 'package:pms/ui/tenants/lease_form_screen.dart';
+import 'package:pms/ui/tenants/lease_late_fee_fields.dart';
 import 'package:pms/ui/tenants/tenancy_providers.dart';
 
 Future<void> openLeaseScreen(
@@ -89,11 +92,11 @@ class LeaseScreen extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
     LocalLease lease, {
-    required bool hasDeposits,
+    required bool hasHistory,
   }) {
     final texts = AppLocalizations.of(context);
-    // Confirmed leases and deposits are history: end the lease instead.
-    final canDelete = !lease.acknowledged && !hasDeposits;
+    // Confirmed leases and money records are history: end the lease instead.
+    final canDelete = !lease.acknowledged && !hasHistory;
     return [
       if (lease.endedOn == null)
         IconButton(
@@ -145,12 +148,18 @@ class LeaseScreen extends ConsumerWidget {
     final buildings =
         ref.watch(buildingsProvider(organisationId)).value ?? const [];
     final deposits = ref.watch(depositEntriesProvider(lease.id)).value ?? [];
+    final billing = ref.watch(billingByLeaseProvider(organisationId))[lease.id];
     final terms = LeaseTerms.fromLocal(lease);
     final ended = parseOptionalDate(lease.endedOn);
     return DetailTemplate(
       title: texts.leaseTitle,
       actions: canEdit
-          ? _actions(context, ref, lease, hasDeposits: deposits.isNotEmpty)
+          ? _actions(
+              context,
+              ref,
+              lease,
+              hasHistory: deposits.isNotEmpty || !(billing?.isEmpty ?? true),
+            )
           : const [],
       header: Wrap(
         spacing: Spacing.sm,
@@ -199,8 +208,13 @@ class LeaseScreen extends ConsumerWidget {
                 deposit: terms.deposit,
                 noticeDays: terms.noticeDays,
               ),
+              ...lateFeeRows(context, texts, terms.lateFee),
             ],
           ),
+        ),
+        SectionCard(
+          title: texts.billingTitle,
+          child: LeaseBillingSection(lease: lease, canEdit: canEdit),
         ),
         SectionCard(
           title: texts.depositTitle,
