@@ -87,8 +87,9 @@ Position leasePosition(
 enum RentStanding { paid, partial, late }
 
 /// Where the rent stands on [today]: late once something is past due and
-/// unpaid; partly paid while something due today is not fully paid; paid
-/// otherwise. Null before anything is due.
+/// unpaid; partly paid while something due today is paid in part; paid once
+/// everything due is. Null before anything is due, and while what is due today
+/// is not paid at all (it is late from tomorrow).
 RentStanding? rentStanding(Position position, DateTime today) {
   final (arrears, _) = position.arrears(today);
   if (arrears.isPositive) return RentStanding.late;
@@ -97,9 +98,14 @@ RentStanding? rentStanding(Position position, DateTime today) {
       if (!item.charge.dueDate.isAfter(today)) item,
   ];
   if (due.isEmpty) return null;
-  return due.any((item) => item.outstanding.isPositive)
+  final unpaid = [
+    for (final item in due)
+      if (item.outstanding.isPositive) item,
+  ];
+  if (unpaid.isEmpty) return RentStanding.paid;
+  return unpaid.any((item) => item.paid.isPositive)
       ? RentStanding.partial
-      : RentStanding.paid;
+      : null;
 }
 
 /// How long an owner can reverse an invoice or a payment; after that only the
