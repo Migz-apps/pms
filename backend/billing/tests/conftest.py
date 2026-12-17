@@ -1,5 +1,8 @@
 import datetime
 
+import pytest
+
+from billing import dates, issuing
 from billing.models import Invoice, Payment
 from core.money import Money
 from ledger.tests import conftest as ledger_fixtures
@@ -22,6 +25,14 @@ lease = ledger_fixtures.lease
 check_as_at_commit = ledger_fixtures.check_as_at_commit
 
 DAY = datetime.date(2027, 1, 5)
+# The day billing tests run on, whatever the real date: the day after DAY.
+TODAY = datetime.date(2027, 1, 6)
+
+
+@pytest.fixture(autouse=True)
+def billing_day(monkeypatch):
+    monkeypatch.setattr(dates, "made_day", lambda: TODAY)
+    monkeypatch.setattr(dates, "today", lambda: TODAY)
 
 
 def rwf(amount):
@@ -60,3 +71,17 @@ def make_payment(lease, amount=150_000, **fields):
     payment.amount = rwf(amount)
     payment.save()
     return payment
+
+
+def bill(lease, today):
+    """Issues what is due on `today` for `lease`, as run_billing does."""
+    return issuing.bill_lease(lease.pk, today)
+
+
+@pytest.fixture
+def billed_lease(unit, tenant, make_lease):
+    """A monthly lease (RWF 150,000 due on the 5th) billed from 5 January 2027, with its
+    January rent issued."""
+    lease = make_lease(unit, tenant, start_date=DAY, billing_starts_on=DAY)
+    bill(lease, DAY)
+    return lease

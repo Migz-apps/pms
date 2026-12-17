@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pms-backend\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 09:44+0200\n"
+"POT-Creation-Date: 2026-12-17 12:51+0200\n"
 "Language: rw\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -47,6 +47,81 @@ msgstr "Iyi konti yahagaritswe. Vugana n'ubufasha."
 
 msgid "Another account already uses this."
 msgstr "Indi konti isanzwe iyikoresha."
+
+msgid "Cash"
+msgstr "Amafaranga mu ntoki"
+
+msgid "Bank"
+msgstr "Banki"
+
+msgid "Mobile money"
+msgstr "Mobile money"
+
+msgid "Received from"
+msgstr "Yishyuwe na"
+
+msgid "For"
+msgstr "Ahakodeshwa"
+
+msgid "Amount"
+msgstr "Amafaranga"
+
+msgid "Paid on"
+msgstr "Yishyuwe ku itariki"
+
+msgid "Paid by"
+msgstr "Uburyo bwo kwishyura"
+
+msgid "Reference"
+msgstr "Indango"
+
+msgid "Still owed after this payment"
+msgstr "Asigaye yishyurwa nyuma y'iri yishyura"
+
+msgid "Credit after this payment"
+msgstr "Amafaranga yarenzeho nyuma y'iri yishyura"
+
+msgid "Receipt date"
+msgstr "Itariki y'inyemezabwishyu"
+
+msgid "Receipt"
+msgstr "Inyemezabwishyu"
+
+#, python-format
+msgid "This payment was reversed on %(date)s: %(reason)s"
+msgstr "Iri yishyura ryasheshwe ku wa %(date)s: %(reason)s"
+
+msgid ""
+"This receipt confirms a payment recorded by the landlord. It is not an EBM "
+"tax invoice."
+msgstr "Iyi nyemezabwishyu yemeza ubwishyu bwanditswe na nyir'inzu. Si inyemezabuguzi ya EBM y'imisoro."
+
+msgid "This was already reversed."
+msgstr "Ibi byamaze guseswa."
+
+msgid "This invoice has a credit. Reverse the credit first."
+msgstr "Iyi fagitire ifite amafaranga asubizwa. Banza usese ayo mafaranga asubizwa."
+
+msgid "Records older than 7 days are reversed by the platform team."
+msgstr "Ibyanditswe bimaze iminsi irenga 7 bisheswa n'itsinda rya porogaramu."
+
+msgid "Enter an amount above zero."
+msgstr "Andika amafaranga aruta zeru."
+
+msgid "This kind of charge is added automatically."
+msgstr "Iki giciro cyongerwaho mu buryo bwikora."
+
+msgid "Say what this charge is for."
+msgstr "Vuga icyo iki giciro kigenewe."
+
+msgid "This date has not come yet."
+msgstr "Iyi tariki ntiragera."
+
+msgid "Choose one invoice or one payment to reverse."
+msgstr "Hitamo fagitire imwe cyangwa ubwishyu bumwe ushaka gusesa."
+
+msgid "Say why this is reversed."
+msgstr "Vuga impamvu ibi biseswa."
 
 msgid "Some fields are not valid."
 msgstr "Hari ibyo wujuje bitari byo."
@@ -226,9 +301,6 @@ msgstr "Koresha cursor yo mu guhuza amakuru guheruka."
 msgid "This amount must be in %(currency)s."
 msgstr "Aya mafaranga agomba kuba ari mu %(currency)s."
 
-msgid "Enter an amount above zero."
-msgstr "Andika amafaranga aruta zeru."
-
 msgid "Say why this amount is kept."
 msgstr "Vuga impamvu aya mafaranga agumishwa."
 
@@ -336,6 +408,9 @@ msgstr ""
 "Iki gice gisanzwe gifite amasezerano y'ubukode akiri gukurikizwa. Banza "
 "uyarangize."
 
+msgid "Complete the late fee, or remove it."
+msgstr "Uzuza amande y'ubukererwe, cyangwa uyakureho."
+
 msgid "This lease has ended."
 msgstr "Aya masezerano y'ubukode yarangiye."
 
@@ -346,6 +421,9 @@ msgid "This lease was confirmed or has deposit records. End it instead."
 msgstr ""
 "Aya masezerano yemejwe cyangwa afite ibyanditswe by'ingwate. Ayarangize aho "
 "kuyasiba."
+
+msgid "This lease has invoices or payments. End it instead."
+msgstr "Aya masezerano y'ubukode afite fagitire cyangwa ubwishyu. Yarangize aho kuyasiba."
 
 msgid "Deposit records cannot be removed. Add a correction."
 msgstr "Ibyanditswe by'ingwate ntibishobora gusibwa. Ongeraho ikosora."

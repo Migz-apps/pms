@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pms-backend\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 09:44+0200\n"
+"POT-Creation-Date: 2026-12-17 12:51+0200\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -51,6 +51,81 @@ msgstr "Ce compte est suspendu. Contactez l'assistance."
 
 msgid "Another account already uses this."
 msgstr "Un autre compte l'utilise déjà."
+
+msgid "Cash"
+msgstr "Espèces"
+
+msgid "Bank"
+msgstr "Banque"
+
+msgid "Mobile money"
+msgstr "Mobile money"
+
+msgid "Received from"
+msgstr "Reçu de"
+
+msgid "For"
+msgstr "Pour"
+
+msgid "Amount"
+msgstr "Montant"
+
+msgid "Paid on"
+msgstr "Payé le"
+
+msgid "Paid by"
+msgstr "Mode de paiement"
+
+msgid "Reference"
+msgstr "Référence"
+
+msgid "Still owed after this payment"
+msgstr "Reste dû après ce paiement"
+
+msgid "Credit after this payment"
+msgstr "Crédit après ce paiement"
+
+msgid "Receipt date"
+msgstr "Date du reçu"
+
+msgid "Receipt"
+msgstr "Reçu"
+
+#, python-format
+msgid "This payment was reversed on %(date)s: %(reason)s"
+msgstr "Ce paiement a été contrepassé le %(date)s : %(reason)s"
+
+msgid ""
+"This receipt confirms a payment recorded by the landlord. It is not an EBM "
+"tax invoice."
+msgstr "Ce reçu confirme un paiement enregistré par le bailleur. Ce n'est pas une facture fiscale EBM."
+
+msgid "This was already reversed."
+msgstr "Ceci a déjà été contrepassé."
+
+msgid "This invoice has a credit. Reverse the credit first."
+msgstr "Cette facture a un avoir. Contrepassez d'abord l'avoir."
+
+msgid "Records older than 7 days are reversed by the platform team."
+msgstr "Les enregistrements de plus de 7 jours sont contrepassés par l'équipe de la plateforme."
+
+msgid "Enter an amount above zero."
+msgstr "Saisissez un montant supérieur à zéro."
+
+msgid "This kind of charge is added automatically."
+msgstr "Ce type de frais est ajouté automatiquement."
+
+msgid "Say what this charge is for."
+msgstr "Précisez à quoi correspondent ces frais."
+
+msgid "This date has not come yet."
+msgstr "Cette date n'est pas encore arrivée."
+
+msgid "Choose one invoice or one payment to reverse."
+msgstr "Choisissez une facture ou un paiement à contrepasser."
+
+msgid "Say why this is reversed."
+msgstr "Indiquez pourquoi ceci est contrepassé."
 
 msgid "Some fields are not valid."
 msgstr "Certains champs ne sont pas valides."
@@ -233,9 +308,6 @@ msgstr "Utilisez le curseur de la synchronisation précédente."
 msgid "This amount must be in %(currency)s."
 msgstr "Ce montant doit être en %(currency)s."
 
-msgid "Enter an amount above zero."
-msgstr "Saisissez un montant supérieur à zéro."
-
 msgid "Say why this amount is kept."
 msgstr "Indiquez pourquoi ce montant est retenu."
 
@@ -261,13 +333,17 @@ msgid "This is more than the deposit held."
 msgstr "C'est plus que la caution détenue."
 
 msgid "A reversal cannot be reversed. Record a new entry instead."
-msgstr "Une contrepassation ne peut pas être contrepassée. Enregistrez plutôt une nouvelle écriture."
+msgstr ""
+"Une contrepassation ne peut pas être contrepassée. Enregistrez plutôt une "
+"nouvelle écriture."
 
 msgid "This entry was already reversed."
 msgstr "Cette écriture a déjà été contrepassée."
 
 msgid "Entries older than 7 days are reversed by the platform team."
-msgstr "Les écritures de plus de 7 jours sont contrepassées par l'équipe de la plateforme."
+msgstr ""
+"Les écritures de plus de 7 jours sont contrepassées par l'équipe de la "
+"plateforme."
 
 msgid "Send a PDF, or a JPEG, PNG or WebP photo."
 msgstr "Envoyez un PDF, ou une photo JPEG, PNG ou WebP."
@@ -342,6 +418,9 @@ msgstr "Cette date est antérieure au début du bail."
 msgid "This unit already has an active lease. End it first."
 msgstr "Ce logement ou local a déjà un bail en cours. Terminez-le d'abord."
 
+msgid "Complete the late fee, or remove it."
+msgstr "Complétez la pénalité de retard ou supprimez-la."
+
 msgid "This lease has ended."
 msgstr "Ce bail est terminé."
 
@@ -351,6 +430,9 @@ msgstr "Ce locataire a un bail. Archivez-le plutôt."
 msgid "This lease was confirmed or has deposit records. End it instead."
 msgstr ""
 "Ce bail a été confirmé ou a des mouvements de caution. Terminez-le plutôt."
+
+msgid "This lease has invoices or payments. End it instead."
+msgstr "Ce bail a des factures ou des paiements. Terminez-le plutôt."
 
 msgid "Deposit records cannot be removed. Add a correction."
 msgstr ""

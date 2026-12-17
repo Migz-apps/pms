@@ -3,6 +3,12 @@ services as the API, so rules, permissions, audit and change events always apply
 
 from django.db.models import OuterRef, Subquery
 
+from billing.sync_handlers import (
+    InvoiceHandler,
+    PaymentHandler,
+    ReceiptHandler,
+    ReversalHandler,
+)
 from countries.models import Country
 from countries.serializers import CountrySerializer
 from organisations import services
@@ -115,5 +121,9 @@ HANDLERS = {
         LeaseHandler(),
         DepositEntryHandler(),
         LeaseDocumentHandler(),
+        InvoiceHandler(),
+        PaymentHandler(),
+        ReceiptHandler(),
+        ReversalHandler(),
     )
 }

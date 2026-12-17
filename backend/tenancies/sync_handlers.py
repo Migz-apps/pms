@@ -31,6 +31,10 @@ LEASE_TERMS = frozenset(
         "due_day",
         "deposit",
         "notice_days",
+        "late_fee_kind",
+        "late_fee_amount",
+        "late_fee_percent",
+        "late_fee_grace_days",
     }
 )
 
@@ -109,7 +113,7 @@ class LeaseHandler(TenancyHandler):
     creatable = LEASE_TERMS | {"unit", "tenant"}
     editable = LEASE_TERMS | {"ended_on"}
     # Money, and ending a lease, apply only to the state the phone saw.
-    server_wins = frozenset({"rent", "deposit", "ended_on"})
+    server_wins = frozenset({"rent", "deposit", "ended_on", "late_fee_amount", "late_fee_percent"})
     references = frozenset({"unit", "tenant"})
 
 
