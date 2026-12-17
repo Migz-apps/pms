@@ -28,6 +28,7 @@ dependencies:
   maplibre_gl: ^0.28.1
   material_ui: ^1.13.0
   pdfx: ^2.11.1
+  share_plus: ^13.3.1
   url_launcher: ^6.3.3
   uuid: ^4.7.0
 
