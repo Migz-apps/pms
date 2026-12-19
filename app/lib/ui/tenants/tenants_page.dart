@@ -37,6 +37,9 @@ class TenantsPage extends ConsumerStatefulWidget {
   /// The tenant's page, below this section's address.
   static String tenantPath(String tenantId) => '/tenants/$tenantId';
 
+  /// Importing tenants in bulk, below this section's address.
+  static const importSegment = 'import';
+
   @override
   ConsumerState<TenantsPage> createState() => _TenantsPageState();
 }
@@ -74,6 +77,15 @@ class _TenantsPageState extends ConsumerState<TenantsPage> {
     final reminders = leaseReminders(leases, DateTime.now());
     return ListTemplate(
       title: widget.title,
+      actions: [
+        if (widget.canEdit)
+          IconButton(
+            icon: const Icon(Icons.upload_file_outlined),
+            tooltip: texts.importTenants,
+            onPressed: () =>
+                context.go('/tenants/${TenantsPage.importSegment}'),
+          ),
+      ],
       itemCount: shown.length,
       isLoading: tenants.isLoading && !tenants.hasValue,
       header: all.any((tenant) => tenant.archived)

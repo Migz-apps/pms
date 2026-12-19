@@ -1662,4 +1662,275 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seeLease => 'See the lease';
+
+  @override
+  String get importTenants => 'Import tenants';
+
+  @override
+  String importIntro(int max) {
+    return 'Bring in the tenants you already have, with their units, leases, deposits and what they still owe. Nothing is saved until you check the rows and import them. Up to $max rows at a time.';
+  }
+
+  @override
+  String get importFromFile => 'A spreadsheet (CSV or Excel)';
+
+  @override
+  String get importFromFileText =>
+      'Save an older .xls file as .xlsx or CSV first.';
+
+  @override
+  String get importFromCamera => 'Take photos of a register';
+
+  @override
+  String get importFromGallery => 'Choose photos of a register';
+
+  @override
+  String get importPhotosText =>
+      'Printed registers read best. Handwriting often reads poorly: you then type what the phone could not read.';
+
+  @override
+  String get importReading => 'Reading the document…';
+
+  @override
+  String get importNeedsConnection => 'Importing needs a connection.';
+
+  @override
+  String get importFileNotSupported =>
+      'This file cannot be read. Save it as .xlsx or CSV and try again.';
+
+  @override
+  String get importFileTooLarge => 'This file is too large: up to 5 MB.';
+
+  @override
+  String get importNothingFound => 'No rows were found in this document.';
+
+  @override
+  String importTooManyRows(int count, int max) {
+    return 'This document has $count rows. Import up to $max at a time: split it, for example one file per building.';
+  }
+
+  @override
+  String get importColumnsTitle => 'Match the columns';
+
+  @override
+  String get importColumnsHelp =>
+      'Say what each column holds. Columns you leave out are not imported.';
+
+  @override
+  String get importFirstRowHeadings => 'The first row holds the headings';
+
+  @override
+  String importColumn(int number) {
+    return 'Column $number';
+  }
+
+  @override
+  String importColumnSample(String values) {
+    return 'For example: $values';
+  }
+
+  @override
+  String get importColumnHolds => 'Holds';
+
+  @override
+  String get importColumnLeaveOut => 'Leave out';
+
+  @override
+  String get importColumnsNeeded =>
+      'Choose the columns with the tenant\'s name and the unit.';
+
+  @override
+  String get importFieldBuildingAddress => 'Building address';
+
+  @override
+  String get importFieldBalanceOwed => 'Owed before (opening balance)';
+
+  @override
+  String get importFieldBalanceDueDate => 'Owed since';
+
+  @override
+  String get importFieldDepositPaid => 'Deposit paid';
+
+  @override
+  String get importFieldRentPeriod => 'Rent period';
+
+  @override
+  String get importFieldNotes => 'Notes';
+
+  @override
+  String get importReviewTitle => 'Review the import';
+
+  @override
+  String get importReviewHelp =>
+      'Nothing is saved until you import. Open a row to correct it or leave it out.';
+
+  @override
+  String get importDefaultsTitle => 'For rows that do not say';
+
+  @override
+  String get importDefaultBuilding => 'Building';
+
+  @override
+  String get importBuildingFromDocument => 'As in the document';
+
+  @override
+  String get importNoDefault => 'Not set';
+
+  @override
+  String get importCheck => 'Check the rows';
+
+  @override
+  String importChecking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows',
+      one: '1 row',
+    );
+    return 'Checking $_temp0…';
+  }
+
+  @override
+  String importSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows',
+      one: '1 row',
+    );
+    return 'Import $_temp0';
+  }
+
+  @override
+  String get importSaving => 'Importing…';
+
+  @override
+  String importAllReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'All $count rows are ready.',
+      one: 'The row is ready.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importNoRowIncluded => 'Every row is left out.';
+
+  @override
+  String get importNoLongerValid =>
+      'Some rows are no longer valid. Check the rows again.';
+
+  @override
+  String get importConfirmUnsure =>
+      'Open the rows marked \"to check\", confirm their values, then check the rows again.';
+
+  @override
+  String get importRowReady => 'Ready';
+
+  @override
+  String importRowToFix(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count to fix',
+      one: '1 to fix',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importRowToCheck(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count to check',
+      one: '1 to check',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importRowNotChecked => 'Not checked yet';
+
+  @override
+  String get importRowLeftOut => 'Left out';
+
+  @override
+  String importRowTitle(int number) {
+    return 'Row $number';
+  }
+
+  @override
+  String get importUnsureNote =>
+      'The phone was unsure of this value: check it.';
+
+  @override
+  String get importUnreadableNote => 'This value cannot be read. Correct it.';
+
+  @override
+  String get importCreditNote =>
+      'Paid ahead: leave this empty and record a payment after the import.';
+
+  @override
+  String get importLeaveOut => 'Leave this row out';
+
+  @override
+  String importSameTenantAs(int row) {
+    return 'Same tenant as row $row';
+  }
+
+  @override
+  String importTenantExists(String name) {
+    return '$name already has this phone number or email.';
+  }
+
+  @override
+  String importLinkTenant(String name) {
+    return 'Link to $name';
+  }
+
+  @override
+  String importLinkedTo(String name) {
+    return 'Linked to $name';
+  }
+
+  @override
+  String get importUnlinkTenant => 'Remove the link';
+
+  @override
+  String get importSeePhoto => 'See the photo';
+
+  @override
+  String get importDoneTitle => 'Import complete';
+
+  @override
+  String importDoneText(int tenants, int leases, int units, int buildings) {
+    String _temp0 = intl.Intl.pluralLogic(
+      tenants,
+      locale: localeName,
+      other: '$tenants tenants',
+      one: '1 tenant',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      leases,
+      locale: localeName,
+      other: '$leases leases',
+      one: '1 lease',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      units,
+      locale: localeName,
+      other: '$units new units',
+      one: '1 new unit',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      buildings,
+      locale: localeName,
+      other: '$buildings new buildings',
+      one: '1 new building',
+    );
+    return 'Imported $_temp0 and $_temp1, with $_temp2 and $_temp3. They appear on this phone after the next sync.';
+  }
 }

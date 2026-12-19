@@ -151,6 +151,19 @@ Billing lives in `backend/billing/` and, on the phone, in `app/lib/ui/money/`. I
 
 In development nothing runs `run_billing` daily: run it after `migrate`, or edit a lease, to see the invoices now due.
 
+### Bulk onboarding (importing tenants)
+
+Owners and managers bring in the tenants they already have from Tenants, then Import tenants (`backend/imports/`; on the phone, `app/lib/ui/bulk_import/`). Online only.
+
+| What | How it works |
+|---|---|
+| Reading a spreadsheet | On the phone: CSV (comma, semicolon or tab; UTF-8 or the Windows encoding older Excel saves with) and Excel `.xlsx` (the first sheet), with the app's own small readers (`csv_reader.dart`, `xlsx_reader.dart`, built on the `archive` and `xml` packages). Old `.xls` files are refused: save them as `.xlsx` or CSV. Up to 5 MB |
+| Reading photos of a register | The same on-device text recognition as for leases (ML Kit, nothing sent anywhere). Words are put back into rows and columns from where they sit on the photo (`register_layout.dart`); values the phone was unsure of are marked. Printed registers read best; handwriting often reads poorly and is then typed during the review. The reader is a connector (`RegisterPhotoReader`), so a cloud reader for handwriting can replace it later without changing the screens |
+| Matching the columns | Headings are recognised from one list of words in English, French and Kinyarwanda (`import_fields.dart`), never from fixed positions; the landlord confirms or changes each column, and the choices are remembered on the phone for the next document with the same headings |
+| What a row makes | A building (found by name, or the one chosen for every row; a new one needs an address), a unit (found by name in its building, otherwise made), a tenant (a contact already used by another tenant is refused until the landlord links the row to that tenant), a lease, the deposit received (dated the lease start) and what was owed before (an opening balance, due on the import day unless the row says otherwise). Floors, late fees, payment history, credits and lease documents are not imported |
+| Review | Nothing is saved until the landlord imports. `POST /api/v1/imports/check` runs the whole import in one transaction and cancels it, so it reports exactly what saving would do, row by row. Importing needs a check with nothing to fix and every unsure value confirmed |
+| Saving | `POST /api/v1/imports` (with an `Idempotency-Key`) makes every record through the same services as by hand (audit, change events, ledger, rent invoices) in one transaction: all rows or none. The records reach phones through sync. Up to 100 rows per import (about a tenth of a second a row on the server); larger registers are imported in parts |
+
 ### Generated code and translations
 
 | Change | Then run (in `app/` or `backend/`) |

@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/account/profile_screen.dart';
+import 'package:pms/ui/bulk_import/import_start_page.dart';
 import 'package:pms/ui/core/shell/adaptive_shell.dart';
 import 'package:pms/ui/core/shell/more_page.dart';
 import 'package:pms/ui/core/shell/placeholder_page.dart';
@@ -120,6 +121,13 @@ GoRoute _route(
             canManage: canManage,
           ),
         ),
+    // Before ':tenantId', which would otherwise take "import" for an ID.
+    if (_isTenantsSection(portal, destination, organisationId) && canManage)
+      GoRoute(
+        path: TenantsPage.importSegment,
+        builder: (context, state) =>
+            ImportStartPage(organisationId: organisationId!),
+      ),
     if (_isTenantsSection(portal, destination, organisationId))
       GoRoute(
         path: ':tenantId',

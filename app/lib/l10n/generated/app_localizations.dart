@@ -2970,6 +2970,360 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See the lease'**
   String get seeLease;
+
+  /// No description provided for @importTenants.
+  ///
+  /// In en, this message translates to:
+  /// **'Import tenants'**
+  String get importTenants;
+
+  /// No description provided for @importIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring in the tenants you already have, with their units, leases, deposits and what they still owe. Nothing is saved until you check the rows and import them. Up to {max} rows at a time.'**
+  String importIntro(int max);
+
+  /// No description provided for @importFromFile.
+  ///
+  /// In en, this message translates to:
+  /// **'A spreadsheet (CSV or Excel)'**
+  String get importFromFile;
+
+  /// No description provided for @importFromFileText.
+  ///
+  /// In en, this message translates to:
+  /// **'Save an older .xls file as .xlsx or CSV first.'**
+  String get importFromFileText;
+
+  /// No description provided for @importFromCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photos of a register'**
+  String get importFromCamera;
+
+  /// No description provided for @importFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose photos of a register'**
+  String get importFromGallery;
+
+  /// No description provided for @importPhotosText.
+  ///
+  /// In en, this message translates to:
+  /// **'Printed registers read best. Handwriting often reads poorly: you then type what the phone could not read.'**
+  String get importPhotosText;
+
+  /// No description provided for @importReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the document…'**
+  String get importReading;
+
+  /// No description provided for @importNeedsConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing needs a connection.'**
+  String get importNeedsConnection;
+
+  /// No description provided for @importFileNotSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This file cannot be read. Save it as .xlsx or CSV and try again.'**
+  String get importFileNotSupported;
+
+  /// No description provided for @importFileTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is too large: up to 5 MB.'**
+  String get importFileTooLarge;
+
+  /// No description provided for @importNothingFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No rows were found in this document.'**
+  String get importNothingFound;
+
+  /// No description provided for @importTooManyRows.
+  ///
+  /// In en, this message translates to:
+  /// **'This document has {count} rows. Import up to {max} at a time: split it, for example one file per building.'**
+  String importTooManyRows(int count, int max);
+
+  /// No description provided for @importColumnsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match the columns'**
+  String get importColumnsTitle;
+
+  /// No description provided for @importColumnsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what each column holds. Columns you leave out are not imported.'**
+  String get importColumnsHelp;
+
+  /// No description provided for @importFirstRowHeadings.
+  ///
+  /// In en, this message translates to:
+  /// **'The first row holds the headings'**
+  String get importFirstRowHeadings;
+
+  /// No description provided for @importColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Column {number}'**
+  String importColumn(int number);
+
+  /// No description provided for @importColumnSample.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: {values}'**
+  String importColumnSample(String values);
+
+  /// No description provided for @importColumnHolds.
+  ///
+  /// In en, this message translates to:
+  /// **'Holds'**
+  String get importColumnHolds;
+
+  /// No description provided for @importColumnLeaveOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave out'**
+  String get importColumnLeaveOut;
+
+  /// No description provided for @importColumnsNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the columns with the tenant\'s name and the unit.'**
+  String get importColumnsNeeded;
+
+  /// No description provided for @importFieldBuildingAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Building address'**
+  String get importFieldBuildingAddress;
+
+  /// No description provided for @importFieldBalanceOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed before (opening balance)'**
+  String get importFieldBalanceOwed;
+
+  /// No description provided for @importFieldBalanceDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed since'**
+  String get importFieldBalanceDueDate;
+
+  /// No description provided for @importFieldDepositPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit paid'**
+  String get importFieldDepositPaid;
+
+  /// No description provided for @importFieldRentPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent period'**
+  String get importFieldRentPeriod;
+
+  /// No description provided for @importFieldNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get importFieldNotes;
+
+  /// No description provided for @importReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the import'**
+  String get importReviewTitle;
+
+  /// No description provided for @importReviewHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is saved until you import. Open a row to correct it or leave it out.'**
+  String get importReviewHelp;
+
+  /// No description provided for @importDefaultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'For rows that do not say'**
+  String get importDefaultsTitle;
+
+  /// No description provided for @importDefaultBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Building'**
+  String get importDefaultBuilding;
+
+  /// No description provided for @importBuildingFromDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'As in the document'**
+  String get importBuildingFromDocument;
+
+  /// No description provided for @importNoDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get importNoDefault;
+
+  /// No description provided for @importCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the rows'**
+  String get importCheck;
+
+  /// No description provided for @importChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking {count, plural, =1{1 row} other{{count} rows}}…'**
+  String importChecking(int count);
+
+  /// No description provided for @importSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {count, plural, =1{1 row} other{{count} rows}}'**
+  String importSave(int count);
+
+  /// No description provided for @importSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing…'**
+  String get importSaving;
+
+  /// No description provided for @importAllReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The row is ready.} other{All {count} rows are ready.}}'**
+  String importAllReady(int count);
+
+  /// No description provided for @importNoRowIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Every row is left out.'**
+  String get importNoRowIncluded;
+
+  /// No description provided for @importNoLongerValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Some rows are no longer valid. Check the rows again.'**
+  String get importNoLongerValid;
+
+  /// No description provided for @importConfirmUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the rows marked \"to check\", confirm their values, then check the rows again.'**
+  String get importConfirmUnsure;
+
+  /// No description provided for @importRowReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get importRowReady;
+
+  /// No description provided for @importRowToFix.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 to fix} other{{count} to fix}}'**
+  String importRowToFix(int count);
+
+  /// No description provided for @importRowToCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 to check} other{{count} to check}}'**
+  String importRowToCheck(int count);
+
+  /// No description provided for @importRowNotChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked yet'**
+  String get importRowNotChecked;
+
+  /// No description provided for @importRowLeftOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Left out'**
+  String get importRowLeftOut;
+
+  /// No description provided for @importRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {number}'**
+  String importRowTitle(int number);
+
+  /// No description provided for @importUnsureNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone was unsure of this value: check it.'**
+  String get importUnsureNote;
+
+  /// No description provided for @importUnreadableNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This value cannot be read. Correct it.'**
+  String get importUnreadableNote;
+
+  /// No description provided for @importCreditNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid ahead: leave this empty and record a payment after the import.'**
+  String get importCreditNote;
+
+  /// No description provided for @importLeaveOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this row out'**
+  String get importLeaveOut;
+
+  /// No description provided for @importSameTenantAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Same tenant as row {row}'**
+  String importSameTenantAs(int row);
+
+  /// No description provided for @importTenantExists.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} already has this phone number or email.'**
+  String importTenantExists(String name);
+
+  /// No description provided for @importLinkTenant.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to {name}'**
+  String importLinkTenant(String name);
+
+  /// No description provided for @importLinkedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to {name}'**
+  String importLinkedTo(String name);
+
+  /// No description provided for @importUnlinkTenant.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the link'**
+  String get importUnlinkTenant;
+
+  /// No description provided for @importSeePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'See the photo'**
+  String get importSeePhoto;
+
+  /// No description provided for @importDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import complete'**
+  String get importDoneTitle;
+
+  /// No description provided for @importDoneText.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {tenants, plural, =1{1 tenant} other{{tenants} tenants}} and {leases, plural, =1{1 lease} other{{leases} leases}}, with {units, plural, =1{1 new unit} other{{units} new units}} and {buildings, plural, =1{1 new building} other{{buildings} new buildings}}. They appear on this phone after the next sync.'**
+  String importDoneText(int tenants, int leases, int units, int buildings);
 }
 
 class _AppLocalizationsDelegate
