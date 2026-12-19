@@ -95,7 +95,7 @@ void main() {
     test('reads the first sheet: texts, numbers, dates and gaps', () {
       expect(_texts(readXlsx(_workbook())), [
         ['Name', 'Rent', '', 'Since'],
-        ['Aline Uwase', '150000', '', '2026-06-01'],
+        ['Aline Uwase', '150000', '', '01/06/2026'],
       ]);
     });
 

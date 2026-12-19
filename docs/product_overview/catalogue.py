@@ -39,8 +39,8 @@ def add():
     h2("6.3 Tenants and onboarding")
     features([
         ("Invite tenants", "Tenants join their landlord with an invitation code typed in the app. A link follows with the website, and delivery by SMS later.", "Landlords, tenants", "Available"),
-        ("Spreadsheet import", "Import tenants and balances from a CSV or Excel file.", "Landlords", "Phase 1"),
-        ("Photo capture import", "Photograph a rent notebook, receipts or a tenant list. The app reads the text, fills the fields and highlights uncertain ones; nothing is saved until the landlord confirms or corrects it.", "Landlords", "Phase 1"),
+        ("Spreadsheet import", "Import existing tenants from a CSV or Excel file, with their buildings, units, leases, deposits and what they still owe. Columns are recognised in English, French and Kinyarwanda; every row is checked before anything is saved, and the whole file is saved at once or not at all (up to 100 rows at a time).", "Landlords", "Available"),
+        ("Photo capture import", "Photograph a printed tenant register. The phone reads the text itself (nothing is sent elsewhere), puts it back into rows and columns, and highlights the values it is unsure of; nothing is saved until the landlord confirms or corrects them. Handwriting reads poorly on the phone: a cloud reader for handwritten notebooks is planned once a provider is chosen.", "Landlords", "Available"),
         ("Tenant profile and documents", "Contact details, leases and notes in one place, kept offline; payment history follows with billing.", "Landlords", "Available"),
     ])
 

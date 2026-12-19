@@ -70,6 +70,12 @@ class _ImportReviewPageState extends ConsumerState<ImportReviewPage> {
     int index,
   ) => rowForServer(_rows[index], _defaults, currency: _currency);
 
+  ({ImportRowState state, int count}) _stateOf(int index) => importRowState(
+    _rows[index],
+    _forServer(index).problems,
+    _resultOf(index),
+  );
+
   ImportRowResult? _resultOf(int index) {
     final position = _checked.indexOf(index);
     return _check == null || position < 0 ? null : _check!.rows[position];
@@ -189,17 +195,18 @@ class _ImportReviewPageState extends ConsumerState<ImportReviewPage> {
           onChanged: (defaults) => _changed(() => _defaults = defaults),
         ),
         if (count == 0) Text(texts.importNoRowIncluded),
-        if (_included.any((index) => _rows[index].unsure.isNotEmpty))
+        // Said only when a row's badge says "to check": problems to fix come
+        // first, and a doubt on their row shows once they are fixed.
+        if (_included.any(
+          (index) => _stateOf(index).state == ImportRowState.toCheck,
+        ))
           Text(texts.importConfirmUnsure),
         if (check != null && _canSave) Text(texts.importAllReady(count)),
         if (_busy) const LinearProgressIndicator(),
       ],
       itemBuilder: (context, index) {
         final row = _rows[index];
-        final badge = importRowBadge(
-          texts,
-          importRowState(row, _forServer(index).problems, _resultOf(index)),
-        );
+        final badge = importRowBadge(texts, _stateOf(index));
         return ReviewRowTile(
           number: row.number,
           title: row.text(ImportField.fullName).trim().isEmpty

@@ -128,4 +128,34 @@ void main() {
 
     expect(find.text(_texts.importSave(1)), findsOneWidget);
   });
+
+  propertyTest('a row to fix does not also ask to check its doubts', (
+    tester,
+  ) async {
+    setScreenSize(tester, phoneSize);
+    final fakes = ImportFakes();
+    fakes.register.words = [
+      _word('Name', 0, 0),
+      _word('Unit', 200, 0),
+      _word('Rent', 400, 0),
+      _word('Aline', 0, 40),
+      _word('A2', 200, 40),
+      _word('150000', 400, 40, confidence: 0.3),
+    ];
+    fakes.api.errors = {
+      2: [
+        {'field': 'due_day', 'code': 'required', 'message': 'Required.'},
+      ],
+    };
+    final database = await tester.runAsync(tenancyDatabase);
+    addTearDown(database!.close);
+    await tester.pumpWidget(importApp(database, fakes));
+    await tester.pumpAndSettle();
+    await tapAction(tester, _texts.importFromGallery);
+    await tapAction(tester, _texts.continueButton);
+    await tapAction(tester, _texts.importCheck);
+
+    expect(find.text(_texts.importRowToFix(1)), findsOneWidget);
+    expect(find.text(_texts.importConfirmUnsure), findsNothing);
+  });
 }

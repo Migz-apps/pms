@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:pms/data/models/import_table.dart';
+import 'package:pms/l10n/date_input_format.dart';
 import 'package:xml/xml.dart';
 
 // Largest part of the file unpacked: a small file can unpack to a huge one,
@@ -20,7 +21,8 @@ class SpreadsheetUnreadable implements Exception {
 }
 
 /// The first sheet of an Excel workbook (.xlsx) as a table, values as text.
-/// Dates become YYYY-MM-DD; whole numbers lose Excel's ".0".
+/// Dates are written as the landlord types them (01/06/2026), so the review
+/// shows them like every other date; whole numbers lose Excel's ".0".
 ImportTable readXlsx(Uint8List bytes) {
   final Archive archive;
   try {
@@ -158,7 +160,7 @@ String _value(XmlElement cell, List<String> strings, Set<int> dateStyles) {
   final style = int.tryParse(cell.getAttribute('s') ?? '');
   if (style != null && dateStyles.contains(style)) {
     final day = _excelDayZero.add(Duration(days: number.floor()));
-    return day.toIso8601String().substring(0, 10);
+    return DateInputFormat.rwanda.format(day);
   }
   return number == number.roundToDouble() ? '${number.round()}' : raw;
 }

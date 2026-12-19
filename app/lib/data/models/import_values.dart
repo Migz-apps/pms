@@ -26,7 +26,7 @@ final _isoDate = RegExp(r'^(\d{4})-(\d{1,2})-(\d{1,2})$');
 final _notAmount = RegExp(r"[^\d.,\s  '-]");
 
 /// Reads [text] as [field] holds it. Dates are typed in the country's order
-/// ([format]) or come from a spreadsheet as YYYY-MM-DD.
+/// ([format]), or as YYYY-MM-DD, as some programs save dates in CSV files.
 ReadValue readValue(
   ImportField field,
   String text, {
