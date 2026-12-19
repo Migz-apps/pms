@@ -15,6 +15,8 @@ from accounts.models import SignInCode, User
 from audit import actions
 from audit.services import record
 from core.models import IdempotencyRecord
+from notifications.kinds import Kind
+from notifications.models import Notification
 from organisations import audit as organisation_audit
 from organisations.models import (
     LandlordApplication,
@@ -25,7 +27,7 @@ from organisations.models import (
 )
 from organisations.services import MEMBERSHIPS, managers_of
 from sync.events import record_change
-from sync.models import ChangeEvent
+from sync.models import ChangeEvent, RefusedChange
 from tenancies import linking
 
 logger = logging.getLogger(__name__)
@@ -97,6 +99,14 @@ def complete_deletion(user):
     IdempotencyRecord.objects.filter(user=user).delete()
     SignInCode.objects.filter(user=user).delete()
     user.auth_token_set.all().delete()
+    # Their inbox, what they typed in refused offline changes, and the requests to join that
+    # carry their name in landlords' inboxes.
+    user.notifications.all().delete()
+    RefusedChange.objects.filter(author=user).delete()
+    Notification.objects.filter(
+        kind=Kind.JOIN_REQUEST_RECEIVED,
+        target_id__in=[str(pk) for pk in user.tenant_requests.values_list("pk", flat=True)],
+    ).delete()
 
     user.phone = None
     user.email = None

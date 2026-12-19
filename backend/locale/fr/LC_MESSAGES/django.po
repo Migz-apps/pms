@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pms-backend\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 23:18+0200\n"
+"POT-Creation-Date: 2026-12-19 17:50+0200\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -209,6 +209,60 @@ msgstr "La ligne %(row)s a ce contact pour un autre nom."
 #, python-format
 msgid "Choose one of: %(groups)s."
 msgstr "Choisissez parmi : %(groups)s."
+
+msgid "New charge"
+msgstr "Nouveau montant à payer"
+
+msgid "Payment recorded"
+msgstr "Paiement enregistré"
+
+msgid "A record was reversed"
+msgstr "Une écriture a été contrepassée"
+
+msgid "Deposit update"
+msgstr "Mise à jour de la caution"
+
+msgid "Please confirm your lease"
+msgstr "Veuillez confirmer votre bail"
+
+msgid "Lease confirmed"
+msgstr "Bail confirmé"
+
+msgid "Lease ended"
+msgstr "Bail terminé"
+
+msgid "New request to join"
+msgstr "Nouvelle demande d'adhésion"
+
+msgid "Your request was answered"
+msgstr "Votre demande a reçu une réponse"
+
+msgid "Your landlord application was answered"
+msgstr "Votre demande de compte propriétaire a reçu une réponse"
+
+msgid "Account update"
+msgstr "Mise à jour du compte"
+
+msgid "Rent reminder"
+msgstr "Rappel de loyer"
+
+msgid "Late rent"
+msgstr "Loyer en retard"
+
+msgid "Lease reminder"
+msgstr "Rappel de bail"
+
+msgid "New announcement"
+msgstr "Nouvelle annonce"
+
+msgid "A change was not saved"
+msgstr "Une modification n'a pas été enregistrée"
+
+msgid "Open the app to see the details."
+msgstr "Ouvrez l'application pour voir les détails."
+
+msgid "This field may not be blank."
+msgstr "Ce champ ne peut pas être vide."
 
 msgid "You already have landlord access: add organisations from the app."
 msgstr ""

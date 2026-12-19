@@ -116,6 +116,13 @@ class DeviceToken(AbstractAuthToken):
     # Shown to the app instead of the token's digest, which must stay on the server.
     device_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     device_name = models.CharField(max_length=100, blank=True)
+    # Where pushes reach this device (its Firebase installation ID), and whether the person
+    # allowed notifications there: all of them, and every essential category (only
+    # announcements may be off). Unknown until the app reports them.
+    push_address = models.CharField(max_length=255, blank=True)
+    notifications_on = models.BooleanField(null=True, blank=True)
+    essential_on = models.BooleanField(null=True, blank=True)
+    push_updated_at = models.DateTimeField(null=True, blank=True)
 
     def __str__(self):
         return self.device_name or str(self.device_id)

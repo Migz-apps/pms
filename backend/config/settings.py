@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "imports",
     "audit",
     "sync",
+    "notifications",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
@@ -54,6 +55,10 @@ FIELD_FINGERPRINT_KEY = env("FIELD_FINGERPRINT_KEY")
 # How one-time sign-in codes are delivered: "log" writes them to the server log (development
 # only; production refuses to start with it). SMS and email providers are added later.
 SIGN_IN_CODE_SENDER = env("SIGN_IN_CODE_SENDER", default="log")
+# How push notifications are sent: "log" (development), "memory" (tests) or "fcm" (Firebase
+# Cloud Messaging, signed in with the service account file, kept outside the repo).
+PUSH_SENDER = env("PUSH_SENDER", default="log")
+FCM_SERVICE_ACCOUNT_FILE = env("FCM_SERVICE_ACCOUNT_FILE", default="")
 # Safety net against SMS fraud: codes sent per day across the whole platform.
 SIGN_IN_CODES_DAILY_LIMIT = env.int("SIGN_IN_CODES_DAILY_LIMIT", default=2000)
 

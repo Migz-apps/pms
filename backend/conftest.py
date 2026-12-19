@@ -1,6 +1,7 @@
 import pytest
 
 from accounts.senders import MemorySender
+from notifications.push_senders import MemorySender as MemoryPushSender
 from properties.address_lookup import MemoryLookup
 
 
@@ -23,6 +24,19 @@ def _no_internet_lookups(settings):
 def _photos_in_a_temporary_folder(settings, tmp_path):
     """Uploaded test photos never land in the development media folder."""
     settings.MEDIA_ROOT = tmp_path / "media"
+
+
+@pytest.fixture(autouse=True)
+def _pushes_stay_in_memory(settings):
+    """Tests never send pushes; `sent_pushes` shows what would have gone out."""
+    settings.PUSH_SENDER = "memory"
+    MemoryPushSender.outbox.clear()
+    MemoryPushSender.outcomes.clear()
+
+
+@pytest.fixture
+def sent_pushes():
+    return MemoryPushSender.outbox
 
 
 @pytest.fixture

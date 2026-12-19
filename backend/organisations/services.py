@@ -118,4 +118,5 @@ def _membership_event(request, membership, kind, fields):
         organisation_id=membership.organisation_id,
         fields=fields,
         recipient_ids=[*managers_of(membership.organisation_id), membership.user_id],
+        record=membership,
     )

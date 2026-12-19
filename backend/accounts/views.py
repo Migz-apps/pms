@@ -1,15 +1,18 @@
+from django.utils import timezone
 from rest_framework import generics, mixins, status, viewsets
+from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from accounts import codes, deletion, services
-from accounts.models import SignInCode
+from accounts.models import DeviceToken, SignInCode
 from accounts.serializers import (
     AccountSerializer,
     CodeCheckSerializer,
     CodeRequestSerializer,
     DeviceSerializer,
+    PushSettingsSerializer,
     SignInSerializer,
 )
 
@@ -83,6 +86,20 @@ class DeviceViewSet(mixins.ListModelMixin, mixins.DestroyModelMixin, viewsets.Ge
 
     def perform_destroy(self, instance):
         services.sign_out_device(self.request, instance)
+
+    @action(detail=False, methods=["put"], url_path="current/push")
+    def push(self, request):
+        """PUT {address, notifications_on, essential_on}: this device's push address and
+        whether notifications are allowed on it. Signing the device out forgets them."""
+        serializer = PushSettingsSerializer(request.auth, data=request.data)
+        serializer.is_valid(raise_exception=True)
+        device = serializer.save(push_updated_at=timezone.now())
+        if device.push_address:
+            # One phone, one account: another account's pushes must never reach it.
+            DeviceToken.objects.filter(push_address=device.push_address).exclude(
+                pk=device.pk
+            ).update(push_address="")
+        return Response(serializer.data)
 
 
 class AccountView(generics.RetrieveUpdateAPIView):

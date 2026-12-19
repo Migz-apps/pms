@@ -66,3 +66,17 @@ class DeviceSerializer(serializers.ModelSerializer):
 
     def get_current(self, device):
         return device.pk == getattr(self.context["request"].auth, "pk", None)
+
+
+class PushSettingsSerializer(serializers.ModelSerializer):
+    """What the app reports about notifications on this device."""
+
+    address = serializers.CharField(
+        source="push_address", max_length=255, allow_blank=True, required=False
+    )
+    notifications_on = serializers.BooleanField()
+    essential_on = serializers.BooleanField()
+
+    class Meta:
+        model = DeviceToken
+        fields = ("address", "notifications_on", "essential_on")

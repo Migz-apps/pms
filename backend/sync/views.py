@@ -4,6 +4,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from notifications.delivery import confirm_received
 from sync.pull import pull
 from sync.push import push
 from sync.serializers import PushSerializer
@@ -23,6 +24,9 @@ class SyncPullView(APIView):
             raise ValidationError(
                 {"cursor": _("Use the cursor from the previous pull.")}, code="invalid_cursor"
             )
+        if request.user.is_authenticated and int(cursor):
+            # This cursor came from the previous pull: what it covered reached the phone.
+            confirm_received(request.user, int(cursor))
         return Response(pull(request, int(cursor)))
 
 

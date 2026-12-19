@@ -13,8 +13,12 @@ from countries.phone import normalize_phone
 from organisations.models import Membership, Organisation, TenantRequest
 from organisations.permissions import MANAGERS_ONLY
 from organisations.roles import MANAGING_ROLES, Permission
+from organisations.services import managers_of
+from sync.events import record_change
+from sync.models import ChangeEvent
 
 Status = TenantRequest.Status
+TENANT_REQUESTS = "tenant_requests"
 ALREADY_MEMBER = _("You already belong to this organisation.")
 
 
@@ -83,6 +87,7 @@ def send(request, organisation, message):
         request=request,
         organisation=organisation,
     )
+    _event(request, tenant_request, ChangeEvent.Kind.CREATED, ["message"])
     return tenant_request
 
 
@@ -105,6 +110,7 @@ def decide(request, actor, tenant_request, accept):
         organisation=tenant_request.organisation,
         changes={"status": [Status.PENDING, new_status]},
     )
+    _event(request, tenant_request, ChangeEvent.Kind.UPDATED, ["status"])
     return tenant_request
 
 
@@ -126,3 +132,17 @@ def withdraw(request, tenant_request):
 def _check_pending(tenant_request):
     if tenant_request.status != Status.PENDING:
         raise ValidationError(_("This request was already answered."), code="not_pending")
+
+
+def _event(request, tenant_request, kind, fields):
+    """Not synced to phones: recorded so the people involved are notified."""
+    record_change(
+        request,
+        TENANT_REQUESTS,
+        tenant_request.pk,
+        kind,
+        organisation_id=tenant_request.organisation_id,
+        fields=fields,
+        recipient_ids=[*managers_of(tenant_request.organisation_id), tenant_request.user_id],
+        record=tenant_request,
+    )

@@ -9,6 +9,7 @@ from audit import actions
 from audit.services import record
 from imports.rows import import_row
 from imports.stages import ImportRun
+from notifications.services import muted
 from organisations.permissions import MANAGERS_ONLY
 from organisations.roles import Permission
 
@@ -45,7 +46,8 @@ def run_import(request, actor, rows, *, commit):
     """
     require_importer(actor)
     run = ImportRun(request=request, actor=actor)
-    with transaction.atomic():
+    # One import makes hundreds of records: nobody is notified of each.
+    with transaction.atomic(), muted():
         results = [import_row(run, index, row) for index, row in enumerate(rows)]
         valid = not any(result["errors"] for result in results)
         if valid and commit:

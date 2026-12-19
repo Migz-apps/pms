@@ -62,3 +62,5 @@ TENANT_INVITATION_CREATED = "tenant_invitation.created"
 TENANT_INVITATION_CANCELLED = "tenant_invitation.cancelled"
 TENANT_INVITATION_REDEEMED = "tenant_invitation.redeemed"
 TENANTS_IMPORTED = "tenants.imported"
+
+ANNOUNCEMENT_SENT = "announcement.sent"
