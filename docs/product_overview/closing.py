@@ -130,4 +130,5 @@ def add():
         ("0.8", "16 December 2026", "Double-entry ledger available: every deposit recorded in it, mistakes undone by visible reversals (owners within 7 days, then the platform team), no money event counted twice, balances per tenant, unit, building and owner."),
         ("0.9", "17 December 2026", "Billing available: automatic rent invoices, other charges, late fees, payments recorded by hand (cash, bank, mobile money), receipts as PDF, credit and arrears. Invoices combining several charges moved to commercial property."),
         ("1.0", "17 December 2026", "Tenant view available: what is owed and late, the next charge, unpaid charges and payments with receipts, the lease with its late fee, and the deposit held."),
+        ("1.1", "19 December 2026", "Bulk onboarding available: existing tenants imported from a spreadsheet or photos of a printed register, with their units, leases, deposits and opening balances, after a review where uncertain values are highlighted. Reading handwritten notebooks stays in Later."),
     ], (2.0, 3.6, 10.8))

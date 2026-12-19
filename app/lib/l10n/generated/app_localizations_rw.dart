@@ -1676,4 +1676,278 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get seeLease => 'Reba amasezerano';
+
+  @override
+  String get importTenants => 'Injiza abapangayi';
+
+  @override
+  String importIntro(int max) {
+    return 'Injiza abapangayi usanzwe ufite, hamwe n\'ibice bakodesha, amasezerano yabo, ingwate n\'ibyo bakirimo. Nta kibikwa mbere y\'uko usuzuma imirongo ukayinjiza. Imirongo itarenze $max icyarimwe.';
+  }
+
+  @override
+  String get importFromFile => 'Imbonerahamwe (CSV cyangwa Excel)';
+
+  @override
+  String get importFromFileText =>
+      'Banza ubike dosiye ishaje ya .xls nka .xlsx cyangwa CSV.';
+
+  @override
+  String get importFromCamera => 'Fotora igitabo cy\'abapangayi';
+
+  @override
+  String get importFromGallery => 'Hitamo amafoto y\'igitabo cy\'abapangayi';
+
+  @override
+  String get importPhotosText =>
+      'Ibitabo byanditswe n\'imashini ni byo bisomeka neza. Inyandiko y\'intoki akenshi ntisomeka neza: icyo gihe wandika ibyo telefone itashoboye gusoma.';
+
+  @override
+  String get importReading => 'Gusoma inyandiko…';
+
+  @override
+  String get importNeedsConnection => 'Kwinjiza bisaba interineti.';
+
+  @override
+  String get importFileNotSupported =>
+      'Iyi dosiye ntisomeka. Yibike nka .xlsx cyangwa CSV wongere ugerageze.';
+
+  @override
+  String get importFileTooLarge =>
+      'Iyi dosiye ni nini cyane: ntigomba kurenza MB 5.';
+
+  @override
+  String get importNothingFound => 'Nta murongo wabonetse muri iyi nyandiko.';
+
+  @override
+  String importTooManyRows(int count, int max) {
+    return 'Iyi nyandiko ifite imirongo $count. Injiza itarenze $max icyarimwe: yigabanyemo ibice, urugero dosiye imwe kuri buri nyubako.';
+  }
+
+  @override
+  String get importColumnsTitle => 'Huza inkingi';
+
+  @override
+  String get importColumnsHelp =>
+      'Vuga ibiri muri buri nkingi. Inkingi ukuyemo ntizinjizwa.';
+
+  @override
+  String get importFirstRowHeadings =>
+      'Umurongo wa mbere urimo imitwe y\'inkingi';
+
+  @override
+  String importColumn(int number) {
+    return 'Inkingi ya $number';
+  }
+
+  @override
+  String importColumnSample(String values) {
+    return 'Urugero: $values';
+  }
+
+  @override
+  String get importColumnHolds => 'Irimo';
+
+  @override
+  String get importColumnLeaveOut => 'Yikuremo';
+
+  @override
+  String get importColumnsNeeded =>
+      'Hitamo inkingi zirimo izina ry\'umupangayi n\'igice.';
+
+  @override
+  String get importFieldBuildingAddress => 'Aderesi y\'inyubako';
+
+  @override
+  String get importFieldBalanceOwed =>
+      'Ibyo yari abereyemo mbere (umwenda wo gutangiriraho)';
+
+  @override
+  String get importFieldBalanceDueDate => 'Umwenda guhera ku wa';
+
+  @override
+  String get importFieldDepositPaid => 'Ingwate yatanzwe';
+
+  @override
+  String get importFieldRentPeriod => 'Igihe cyo kwishyura ubukode';
+
+  @override
+  String get importFieldNotes => 'Icyitonderwa';
+
+  @override
+  String get importReviewTitle => 'Suzuma ibyinjizwa';
+
+  @override
+  String get importReviewHelp =>
+      'Nta kibikwa mbere yo kwinjiza. Fungura umurongo kugira ngo uwukosore cyangwa uwukuremo.';
+
+  @override
+  String get importDefaultsTitle => 'Ku mirongo itabivuga';
+
+  @override
+  String get importDefaultBuilding => 'Inyubako';
+
+  @override
+  String get importBuildingFromDocument => 'Nk\'uko biri mu nyandiko';
+
+  @override
+  String get importNoDefault => 'Ntibyashyizweho';
+
+  @override
+  String get importCheck => 'Suzuma imirongo';
+
+  @override
+  String importChecking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'imirongo $count',
+      one: 'umurongo 1',
+    );
+    return 'Gusuzuma $_temp0…';
+  }
+
+  @override
+  String importSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'imirongo $count',
+      one: 'umurongo 1',
+    );
+    return 'Injiza $_temp0';
+  }
+
+  @override
+  String get importSaving => 'Kwinjiza…';
+
+  @override
+  String importAllReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imirongo yose uko ari $count yiteguye.',
+      one: 'Umurongo witeguye.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importNoRowIncluded => 'Imirongo yose yakuwemo.';
+
+  @override
+  String get importNoLongerValid =>
+      'Imirongo imwe ntikiri yo. Ongera usuzume imirongo.';
+
+  @override
+  String get importConfirmUnsure =>
+      'Fungura imirongo yanditseho \"byo kugenzura\", wemeze agaciro kayo, maze wongere usuzume imirongo.';
+
+  @override
+  String get importRowReady => 'Witeguye';
+
+  @override
+  String importRowToFix(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count byo gukosora',
+      one: '1 cyo gukosora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importRowToCheck(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count byo kugenzura',
+      one: '1 cyo kugenzura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importRowNotChecked => 'Ntirasuzumwa';
+
+  @override
+  String get importRowLeftOut => 'Wakuwemo';
+
+  @override
+  String importRowTitle(int number) {
+    return 'Umurongo wa $number';
+  }
+
+  @override
+  String get importUnsureNote =>
+      'Telefone ntiyari izi neza iki gaciro: kigenzure.';
+
+  @override
+  String get importUnreadableNote => 'Iki gaciro ntigisomeka. Gikosore.';
+
+  @override
+  String get importCreditNote =>
+      'Yishyuye mbere: siga ahangaha ari ubusa, maze wandike ubwishyu nyuma yo kwinjiza.';
+
+  @override
+  String get importLeaveOut => 'Kuramo uyu murongo';
+
+  @override
+  String importSameTenantAs(int row) {
+    return 'Umupangayi umwe n\'uwo ku murongo wa $row';
+  }
+
+  @override
+  String importTenantExists(String name) {
+    return '$name asanzwe afite iyi nimero ya telefone cyangwa iyi imeyili.';
+  }
+
+  @override
+  String importLinkTenant(String name) {
+    return 'Huza na $name';
+  }
+
+  @override
+  String importLinkedTo(String name) {
+    return 'Byahujwe na $name';
+  }
+
+  @override
+  String get importUnlinkTenant => 'Kuraho ihuzwa';
+
+  @override
+  String get importSeePhoto => 'Reba ifoto';
+
+  @override
+  String get importDoneTitle => 'Kwinjiza byarangiye';
+
+  @override
+  String importDoneText(int tenants, int leases, int units, int buildings) {
+    String _temp0 = intl.Intl.pluralLogic(
+      tenants,
+      locale: localeName,
+      other: 'abapangayi $tenants',
+      one: 'umupangayi 1',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      leases,
+      locale: localeName,
+      other: 'amasezerano $leases',
+      one: 'amasezerano 1',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      units,
+      locale: localeName,
+      other: 'ibice bishya $units',
+      one: 'igice gishya 1',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      buildings,
+      locale: localeName,
+      other: 'inyubako nshya $buildings',
+      one: 'inyubako nshya 1',
+    );
+    return 'Hinjijwe: $_temp0, $_temp1, $_temp2 na $_temp3. Bigaragara kuri iyi telefone nyuma yo guhuza amakuru gukurikiraho.';
+  }
 }
