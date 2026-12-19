@@ -10,6 +10,11 @@ claude-latest/
 *.key
 *.p12
 *.pfx
+# Firebase settings: the app reads app/firebase.json (see README), the server a service
+# account file kept outside the repo.
+app/firebase.json
+google-services.json
+secrets/
 
 # Python / Django (backend)
 __pycache__/
