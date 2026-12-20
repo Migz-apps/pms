@@ -58,6 +58,22 @@ class AccountApi {
     (await _dio.patch<Json>('/api/v1/me', data: fields)).data!,
   );
 
+  /// What this device reports about notifications: where pushes reach it
+  /// (empty until known) and whether they are allowed, every essential
+  /// category included.
+  Future<void> updatePush({
+    required String address,
+    required bool notificationsOn,
+    required bool essentialOn,
+  }) => _dio.put<void>(
+    '/api/v1/auth/devices/current/push',
+    data: {
+      'address': address,
+      'notifications_on': notificationsOn,
+      'essential_on': essentialOn,
+    },
+  );
+
   Future<CodeChallenge> requestContactCode(String identifier) async {
     final response = await _dio.post<Json>(
       '/api/v1/me/contact/code',

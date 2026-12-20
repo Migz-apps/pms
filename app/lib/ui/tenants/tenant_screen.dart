@@ -17,6 +17,7 @@ import 'package:pms/ui/core/ui/fact_row.dart';
 import 'package:pms/ui/core/ui/page_states.dart';
 import 'package:pms/ui/core/ui/section_card.dart';
 import 'package:pms/ui/core/ui/status_badge.dart';
+import 'package:pms/ui/notifications/tenant_reach_badge.dart';
 import 'package:pms/ui/properties/property_providers.dart';
 import 'package:pms/ui/tenants/invite_sheet.dart';
 import 'package:pms/ui/tenants/lease_form_screen.dart';
@@ -146,13 +147,18 @@ class TenantScreen extends ConsumerWidget {
         spacing: Spacing.sm,
         runSpacing: Spacing.sm,
         children: [
-          if (tenant.linked)
+          if (tenant.linked) ...[
             StatusBadge(
               label: texts.usesTheApp,
               tone: StatusTone.success,
               icon: Icons.check_circle_outline,
-            )
-          else
+            ),
+            if (canEdit)
+              TenantReachBadge(
+                organisationId: organisationId,
+                tenantId: tenant.id,
+              ),
+          ] else
             StatusBadge(
               label: texts.notInTheApp,
               tone: StatusTone.neutral,

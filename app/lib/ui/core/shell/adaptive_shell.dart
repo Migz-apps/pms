@@ -19,10 +19,14 @@ class AdaptiveShell extends StatefulWidget {
     required this.selectedIndex,
     required this.onSelected,
     required this.child,
+    this.badges = const {},
     super.key,
   });
 
   final Portal portal;
+
+  /// Counts shown on destinations' icons, such as unread notifications.
+  final Map<Destination, int> badges;
   final int selectedIndex;
   final ValueChanged<int> onSelected;
 
@@ -57,6 +61,7 @@ class _AdaptiveShellState extends State<AdaptiveShell> {
                   icon: destination.icon,
                   selectedIcon: destination.selectedIcon,
                   label: destination.label(texts),
+                  badgeCount: widget.badges[destination] ?? 0,
                 ),
             ],
           ),
@@ -78,8 +83,8 @@ class _AdaptiveShellState extends State<AdaptiveShell> {
             destinations: [
               for (final destination in _destinations)
                 NavigationRailDestination(
-                  icon: Icon(destination.icon),
-                  selectedIcon: Icon(destination.selectedIcon),
+                  icon: _badged(destination, destination.icon),
+                  selectedIcon: _badged(destination, destination.selectedIcon),
                   label: Text(destination.label(texts)),
                 ),
             ],
@@ -95,6 +100,15 @@ class _AdaptiveShellState extends State<AdaptiveShell> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _badged(Destination destination, IconData icon) {
+    final count = widget.badges[destination] ?? 0;
+    return Badge.count(
+      count: count,
+      isLabelVisible: count > 0,
+      child: Icon(icon),
     );
   }
 
@@ -123,8 +137,8 @@ class _AdaptiveShellState extends State<AdaptiveShell> {
         ),
         for (final destination in _destinations)
           NavigationDrawerDestination(
-            icon: Icon(destination.icon),
-            selectedIcon: Icon(destination.selectedIcon),
+            icon: _badged(destination, destination.icon),
+            selectedIcon: _badged(destination, destination.selectedIcon),
             label: Flexible(child: Text(destination.label(texts))),
           ),
       ],

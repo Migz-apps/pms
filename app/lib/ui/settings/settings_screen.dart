@@ -7,6 +7,7 @@ import 'package:pms/l10n/app_languages.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/core/templates/settings_template.dart';
 import 'package:pms/ui/core/themes/dimensions.dart';
+import 'package:pms/ui/notifications/notifications_section.dart';
 import 'package:pms/ui/settings/appearance_section.dart';
 import 'package:pms/ui/settings/language_section.dart';
 import 'package:pms/ui/settings/sync_section.dart';
@@ -14,12 +15,20 @@ import 'package:pms/ui/settings/sync_section.dart';
 /// Settings, starting with the language. On first launch it is the first
 /// screen: the choice is previewed live and saved with Continue.
 class SettingsScreen extends ConsumerStatefulWidget {
-  const new({super.key, this.firstLaunch = false, this.showSync = true});
+  const new({
+    super.key,
+    this.firstLaunch = false,
+    this.showSync = true,
+    this.showNotifications = false,
+  });
 
   final bool firstLaunch;
 
   /// Off where there is no phone database to sync (the web console).
   final bool showSync;
+
+  /// In a signed-in phone portal: whether notifications reach the phone.
+  final bool showNotifications;
 
   @override
   ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
@@ -79,6 +88,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         else ...[
           const Divider(),
           const AppearanceSection(),
+          if (widget.showNotifications) ...[
+            const Divider(),
+            const NotificationsSection(),
+          ],
           if (widget.showSync) ...[const Divider(), const SyncSection()],
         ],
       ],

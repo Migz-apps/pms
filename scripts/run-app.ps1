@@ -27,7 +27,11 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 # Push/Pop keeps the terminal in the folder it was started from.
 Push-Location (Join-Path (Split-Path $PSScriptRoot -Parent) 'app')
 try {
-    flutter run --dart-define="API_BASE_URL=$ApiBaseUrl"
+    $defines = @("--dart-define=API_BASE_URL=$ApiBaseUrl")
+    # Firebase settings for push notifications (git-ignored, see README); without
+    # them the app runs with its inbox only.
+    if (Test-Path 'firebase.json') { $defines += '--dart-define-from-file=firebase.json' }
+    flutter run @defines
 }
 finally {
     Pop-Location

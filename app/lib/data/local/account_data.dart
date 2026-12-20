@@ -42,6 +42,7 @@ class AccountData {
     await _database.delete(_database.outbox).go();
     for (final table in <TableInfo<Table, dynamic>>[
       _database.replacedIds,
+      _database.notifications,
       _database.reversals,
       _database.receipts,
       _database.payments,

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:pms/data/local/app_database.dart';
 import 'package:pms/data/models/access.dart';
 import 'package:pms/data/models/account.dart';
+import 'package:pms/data/repositories/notification_repository.dart';
 import 'package:pms/data/services/account_api.dart';
 import 'package:pms/data/services/session.dart';
 import 'package:pms/data/services/settings_store.dart';
@@ -190,6 +191,13 @@ class FakeAccountApi implements AccountApi {
     String id, {
     required bool accept,
   }) async => _call('${accept ? 'accept' : 'decline'}:$id');
+
+  @override
+  Future<void> updatePush({
+    required String address,
+    required bool notificationsOn,
+    required bool essentialOn,
+  }) async => _call('push:$address:$notificationsOn:$essentialOn');
 }
 
 /// Everything the account features need, faked: no network, no plugins.
@@ -205,4 +213,8 @@ List<Override> accountOverrides({
   tokenStoreProvider.overrideWithValue(tokens ?? InMemoryTokenStore()),
   appDatabaseProvider.overrideWithValue(database ?? memoryDatabase()),
   syncApiProvider.overrideWithValue(syncApi ?? FakeSyncApi()),
+  // The portal's inbox badge watches the database; these tests need no inbox
+  // (test/ui/notifications covers it).
+  inboxProvider.overrideWith((ref) => Stream.value(const [])),
+  unreadCountProvider.overrideWith((ref) => Stream.value(0)),
 ];

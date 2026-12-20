@@ -16,8 +16,10 @@ import 'package:pms/routing/portal_router.dart';
 import 'package:pms/ui/account/sign_out_flow.dart';
 import 'package:pms/ui/auth/sign_in_screen.dart';
 import 'package:pms/ui/core/shell/account_menu.dart';
+import 'package:pms/ui/core/shell/portal.dart';
 import 'package:pms/ui/core/themes/app_theme.dart';
 import 'package:pms/ui/core/ui/page_states.dart';
+import 'package:pms/ui/notifications/notification_bridge.dart';
 import 'package:pms/ui/onboarding/welcome_screen.dart';
 import 'package:pms/ui/settings/settings_screen.dart';
 import 'package:pms/ui/tenants/tenancy_providers.dart';
@@ -192,6 +194,7 @@ class _PortalAppState extends ConsumerState<_PortalApp> {
                 ),
               ),
           ],
+          links: [_menuLink(texts)],
           onProfile: () => unawaited(_router.push<void>(profilePath)),
           onSignOut: () {
             final navigatorContext =
@@ -200,9 +203,29 @@ class _PortalAppState extends ConsumerState<_PortalApp> {
               unawaited(signOutWithCare(navigatorContext, ref));
             }
           },
-          child: child!,
+          child: NotificationBridge(
+            onOpen: (id) => _router.go('/inbox/$id'),
+            navigatorContext: () =>
+                _router.routerDelegate.navigatorKey.currentContext,
+            forTenant: widget.role.portal == Portal.tenant,
+            child: child!,
+          ),
         );
       },
     );
   }
+
+  /// Settings, or the landlord's More page, until the sidebar comes (#85).
+  AccountMenuLink _menuLink(AppLocalizations texts) =>
+      widget.role.portal == Portal.landlord
+      ? AccountMenuLink(
+          icon: Icons.more_horiz,
+          label: texts.navMore,
+          onOpen: () => unawaited(_router.push<void>(morePath)),
+        )
+      : AccountMenuLink(
+          icon: Icons.settings_outlined,
+          label: texts.settingsTitle,
+          onOpen: () => unawaited(_router.push<void>(settingsPath)),
+        );
 }

@@ -1950,4 +1950,363 @@ class AppLocalizationsRw extends AppLocalizations {
     );
     return 'Hinjijwe: $_temp0, $_temp1, $_temp2 na $_temp3. Bigaragara kuri iyi telefone nyuma yo guhuza amakuru gukurikiraho.';
   }
+
+  @override
+  String get navInbox => 'Ubutumwa';
+
+  @override
+  String get inboxTitle => 'Ubutumwa';
+
+  @override
+  String get inboxEmpty => 'Nta butumwa buraza';
+
+  @override
+  String get inboxEmptyText =>
+      'Kwibutsa, ubwishyu n\'ubutumwa bizagaragara hano.';
+
+  @override
+  String get inboxMarkAllRead => 'Byose byasomwe';
+
+  @override
+  String get inboxUnread => 'Bitarasomwa';
+
+  @override
+  String get pushCardTitle => 'Bona kwibutswa ubukode n\'inyemezabwishyu';
+
+  @override
+  String get pushCardText =>
+      'Emera ubutumwa kugira ngo umenye iby\'ubwishyu, ubukode bugomba kwishyurwa n\'ubutumwa, n\'iyo porogaramu ifunze.';
+
+  @override
+  String get pushAllow => 'Emera';
+
+  @override
+  String get pushNotNow => 'Ubundi';
+
+  @override
+  String get pushOffTitle => 'Ubutumwa burafunze';
+
+  @override
+  String get pushOffText =>
+      'Uzacikwa no kwibutswa ubukode n\'iyemezwa ry\'ubwishyu.';
+
+  @override
+  String get pushTurnOn => 'Fungura';
+
+  @override
+  String get pushStatusOn =>
+      'Burafunguye: kwibutsa n\'ubwishyu bigera kuri iyi telefoni.';
+
+  @override
+  String get pushStatusOff =>
+      'Burafunze: ubona ubutumwa ari uko ufunguye porogaramu gusa.';
+
+  @override
+  String get pushStatusUnavailable =>
+      'Iyi telefoni ntishobora kwakira ubutumwa: ububona iyo ufunguye porogaramu.';
+
+  @override
+  String get channelMoney => 'Ubwishyu n\'amafaranga yo kwishyura';
+
+  @override
+  String get channelMoneyText =>
+      'Ubwishyu bwanditswe, amafaranga yo kwishyura, ingwate n\'ibyaseswe.';
+
+  @override
+  String get channelReminders => 'Kwibutsa';
+
+  @override
+  String get channelRemindersText =>
+      'Ubukode bugomba kwishyurwa, ubukode bwatinze n\'amatariki y\'amasezerano.';
+
+  @override
+  String get channelActions => 'Ibikenewe gukorwa';
+
+  @override
+  String get channelActionsText =>
+      'Ibyifuzo byo kwinjira n\'amasezerano yo kwemeza.';
+
+  @override
+  String get channelAccount => 'Konti';
+
+  @override
+  String get channelAccountText =>
+      'Uburenganzira bwawe, inshingano zawe n\'impinduka zitabitswe.';
+
+  @override
+  String get channelAnnouncements => 'Amatangazo';
+
+  @override
+  String get channelAnnouncementsText =>
+      'Ubutumwa nyir\'inzu yandikira inyubako yawe.';
+
+  @override
+  String notifWho(String tenant, String place) {
+    return '$tenant ($place)';
+  }
+
+  @override
+  String get notifChargeIssued => 'Amafaranga mashya yo kwishyura';
+
+  @override
+  String notifChargeIssuedText(
+    String charge,
+    String amount,
+    String place,
+    String date,
+  ) {
+    return '$charge ya $amount ya $place, igomba kwishyurwa ku wa $date.';
+  }
+
+  @override
+  String get notifPaymentRecorded => 'Ubwishyu bwanditswe';
+
+  @override
+  String notifPaymentRecordedText(String amount, String date, String place) {
+    return '$amount yishyuwe ku wa $date kuri $place.';
+  }
+
+  @override
+  String get notifReversed => 'Icyanditswe cyaseswe';
+
+  @override
+  String notifReversedText(
+    String record,
+    String amount,
+    String place,
+    String reason,
+  ) {
+    return '$record ya $amount ya $place yaseswe: $reason';
+  }
+
+  @override
+  String get notifDeposit => 'Amakuru mashya ku ngwate';
+
+  @override
+  String notifDepositText(String entry, String amount, String place) {
+    return '$entry: $amount ya $place.';
+  }
+
+  @override
+  String get notifLeaseToConfirm => 'Emeza amasezerano yawe y\'ubukode';
+
+  @override
+  String notifLeaseToConfirmText(String place) {
+    return 'Reba ibiri mu masezerano yawe y\'ubukode ya $place maze ubyemeze.';
+  }
+
+  @override
+  String get notifLeaseConfirmed => 'Amasezerano y\'ubukode yemejwe';
+
+  @override
+  String notifLeaseConfirmedText(String tenant, String place) {
+    return '$tenant yemeje amasezerano y\'ubukode ya $place.';
+  }
+
+  @override
+  String get notifLeaseEnded => 'Amasezerano y\'ubukode yarangiye';
+
+  @override
+  String notifLeaseEndedText(String place, String date) {
+    return 'Amasezerano yawe y\'ubukode ya $place yarangiye ku wa $date.';
+  }
+
+  @override
+  String get notifJoinRequest => 'Icyifuzo gishya cyo kwinjira';
+
+  @override
+  String notifJoinRequestText(String name) {
+    return '$name arasaba kwinjira nk\'umupangayi.';
+  }
+
+  @override
+  String notifJoinRequestMessage(String name, String message) {
+    return '$name arasaba kwinjira nk\'umupangayi: $message';
+  }
+
+  @override
+  String get notifJoinAccepted => 'Icyifuzo cyemewe';
+
+  @override
+  String notifJoinAcceptedText(String organisation) {
+    return '$organisation yemeye icyifuzo cyawe.';
+  }
+
+  @override
+  String get notifJoinDeclined => 'Icyifuzo cyanzwe';
+
+  @override
+  String notifJoinDeclinedText(String organisation) {
+    return '$organisation yanze icyifuzo cyawe.';
+  }
+
+  @override
+  String get notifLandlordApproved => 'Wemerewe kuba nyir\'inzu';
+
+  @override
+  String get notifLandlordApprovedText =>
+      'Ubu ushobora kongeramo inyubako zawe n\'abapangayi bawe.';
+
+  @override
+  String get notifLandlordRefused => 'Icyifuzo cyo kuba nyir\'inzu nticyemewe';
+
+  @override
+  String notifLandlordRefusedText(String reason) {
+    return 'Impamvu: $reason';
+  }
+
+  @override
+  String notifMemberAdded(String organisation) {
+    return 'Wongewe muri $organisation';
+  }
+
+  @override
+  String get notifRoleChanged => 'Inshingano zawe zahindutse';
+
+  @override
+  String notifRoleText(String organisation, String role) {
+    return 'Inshingano zawe muri $organisation: $role.';
+  }
+
+  @override
+  String get notifRentDue => 'Ubukode bugomba kwishyurwa uyu munsi';
+
+  @override
+  String notifRentDueText(String amount, String place) {
+    return '$amount igomba kwishyurwa uyu munsi kuri $place.';
+  }
+
+  @override
+  String get notifRentLate => 'Ubukode bwatinze';
+
+  @override
+  String notifRentLateText(String amount, String place, String date) {
+    return '$amount ya $place ntiyishyuwe kuva ku wa $date.';
+  }
+
+  @override
+  String get notifTenantLate => 'Umupangayi yatinze kwishyura';
+
+  @override
+  String get notifTenantReminded => 'Umupangayi yongeye kwibutswa';
+
+  @override
+  String notifTenantRemindedText(String amount, String place, String date) {
+    return 'Yongeye kwibutswa: $amount ya $place ntiyishyuwe kuva ku wa $date.';
+  }
+
+  @override
+  String get notifLeaseEnding => 'Amasezerano y\'ubukode agiye kurangira';
+
+  @override
+  String notifLeaseEndingText(String place, String date) {
+    return 'Amasezerano y\'ubukode ya $place arangira ku wa $date.';
+  }
+
+  @override
+  String get notifNoticeDeadline => 'Itariki ntarengwa yo kumenyesha iregereje';
+
+  @override
+  String notifNoticeDeadlineText(String place, String date) {
+    return 'Umunsi wa nyuma wo kumenyesha kuri $place: $date.';
+  }
+
+  @override
+  String notifAnnouncementFrom(String sender) {
+    return 'Bivuye kuri $sender';
+  }
+
+  @override
+  String get notifChangeRefused => 'Impinduka ntiyabitswe';
+
+  @override
+  String notifChangeRefusedText(String record) {
+    return 'Impinduka wakoze utari kuri murandasi kuri $record ntiyabitswe: hari undi wayihinduye nyuma yawe.';
+  }
+
+  @override
+  String get notifSomeRecord => 'icyanditswe';
+
+  @override
+  String get notifYouEntered => 'Ibyo wari wanditse';
+
+  @override
+  String get notifApplyAgain => 'Ongera ubishyireho';
+
+  @override
+  String get notifAppliedAgain =>
+      'Byongeye koherezwa. Biragaragara nyuma yo guhuza amakuru.';
+
+  @override
+  String get notifRefusedGone =>
+      'Ibyo wari wanditse ntibikibitswe (iminsi 50 yarashize).';
+
+  @override
+  String get notifUnknown => 'Ubutumwa bushya';
+
+  @override
+  String get notifUnknownText => 'Vugurura porogaramu kugira ngo ububone.';
+
+  @override
+  String get notifOpen => 'Fungura';
+
+  @override
+  String get announceNew => 'Itangazo rishya';
+
+  @override
+  String get announceTo => 'Ohereza kuri';
+
+  @override
+  String get announceAllBuildings => 'Inyubako zose';
+
+  @override
+  String get announceTitleField => 'Umutwe';
+
+  @override
+  String get announceBody => 'Ubutumwa';
+
+  @override
+  String get announceSend => 'Ohereza';
+
+  @override
+  String announceConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ohereza ku bapangayi $count?',
+      one: 'Ohereza ku mupangayi 1?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get announceConfirmText =>
+      'Abapangayi bafite porogaramu n\'amasezerano akiriho ni bo barakira. Ntirishobora guhindurwa rimaze koherezwa.';
+
+  @override
+  String get announceNobody =>
+      'Nta mupangayi waho urafite porogaramu n\'amasezerano akiriho.';
+
+  @override
+  String get announceSent => 'Itangazo ryoherejwe';
+
+  @override
+  String get announceSentList => 'Amatangazo yoherejwe';
+
+  @override
+  String announceSentTo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ku bapangayi $count',
+      one: 'Ku mupangayi 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get announceNoneSent => 'Nta tangazo riroherezwa';
+
+  @override
+  String get announceNeedsConnection => 'Kohereza itangazo bisaba murandasi.';
 }

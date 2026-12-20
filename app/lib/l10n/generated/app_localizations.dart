@@ -3324,6 +3324,562 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Imported {tenants, plural, =1{1 tenant} other{{tenants} tenants}} and {leases, plural, =1{1 lease} other{{leases} leases}}, with {units, plural, =1{1 new unit} other{{units} new units}} and {buildings, plural, =1{1 new building} other{{buildings} new buildings}}. They appear on this phone after the next sync.'**
   String importDoneText(int tenants, int leases, int units, int buildings);
+
+  /// No description provided for @navInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox'**
+  String get navInbox;
+
+  /// No description provided for @inboxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get inboxTitle;
+
+  /// No description provided for @inboxEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get inboxEmpty;
+
+  /// No description provided for @inboxEmptyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders, payments and messages appear here.'**
+  String get inboxEmptyText;
+
+  /// No description provided for @inboxMarkAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get inboxMarkAllRead;
+
+  /// No description provided for @inboxUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get inboxUnread;
+
+  /// No description provided for @pushCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get rent reminders and receipts'**
+  String get pushCardTitle;
+
+  /// No description provided for @pushCardText.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications so you hear about payments, rent due and messages, even when the app is closed.'**
+  String get pushCardText;
+
+  /// No description provided for @pushAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get pushAllow;
+
+  /// No description provided for @pushNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get pushNotNow;
+
+  /// No description provided for @pushOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off'**
+  String get pushOffTitle;
+
+  /// No description provided for @pushOffText.
+  ///
+  /// In en, this message translates to:
+  /// **'You will miss rent reminders and payment confirmations.'**
+  String get pushOffText;
+
+  /// No description provided for @pushTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get pushTurnOn;
+
+  /// No description provided for @pushStatusOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On: reminders and payments reach this phone.'**
+  String get pushStatusOn;
+
+  /// No description provided for @pushStatusOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: you see notifications only when you open the app.'**
+  String get pushStatusOff;
+
+  /// No description provided for @pushStatusUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone cannot receive notifications: you see them when you open the app.'**
+  String get pushStatusUnavailable;
+
+  /// No description provided for @channelMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments and charges'**
+  String get channelMoney;
+
+  /// No description provided for @channelMoneyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments recorded, charges, deposits and reversals.'**
+  String get channelMoneyText;
+
+  /// No description provided for @channelReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get channelReminders;
+
+  /// No description provided for @channelRemindersText.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent due, late rent and lease dates.'**
+  String get channelRemindersText;
+
+  /// No description provided for @channelActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions needed'**
+  String get channelActions;
+
+  /// No description provided for @channelActionsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests to join and leases to confirm.'**
+  String get channelActionsText;
+
+  /// No description provided for @channelAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get channelAccount;
+
+  /// No description provided for @channelAccountText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your access, your role and changes not saved.'**
+  String get channelAccountText;
+
+  /// No description provided for @channelAnnouncements.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements'**
+  String get channelAnnouncements;
+
+  /// No description provided for @channelAnnouncementsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages from your landlord to your building.'**
+  String get channelAnnouncementsText;
+
+  /// No description provided for @notifWho.
+  ///
+  /// In en, this message translates to:
+  /// **'{tenant} ({place})'**
+  String notifWho(String tenant, String place);
+
+  /// No description provided for @notifChargeIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'New charge'**
+  String get notifChargeIssued;
+
+  /// No description provided for @notifChargeIssuedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{charge} of {amount} for {place}, due on {date}.'**
+  String notifChargeIssuedText(
+    String charge,
+    String amount,
+    String place,
+    String date,
+  );
+
+  /// No description provided for @notifPaymentRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment recorded'**
+  String get notifPaymentRecorded;
+
+  /// No description provided for @notifPaymentRecordedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} paid on {date} for {place}.'**
+  String notifPaymentRecordedText(String amount, String date, String place);
+
+  /// No description provided for @notifReversed.
+  ///
+  /// In en, this message translates to:
+  /// **'A record was reversed'**
+  String get notifReversed;
+
+  /// No description provided for @notifReversedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{record} of {amount} for {place} was reversed: {reason}'**
+  String notifReversedText(
+    String record,
+    String amount,
+    String place,
+    String reason,
+  );
+
+  /// No description provided for @notifDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit update'**
+  String get notifDeposit;
+
+  /// No description provided for @notifDepositText.
+  ///
+  /// In en, this message translates to:
+  /// **'{entry}: {amount} for {place}.'**
+  String notifDepositText(String entry, String amount, String place);
+
+  /// No description provided for @notifLeaseToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your lease'**
+  String get notifLeaseToConfirm;
+
+  /// No description provided for @notifLeaseToConfirmText.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the terms of your lease for {place} and confirm them.'**
+  String notifLeaseToConfirmText(String place);
+
+  /// No description provided for @notifLeaseConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Lease confirmed'**
+  String get notifLeaseConfirmed;
+
+  /// No description provided for @notifLeaseConfirmedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{tenant} confirmed the lease for {place}.'**
+  String notifLeaseConfirmedText(String tenant, String place);
+
+  /// No description provided for @notifLeaseEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Lease ended'**
+  String get notifLeaseEnded;
+
+  /// No description provided for @notifLeaseEndedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your lease for {place} ended on {date}.'**
+  String notifLeaseEndedText(String place, String date);
+
+  /// No description provided for @notifJoinRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'New request to join'**
+  String get notifJoinRequest;
+
+  /// No description provided for @notifJoinRequestText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asks to join as a tenant.'**
+  String notifJoinRequestText(String name);
+
+  /// No description provided for @notifJoinRequestMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asks to join as a tenant: {message}'**
+  String notifJoinRequestMessage(String name, String message);
+
+  /// No description provided for @notifJoinAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Request accepted'**
+  String get notifJoinAccepted;
+
+  /// No description provided for @notifJoinAcceptedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{organisation} accepted your request.'**
+  String notifJoinAcceptedText(String organisation);
+
+  /// No description provided for @notifJoinDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Request declined'**
+  String get notifJoinDeclined;
+
+  /// No description provided for @notifJoinDeclinedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{organisation} declined your request.'**
+  String notifJoinDeclinedText(String organisation);
+
+  /// No description provided for @notifLandlordApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'You are approved as a landlord'**
+  String get notifLandlordApproved;
+
+  /// No description provided for @notifLandlordApprovedText.
+  ///
+  /// In en, this message translates to:
+  /// **'You can now add your properties and tenants.'**
+  String get notifLandlordApprovedText;
+
+  /// No description provided for @notifLandlordRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Landlord request not approved'**
+  String get notifLandlordRefused;
+
+  /// No description provided for @notifLandlordRefusedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String notifLandlordRefusedText(String reason);
+
+  /// No description provided for @notifMemberAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to {organisation}'**
+  String notifMemberAdded(String organisation);
+
+  /// No description provided for @notifRoleChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role changed'**
+  String get notifRoleChanged;
+
+  /// No description provided for @notifRoleText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role at {organisation}: {role}.'**
+  String notifRoleText(String organisation, String role);
+
+  /// No description provided for @notifRentDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent due today'**
+  String get notifRentDue;
+
+  /// No description provided for @notifRentDueText.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} is due today for {place}.'**
+  String notifRentDueText(String amount, String place);
+
+  /// No description provided for @notifRentLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent is late'**
+  String get notifRentLate;
+
+  /// No description provided for @notifRentLateText.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} for {place} is unpaid since {date}.'**
+  String notifRentLateText(String amount, String place, String date);
+
+  /// No description provided for @notifTenantLate.
+  ///
+  /// In en, this message translates to:
+  /// **'A tenant is late'**
+  String get notifTenantLate;
+
+  /// No description provided for @notifTenantReminded.
+  ///
+  /// In en, this message translates to:
+  /// **'Tenant reminded again'**
+  String get notifTenantReminded;
+
+  /// No description provided for @notifTenantRemindedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminded again: {amount} for {place} unpaid since {date}.'**
+  String notifTenantRemindedText(String amount, String place, String date);
+
+  /// No description provided for @notifLeaseEnding.
+  ///
+  /// In en, this message translates to:
+  /// **'Lease ending soon'**
+  String get notifLeaseEnding;
+
+  /// No description provided for @notifLeaseEndingText.
+  ///
+  /// In en, this message translates to:
+  /// **'The lease of {place} ends on {date}.'**
+  String notifLeaseEndingText(String place, String date);
+
+  /// No description provided for @notifNoticeDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice deadline soon'**
+  String get notifNoticeDeadline;
+
+  /// No description provided for @notifNoticeDeadlineText.
+  ///
+  /// In en, this message translates to:
+  /// **'Last day to give notice for {place}: {date}.'**
+  String notifNoticeDeadlineText(String place, String date);
+
+  /// No description provided for @notifAnnouncementFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {sender}'**
+  String notifAnnouncementFrom(String sender);
+
+  /// No description provided for @notifChangeRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Change not saved'**
+  String get notifChangeRefused;
+
+  /// No description provided for @notifChangeRefusedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your offline change to {record} was not saved: someone changed it after you.'**
+  String notifChangeRefusedText(String record);
+
+  /// No description provided for @notifSomeRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'a record'**
+  String get notifSomeRecord;
+
+  /// No description provided for @notifYouEntered.
+  ///
+  /// In en, this message translates to:
+  /// **'What you entered'**
+  String get notifYouEntered;
+
+  /// No description provided for @notifApplyAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply again'**
+  String get notifApplyAgain;
+
+  /// No description provided for @notifAppliedAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent again. It shows once synced.'**
+  String get notifAppliedAgain;
+
+  /// No description provided for @notifRefusedGone.
+  ///
+  /// In en, this message translates to:
+  /// **'What you entered is no longer kept (50 days have passed).'**
+  String get notifRefusedGone;
+
+  /// No description provided for @notifUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'New notification'**
+  String get notifUnknown;
+
+  /// No description provided for @notifUnknownText.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the app to see it.'**
+  String get notifUnknownText;
+
+  /// No description provided for @notifOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get notifOpen;
+
+  /// No description provided for @announceNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New announcement'**
+  String get announceNew;
+
+  /// No description provided for @announceTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to'**
+  String get announceTo;
+
+  /// No description provided for @announceAllBuildings.
+  ///
+  /// In en, this message translates to:
+  /// **'All buildings'**
+  String get announceAllBuildings;
+
+  /// No description provided for @announceTitleField.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get announceTitleField;
+
+  /// No description provided for @announceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get announceBody;
+
+  /// No description provided for @announceSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get announceSend;
+
+  /// No description provided for @announceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Send to 1 tenant?} other{Send to {count} tenants?}}'**
+  String announceConfirm(int count);
+
+  /// No description provided for @announceConfirmText.
+  ///
+  /// In en, this message translates to:
+  /// **'Tenants with the app and a running lease there receive it. It cannot be changed once sent.'**
+  String get announceConfirmText;
+
+  /// No description provided for @announceNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'No tenant there has the app with a running lease yet.'**
+  String get announceNobody;
+
+  /// No description provided for @announceSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcement sent'**
+  String get announceSent;
+
+  /// No description provided for @announceSentList.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent announcements'**
+  String get announceSentList;
+
+  /// No description provided for @announceSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{To 1 tenant} other{To {count} tenants}}'**
+  String announceSentTo(int count);
+
+  /// No description provided for @announceNoneSent.
+  ///
+  /// In en, this message translates to:
+  /// **'No announcements sent yet'**
+  String get announceNoneSent;
+
+  /// No description provided for @announceNeedsConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending an announcement needs a connection.'**
+  String get announceNeedsConnection;
 }
 
 class _AppLocalizationsDelegate

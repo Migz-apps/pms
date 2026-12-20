@@ -24,6 +24,7 @@ enum Destination {
   identityReviews(Icons.verified_user_outlined, Icons.verified_user),
   auditLog(Icons.history, Icons.history),
   supportSearch(Icons.manage_search, Icons.manage_search),
+  inbox(Icons.notifications_outlined, Icons.notifications),
   settings(Icons.settings_outlined, Icons.settings);
 
   new(this.icon, this.selectedIcon);
@@ -59,6 +60,7 @@ enum Destination {
     Destination.identityReviews => texts.navIdentityReviews,
     Destination.auditLog => texts.navAuditLog,
     Destination.supportSearch => texts.navSupportSearch,
+    Destination.inbox => texts.navInbox,
     Destination.settings => texts.settingsTitle,
   };
 }
@@ -67,25 +69,27 @@ enum Destination {
 /// show "Coming soon" until their roadmap step.
 enum Portal {
   /// Landlords and the managers who work for them.
+  // The inbox has the bottom bar's last place; Settings (and the landlord's
+  // More page) open from the account menu until the sidebar comes (#85).
   landlord([
     Destination.home,
     Destination.properties,
     Destination.tenants,
     Destination.money,
-    Destination.more,
+    Destination.inbox,
   ]),
   tenant([
     Destination.home,
     Destination.payments,
     Destination.lease,
     Destination.requests,
-    Destination.settings,
+    Destination.inbox,
   ]),
   staff([
     Destination.tasks,
     Destination.buildings,
     Destination.requests,
-    Destination.settings,
+    Destination.inbox,
   ]),
 
   /// The separate web app for the platform team (roadmap step 15).

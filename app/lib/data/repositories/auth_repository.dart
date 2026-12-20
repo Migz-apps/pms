@@ -85,6 +85,11 @@ class AuthController extends AsyncNotifier<Account?> {
     await _keep(await _api.updateMe({'full_name': fullName}));
   }
 
+  /// The language the server writes this person's pushes in.
+  Future<void> updateLanguage(String code) async {
+    await _keep(await _api.updateMe({'preferred_language': code}));
+  }
+
   Future<CodeChallenge> requestContactCode(String identifier) =>
       _api.requestContactCode(identifier);
 

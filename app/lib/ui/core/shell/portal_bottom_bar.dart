@@ -117,12 +117,16 @@ class PortalBottomBarDestination extends StatelessWidget {
     required this.icon,
     required this.selectedIcon,
     required this.label,
+    this.badgeCount = 0,
     super.key,
   });
 
   final IconData icon;
   final IconData selectedIcon;
   final String label;
+
+  /// Unread items, shown on the icon when above zero.
+  final int badgeCount;
 
   @override
   Widget build(BuildContext context) {
@@ -136,7 +140,7 @@ class PortalBottomBarDestination extends StatelessWidget {
       button: true,
       selected: selected,
       inMutuallyExclusiveGroup: true,
-      label: label,
+      label: badgeCount > 0 ? '$label ($badgeCount)' : label,
       onTap: scope.onTap,
       excludeSemantics: true,
       child: Tooltip(
@@ -169,7 +173,11 @@ class PortalBottomBarDestination extends StatelessWidget {
                   ),
                   IconTheme.merge(
                     data: iconTheme ?? const IconThemeData(),
-                    child: Icon(selected ? selectedIcon : icon),
+                    child: Badge.count(
+                      count: badgeCount,
+                      isLabelVisible: badgeCount > 0,
+                      child: Icon(selected ? selectedIcon : icon),
+                    ),
                   ),
                 ],
               ),

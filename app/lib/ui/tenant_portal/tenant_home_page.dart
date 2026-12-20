@@ -15,6 +15,7 @@ import 'package:pms/ui/core/ui/page_states.dart';
 import 'package:pms/ui/core/ui/section_card.dart';
 import 'package:pms/ui/core/ui/stat_card.dart';
 import 'package:pms/ui/money/billing_providers.dart';
+import 'package:pms/ui/notifications/push_banner.dart';
 import 'package:pms/ui/tenant_portal/my_payments_page.dart';
 import 'package:pms/ui/tenant_portal/tenant_providers.dart';
 import 'package:pms/ui/tenants/my_lease_page.dart';
@@ -77,6 +78,7 @@ class TenantHomePage extends ConsumerWidget {
           ? _moneyCards(context, texts, leases.first.rent.currency, positions)
           : const [],
       sections: [
+        const PushBanner(),
         if (!billed) Text(texts.tenantNothingBilled),
         if (toConfirm)
           SectionCard(

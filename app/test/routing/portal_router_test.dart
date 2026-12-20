@@ -50,25 +50,22 @@ void main() {
     expect(find.widgetWithText(AppBar, 'Identity reviews'), findsOneWidget);
   });
 
-  testWidgets('a section keeps its place when people come back to it', (
-    tester,
-  ) async {
+  testWidgets('the More pages open over the landlord portal', (tester) async {
     await pumpPortal(tester, Portal.landlord, phoneSize);
 
-    await tapAndSettle(tester, find.text('More'));
+    // Opened from the account menu until the sidebar comes (#85).
+    router.push(morePath).ignore();
+    await tester.pumpAndSettle();
     await tapAndSettle(tester, find.text('Maintenance'));
-    expect(path(), '/more/maintenance');
+    expect(find.widgetWithText(AppBar, 'Maintenance'), findsOneWidget);
     expect(find.byType(BackButton), findsOneWidget);
 
-    await tapAndSettle(tester, find.text('Home'));
-    await tapAndSettle(tester, find.text('More'));
+    await tapAndSettle(tester, find.byType(BackButton));
+    await tapAndSettle(tester, find.byType(BackButton));
 
-    expect(path(), '/more/maintenance');
-
-    // Choosing the current section again returns to its first page.
-    await tapAndSettle(tester, find.byType(PortalBottomBarDestination).last);
-
-    expect(path(), '/more');
+    expect(path(), '/home');
+    expect(find.byType(BackButton), findsNothing);
+    expect(find.byType(PortalBottomBarDestination), findsNWidgets(5));
   });
 
   testWidgets('settings in the console leave out phone sync', (tester) async {

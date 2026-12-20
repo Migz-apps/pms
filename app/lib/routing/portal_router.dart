@@ -1,5 +1,7 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pms/data/repositories/notification_repository.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/account/profile_screen.dart';
 import 'package:pms/ui/bulk_import/import_start_page.dart';
@@ -8,6 +10,7 @@ import 'package:pms/ui/core/shell/more_page.dart';
 import 'package:pms/ui/core/shell/placeholder_page.dart';
 import 'package:pms/ui/core/shell/portal.dart';
 import 'package:pms/ui/money/money_page.dart';
+import 'package:pms/ui/notifications/inbox_routes.dart';
 import 'package:pms/ui/properties/building_screen.dart';
 import 'package:pms/ui/properties/properties_page.dart';
 import 'package:pms/ui/properties/property_providers.dart';
@@ -21,6 +24,11 @@ import 'package:pms/ui/tenants/tenants_page.dart';
 
 /// The account page, outside the portal's sections.
 const profilePath = '/profile';
+
+/// Settings, and the landlord's More page, opened from the account menu until
+/// the sidebar comes (#85).
+const settingsPath = '/settings';
+const morePath = '/more';
 
 /// The pages of one portal and their web addresses (`/overview`,
 /// `/more/reports`...). Each section keeps its own page history, so leaving a
@@ -39,14 +47,55 @@ GoRouter buildPortalRouter(
       path: profilePath,
       builder: (context, state) => const ProfileScreen(),
     ),
+    // The console keeps Settings as a section of its own.
+    if (portal != Portal.console) ...[
+      GoRoute(
+        path: settingsPath,
+        builder: (context, state) =>
+            const SettingsScreen(showNotifications: true),
+      ),
+      GoRoute(
+        path: morePath,
+        builder: (context, state) => MorePage(
+          destinations: Portal.moreDestinations,
+          onOpen: (page) => context.push(
+            page == Destination.settings
+                ? settingsPath
+                : '$morePath/${page.segment}',
+          ),
+        ),
+        routes: [
+          for (final page in Portal.moreDestinations)
+            GoRoute(
+              path: page.segment,
+              builder: (context, state) => _page(
+                context,
+                portal,
+                page,
+                organisationId,
+                null,
+                canManage: canManageProperties,
+              ),
+            ),
+        ],
+      ),
+    ],
     StatefulShellRoute.indexedStack(
-      builder: (context, state, shell) => AdaptiveShell(
-        portal: portal,
-        selectedIndex: shell.currentIndex,
-        // Choosing the current section again returns to its first page.
-        onSelected: (index) =>
-            shell.goBranch(index, initialLocation: index == shell.currentIndex),
-        child: shell,
+      builder: (context, state, shell) => Consumer(
+        builder: (context, ref, _) => AdaptiveShell(
+          portal: portal,
+          selectedIndex: shell.currentIndex,
+          // Choosing the current section again returns to its first page.
+          onSelected: (index) => shell.goBranch(
+            index,
+            initialLocation: index == shell.currentIndex,
+          ),
+          badges: {
+            if (portal.destinations.contains(Destination.inbox))
+              Destination.inbox: ref.watch(unreadCountProvider).value ?? 0,
+          },
+          child: shell,
+        ),
       ),
       branches: [
         for (final destination in portal.destinations)
@@ -108,19 +157,8 @@ GoRoute _route(
     canManage: canManage,
   ),
   routes: [
-    if (destination == Destination.more)
-      for (final page in Portal.moreDestinations)
-        GoRoute(
-          path: page.segment,
-          builder: (context, state) => _page(
-            context,
-            portal,
-            page,
-            organisationId,
-            null,
-            canManage: canManage,
-          ),
-        ),
+    if (destination == Destination.inbox)
+      ...inboxRoutes(portal, organisationId, canManage: canManage),
     // Before ':tenantId', which would otherwise take "import" for an ID.
     if (_isTenantsSection(portal, destination, organisationId) && canManage)
       GoRoute(
@@ -205,9 +243,10 @@ Widget _page(
     Destination.home when portal == Portal.tenant && organisationId != null =>
       TenantHomePage(organisationId: organisationId),
     Destination.settings => SettingsScreen(showSync: portal != Portal.console),
-    Destination.more => MorePage(
-      destinations: Portal.moreDestinations,
-      onOpen: (page) => context.go('/more/${page.segment}'),
+    Destination.inbox => InboxPage(
+      portal: portal,
+      organisationId: organisationId,
+      canManage: canManage,
     ),
     _ => PlaceholderPage(
       title: destination.label(texts),

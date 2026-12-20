@@ -6,16 +6,21 @@ import 'package:pms/app.dart';
 import 'package:pms/data/repositories/auth_repository.dart';
 import 'package:pms/data/services/device_import_reader.dart';
 import 'package:pms/data/services/device_lease_reader.dart';
+import 'package:pms/data/services/firebase_push_service.dart';
 import 'package:pms/data/services/import_reader.dart';
 import 'package:pms/data/services/lease_reader.dart';
+import 'package:pms/data/services/push_service.dart';
 import 'package:pms/data/sync/sync_scheduler.dart';
 import 'package:pms/ui/core/themes/typography.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   registerFontLicence();
+  // Without Firebase settings in the build, the inbox works without pushes.
+  final push = FirebasePushService.fromEnvironment();
   final container = ProviderContainer(
     overrides: [
+      if (push != null) pushServiceProvider.overrideWithValue(push),
       leaseDocumentPickerProvider.overrideWithValue(
         const DeviceLeaseDocumentPicker(),
       ),
