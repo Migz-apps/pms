@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/catalogue/billing_samples.dart';
 import 'package:pms/catalogue/import_samples.dart';
+import 'package:pms/catalogue/navigation_samples.dart';
 import 'package:pms/catalogue/notification_samples.dart';
 import 'package:pms/catalogue/property_samples.dart';
 import 'package:pms/catalogue/tenancy_samples.dart';
-import 'package:pms/ui/core/shell/account_menu.dart';
 import 'package:pms/ui/core/themes/dimensions.dart';
 import 'package:pms/ui/core/themes/status_colors.dart';
 import 'package:pms/ui/core/ui/choice_card.dart';
@@ -77,29 +77,8 @@ class ComponentsPage extends StatelessWidget {
             onTap: () {},
           ),
         ),
-        const SectionHeader('Account menu'),
-        _wrap([
-          AccountMenu(
-            name: 'Aline Uwase',
-            roles: [
-              AccountRoleEntry(
-                title: 'Kigali Homes',
-                subtitle: 'Owner',
-                selected: true,
-                onSelect: () {},
-              ),
-              AccountRoleEntry(
-                title: 'Remera Shops',
-                subtitle: 'Tenant',
-                selected: false,
-                onSelect: () {},
-              ),
-            ],
-            onProfile: () {},
-            onSignOut: () {},
-            child: const AccountButton(),
-          ),
-        ]),
+        const SectionHeader('Sidebar'),
+        const NavigationSamples(),
         const SectionHeader('Rent status'),
         _wrap([
           for (final status in RentStatus.values)

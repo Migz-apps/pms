@@ -60,7 +60,7 @@ void main() {
           );
 
           final shown = labels(tester);
-          expect(shown, hasLength(portal.destinations.length));
+          expect(shown, hasLength(portal.main.length));
           final sizes = {for (final p in shown) p.text.style!.fontSize};
           expect(sizes, hasLength(1), reason: 'one size for the whole bar');
           for (final paragraph in shown) {

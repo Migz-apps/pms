@@ -3,22 +3,14 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/data/models/account.dart';
-import 'package:pms/data/repositories/access_repository.dart';
 import 'package:pms/data/repositories/auth_repository.dart';
 import 'package:pms/l10n/api_error_message.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/account/contact_change.dart';
-import 'package:pms/ui/account/devices_section.dart';
-import 'package:pms/ui/account/sign_out_flow.dart';
-import 'package:pms/ui/core/shell/portal.dart';
-import 'package:pms/ui/core/templates/settings_template.dart';
-import 'package:pms/ui/core/ui/confirm_dialog.dart';
 import 'package:pms/ui/core/ui/section_header.dart';
-import 'package:pms/ui/onboarding/landlord_request_screen.dart';
-import 'package:pms/ui/onboarding/tenant_request_screen.dart';
 
-/// The signed-in person's own details, devices and account.
-class ProfileScreen extends ConsumerWidget {
+/// Settings: the signed-in person's name, phone and email.
+class AccountSection extends ConsumerWidget {
   const new({super.key});
 
   @override
@@ -26,12 +18,10 @@ class ProfileScreen extends ConsumerWidget {
     final texts = AppLocalizations.of(context);
     final account = ref.watch(authProvider).value;
     if (account == null) return const SizedBox.shrink();
-    final roles = ref.watch(accessProvider).value?.roles ?? const [];
-    final isLandlord = roles.any((role) => role.portal == Portal.landlord);
-    final colors = Theme.of(context).colorScheme;
-    return SettingsTemplate(
-      title: texts.profileTitle,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        SectionHeader(texts.settingsAccount),
         ListTile(
           title: Text(texts.yourNameLabel),
           subtitle: Text(account.fullName),
@@ -43,36 +33,6 @@ class ProfileScreen extends ConsumerWidget {
           label: texts.emailLabel,
           value: account.email,
           email: true,
-        ),
-        const Divider(),
-        const DevicesSection(),
-        const Divider(),
-        SectionHeader(texts.welcomeChoose),
-        if (!isLandlord)
-          ListTile(
-            leading: const Icon(Icons.apartment),
-            title: Text(texts.roleLandlordTitle),
-            onTap: () => unawaited(openLandlordRequest(context)),
-          ),
-        ListTile(
-          leading: const Icon(Icons.key_outlined),
-          title: Text(texts.roleTenantTitle),
-          onTap: () => unawaited(openTenantRequest(context)),
-        ),
-        const Divider(),
-        ListTile(
-          iconColor: colors.error,
-          textColor: colors.error,
-          leading: const Icon(Icons.logout),
-          title: Text(texts.signOut),
-          onTap: () => unawaited(signOutWithCare(context, ref)),
-        ),
-        ListTile(
-          iconColor: colors.error,
-          textColor: colors.error,
-          leading: const Icon(Icons.delete_outline),
-          title: Text(texts.deleteAccount),
-          onTap: () => unawaited(_delete(context, ref)),
         ),
       ],
     );
@@ -90,25 +50,9 @@ class ProfileScreen extends ConsumerWidget {
       initial: account.fullName,
     );
     if (name == null || name.isEmpty || !context.mounted) return;
-    await _guard(
+    await guardAction(
       context,
       () => ref.read(authProvider.notifier).updateName(name),
-    );
-  }
-
-  Future<void> _delete(BuildContext context, WidgetRef ref) async {
-    final texts = AppLocalizations.of(context);
-    final confirmed = await showConfirmDialog(
-      context,
-      title: texts.deleteAccount,
-      message: texts.deleteAccountText,
-      confirmLabel: texts.deleteAccountConfirm,
-      destructive: true,
-    );
-    if (!confirmed || !context.mounted) return;
-    await _guard(
-      context,
-      () => ref.read(authProvider.notifier).requestDeletion(),
     );
   }
 }
@@ -136,7 +80,7 @@ class _ContactTile extends ConsumerWidget {
 }
 
 /// Runs [action], showing what went wrong in a snack bar.
-Future<void> _guard(
+Future<void> guardAction(
   BuildContext context,
   Future<void> Function() action,
 ) async {

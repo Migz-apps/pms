@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Lets pages inside a portal shell open the shell's menu drawer (phones, in
-/// portals with more pages than fit in the bottom bar).
+/// Lets pages inside a portal shell open its sidebar on phones: the first page
+/// of each section shows the menu button.
 class ShellMenu extends InheritedWidget {
   const new({required this.open, required super.child, super.key});
 

@@ -3,10 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/data/repositories/notification_repository.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
-import 'package:pms/ui/account/profile_screen.dart';
 import 'package:pms/ui/bulk_import/import_start_page.dart';
 import 'package:pms/ui/core/shell/adaptive_shell.dart';
-import 'package:pms/ui/core/shell/more_page.dart';
 import 'package:pms/ui/core/shell/placeholder_page.dart';
 import 'package:pms/ui/core/shell/portal.dart';
 import 'package:pms/ui/money/money_page.dart';
@@ -22,20 +20,12 @@ import 'package:pms/ui/tenants/my_lease_page.dart';
 import 'package:pms/ui/tenants/tenant_screen.dart';
 import 'package:pms/ui/tenants/tenants_page.dart';
 
-/// The account page, outside the portal's sections.
-const profilePath = '/profile';
-
-/// Settings, and the landlord's More page, opened from the account menu until
-/// the sidebar comes (#85).
-const settingsPath = '/settings';
-const morePath = '/more';
-
 /// The pages of one portal and their web addresses (`/overview`,
-/// `/more/reports`...). Each section keeps its own page history, so leaving a
-/// section and coming back returns to the same page. [organisationId] is the
-/// organisation the portal is open for (none for the console);
-/// [canManageProperties] lets the person add and change its properties and
-/// tenants.
+/// `/settings`...): one section per page, each keeping its own page history,
+/// so leaving a section and coming back returns to the same page.
+/// [organisationId] is the organisation the portal is open for (none for the
+/// console); [canManageProperties] lets the person add and change its
+/// properties and tenants.
 GoRouter buildPortalRouter(
   Portal portal, {
   String? organisationId,
@@ -43,43 +33,6 @@ GoRouter buildPortalRouter(
 }) => GoRouter(
   initialLocation: '/${portal.destinations.first.segment}',
   routes: [
-    GoRoute(
-      path: profilePath,
-      builder: (context, state) => const ProfileScreen(),
-    ),
-    // The console keeps Settings as a section of its own.
-    if (portal != Portal.console) ...[
-      GoRoute(
-        path: settingsPath,
-        builder: (context, state) =>
-            const SettingsScreen(showNotifications: true),
-      ),
-      GoRoute(
-        path: morePath,
-        builder: (context, state) => MorePage(
-          destinations: Portal.moreDestinations,
-          onOpen: (page) => context.push(
-            page == Destination.settings
-                ? settingsPath
-                : '$morePath/${page.segment}',
-          ),
-        ),
-        routes: [
-          for (final page in Portal.moreDestinations)
-            GoRoute(
-              path: page.segment,
-              builder: (context, state) => _page(
-                context,
-                portal,
-                page,
-                organisationId,
-                null,
-                canManage: canManageProperties,
-              ),
-            ),
-        ],
-      ),
-    ],
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => Consumer(
         builder: (context, ref, _) => AdaptiveShell(
@@ -242,7 +195,11 @@ Widget _page(
       MyPaymentsPage(organisationId: organisationId),
     Destination.home when portal == Portal.tenant && organisationId != null =>
       TenantHomePage(organisationId: organisationId),
-    Destination.settings => SettingsScreen(showSync: portal != Portal.console),
+    // The console has no sign-in until step 15, nor phone data to sync.
+    Destination.settings => SettingsScreen(
+      showSync: portal != Portal.console,
+      signedIn: portal != Portal.console,
+    ),
     Destination.inbox => InboxPage(
       portal: portal,
       organisationId: organisationId,

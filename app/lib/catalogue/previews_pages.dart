@@ -3,7 +3,6 @@ import 'package:pms/catalogue/catalogue_samples.dart';
 import 'package:pms/catalogue/preview_frame.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/core/shell/adaptive_shell.dart';
-import 'package:pms/ui/core/shell/more_page.dart';
 import 'package:pms/ui/core/shell/placeholder_page.dart';
 import 'package:pms/ui/core/shell/portal.dart';
 import 'package:pms/ui/core/themes/dimensions.dart';
@@ -70,12 +69,10 @@ class _ShellPreviewState extends State<ShellPreview> {
       portal: widget.portal,
       selectedIndex: _index,
       onSelected: (index) => setState(() => _index = index),
-      child: destination == Destination.more
-          ? MorePage(destinations: Portal.moreDestinations, onOpen: (_) {})
-          : PlaceholderPage(
-              title: destination.label(texts),
-              icon: destination.icon,
-            ),
+      child: PlaceholderPage(
+        title: destination.label(texts),
+        icon: destination.icon,
+      ),
     );
   }
 }

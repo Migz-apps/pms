@@ -6,7 +6,7 @@ import 'package:pms/l10n/date_input_format.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/core/ui/section_header.dart';
 
-/// The account's signed-in devices, fetched when the profile opens.
+/// The account's signed-in devices, fetched when Settings opens.
 final FutureProvider<List<Device>> devicesProvider =
     FutureProvider.autoDispose<List<Device>>(
       (ref) => ref.read(accountApiProvider).devices(),

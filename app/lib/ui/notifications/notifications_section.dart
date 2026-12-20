@@ -21,15 +21,20 @@ class NotificationsSection extends ConsumerWidget {
       _ when status.allOn => (texts.pushStatusOn, false),
       _ => (texts.pushStatusOff, true),
     };
+    // The button sits under the text, as in the Sync section.
     return ListTile(
       title: Text(texts.inboxTitle),
-      subtitle: Text(text),
-      trailing: canTurnOn
-          ? TextButton(
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(text),
+          if (canTurnOn)
+            TextButton(
               onPressed: () => unawaited(turnOnNotifications(ref, status!)),
               child: Text(texts.pushTurnOn),
-            )
-          : null,
+            ),
+        ],
+      ),
     );
   }
 }

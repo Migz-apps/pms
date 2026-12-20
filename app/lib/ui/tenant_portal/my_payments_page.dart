@@ -29,21 +29,16 @@ class MyPaymentsPage extends ConsumerWidget {
     final found = ref.watch(myLeasesProvider);
     final billing = ref.watch(myBillingProvider(organisationId));
     void refresh() => refreshMyBilling(ref, organisationId);
+    Future<void> reload() => reloadMyBilling(ref, organisationId);
     final leases = leasesWith(found.value ?? const [], organisationId);
     final records = billing.value;
     if (leases.length == 1 && records != null) {
-      return _statement(
-        texts.navPayments,
-        leases.single,
-        records,
-        refresh,
-        texts,
-      );
+      return _statement(texts.navPayments, leases.single, records, reload);
     }
     final error = found.error ?? billing.error;
     return ListTemplate(
       title: texts.navPayments,
-      actions: [_refreshButton(texts, refresh)],
+      onRefresh: reload,
       isLoading: found.isLoading || billing.isLoading,
       errorMessage: error == null ? null : apiErrorMessage(error, texts),
       onRetry: refresh,
@@ -113,8 +108,7 @@ class MyLeaseBillingPage extends ConsumerWidget {
       lease.place,
       lease,
       records,
-      () => refreshMyBilling(ref, organisationId),
-      texts,
+      () => reloadMyBilling(ref, organisationId),
     );
   }
 }
@@ -127,22 +121,27 @@ void refreshMyBilling(WidgetRef ref, String organisationId) {
     ..invalidate(myBillingProvider(organisationId));
 }
 
-Widget _refreshButton(AppLocalizations texts, VoidCallback refresh) =>
-    IconButton(
-      tooltip: texts.refresh,
-      icon: const Icon(Icons.refresh),
-      onPressed: refresh,
-    );
+/// Pull down to reload: the tenant's leases and billing. A failure shows on
+/// the page, with Retry.
+Future<void> reloadMyBilling(WidgetRef ref, String organisationId) async {
+  try {
+    await Future.wait([
+      ref.refresh(myLeasesProvider.future),
+      ref.refresh(myBillingProvider(organisationId).future),
+    ]);
+  } on Exception {
+    return;
+  }
+}
 
 Widget _statement(
   String title,
   TenantLease lease,
   TenantBilling records,
-  VoidCallback refresh,
-  AppLocalizations texts,
+  RefreshCallback reload,
 ) => DetailTemplate(
   title: title,
-  actions: [_refreshButton(texts, refresh)],
+  onRefresh: reload,
   sections: [
     SectionCard(
       title: lease.place,

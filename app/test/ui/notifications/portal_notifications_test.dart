@@ -9,6 +9,7 @@ import 'package:pms/data/services/session.dart';
 import 'package:pms/data/services/settings_store.dart';
 
 import '../../data/account_fakes.dart';
+import '../account/sidebar_steps.dart';
 import '../core/test_app.dart';
 
 /// The app signed in with [role], in [language].
@@ -57,32 +58,25 @@ void main() {
     expect(api.calls.where((call) => call.startsWith('push:')), isEmpty);
   });
 
-  testWidgets('the inbox has the bottom bar; Settings the account menu', (
+  testWidgets('the inbox has the bottom bar; Settings the sidebar', (
     tester,
   ) async {
     await _open(tester, role: tenantRole);
 
     expect(find.text('Inbox'), findsOneWidget);
-    await tester.tap(find.byTooltip('Account'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Settings'));
-    await tester.pumpAndSettle();
+    await openSettings(tester);
 
     expect(find.text('Appearance'), findsOneWidget);
     expect(find.text('Notifications'), findsOneWidget);
   });
 
-  testWidgets("the landlord's More pages open from the account menu", (
-    tester,
-  ) async {
+  testWidgets("the landlord's other pages are in the sidebar", (tester) async {
     await _open(tester, role: landlordRole);
 
-    await tester.tap(find.byTooltip('Account'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('More'));
-    await tester.pumpAndSettle();
+    await openSidebar(tester);
 
     expect(find.text('Maintenance'), findsOneWidget);
     expect(find.text('Reports'), findsOneWidget);
+    expect(find.text('Settings'), findsOneWidget);
   });
 }

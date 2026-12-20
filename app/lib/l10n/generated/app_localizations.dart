@@ -103,12 +103,6 @@ abstract class AppLocalizations {
   /// **'PMS'**
   String get appTitle;
 
-  /// No description provided for @refresh.
-  ///
-  /// In en, this message translates to:
-  /// **'Refresh'**
-  String get refresh;
-
   /// No description provided for @serverUnreachable.
   ///
   /// In en, this message translates to:
@@ -126,6 +120,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get settingsTitle;
+
+  /// No description provided for @settingsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsAccount;
 
   /// No description provided for @languageTitle.
   ///
@@ -294,12 +294,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Money'**
   String get navMoney;
-
-  /// No description provided for @navMore.
-  ///
-  /// In en, this message translates to:
-  /// **'More'**
-  String get navMore;
 
   /// No description provided for @navPayments.
   ///
@@ -721,12 +715,6 @@ abstract class AppLocalizations {
   /// **'Withdraw'**
   String get withdrawRequest;
 
-  /// No description provided for @accountMenu.
-  ///
-  /// In en, this message translates to:
-  /// **'Account'**
-  String get accountMenu;
-
   /// No description provided for @switchRoleTitle.
   ///
   /// In en, this message translates to:
@@ -756,12 +744,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tenant'**
   String get roleTenant;
-
-  /// No description provided for @profileTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile'**
-  String get profileTitle;
 
   /// No description provided for @save.
   ///

@@ -7,7 +7,6 @@ enum Destination {
   properties(Icons.apartment_outlined, Icons.apartment),
   tenants(Icons.people_outline, Icons.people),
   money(Icons.payments_outlined, Icons.payments),
-  more(Icons.more_horiz, Icons.more_horiz),
   payments(Icons.receipt_long_outlined, Icons.receipt_long),
   lease(Icons.description_outlined, Icons.description),
   requests(Icons.build_outlined, Icons.build),
@@ -43,7 +42,6 @@ enum Destination {
     Destination.properties => texts.navProperties,
     Destination.tenants => texts.navTenants,
     Destination.money => texts.navMoney,
-    Destination.more => texts.navMore,
     Destination.payments => texts.navPayments,
     Destination.lease => texts.navLease,
     Destination.requests => texts.navRequests,
@@ -65,19 +63,26 @@ enum Destination {
   };
 }
 
+/// Most pages that fit in a phone's bottom bar.
+const maxBottomBarDestinations = 5;
+
 /// The apps people use, each with its own navigation. Pages not built yet
 /// show "Coming soon" until their roadmap step.
+///
+/// The sidebar lists every page: the [main] ones (also in the bottom bar or
+/// rail), then the [others], then Settings, which is only ever in the sidebar.
 enum Portal {
   /// Landlords and the managers who work for them.
-  // The inbox has the bottom bar's last place; Settings (and the landlord's
-  // More page) open from the account menu until the sidebar comes (#85).
-  landlord([
-    Destination.home,
-    Destination.properties,
-    Destination.tenants,
-    Destination.money,
-    Destination.inbox,
-  ]),
+  landlord(
+    [
+      Destination.home,
+      Destination.properties,
+      Destination.tenants,
+      Destination.money,
+      Destination.inbox,
+    ],
+    others: [Destination.maintenance, Destination.staff, Destination.reports],
+  ),
   tenant([
     Destination.home,
     Destination.payments,
@@ -102,20 +107,24 @@ enum Portal {
     Destination.identityReviews,
     Destination.auditLog,
     Destination.supportSearch,
-    Destination.settings,
   ]);
 
-  new(this.destinations);
+  new(this.main, {this.others = const []});
 
-  final List<Destination> destinations;
+  final List<Destination> main;
+  final List<Destination> others;
 
-  /// Pages listed under "More" (landlord portal).
-  static const List<Destination> moreDestinations = [
-    Destination.maintenance,
-    Destination.staff,
-    Destination.reports,
+  /// Every page, in the sidebar's order; each is a section with its own
+  /// address and history.
+  List<Destination> get destinations => [
+    ...main,
+    ...others,
     Destination.settings,
   ];
+
+  /// Phones show the main pages in a bottom bar when they fit; otherwise the
+  /// sidebar alone.
+  bool get hasBottomBar => main.length <= maxBottomBarDestinations;
 
   String title(AppLocalizations texts) =>
       this == Portal.console ? texts.consoleTitle : texts.appTitle;

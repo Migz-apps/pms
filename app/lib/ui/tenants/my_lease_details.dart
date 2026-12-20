@@ -57,13 +57,7 @@ class MyLeaseDetails extends ConsumerWidget {
     final canConfirm = !lease.acknowledged && lease.endedOn == null;
     return DetailTemplate(
       title: title ?? texts.navLease,
-      actions: [
-        IconButton(
-          tooltip: texts.refresh,
-          icon: const Icon(Icons.refresh),
-          onPressed: () => ref.invalidate(myLeasesProvider),
-        ),
-      ],
+      onRefresh: () => reloadMyLeases(ref),
       header: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

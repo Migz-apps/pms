@@ -20,6 +20,17 @@ final FutureProvider<List<TenantLease>> myLeasesProvider =
       (ref) => ref.read(tenancyApiProvider).myLeases(),
     );
 
+/// Pull down to reload the tenant's leases. A failure shows on the page, with
+/// Retry.
+Future<void> reloadMyLeases(WidgetRef ref) async {
+  try {
+    final reloaded = ref.refresh(myLeasesProvider.future);
+    await reloaded;
+  } on Exception {
+    return;
+  }
+}
+
 /// The tenant portal's Lease section: with one lease with this landlord, the
 /// lease to read and confirm; with several, a card for each, oldest first.
 class MyLeasePage extends ConsumerWidget {
@@ -36,13 +47,7 @@ class MyLeasePage extends ConsumerWidget {
     final error = found.error;
     return ListTemplate(
       title: texts.navLease,
-      actions: [
-        IconButton(
-          tooltip: texts.refresh,
-          icon: const Icon(Icons.refresh),
-          onPressed: () => ref.invalidate(myLeasesProvider),
-        ),
-      ],
+      onRefresh: () => reloadMyLeases(ref),
       isLoading: found.isLoading,
       errorMessage: error == null ? null : apiErrorMessage(error, texts),
       onRetry: () => ref.invalidate(myLeasesProvider),
