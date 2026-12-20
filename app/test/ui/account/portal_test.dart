@@ -11,6 +11,7 @@ import 'package:pms/data/services/settings_store.dart';
 
 import '../../data/account_fakes.dart';
 import '../core/test_app.dart';
+import 'sidebar_steps.dart';
 
 /// Opens the app already signed in, with [roles].
 Future<(FakeAccountApi, InMemorySettingsStore)> _openSignedIn(
@@ -38,11 +39,11 @@ Future<(FakeAccountApi, InMemorySettingsStore)> _openSignedIn(
 }
 
 void main() {
-  testWidgets('opens the first role, with the account button', (tester) async {
+  testWidgets('opens the first role, with the sidebar button', (tester) async {
     await _openSignedIn(tester);
 
     expect(find.text('Properties'), findsWidgets);
-    expect(find.byTooltip('Account'), findsOneWidget);
+    expect(sidebarButton, findsOneWidget);
   });
 
   testWidgets('switching role opens that portal and is remembered', (
@@ -50,7 +51,8 @@ void main() {
   ) async {
     final (_, settings) = await _openSignedIn(tester);
 
-    await tester.tap(find.byTooltip('Account'));
+    await openSidebar(tester);
+    await tester.tap(find.byIcon(Icons.unfold_more));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Remera Flats'));
     await tester.pumpAndSettle();
@@ -86,13 +88,10 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
   });
 
-  testWidgets('the profile lists devices and signs out', (tester) async {
+  testWidgets('settings list devices and sign out', (tester) async {
     final (api, _) = await _openSignedIn(tester);
 
-    await tester.tap(find.byTooltip('Account'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Profile'));
-    await tester.pumpAndSettle();
+    await openSettings(tester);
 
     expect(find.text('Aline Uwase'), findsWidgets);
     expect(find.text('This device'), findsOneWidget);

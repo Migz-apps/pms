@@ -14,6 +14,7 @@ import 'package:pms/data/sync/outbox_repository.dart';
 import '../../data/account_fakes.dart';
 import '../../data/sync/fakes.dart';
 import '../core/test_app.dart';
+import 'sidebar_steps.dart';
 
 /// Signed in, with one change not sent yet, then "Sign out" chosen.
 Future<(FakeAccountApi, AppDatabase)> _signOutWithUnsentChange(
@@ -57,10 +58,7 @@ Future<(FakeAccountApi, AppDatabase)> _signOutWithUnsentChange(
     ),
   );
   await tester.pumpAndSettle();
-  await tester.tap(find.byTooltip('Account'));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text('Sign out'));
-  await tester.pumpAndSettle();
+  await tapSignOut(tester);
   return (api, database);
 }
 
@@ -81,7 +79,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(api.calls, isNot(contains('signOut')));
-    expect(find.byTooltip('Account'), findsOneWidget);
+    expect(sidebarButton, findsOneWidget);
   });
 
   testWidgets('signing out anyway keeps the change on the phone', (

@@ -5,21 +5,28 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pms/data/repositories/language_repository.dart';
 import 'package:pms/l10n/app_languages.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
+import 'package:pms/ui/account/devices_section.dart';
 import 'package:pms/ui/core/templates/settings_template.dart';
 import 'package:pms/ui/core/themes/dimensions.dart';
 import 'package:pms/ui/notifications/notifications_section.dart';
+import 'package:pms/ui/settings/account_actions_section.dart';
+import 'package:pms/ui/settings/account_section.dart';
 import 'package:pms/ui/settings/appearance_section.dart';
 import 'package:pms/ui/settings/language_section.dart';
+import 'package:pms/ui/settings/roles_section.dart';
 import 'package:pms/ui/settings/sync_section.dart';
 
-/// Settings, starting with the language. On first launch it is the first
-/// screen: the choice is previewed live and saved with Continue.
+/// Settings, on one page. Signed in, it is everything about the person and
+/// this phone: their account, notifications, language, appearance, sync,
+/// devices, roles, then signing out and deleting the account. On first launch
+/// it is the language only: the choice is previewed live and saved with
+/// Continue.
 class SettingsScreen extends ConsumerStatefulWidget {
   const new({
     super.key,
     this.firstLaunch = false,
     this.showSync = true,
-    this.showNotifications = false,
+    this.signedIn = false,
   });
 
   final bool firstLaunch;
@@ -27,8 +34,8 @@ class SettingsScreen extends ConsumerStatefulWidget {
   /// Off where there is no phone database to sync (the web console).
   final bool showSync;
 
-  /// In a signed-in phone portal: whether notifications reach the phone.
-  final bool showNotifications;
+  /// In a signed-in portal: the account, notifications, devices and roles.
+  final bool signedIn;
 
   @override
   ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
@@ -75,6 +82,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             padding: const EdgeInsets.symmetric(horizontal: Spacing.lg),
             child: Text(texts.languageFirstLaunchIntro),
           ),
+        if (widget.signedIn && !widget.firstLaunch) ...[
+          const AccountSection(),
+          const Divider(),
+          const NotificationsSection(),
+          const Divider(),
+        ],
         LanguageSection(current: current, onPick: _pick),
         if (widget.firstLaunch)
           Padding(
@@ -88,11 +101,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         else ...[
           const Divider(),
           const AppearanceSection(),
-          if (widget.showNotifications) ...[
-            const Divider(),
-            const NotificationsSection(),
-          ],
           if (widget.showSync) ...[const Divider(), const SyncSection()],
+          if (widget.signedIn) ...[
+            const Divider(),
+            const DevicesSection(),
+            const Divider(),
+            const RolesSection(),
+            const Divider(),
+            const AccountActionsSection(),
+          ],
         ],
       ],
     );

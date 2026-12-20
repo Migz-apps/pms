@@ -13,10 +13,9 @@ import 'package:pms/l10n/api_error_message.dart';
 import 'package:pms/l10n/app_localization_delegates.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/routing/portal_router.dart';
-import 'package:pms/ui/account/sign_out_flow.dart';
 import 'package:pms/ui/auth/sign_in_screen.dart';
-import 'package:pms/ui/core/shell/account_menu.dart';
 import 'package:pms/ui/core/shell/portal.dart';
+import 'package:pms/ui/core/shell/portal_account.dart';
 import 'package:pms/ui/core/themes/app_theme.dart';
 import 'package:pms/ui/core/ui/page_states.dart';
 import 'package:pms/ui/notifications/notification_bridge.dart';
@@ -100,8 +99,8 @@ class _AccessError extends ConsumerWidget {
   );
 }
 
-/// One role's portal, with the account menu on every page. Switching role
-/// builds a new portal, starting on its first page.
+/// One role's portal, with who is signed in at the top of its sidebar.
+/// Switching role builds a new portal, starting on its first page.
 class _PortalApp extends ConsumerStatefulWidget {
   const new({
     required this.account,
@@ -181,7 +180,7 @@ class _PortalAppState extends ConsumerState<_PortalApp> {
       locale: ref.watch(languageProvider).value,
       builder: (context, child) {
         final texts = AppLocalizations.of(context);
-        return AccountMenu(
+        return PortalAccount(
           name: widget.account.fullName,
           roles: [
             for (final role in widget.roles)
@@ -194,15 +193,6 @@ class _PortalAppState extends ConsumerState<_PortalApp> {
                 ),
               ),
           ],
-          links: [_menuLink(texts)],
-          onProfile: () => unawaited(_router.push<void>(profilePath)),
-          onSignOut: () {
-            final navigatorContext =
-                _router.routerDelegate.navigatorKey.currentContext;
-            if (navigatorContext != null) {
-              unawaited(signOutWithCare(navigatorContext, ref));
-            }
-          },
           child: NotificationBridge(
             onOpen: (id) => _router.go('/inbox/$id'),
             navigatorContext: () =>
@@ -214,18 +204,4 @@ class _PortalAppState extends ConsumerState<_PortalApp> {
       },
     );
   }
-
-  /// Settings, or the landlord's More page, until the sidebar comes (#85).
-  AccountMenuLink _menuLink(AppLocalizations texts) =>
-      widget.role.portal == Portal.landlord
-      ? AccountMenuLink(
-          icon: Icons.more_horiz,
-          label: texts.navMore,
-          onOpen: () => unawaited(_router.push<void>(morePath)),
-        )
-      : AccountMenuLink(
-          icon: Icons.settings_outlined,
-          label: texts.settingsTitle,
-          onOpen: () => unawaited(_router.push<void>(settingsPath)),
-        );
 }

@@ -67,13 +67,7 @@ class TenantHomePage extends ConsumerWidget {
     final billed = positions.any((billing) => !billing.isEmpty);
     return DashboardTemplate(
       title: texts.navHome,
-      actions: [
-        IconButton(
-          tooltip: texts.refresh,
-          icon: const Icon(Icons.refresh),
-          onPressed: () => refreshMyBilling(ref, organisationId),
-        ),
-      ],
+      onRefresh: () => reloadMyBilling(ref, organisationId),
       cards: billed
           ? _moneyCards(context, texts, leases.first.rent.currency, positions)
           : const [],

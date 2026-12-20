@@ -6,13 +6,13 @@ import 'package:pms/data/models/access.dart';
 import 'package:pms/data/repositories/auth_repository.dart';
 import 'package:pms/data/services/session.dart';
 import 'package:pms/data/services/settings_store.dart';
-import 'package:pms/ui/account/profile_screen.dart';
 import 'package:pms/ui/account/tenant_requests_page.dart';
 import 'package:pms/ui/auth/sign_in_screen.dart';
 import 'package:pms/ui/onboarding/landlord_request_screen.dart';
 import 'package:pms/ui/onboarding/name_screen.dart';
 import 'package:pms/ui/onboarding/tenant_request_screen.dart';
 import 'package:pms/ui/onboarding/welcome_screen.dart';
+import 'package:pms/ui/settings/settings_screen.dart';
 
 import '../../data/account_fakes.dart';
 
@@ -23,7 +23,7 @@ final Map<String, Widget Function()> accountScreens = {
   'welcome': () => const WelcomeScreen(),
   'landlord request': () => const LandlordRequestScreen(),
   'tenant request': () => const TenantRequestScreen(),
-  'profile': () => const ProfileScreen(),
+  'settings': () => const SettingsScreen(signedIn: true),
   'tenant requests': () => const TenantRequestsPage(organisationId: 'org-1'),
 };
 

@@ -1,11 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:pms/ui/core/shell/account_menu.dart';
 import 'package:pms/ui/core/shell/shell_menu.dart';
 
 /// The top bar of every page template. A page that can go back shows the
-/// back button; the first page of a section in a shell with a menu drawer
-/// shows the menu button. Inside a signed-in portal, the account button
-/// comes last.
+/// back button; the first page of a section shows the menu button that opens
+/// the portal's sidebar (phones).
 class PageAppBar extends StatelessWidget implements PreferredSizeWidget {
   const new({required this.title, this.actions = const [], super.key});
 
@@ -21,10 +19,7 @@ class PageAppBar extends StatelessWidget implements PreferredSizeWidget {
     final canGoBack = Navigator.maybeOf(context)?.canPop() ?? false;
     return AppBar(
       title: Text(title),
-      actions: [
-        ...actions,
-        if (AccountMenu.maybeOf(context) != null) const AccountButton(),
-      ],
+      actions: actions,
       leading: menu != null && !canGoBack
           ? IconButton(
               icon: const Icon(Icons.menu),

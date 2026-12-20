@@ -13,9 +13,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'PMS';
 
   @override
-  String get refresh => 'Refresh';
-
-  @override
   String get serverUnreachable => 'Can\'t reach the server.';
 
   @override
@@ -23,6 +20,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsAccount => 'Account';
 
   @override
   String get languageTitle => 'Language';
@@ -112,9 +112,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navMoney => 'Money';
-
-  @override
-  String get navMore => 'More';
 
   @override
   String get navPayments => 'Payments';
@@ -347,9 +344,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get withdrawRequest => 'Withdraw';
 
   @override
-  String get accountMenu => 'Account';
-
-  @override
   String get switchRoleTitle => 'Your roles';
 
   @override
@@ -363,9 +357,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleTenant => 'Tenant';
-
-  @override
-  String get profileTitle => 'Profile';
 
   @override
   String get save => 'Save';

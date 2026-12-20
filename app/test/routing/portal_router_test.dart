@@ -50,22 +50,30 @@ void main() {
     expect(find.widgetWithText(AppBar, 'Identity reviews'), findsOneWidget);
   });
 
-  testWidgets('the More pages open over the landlord portal', (tester) async {
+  testWidgets('every page is a section of its own, reached from the sidebar', (
+    tester,
+  ) async {
     await pumpPortal(tester, Portal.landlord, phoneSize);
 
-    // Opened from the account menu until the sidebar comes (#85).
-    router.push(morePath).ignore();
-    await tester.pumpAndSettle();
+    await tapAndSettle(tester, find.byTooltip('Open navigation menu'));
     await tapAndSettle(tester, find.text('Maintenance'));
+
+    expect(path(), '/maintenance');
     expect(find.widgetWithText(AppBar, 'Maintenance'), findsOneWidget);
-    expect(find.byType(BackButton), findsOneWidget);
-
-    await tapAndSettle(tester, find.byType(BackButton));
-    await tapAndSettle(tester, find.byType(BackButton));
-
-    expect(path(), '/home');
     expect(find.byType(BackButton), findsNothing);
-    expect(find.byType(PortalBottomBarDestination), findsNWidgets(5));
+
+    await tapAndSettle(tester, find.byTooltip('Open navigation menu'));
+    await tapAndSettle(tester, find.text('Settings'));
+
+    expect(path(), '/settings');
+    // Settings is never in the bottom bar.
+    expect(
+      find.descendant(
+        of: find.byType(PortalBottomBar),
+        matching: find.text('Settings'),
+      ),
+      findsNothing,
+    );
   });
 
   testWidgets('settings in the console leave out phone sync', (tester) async {

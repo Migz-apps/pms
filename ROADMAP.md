@@ -13,6 +13,8 @@ A step is marked ✅ only when all of its items are ✅.
 - Anything that needs an outside party is in [Later](#later-needs-other-parties) and is built behind replaceable connectors until then.
 - One place for all UI pieces: every shared UI piece lives in `app/lib/ui/core/`: colours, text styles and spacing (`themes/`), components (`ui/`), page templates (`templates/`) and portal shells (`shell/`). This applies to this step and every later one. The phone app, the web app and the platform console all use them from there. Screens in `app/lib/ui/<feature>/` only combine these pieces and never define their own colours, text styles or spacing. A new component goes into `app/lib/ui/core/` and into the catalogue, even if only one screen uses it at first.
 
+- Navigation: every page of a portal is in its sidebar, with Settings last and only there; the bottom bar (phones) and side rail (tablets) show the main pages. A new page is added to its portal in `app/lib/ui/core/shell/portal.dart`.
+
 **Deadline rules**
 - Every step has a deadline (end of the working day, Kigali time).
 - When a step finishes before its deadline, every later deadline moves earlier by the same number of working days.

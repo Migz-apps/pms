@@ -45,16 +45,23 @@ class _SyncSectionState extends ConsumerState<SyncSection> {
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
     final lastSynced = ref.watch(lastSyncedAtProvider).value;
+    // The button sits under the text: at large text sizes it would not fit
+    // beside it.
     return ListTile(
       title: Text(texts.syncTitle),
-      subtitle: Text(
-        lastSynced == null
-            ? texts.syncNever
-            : texts.syncLastSynced(_shownTime(lastSynced)),
-      ),
-      trailing: TextButton(
-        onPressed: _syncing ? null : _syncNow,
-        child: Text(texts.syncNow),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            lastSynced == null
+                ? texts.syncNever
+                : texts.syncLastSynced(_shownTime(lastSynced)),
+          ),
+          TextButton(
+            onPressed: _syncing ? null : _syncNow,
+            child: Text(texts.syncNow),
+          ),
+        ],
       ),
     );
   }

@@ -2,17 +2,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/core/shell/portal.dart';
 import 'package:pms/ui/core/shell/portal_bottom_bar.dart';
+import 'package:pms/ui/core/shell/portal_sidebar.dart';
 import 'package:pms/ui/core/shell/shell_menu.dart';
 import 'package:pms/ui/core/themes/breakpoints.dart';
-import 'package:pms/ui/core/themes/dimensions.dart';
 
-/// Most destinations that fit in a phone's bottom bar.
-const maxBottomBarDestinations = 5;
-
-/// The frame around a portal's pages, adapting its navigation to the screen:
-/// a bottom bar on phones, a side rail on tablets and small computer screens,
-/// a side drawer on large screens. On phones, portals with more pages than
-/// fit in the bottom bar use a menu drawer instead.
+/// The frame around a portal's pages, adapting its navigation to the screen.
+/// Every page is in the sidebar; the main pages are also always in view:
+///
+/// - phones: a bottom bar, and the sidebar pulled out from the menu button;
+/// - tablets and small computer screens: a side rail with the menu button;
+/// - large screens: the sidebar, always open.
+///
+/// Portals with more main pages than fit in a bottom bar have the sidebar
+/// alone on phones.
 class AdaptiveShell extends StatefulWidget {
   const new({
     required this.portal,
@@ -27,6 +29,8 @@ class AdaptiveShell extends StatefulWidget {
 
   /// Counts shown on destinations' icons, such as unread notifications.
   final Map<Destination, int> badges;
+
+  /// The current page, as an index in [Portal.destinations].
   final int selectedIndex;
   final ValueChanged<int> onSelected;
 
@@ -40,56 +44,81 @@ class AdaptiveShell extends StatefulWidget {
 class _AdaptiveShellState extends State<AdaptiveShell> {
   final _scaffold = GlobalKey<ScaffoldState>();
 
-  List<Destination> get _destinations => widget.portal.destinations;
+  Portal get _portal => widget.portal;
 
-  void _openMenu() => _scaffold.currentState?.openDrawer();
+  /// The current page in the bottom bar or rail; none for a sidebar-only one.
+  int? get _mainIndex =>
+      widget.selectedIndex < _portal.main.length ? widget.selectedIndex : null;
+
+  void _openSidebar() => _scaffold.currentState?.openDrawer();
+
+  Widget _sidebar({required bool closeOnSelect}) => PortalSidebar(
+    portal: _portal,
+    selectedIndex: widget.selectedIndex,
+    badges: widget.badges,
+    onSelected: (index) {
+      if (closeOnSelect) _scaffold.currentState?.closeDrawer();
+      widget.onSelected(index);
+    },
+  );
 
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context);
     final size = windowSizeOf(context);
     if (size == WindowSize.compact) {
-      if (_destinations.length <= maxBottomBarDestinations) {
-        return Scaffold(
-          body: widget.child,
-          bottomNavigationBar: PortalBottomBar(
-            selectedIndex: widget.selectedIndex,
-            onDestinationSelected: widget.onSelected,
-            destinations: [
-              for (final destination in _destinations)
-                PortalBottomBarDestination(
-                  icon: destination.icon,
-                  selectedIcon: destination.selectedIcon,
-                  label: destination.label(texts),
-                  badgeCount: widget.badges[destination] ?? 0,
-                ),
-            ],
-          ),
-        );
-      }
       return Scaffold(
         key: _scaffold,
-        drawer: _drawer(texts, closeOnSelect: true),
-        body: ShellMenu(open: _openMenu, child: widget.child),
+        drawer: _sidebar(closeOnSelect: true),
+        body: ShellMenu(open: _openSidebar, child: widget.child),
+        bottomNavigationBar: _portal.hasBottomBar
+            ? PortalBottomBar(
+                selectedIndex: _mainIndex ?? -1,
+                onDestinationSelected: widget.onSelected,
+                destinations: [
+                  for (final destination in _portal.main)
+                    PortalBottomBarDestination(
+                      icon: destination.icon,
+                      selectedIcon: destination.selectedIcon,
+                      label: destination.label(texts),
+                      badgeCount: widget.badges[destination] ?? 0,
+                    ),
+                ],
+              )
+            : null,
       );
     }
-    final navigation = size == WindowSize.large
-        ? _drawer(texts, closeOnSelect: false)
+    final large = size == WindowSize.large;
+    final navigation = large
+        ? _sidebar(closeOnSelect: false)
         : NavigationRail(
-            selectedIndex: widget.selectedIndex,
+            selectedIndex: _mainIndex,
             onDestinationSelected: widget.onSelected,
             labelType: NavigationRailLabelType.all,
             scrollable: true,
+            leading: IconButton(
+              icon: const Icon(Icons.menu),
+              tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
+              onPressed: _openSidebar,
+            ),
             destinations: [
-              for (final destination in _destinations)
+              for (final destination in _portal.main)
                 NavigationRailDestination(
-                  icon: _badged(destination, destination.icon),
-                  selectedIcon: _badged(destination, destination.selectedIcon),
+                  icon: badged(
+                    destination.icon,
+                    widget.badges[destination] ?? 0,
+                  ),
+                  selectedIcon: badged(
+                    destination.selectedIcon,
+                    widget.badges[destination] ?? 0,
+                  ),
                   label: Text(destination.label(texts)),
                 ),
             ],
           );
     return Scaffold(
+      key: _scaffold,
+      drawer: large ? null : _sidebar(closeOnSelect: true),
       body: SafeArea(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -100,48 +129,6 @@ class _AdaptiveShellState extends State<AdaptiveShell> {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _badged(Destination destination, IconData icon) {
-    final count = widget.badges[destination] ?? 0;
-    return Badge.count(
-      count: count,
-      isLabelVisible: count > 0,
-      child: Icon(icon),
-    );
-  }
-
-  Widget _drawer(AppLocalizations texts, {required bool closeOnSelect}) {
-    final theme = Theme.of(context);
-    return NavigationDrawer(
-      selectedIndex: widget.selectedIndex,
-      onDestinationSelected: (index) {
-        if (closeOnSelect) _scaffold.currentState?.closeDrawer();
-        widget.onSelected(index);
-      },
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            Spacing.xxl,
-            Spacing.xl,
-            Spacing.lg,
-            Spacing.lg,
-          ),
-          child: Text(
-            widget.portal.title(texts),
-            style: theme.textTheme.titleLarge?.copyWith(
-              color: theme.colorScheme.primary,
-            ),
-          ),
-        ),
-        for (final destination in _destinations)
-          NavigationDrawerDestination(
-            icon: _badged(destination, destination.icon),
-            selectedIcon: _badged(destination, destination.selectedIcon),
-            label: Flexible(child: Text(destination.label(texts))),
-          ),
-      ],
     );
   }
 }

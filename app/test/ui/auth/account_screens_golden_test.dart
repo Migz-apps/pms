@@ -13,7 +13,7 @@ import 'account_screens.dart';
 // golden` and review the new images.
 void main() {
   group('account screens', () {
-    for (final name in ['sign in', 'welcome', 'profile', 'tenant requests']) {
+    for (final name in ['sign in', 'welcome', 'settings', 'tenant requests']) {
       unawaited(
         goldenTest(
           '$name looks as approved',

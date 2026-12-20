@@ -12,6 +12,7 @@ import 'package:pms/ui/tenants/tenancy_providers.dart';
 
 import '../../data/account_fakes.dart';
 import '../core/test_app.dart';
+import 'sidebar_steps.dart';
 
 const _managerRole = AccessRole(
   portal: Portal.landlord,
@@ -40,7 +41,7 @@ Future<bool> _mayReverseAs(WidgetTester tester, AccessRole role) async {
     ),
   );
   await tester.pumpAndSettle();
-  final page = tester.element(find.byTooltip('Account'));
+  final page = tester.element(sidebarButton);
   final mayReverse = ProviderScope.containerOf(page)
       .read(canReverseMoneyProvider);
   return mayReverse;

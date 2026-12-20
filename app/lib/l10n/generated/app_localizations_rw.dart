@@ -13,9 +13,6 @@ class AppLocalizationsRw extends AppLocalizations {
   String get appTitle => 'PMS';
 
   @override
-  String get refresh => 'Vugurura';
-
-  @override
   String get serverUnreachable => 'Ntibishoboka kugera kuri seriveri.';
 
   @override
@@ -23,6 +20,9 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get settingsTitle => 'Igenamiterere';
+
+  @override
+  String get settingsAccount => 'Konti';
 
   @override
   String get languageTitle => 'Ururimi';
@@ -112,9 +112,6 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get navMoney => 'Amafaranga';
-
-  @override
-  String get navMore => 'Ibindi';
 
   @override
   String get navPayments => 'Ubwishyu';
@@ -347,9 +344,6 @@ class AppLocalizationsRw extends AppLocalizations {
   String get withdrawRequest => 'Kuraho';
 
   @override
-  String get accountMenu => 'Konti';
-
-  @override
   String get switchRoleTitle => 'Inshingano zawe';
 
   @override
@@ -363,9 +357,6 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get roleTenant => 'Umupangayi';
-
-  @override
-  String get profileTitle => 'Umwirondoro';
 
   @override
   String get save => 'Bika';

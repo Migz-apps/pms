@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/ui/core/templates/page_app_bar.dart';
+import 'package:pms/ui/core/templates/refreshable.dart';
 import 'package:pms/ui/core/themes/breakpoints.dart';
 import 'package:pms/ui/core/themes/dimensions.dart';
 import 'package:pms/ui/core/ui/page_states.dart';
@@ -24,6 +25,7 @@ class ListTemplate extends StatelessWidget {
     this.empty,
     this.detail,
     this.floatingActionButton,
+    this.onRefresh,
     super.key,
   });
 
@@ -43,6 +45,9 @@ class ListTemplate extends StatelessWidget {
   final Widget? empty;
   final Widget? detail;
   final Widget? floatingActionButton;
+
+  /// Pull down to reload (pages showing online data); none when null.
+  final RefreshCallback? onRefresh;
 
   @override
   Widget build(BuildContext context) {
@@ -84,21 +89,25 @@ class ListTemplate extends StatelessWidget {
       content = empty ?? const SizedBox.shrink();
     } else {
       final count = leading.length;
-      content = ListView.separated(
-        padding: EdgeInsets.only(
-          top: count > 0 && header == null ? Spacing.lg : 0,
-          bottom: Spacing.xxxl,
+      content = refreshable(
+        onRefresh,
+        (physics) => ListView.separated(
+          physics: physics,
+          padding: EdgeInsets.only(
+            top: count > 0 && header == null ? Spacing.lg : 0,
+            bottom: Spacing.xxxl,
+          ),
+          itemCount: count + itemCount,
+          itemBuilder: (context, index) => index < count
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: Spacing.lg),
+                  child: leading[index],
+                )
+              : itemBuilder(context, index - count),
+          separatorBuilder: (_, index) => index < count
+              ? const SizedBox(height: Spacing.lg)
+              : const Divider(),
         ),
-        itemCount: count + itemCount,
-        itemBuilder: (context, index) => index < count
-            ? Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Spacing.lg),
-                child: leading[index],
-              )
-            : itemBuilder(context, index - count),
-        separatorBuilder: (_, index) => index < count
-            ? const SizedBox(height: Spacing.lg)
-            : const Divider(),
       );
     }
     return Column(
