@@ -136,6 +136,7 @@ def _apply(batch, mutation):
             event=event,
             author=request.user,
             values={name: fields[name].get("value") for name in refused},
+            server_values={name: current.get(name) for name in refused},
         )
     result = _result(
         mutation, APPLIED if accepted else CONFLICT, handler, handler.get(request, instance.pk)

@@ -1,6 +1,7 @@
 from django.utils import timezone
 from rest_framework import generics, mixins, status, viewsets
 from rest_framework.decorators import action
+from rest_framework.exceptions import NotFound
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -91,6 +92,8 @@ class DeviceViewSet(mixins.ListModelMixin, mixins.DestroyModelMixin, viewsets.Ge
     def push(self, request):
         """PUT {address, notifications_on, essential_on}: this device's push address and
         whether notifications are allowed on it. Signing the device out forgets them."""
+        if not isinstance(request.auth, DeviceToken):
+            raise NotFound(code="device_not_found")
         serializer = PushSettingsSerializer(request.auth, data=request.data)
         serializer.is_valid(raise_exception=True)
         device = serializer.save(push_updated_at=timezone.now())

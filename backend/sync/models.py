@@ -89,6 +89,10 @@ class ChangeEventRecipient(models.Model):
         return f"{self.event} -> {self.user_id}"
 
 
+def _json(values):
+    return json.dumps(values, cls=DjangoJSONEncoder, sort_keys=True)
+
+
 class RefusedChange(BaseModel):
     """What the author of a refused offline edit had typed, so they can see it and apply it
     again. Encrypted, since it may hold personal details such as a tenant's phone number;
@@ -99,6 +103,8 @@ class RefusedChange(BaseModel):
     event = models.OneToOneField(ChangeEvent, on_delete=models.CASCADE, related_name="refused")
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
     values_text = EncryptedTextField(help_text="The refused fields and their values, as JSON.")
+    # What the server had for those fields then: the starting values for applying them again.
+    server_values_text = EncryptedTextField(default="{}")
 
     @property
     def values(self):
@@ -106,7 +112,15 @@ class RefusedChange(BaseModel):
 
     @values.setter
     def values(self, values):
-        self.values_text = json.dumps(values, cls=DjangoJSONEncoder, sort_keys=True)
+        self.values_text = _json(values)
+
+    @property
+    def server_values(self):
+        return json.loads(self.server_values_text)
+
+    @server_values.setter
+    def server_values(self, values):
+        self.server_values_text = _json(values)
 
     def __str__(self):
         return f"Refused {self.event}"

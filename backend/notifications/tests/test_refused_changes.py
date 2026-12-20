@@ -61,7 +61,10 @@ def test_the_author_sees_what_was_not_saved(refused):
         "label": "Renamed online",
         "fields": ["name"],
     }
-    assert row["refused_values"] == {"name": "Typed offline"}
+    assert row["refused"] == {
+        "typed": {"name": "Typed offline"},
+        "server": {"name": "Renamed online"},
+    }
     assert row["target_entity"] == "organisations"
 
 
@@ -83,7 +86,7 @@ def test_the_values_are_erased_after_fifty_days(refused):
     call_command("purge_idempotency_keys")
 
     assert not RefusedChange.objects.exists()
-    assert notification_of(client)["refused_values"] is None
+    assert notification_of(client)["refused"] is None
 
 
 @pytest.mark.django_db

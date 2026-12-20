@@ -11,7 +11,7 @@ class NotificationSerializer(serializers.ModelSerializer):
 
     category = serializers.SerializerMethodField()
     organisation = serializers.UUIDField(source="organisation_id", read_only=True)
-    refused_values = serializers.SerializerMethodField()
+    refused = serializers.SerializerMethodField()
 
     class Meta:
         model = Notification
@@ -23,7 +23,7 @@ class NotificationSerializer(serializers.ModelSerializer):
             "values",
             "target_entity",
             "target_id",
-            "refused_values",
+            "refused",
             "created_at",
             "read_at",
         )
@@ -32,11 +32,14 @@ class NotificationSerializer(serializers.ModelSerializer):
     def get_category(self, notification):
         return CATEGORY_OF[notification.kind]
 
-    def get_refused_values(self, notification):
-        """What the recipient had typed in a refused offline change, while it is kept (50
-        days). Recipient and author are the same person (notifications.rules)."""
+    def get_refused(self, notification):
+        """For a refused offline change, while it is kept (50 days): what the recipient had
+        typed and what the server had then. Recipient and author are the same person
+        (notifications.rules)."""
         refused = getattr(notification.event, "refused", None) if notification.event else None
-        return None if refused is None else refused.values
+        if refused is None:
+            return None
+        return {"typed": refused.values, "server": refused.server_values}
 
 
 def _required_text(value, field):

@@ -179,3 +179,14 @@ def test_a_phone_signed_into_another_account_stops_getting_the_first_ones_pushes
 
     old.refresh_from_db()
     assert old.push_address == ""
+
+
+@pytest.mark.django_db
+def test_push_settings_need_a_signed_in_device(make_user, client_for):
+    response = client_for(make_user(landlord=False)).put(
+        reverse("device-push"),
+        {"address": "fid-phone-1", "notifications_on": True, "essential_on": True},
+        format="json",
+    )
+
+    assert response.status_code == 404
