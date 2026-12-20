@@ -110,6 +110,10 @@ The hooks refuse commits and pushes to `main`, scan staged changes for secrets, 
 
 `run-app.ps1` uses `adb reverse` so the phone reaches the API at `127.0.0.1:8000` over the cable. Debug builds allow plain HTTP to localhost only; release builds are HTTPS-only.
 
+### App navigation
+
+Each portal (landlord and manager, tenant, staff) has a sidebar listing every page: its main pages, then the others, then Settings last. On phones the main pages are also in the bottom bar and the sidebar opens from the menu button; tablets show them in a side rail with the same menu button; large screens and the web keep the sidebar open (`app/lib/ui/core/shell/`). Settings is one page with everything about the person and the phone: account, notifications, language, appearance, sync, devices, roles, sign out and account deletion. When an account has several roles, the top of the sidebar switches between them; a role under another phone number or email belongs to another account, reached by signing out and in. Pages showing online data reload when pulled down.
+
 ### Maps, addresses, photos and lease documents
 
 | What | How it works | Settings |
