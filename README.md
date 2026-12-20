@@ -104,6 +104,9 @@ The hooks refuse commits and pushes to `main`, scan staged changes for secrets, 
 | See sign-in codes during development | They are printed in the `run-backend.ps1` window (`One-time code for +250******456: 123456`) |
 | Approve landlords, or register one directly | Django admin, Landlord applications (`http://127.0.0.1:8000/admin/`) |
 | Issue the rent invoices now due, credits and late fees (daily in production) | `uv run python manage.py run_billing` in `backend/` |
+| Send today's rent and lease reminders (daily at 09:00 in production) | `uv run python manage.py send_reminders` in `backend/` |
+| Send the push notifications now due (every minute in production; `run-backend.ps1` keeps it running) | `uv run python manage.py send_notifications` in `backend/` |
+| Delete notifications older than 12 months (daily in production) | `uv run python manage.py purge_notifications` in `backend/` |
 
 `run-app.ps1` uses `adb reverse` so the phone reaches the API at `127.0.0.1:8000` over the cable. Debug builds allow plain HTTP to localhost only; release builds are HTTPS-only.
 
@@ -163,6 +166,23 @@ Owners and managers bring in the tenants they already have from Tenants, then Im
 | What a row makes | A building (found by name, or the one chosen for every row; a new one needs an address), a unit (found by name in its building, otherwise made), a tenant (a contact already used by another tenant is refused until the landlord links the row to that tenant), a lease, the deposit received (dated the lease start) and what was owed before (an opening balance, due on the import day unless the row says otherwise). Floors, late fees, payment history, credits and lease documents are not imported |
 | Review | Nothing is saved until the landlord imports. `POST /api/v1/imports/check` runs the whole import in one transaction and cancels it, so it reports exactly what saving would do, row by row. Importing needs a check with nothing to fix and every unsure value confirmed |
 | Saving | `POST /api/v1/imports` (with an `Idempotency-Key`) makes every record through the same services as by hand (audit, change events, ledger, rent invoices) in one transaction: all rows or none. The records reach phones through sync. Up to 100 rows per import (about a tenth of a second a row on the server); larger registers are imported in parts |
+
+### Notifications
+
+Notifications live in `backend/notifications/` and, on the phone, in `app/lib/ui/notifications/`. The server makes every notification and keeps the proof of its delivery; the phone only writes its text, in the app's language.
+
+| What | How it works |
+|---|---|
+| Who is told | Changes already recorded as change events (payments, charges, reversals, deposits, leases, requests to join, landlord decisions, memberships) go through one rules file (`rules.py`): a lease's tenant and the organisation's owners and managers hear what concerns them, never about their own action. Rent invoices and late fees made by the server reach the tenant only; edits to properties and tenant records reach nobody; an import notifies nobody |
+| Rent reminders | `send_reminders`, once a day: on the due date, then while something is late every 3 days for 30 days and weekly after that, one message per lease, never once it is paid. Each weekly reminder also tells the owners and managers, who also hear once when a tenant becomes late and when a lease's end or notice deadline comes near (the same lead days as the app's "Needs attention"). Running it twice sends nothing twice; a missed day is caught up |
+| Inbox | Each person's notifications reach their phones through sync and read offline; read on one phone is read on all. The next pull confirms the phone received them. Kept 12 months |
+| Pushes | `send_notifications` sends each new notification to the person's signed-in phones through Firebase Cloud Messaging (HTTP v1 API, addressed by the phone's Firebase installation ID), retrying up to 5 times. The push only says what kind of news it is ("Rent reminder"), in the person's language, never names, amounts or places: they pass through Google. Signing out of a phone stops its pushes |
+| Permission | The first time a person reaches their portal, a card explains why before Android asks. While notifications or an essential category (all but announcements) are off, a banner on Home and the inbox offers to turn them on; Settings shows the state. Landlords see on a tenant's page when the tenant's phone has them off |
+| Announcements | Owners and managers write to the tenants of one building or of all their buildings (`POST /api/v1/announcements`, online, with the number of people it reaches shown first). Tenants with the app and a running lease receive it; it is never edited afterwards |
+| Offline changes not saved | When the server refuses an offline edit (someone changed the same field later), its author is told and sees what they typed, kept encrypted for 50 days, with "Apply again". Superusers see these in the admin pages ("Refused changes") |
+| SMS and WhatsApp | Each notification is delivered per channel (`NotificationDelivery`): the inbox and pushes now; SMS and WhatsApp are added as channels once a provider exists |
+
+Pushes need a Firebase project. In development, keep its two files outside the repo (they are secrets): the app reads `app/firebase.json` (git-ignored, made from the project's `google-services.json`; `run-app.ps1` passes it when present) and the backend reads the service account file named by `FCM_SERVICE_ACCOUNT_FILE`, with `PUSH_SENDER=fcm`, in `backend/.env`. Without them the app runs with its inbox only and the backend writes pushes to its log.
 
 ### Generated code and translations
 
