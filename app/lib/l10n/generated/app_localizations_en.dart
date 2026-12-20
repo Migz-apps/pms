@@ -2210,6 +2210,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifYouEntered => 'What you entered';
 
   @override
+  String get notifFieldName => 'Name';
+
+  @override
+  String get notifFieldEndedOn => 'Ended on';
+
+  @override
   String get notifApplyAgain => 'Apply again';
 
   @override

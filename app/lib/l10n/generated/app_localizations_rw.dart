@@ -2231,6 +2231,12 @@ class AppLocalizationsRw extends AppLocalizations {
   String get notifYouEntered => 'Ibyo wari wanditse';
 
   @override
+  String get notifFieldName => 'Izina';
+
+  @override
+  String get notifFieldEndedOn => 'Yarangiye ku ya';
+
+  @override
   String get notifApplyAgain => 'Ongera ubishyireho';
 
   @override

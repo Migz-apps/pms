@@ -129,7 +129,7 @@ class _NotificationScreenState extends ConsumerState<NotificationScreen> {
               children: [
                 for (final MapEntry(:key, :value) in refused.$1.entries)
                   FactRow(
-                    label: _fieldLabel(key),
+                    label: _fieldLabel(texts, key),
                     value: _value(value, locale),
                   ),
                 const SizedBox(height: Spacing.md),
@@ -156,9 +156,44 @@ class _NotificationScreenState extends ConsumerState<NotificationScreen> {
   }
 }
 
-/// A field as the server names it, readable: "rent_period_months" -> "Rent
-/// period months".
-String _fieldLabel(String name) {
+/// A field the phone can change offline, named as on its form. Any other field
+/// reads as the server names it: "rent_period_months" -> "Rent period months".
+String _fieldLabel(AppLocalizations texts, String name) => switch (name) {
+  'name' => texts.notifFieldName,
+  'address' => texts.importFieldBuildingAddress,
+  'landmark' => texts.landmark,
+  'latitude' || 'longitude' => texts.locationTitle,
+  'archived' => texts.archived,
+  'level' => texts.floorLevel,
+  'floor' => texts.floorLabel,
+  'unit_type' => texts.unitType,
+  'size_m2' => texts.sizeLabel,
+  'bedrooms' => texts.bedrooms,
+  'bathrooms' => texts.bathrooms,
+  'furnished' => texts.furnished,
+  'private_bathroom' => texts.privateBathroom,
+  'street_facing' => texts.streetFacing,
+  'covered' => texts.covered,
+  'notes' => texts.importFieldNotes,
+  'full_name' => texts.tenantName,
+  'phone' => texts.phoneLabel,
+  'email' => texts.emailLabel,
+  'start_date' => texts.leaseStart,
+  'end_date' => texts.leaseEnd,
+  'ended_on' => texts.notifFieldEndedOn,
+  'rent' => texts.leaseRent,
+  'rent_period_months' => texts.importFieldRentPeriod,
+  'due_day' => texts.leaseDueDay,
+  'deposit' => texts.leaseDeposit,
+  'notice_days' => texts.leaseNotice,
+  'late_fee_kind' => texts.lateFee,
+  'late_fee_amount' => texts.lateFeeAmount,
+  'late_fee_percent' => texts.lateFeePercentOfUnpaid,
+  'late_fee_grace_days' => texts.lateFeeGraceDays,
+  _ => _readable(name),
+};
+
+String _readable(String name) {
   final words = name.replaceAll('_', ' ');
   return words.isEmpty ? words : words[0].toUpperCase() + words.substring(1);
 }

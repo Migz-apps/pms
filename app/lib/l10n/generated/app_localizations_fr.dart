@@ -2228,6 +2228,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notifYouEntered => 'Ce que vous aviez saisi';
 
   @override
+  String get notifFieldName => 'Nom';
+
+  @override
+  String get notifFieldEndedOn => 'Terminé le';
+
+  @override
   String get notifApplyAgain => 'Appliquer à nouveau';
 
   @override

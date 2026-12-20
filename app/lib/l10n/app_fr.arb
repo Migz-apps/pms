@@ -609,6 +609,8 @@
   "notifChangeRefusedText": "Votre modification hors ligne de {record} n'a pas été enregistrée : quelqu'un l'a modifié après vous.",
   "notifSomeRecord": "un élément",
   "notifYouEntered": "Ce que vous aviez saisi",
+  "notifFieldName": "Nom",
+  "notifFieldEndedOn": "Terminé le",
   "notifApplyAgain": "Appliquer à nouveau",
   "notifAppliedAgain": "Renvoyé. La modification apparaît après la synchronisation.",
   "notifRefusedGone": "Ce que vous aviez saisi n'est plus conservé (50 jours sont passés).",

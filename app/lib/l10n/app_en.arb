@@ -711,6 +711,8 @@
   "@notifChangeRefusedText": {"placeholders": {"record": {"type": "String", "example": "Kigali Heights"}}},
   "notifSomeRecord": "a record",
   "notifYouEntered": "What you entered",
+  "notifFieldName": "Name",
+  "notifFieldEndedOn": "Ended on",
   "notifApplyAgain": "Apply again",
   "notifAppliedAgain": "Sent again. It shows once synced.",
   "notifRefusedGone": "What you entered is no longer kept (50 days have passed).",

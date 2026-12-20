@@ -609,6 +609,8 @@
   "notifChangeRefusedText": "Impinduka wakoze utari kuri murandasi kuri {record} ntiyabitswe: hari undi wayihinduye nyuma yawe.",
   "notifSomeRecord": "icyanditswe",
   "notifYouEntered": "Ibyo wari wanditse",
+  "notifFieldName": "Izina",
+  "notifFieldEndedOn": "Yarangiye ku ya",
   "notifApplyAgain": "Ongera ubishyireho",
   "notifAppliedAgain": "Byongeye koherezwa. Biragaragara nyuma yo guhuza amakuru.",
   "notifRefusedGone": "Ibyo wari wanditse ntibikibitswe (iminsi 50 yarashize).",

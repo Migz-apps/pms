@@ -3761,6 +3761,18 @@ abstract class AppLocalizations {
   /// **'What you entered'**
   String get notifYouEntered;
 
+  /// No description provided for @notifFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get notifFieldName;
+
+  /// No description provided for @notifFieldEndedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended on'**
+  String get notifFieldEndedOn;
+
   /// No description provided for @notifApplyAgain.
   ///
   /// In en, this message translates to:

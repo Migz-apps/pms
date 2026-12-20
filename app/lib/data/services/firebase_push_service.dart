@@ -30,7 +30,7 @@ class FirebasePushService implements PushService {
   final _local = FlutterLocalNotificationsPlugin();
   final _addresses = StreamController<String>.broadcast();
   String? _address;
-  bool? _available;
+  Future<bool>? _readying;
   final _subscriptions = <StreamSubscription<Object?>>[];
   ValueChanged<String> _onOpen = (_) {};
   VoidCallback _onArrived = () {};
@@ -76,8 +76,11 @@ class FirebasePushService implements PushService {
     if ((await status()).allowed) await messaging.register();
   }
 
-  Future<bool> _ready() async {
-    if (_available != null) return _available!;
+  // Set up once: start() and status() both ask at launch, and a second set-up
+  // running alongside the first can fail, which would read as "no push".
+  Future<bool> _ready() => _readying ??= _setUp();
+
+  Future<bool> _setUp() async {
     try {
       await Firebase.initializeApp(
         options: const FirebaseOptions(
@@ -96,12 +99,11 @@ class FirebasePushService implements PushService {
           if (id != null) _onOpen(id);
         },
       );
-      _available = await FirebaseMessaging.instance.isSupported();
+      return await FirebaseMessaging.instance.isSupported();
     } on Exception {
       // No Google Play services, or Firebase refused the settings.
-      _available = false;
+      return false;
     }
-    return _available!;
   }
 
   /// Android shows nothing for a push while the app is open: show it here.
