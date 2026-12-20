@@ -22,7 +22,7 @@ from core.models import IdempotencyRecord
 from sync import conflicts
 from sync.events import record_change
 from sync.handlers import HANDLERS
-from sync.models import ChangeEvent
+from sync.models import ChangeEvent, RefusedChange
 
 KEY_PREFIX = "sync:"
 APPLIED, CONFLICT, REJECTED = "applied", "conflict", "rejected"
@@ -121,7 +121,7 @@ def _apply(batch, mutation):
         with conflicts.edit_time(edit_ms):
             handler.update(request, instance, accepted)
     if refused:
-        record_change(
+        event = record_change(
             request,
             handler.entity,
             instance.pk,
@@ -129,6 +129,14 @@ def _apply(batch, mutation):
             organisation_id=getattr(instance, "organisation_id", instance.pk),
             fields=refused,
             recipient_ids=(),
+            record=instance,
+        )
+        # Kept so the author can see what was not saved and apply it again (#71).
+        RefusedChange.objects.create(
+            event=event,
+            author=request.user,
+            values={name: fields[name].get("value") for name in refused},
+            server_values={name: current.get(name) for name in refused},
         )
     result = _result(
         mutation, APPLIED if accepted else CONFLICT, handler, handler.get(request, instance.pk)

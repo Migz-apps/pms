@@ -4,6 +4,8 @@
          (no background location). Approximate or precise: the person chooses. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <!-- Rent reminders, payments and announcements (asked for in the app, Android 13+). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <!-- No CAMERA or media permission: photos come from the system camera and
          photo picker, which need none. -->
     <!-- No Android backup: the sign-in token's key never leaves the phone, so a
@@ -35,6 +37,15 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- Pushes reach this phone by its Firebase installation ID (firebase_messaging
+             17), the address the server sends to. -->
+        <meta-data
+            android:name="firebase_messaging_installation_id_enabled"
+            android:value="true" />
+        <!-- Pushes that name no channel land in "Reminders" (created by the app). -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="reminders" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

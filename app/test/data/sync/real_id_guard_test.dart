@@ -20,6 +20,7 @@ const _readOnly = {
   'property_photos',
   'lease_documents',
   'receipts',
+  'notifications',
 };
 
 const _rent = Money(15000000, 'RWF');

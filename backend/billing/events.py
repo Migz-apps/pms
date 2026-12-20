@@ -39,4 +39,5 @@ def notify(request, record, kind, fields):
         organisation_id=record.organisation_id,
         fields=fields,
         recipient_ids=involved(record),
+        record=record,
     )

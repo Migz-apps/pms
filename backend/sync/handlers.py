@@ -11,6 +11,7 @@ from billing.sync_handlers import (
 )
 from countries.models import Country
 from countries.serializers import CountrySerializer
+from notifications.sync_handlers import NotificationHandler
 from organisations import services
 from organisations.models import Membership, Organisation
 from organisations.scoping import find_membership
@@ -125,5 +126,6 @@ HANDLERS = {
         PaymentHandler(),
         ReceiptHandler(),
         ReversalHandler(),
+        NotificationHandler(),
     )
 }

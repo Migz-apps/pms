@@ -19,6 +19,15 @@ class AccountRoleEntry {
   final VoidCallback onSelect;
 }
 
+/// A page the account menu opens, such as Settings.
+class AccountMenuLink {
+  const new({required this.icon, required this.label, required this.onOpen});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onOpen;
+}
+
 /// Gives every page inside a portal the account button: who is signed in,
 /// their roles to switch between, the profile and signing out. Page app bars
 /// show the button when this is above them.
@@ -29,6 +38,7 @@ class AccountMenu extends InheritedWidget {
     required this.onProfile,
     required this.onSignOut,
     required super.child,
+    this.links = const [],
     super.key,
   });
 
@@ -36,6 +46,9 @@ class AccountMenu extends InheritedWidget {
   final List<AccountRoleEntry> roles;
   final VoidCallback onProfile;
   final VoidCallback onSignOut;
+
+  /// Pages listed above the profile, such as Settings.
+  final List<AccountMenuLink> links;
 
   static AccountMenu? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<AccountMenu>();
@@ -104,6 +117,12 @@ class AccountButton extends StatelessWidget {
                       ),
                   ],
                   const Divider(),
+                  for (final link in menu.links)
+                    ListTile(
+                      leading: Icon(link.icon),
+                      title: Text(link.label),
+                      onTap: () => close(link.onOpen),
+                    ),
                   ListTile(
                     leading: const Icon(Icons.person_outline),
                     title: Text(texts.profileTitle),

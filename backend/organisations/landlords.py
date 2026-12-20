@@ -12,6 +12,8 @@ from audit.services import record
 from countries.models import Country
 from organisations import rules, services
 from organisations.models import LandlordApplication, Organisation
+from sync.events import record_change
+from sync.models import ChangeEvent
 
 Status = LandlordApplication.Status
 
@@ -63,6 +65,7 @@ def approve(request, application):
     record(
         actions.LANDLORD_APPROVED, target=application, request=request, organisation=organisation
     )
+    _event(request, application)
     return application
 
 
@@ -82,6 +85,7 @@ def reject(request, application, reason):
         request=request,
         changes={"status": [Status.PENDING, Status.REJECTED]},
     )
+    _event(request, application)
     return application
 
 
@@ -117,3 +121,17 @@ def _review(request, application, status, **fields):
     for name, value in fields.items():
         setattr(application, name, value)
     application.save()
+
+
+def _event(request, application):
+    """Not synced to phones: recorded so the applicant is notified of the decision."""
+    record_change(
+        request,
+        "landlord_applications",
+        application.pk,
+        ChangeEvent.Kind.UPDATED,
+        organisation_id=application.organisation_id,
+        fields=["status"],
+        recipient_ids=[application.user_id],
+        record=application,
+    )

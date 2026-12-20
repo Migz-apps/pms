@@ -28,6 +28,8 @@ class Permission(models.TextChoices):
     # Undoing a recorded money event: owners only, so whoever records money cannot also
     # quietly undo it.
     REVERSE_MONEY = "reverse_money"
+    # Messages to the tenants of a building: owners and managers.
+    SEND_ANNOUNCEMENTS = "send_announcements"
 
 
 ROLE_PERMISSIONS = {

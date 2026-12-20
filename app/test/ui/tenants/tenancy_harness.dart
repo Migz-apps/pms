@@ -166,6 +166,13 @@ class FakeTenancyApi implements TenancyApi {
   @override
   Future<Uint8List> documentFile(String url, {String? organisationId}) =>
       throw offline(url);
+
+  /// What tenantReach answers.
+  String reach = 'on';
+
+  @override
+  Future<String> tenantReach(String organisationId, String tenantId) async =>
+      reach;
 }
 
 /// Gives one PDF; the reader returns [text].

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/catalogue/billing_samples.dart';
 import 'package:pms/catalogue/import_samples.dart';
+import 'package:pms/catalogue/notification_samples.dart';
 import 'package:pms/catalogue/property_samples.dart';
 import 'package:pms/catalogue/tenancy_samples.dart';
 import 'package:pms/ui/core/shell/account_menu.dart';
@@ -140,6 +141,8 @@ class ComponentsPage extends StatelessWidget {
         const BillingSamples(),
         const SectionHeader('Import: rows under review, flagged fields'),
         const ImportSamples(),
+        const SectionHeader('Notifications: inbox items, banner'),
+        const NotificationSamples(),
         const SectionHeader('Dialogs'),
         _wrap([
           OutlinedButton(

@@ -94,8 +94,10 @@ def pull(request, cursor):
         next_cursor = min(next_cursor, entity_cursor)
 
     deleted = {entity: [] for entity in HANDLERS}
+    # Personal records (notifications) name their person where organisations go.
+    owners = [*organisation_ids, user.pk] if user.is_authenticated else organisation_ids
     tombstones = SyncTombstone.objects.filter(
-        Q(organisation_id__in=organisation_ids) | Q(organisation_id__isnull=True),
+        Q(organisation_id__in=owners) | Q(organisation_id__isnull=True),
         version_window(cursor, next_cursor, own),
     ).values_list("entity", "record_id")
     for entity, record_id in tombstones:

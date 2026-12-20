@@ -49,7 +49,7 @@ def add():
         ("Lease upload", "Landlords who wish to can upload their own lease as a PDF or photos. The platform provides no lease templates.", "Landlords", "Available"),
         ("Key term reading", "Rent, deposit, start and end dates, due day and notice are read from the document on the phone, without a connection, and each one is confirmed by the landlord.", "Landlords", "Available"),
         ("Tenant acknowledgment", "The tenant confirms the lease in the app; the date and time are recorded. Changing a term asks for a new confirmation.", "Tenants", "Available"),
-        ("Renewal and notice reminders", "Reminders in the app before a lease ends and before the last day to give notice, earlier for longer rent periods. Phone notifications follow.", "Landlords", "Available"),
+        ("Renewal and notice reminders", "Reminders in the app and on the phone before a lease ends and before the last day to give notice, earlier for longer rent periods.", "Landlords", "Available"),
         ("Deposit tracking", "Deposit received, held and refunded, with any deductions explained. Records are never changed: a mistake is undone by a reversal that stays visible, made only by the owner within 7 days, or by the platform team after that.", "Landlords", "Available"),
     ])
 
@@ -76,10 +76,10 @@ def add():
 
     h2("6.7 Notifications and communication")
     features([
-        ("Rent reminders", "Before the due date, on the day and when late, following the landlord's rules.", "Tenants", "Phase 1"),
-        ("In-app inbox", "Every notification kept in the app, readable offline.", "Everyone", "Phase 1"),
-        ("Push notifications", "Notifications on the phone even when the app is closed.", "Everyone", "Phase 1"),
-        ("Building announcements", "Messages to all tenants of a building (water cut, cleaning day, meeting).", "Landlords, managers", "Phase 1"),
+        ("Rent reminders", "A notice when each charge is issued, a reminder on the due date, then every 3 days while it is late for 30 days and weekly after; never once paid. Owners and managers hear when a tenant becomes late.", "Tenants", "Available"),
+        ("In-app inbox", "Every notification kept in the app, readable offline.", "Everyone", "Available"),
+        ("Push notifications", "Notifications on the phone even when the app is closed. They say only what kind of news it is, never names or amounts.", "Everyone", "Available"),
+        ("Building announcements", "Messages to all tenants of a building (water cut, cleaning day, meeting).", "Landlords, managers", "Available"),
         ("In-app chat", "Conversations tied to a lease or a listing, with photos and voice notes.", "Landlords, tenants, seekers", "Phase 3"),
         ("SMS messages", "SMS when the phone is offline or the person has no app installed.", "Everyone", "Later"),
         ("WhatsApp messages", "Receipts and reminders by WhatsApp where users prefer it.", "Everyone", "Later"),

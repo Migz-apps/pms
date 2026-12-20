@@ -123,6 +123,15 @@ class TenancyApi {
   static String myDocumentUrl(String leaseId, String documentId) =>
       '$apiBaseUrl/api/v1/my-leases/$leaseId/documents/$documentId/file';
 
+  /// Whether the tenant gets notifications: "on", "off" or "no_account".
+  Future<String> tenantReach(String organisationId, String tenantId) async {
+    final response = await _dio.get<Json>(
+      '/api/v1/tenants/$tenantId/reach',
+      options: _inOrganisation(organisationId),
+    );
+    return response.data!['reach'] as String;
+  }
+
   Options _inOrganisation(String organisationId) =>
       Options(headers: {'X-Organisation-ID': organisationId});
 }

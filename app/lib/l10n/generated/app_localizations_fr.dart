@@ -1948,4 +1948,369 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0 et $_temp1, avec $_temp2 et $_temp3. Ils apparaissent sur ce téléphone après la prochaine synchronisation.';
   }
+
+  @override
+  String get navInbox => 'Notifications';
+
+  @override
+  String get inboxTitle => 'Notifications';
+
+  @override
+  String get inboxEmpty => 'Aucune notification pour l\'instant';
+
+  @override
+  String get inboxEmptyText =>
+      'Les rappels, les paiements et les messages apparaissent ici.';
+
+  @override
+  String get inboxMarkAllRead => 'Tout marquer comme lu';
+
+  @override
+  String get inboxUnread => 'Non lu';
+
+  @override
+  String get pushCardTitle => 'Recevez les rappels de loyer et les reçus';
+
+  @override
+  String get pushCardText =>
+      'Autorisez les notifications pour être averti des paiements, du loyer à payer et des messages, même quand l\'application est fermée.';
+
+  @override
+  String get pushAllow => 'Autoriser';
+
+  @override
+  String get pushNotNow => 'Plus tard';
+
+  @override
+  String get pushOffTitle => 'Les notifications sont désactivées';
+
+  @override
+  String get pushOffText =>
+      'Vous manquerez les rappels de loyer et les confirmations de paiement.';
+
+  @override
+  String get pushTurnOn => 'Activer';
+
+  @override
+  String get pushStatusOn =>
+      'Activées : les rappels et les paiements arrivent sur ce téléphone.';
+
+  @override
+  String get pushStatusOff =>
+      'Désactivées : vous ne voyez les notifications qu\'en ouvrant l\'application.';
+
+  @override
+  String get pushStatusUnavailable =>
+      'Ce téléphone ne peut pas recevoir de notifications : vous les voyez en ouvrant l\'application.';
+
+  @override
+  String get channelMoney => 'Paiements et montants à payer';
+
+  @override
+  String get channelMoneyText =>
+      'Paiements enregistrés, montants à payer, cautions et contrepassations.';
+
+  @override
+  String get channelReminders => 'Rappels';
+
+  @override
+  String get channelRemindersText =>
+      'Loyer à payer, loyer en retard et dates de bail.';
+
+  @override
+  String get channelActions => 'Actions à faire';
+
+  @override
+  String get channelActionsText => 'Demandes d\'adhésion et baux à confirmer.';
+
+  @override
+  String get channelAccount => 'Compte';
+
+  @override
+  String get channelAccountText =>
+      'Votre accès, votre rôle et les modifications non enregistrées.';
+
+  @override
+  String get channelAnnouncements => 'Annonces';
+
+  @override
+  String get channelAnnouncementsText =>
+      'Messages de votre propriétaire à votre immeuble.';
+
+  @override
+  String notifWho(String tenant, String place) {
+    return '$tenant ($place)';
+  }
+
+  @override
+  String get notifChargeIssued => 'Nouveau montant à payer';
+
+  @override
+  String notifChargeIssuedText(
+    String charge,
+    String amount,
+    String place,
+    String date,
+  ) {
+    return '$charge de $amount pour $place, à payer le $date.';
+  }
+
+  @override
+  String get notifPaymentRecorded => 'Paiement enregistré';
+
+  @override
+  String notifPaymentRecordedText(String amount, String date, String place) {
+    return '$amount payé le $date pour $place.';
+  }
+
+  @override
+  String get notifReversed => 'Une écriture a été contrepassée';
+
+  @override
+  String notifReversedText(
+    String record,
+    String amount,
+    String place,
+    String reason,
+  ) {
+    return '$record de $amount pour $place a été contrepassé : $reason';
+  }
+
+  @override
+  String get notifDeposit => 'Mise à jour de la caution';
+
+  @override
+  String notifDepositText(String entry, String amount, String place) {
+    return '$entry : $amount pour $place.';
+  }
+
+  @override
+  String get notifLeaseToConfirm => 'Veuillez confirmer votre bail';
+
+  @override
+  String notifLeaseToConfirmText(String place) {
+    return 'Vérifiez les conditions de votre bail pour $place et confirmez-les.';
+  }
+
+  @override
+  String get notifLeaseConfirmed => 'Bail confirmé';
+
+  @override
+  String notifLeaseConfirmedText(String tenant, String place) {
+    return '$tenant a confirmé le bail pour $place.';
+  }
+
+  @override
+  String get notifLeaseEnded => 'Bail terminé';
+
+  @override
+  String notifLeaseEndedText(String place, String date) {
+    return 'Votre bail pour $place s\'est terminé le $date.';
+  }
+
+  @override
+  String get notifJoinRequest => 'Nouvelle demande d\'adhésion';
+
+  @override
+  String notifJoinRequestText(String name) {
+    return '$name demande à être ajouté comme locataire.';
+  }
+
+  @override
+  String notifJoinRequestMessage(String name, String message) {
+    return '$name demande à être ajouté comme locataire : $message';
+  }
+
+  @override
+  String get notifJoinAccepted => 'Demande acceptée';
+
+  @override
+  String notifJoinAcceptedText(String organisation) {
+    return '$organisation a accepté votre demande.';
+  }
+
+  @override
+  String get notifJoinDeclined => 'Demande refusée';
+
+  @override
+  String notifJoinDeclinedText(String organisation) {
+    return '$organisation a refusé votre demande.';
+  }
+
+  @override
+  String get notifLandlordApproved => 'Votre compte propriétaire est approuvé';
+
+  @override
+  String get notifLandlordApprovedText =>
+      'Vous pouvez maintenant ajouter vos biens et vos locataires.';
+
+  @override
+  String get notifLandlordRefused => 'Demande de compte propriétaire refusée';
+
+  @override
+  String notifLandlordRefusedText(String reason) {
+    return 'Raison : $reason';
+  }
+
+  @override
+  String notifMemberAdded(String organisation) {
+    return 'Ajouté à $organisation';
+  }
+
+  @override
+  String get notifRoleChanged => 'Votre rôle a changé';
+
+  @override
+  String notifRoleText(String organisation, String role) {
+    return 'Votre rôle chez $organisation : $role.';
+  }
+
+  @override
+  String get notifRentDue => 'Loyer à payer aujourd\'hui';
+
+  @override
+  String notifRentDueText(String amount, String place) {
+    return '$amount est à payer aujourd\'hui pour $place.';
+  }
+
+  @override
+  String get notifRentLate => 'Loyer en retard';
+
+  @override
+  String notifRentLateText(String amount, String place, String date) {
+    return '$amount pour $place est impayé depuis le $date.';
+  }
+
+  @override
+  String get notifTenantLate => 'Un locataire est en retard';
+
+  @override
+  String get notifTenantReminded => 'Locataire relancé';
+
+  @override
+  String notifTenantRemindedText(String amount, String place, String date) {
+    return 'Relancé : $amount pour $place, impayé depuis le $date.';
+  }
+
+  @override
+  String get notifLeaseEnding => 'Bail bientôt terminé';
+
+  @override
+  String notifLeaseEndingText(String place, String date) {
+    return 'Le bail de $place se termine le $date.';
+  }
+
+  @override
+  String get notifNoticeDeadline => 'Date limite de préavis proche';
+
+  @override
+  String notifNoticeDeadlineText(String place, String date) {
+    return 'Dernier jour pour donner le préavis pour $place : $date.';
+  }
+
+  @override
+  String notifAnnouncementFrom(String sender) {
+    return 'De $sender';
+  }
+
+  @override
+  String get notifChangeRefused => 'Modification non enregistrée';
+
+  @override
+  String notifChangeRefusedText(String record) {
+    return 'Votre modification hors ligne de $record n\'a pas été enregistrée : quelqu\'un l\'a modifié après vous.';
+  }
+
+  @override
+  String get notifSomeRecord => 'un élément';
+
+  @override
+  String get notifYouEntered => 'Ce que vous aviez saisi';
+
+  @override
+  String get notifFieldName => 'Nom';
+
+  @override
+  String get notifFieldEndedOn => 'Terminé le';
+
+  @override
+  String get notifApplyAgain => 'Appliquer à nouveau';
+
+  @override
+  String get notifAppliedAgain =>
+      'Renvoyé. La modification apparaît après la synchronisation.';
+
+  @override
+  String get notifRefusedGone =>
+      'Ce que vous aviez saisi n\'est plus conservé (50 jours sont passés).';
+
+  @override
+  String get notifUnknown => 'Nouvelle notification';
+
+  @override
+  String get notifUnknownText => 'Mettez l\'application à jour pour la voir.';
+
+  @override
+  String get notifOpen => 'Ouvrir';
+
+  @override
+  String get announceNew => 'Nouvelle annonce';
+
+  @override
+  String get announceTo => 'Envoyer à';
+
+  @override
+  String get announceAllBuildings => 'Tous les immeubles';
+
+  @override
+  String get announceTitleField => 'Titre';
+
+  @override
+  String get announceBody => 'Message';
+
+  @override
+  String get announceSend => 'Envoyer';
+
+  @override
+  String announceConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Envoyer à $count locataires ?',
+      one: 'Envoyer à 1 locataire ?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get announceConfirmText =>
+      'Les locataires qui ont l\'application et un bail en cours la reçoivent. Elle ne peut plus être modifiée une fois envoyée.';
+
+  @override
+  String get announceNobody =>
+      'Aucun locataire à cet endroit n\'a encore l\'application avec un bail en cours.';
+
+  @override
+  String get announceSent => 'Annonce envoyée';
+
+  @override
+  String get announceSentList => 'Annonces envoyées';
+
+  @override
+  String announceSentTo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'À $count locataires',
+      one: 'À 1 locataire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get announceNoneSent => 'Aucune annonce envoyée pour l\'instant';
+
+  @override
+  String get announceNeedsConnection =>
+      'L\'envoi d\'une annonce nécessite une connexion.';
 }

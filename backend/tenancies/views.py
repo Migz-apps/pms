@@ -1,10 +1,12 @@
 from django.http import FileResponse
 from rest_framework import mixins, status, viewsets
 from rest_framework.decorators import action
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import SAFE_METHODS, BasePermission, IsAuthenticated
 from rest_framework.response import Response
 
 from core.api.idempotency import IdempotentCreateMixin
+from notifications.reach import reach_of
 from organisations.permissions import MANAGERS_ONLY
 from organisations.roles import Permission
 from organisations.scoping import OrganisationScopedMixin, get_active_membership
@@ -99,6 +101,14 @@ class TenantViewSet(TenancyRecordViewSet, viewsets.ModelViewSet):
         if self.active_membership.can(Permission.VIEW_LEASES):
             return TenantSerializer
         return StaffTenantSerializer
+
+    @action(detail=True, methods=["get"])
+    def reach(self, request, pk=None):
+        """Whether the tenant gets notifications: {"reach": "on" | "off" | "no_account"}.
+        Owners and managers only."""
+        if not self.active_membership.can(Permission.VIEW_LEASES):
+            raise PermissionDenied(MANAGERS_ONLY, code="role_not_allowed")
+        return Response({"reach": reach_of(self.get_object())})
 
 
 class LeaseViewSet(TenancyRecordViewSet, viewsets.ModelViewSet):
