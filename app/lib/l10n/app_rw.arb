@@ -711,7 +711,7 @@
   "repairNotFixedTitle": "Ni iki kikiri ikibazo?",
   "repairDoneTitle": "Wemeze ko gusana byarangiye?",
   "repairCosts": "Ibiguzi",
-  "repairCostsTotal": "Igiteranyo: {amount}",
+  "repairCostsTotal": "Igiteranyo",
   "repairCostRecord": "Andika ikiguzi",
   "repairCostTitle": "Ikiguzi cyo gusana",
   "repairCostPaidTo": "Yishyuwe (si ngombwa)",
@@ -749,5 +749,11 @@
   "notifRepairRefused": "Ibyo wakoze ku gusana ntibyabitswe",
   "notifRepairRefusedText": "{category} kuri {place} ubu biri kuri \"{status}\": \"{action}\" wakoze nta murandasi ntibyabitswe.",
   "notifExpenseRecorded": "Ikiguzi cyo gusana cyanditswe",
-  "notifExpenseRecordedText": "{amount} byishyuwe kuri {category} kuri {place}."
+  "notifExpenseRecordedText": "{amount} byishyuwe kuri {category} kuri {place}.",
+  "repairFieldBuilding": "Inyubako",
+  "repairSend": "Ohereza",
+  "repairDetails": "Amakuru",
+  "repairGone": "Uku gusana ntikukiri hano.",
+  "repairAccess": "Kwinjira",
+  "repairSeeAll": "Reba ibyo gusana"
 }

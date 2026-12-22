@@ -24,28 +24,11 @@ String repairCategoryText(AppLocalizations texts, String value) {
   );
 }
 
-String repairUrgencyLabel(AppLocalizations texts, RepairUrgency urgency) =>
-    switch (urgency) {
-      RepairUrgency.emergency => texts.repairUrgencyEmergency,
-      RepairUrgency.urgent => texts.repairUrgencyUrgent,
-      RepairUrgency.normal => texts.repairUrgencyNormal,
-    };
-
 String repairUrgencyHint(AppLocalizations texts, RepairUrgency urgency) =>
     switch (urgency) {
       RepairUrgency.emergency => texts.repairUrgencyEmergencyHint,
       RepairUrgency.urgent => texts.repairUrgencyUrgentHint,
       RepairUrgency.normal => texts.repairUrgencyNormalHint,
-    };
-
-String repairStatusLabel(AppLocalizations texts, RepairStatus status) =>
-    switch (status) {
-      RepairStatus.reported => texts.repairStatusReported,
-      RepairStatus.assigned => texts.repairStatusAssigned,
-      RepairStatus.inProgress => texts.repairStatusInProgress,
-      RepairStatus.done => texts.repairStatusDone,
-      RepairStatus.confirmed => texts.repairStatusConfirmed,
-      RepairStatus.cancelled => texts.repairStatusCancelled,
     };
 
 /// The button that takes [action].

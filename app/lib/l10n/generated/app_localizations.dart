@@ -4376,8 +4376,8 @@ abstract class AppLocalizations {
   /// No description provided for @repairCostsTotal.
   ///
   /// In en, this message translates to:
-  /// **'Total: {amount}'**
-  String repairCostsTotal(String amount);
+  /// **'Total'**
+  String get repairCostsTotal;
 
   /// No description provided for @repairCostRecord.
   ///
@@ -4615,6 +4615,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{amount} paid for {category} at {place}.'**
   String notifExpenseRecordedText(String amount, String category, String place);
+
+  /// No description provided for @repairFieldBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Building'**
+  String get repairFieldBuilding;
+
+  /// No description provided for @repairSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get repairSend;
+
+  /// No description provided for @repairDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get repairDetails;
+
+  /// No description provided for @repairGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This repair is no longer here.'**
+  String get repairGone;
+
+  /// No description provided for @repairAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Access'**
+  String get repairAccess;
+
+  /// No description provided for @repairSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See repairs'**
+  String get repairSeeAll;
 }
 
 class _AppLocalizationsDelegate

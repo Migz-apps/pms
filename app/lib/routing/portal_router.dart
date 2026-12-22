@@ -7,6 +7,7 @@ import 'package:pms/ui/bulk_import/import_start_page.dart';
 import 'package:pms/ui/core/shell/adaptive_shell.dart';
 import 'package:pms/ui/core/shell/placeholder_page.dart';
 import 'package:pms/ui/core/shell/portal.dart';
+import 'package:pms/ui/maintenance/maintenance_routes.dart';
 import 'package:pms/ui/money/money_page.dart';
 import 'package:pms/ui/notifications/inbox_routes.dart';
 import 'package:pms/ui/properties/building_screen.dart';
@@ -114,6 +115,8 @@ GoRoute _route(
   routes: [
     if (destination == Destination.inbox)
       ...inboxRoutes(portal, organisationId, canManage: canManage),
+    if (destination == Destination.repairs && organisationId != null)
+      ...repairRoutes(portal, canManage: canManage),
     // Before ':tenantId', which would otherwise take "import" for an ID.
     if (_isTenantsSection(portal, destination, organisationId) && canManage)
       GoRoute(
@@ -197,6 +200,13 @@ Widget _page(
       MyPaymentsPage(organisationId: organisationId),
     Destination.home when portal == Portal.tenant && organisationId != null =>
       TenantHomePage(organisationId: organisationId),
+    Destination.repairs
+        when portal == Portal.tenant && organisationId != null =>
+      MyRepairsPage(organisationId: organisationId),
+    Destination.repairs when organisationId != null => RepairsPage(
+      organisationId: organisationId,
+      title: destination.label(texts),
+    ),
     // The console has no sign-in until step 15, nor phone data to sync.
     Destination.settings => SettingsScreen(
       showSync: portal != Portal.console,

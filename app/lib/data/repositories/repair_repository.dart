@@ -67,6 +67,17 @@ class RepairRepository {
             ..orderBy([(row) => OrderingTerm(expression: row.createdAt)]))
           .watch();
 
+  /// The members a repair can be assigned to, by name.
+  Future<List<LocalMembership>> members(String organisationId) =>
+      (_database.select(_database.memberships)
+            ..where(
+              (row) =>
+                  row.organisationId.equals(organisationId) &
+                  row.userId.isNotNull(),
+            )
+            ..orderBy([(row) => OrderingTerm(expression: row.fullName)]))
+          .get();
+
   Stream<List<LocalRepairPhoto>> watchPhotos(String repairId) =>
       (_database.select(_database.repairPhotos)
             ..where((row) => row.repairId.equals(repairId))

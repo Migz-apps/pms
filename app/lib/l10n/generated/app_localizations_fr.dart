@@ -2597,9 +2597,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get repairCosts => 'Coûts';
 
   @override
-  String repairCostsTotal(String amount) {
-    return 'Total : $amount';
-  }
+  String get repairCostsTotal => 'Total';
 
   @override
   String get repairCostRecord => 'Enregistrer un coût';
@@ -2764,4 +2762,22 @@ class AppLocalizationsFr extends AppLocalizations {
   ) {
     return '$amount payé pour $category à $place.';
   }
+
+  @override
+  String get repairFieldBuilding => 'Bâtiment';
+
+  @override
+  String get repairSend => 'Envoyer';
+
+  @override
+  String get repairDetails => 'Détails';
+
+  @override
+  String get repairGone => 'Cette réparation n\'est plus là.';
+
+  @override
+  String get repairAccess => 'Accès';
+
+  @override
+  String get repairSeeAll => 'Voir les réparations';
 }

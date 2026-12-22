@@ -711,7 +711,7 @@
   "repairNotFixedTitle": "Qu'est-ce qui ne va toujours pas ?",
   "repairDoneTitle": "Marquer la réparation comme terminée ?",
   "repairCosts": "Coûts",
-  "repairCostsTotal": "Total : {amount}",
+  "repairCostsTotal": "Total",
   "repairCostRecord": "Enregistrer un coût",
   "repairCostTitle": "Coût de réparation",
   "repairCostPaidTo": "Payé à (facultatif)",
@@ -749,5 +749,11 @@
   "notifRepairRefused": "Votre action sur une réparation n'a pas été enregistrée",
   "notifRepairRefusedText": "{category} à {place} est maintenant « {status} » : « {action} », fait hors connexion, n'a pas été enregistré.",
   "notifExpenseRecorded": "Coût de réparation enregistré",
-  "notifExpenseRecordedText": "{amount} payé pour {category} à {place}."
+  "notifExpenseRecordedText": "{amount} payé pour {category} à {place}.",
+  "repairFieldBuilding": "Bâtiment",
+  "repairSend": "Envoyer",
+  "repairDetails": "Détails",
+  "repairGone": "Cette réparation n'est plus là.",
+  "repairAccess": "Accès",
+  "repairSeeAll": "Voir les réparations"
 }

@@ -2597,9 +2597,7 @@ class AppLocalizationsRw extends AppLocalizations {
   String get repairCosts => 'Ibiguzi';
 
   @override
-  String repairCostsTotal(String amount) {
-    return 'Igiteranyo: $amount';
-  }
+  String get repairCostsTotal => 'Igiteranyo';
 
   @override
   String get repairCostRecord => 'Andika ikiguzi';
@@ -2762,4 +2760,22 @@ class AppLocalizationsRw extends AppLocalizations {
   ) {
     return '$amount byishyuwe kuri $category kuri $place.';
   }
+
+  @override
+  String get repairFieldBuilding => 'Inyubako';
+
+  @override
+  String get repairSend => 'Ohereza';
+
+  @override
+  String get repairDetails => 'Amakuru';
+
+  @override
+  String get repairGone => 'Uku gusana ntikukiri hano.';
+
+  @override
+  String get repairAccess => 'Kwinjira';
+
+  @override
+  String get repairSeeAll => 'Reba ibyo gusana';
 }

@@ -1,6 +1,7 @@
 import 'package:pms/data/models/app_notification.dart';
 import 'package:pms/data/models/repair.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
+import 'package:pms/ui/core/ui/repair_badges.dart';
 import 'package:pms/ui/maintenance/repair_texts.dart';
 
 /// A repair notification's title and text, worded for how its reader relates

@@ -828,8 +828,7 @@
   "repairNotFixedTitle": "What is still wrong?",
   "repairDoneTitle": "Mark the repair done?",
   "repairCosts": "Costs",
-  "repairCostsTotal": "Total: {amount}",
-  "@repairCostsTotal": {"placeholders": {"amount": {"type": "String", "example": "RWF 25,000"}}},
+  "repairCostsTotal": "Total",
   "repairCostRecord": "Record a cost",
   "repairCostTitle": "Repair cost",
   "repairCostPaidTo": "Paid to (optional)",
@@ -881,5 +880,11 @@
   "@notifRepairRefusedText": {"placeholders": {"category": {"type": "String", "example": "Water and plumbing"}, "place": {"type": "String", "example": "Kigali Heights · A1"}, "status": {"type": "String", "example": "Cancelled"}, "action": {"type": "String", "example": "Mark done"}}},
   "notifExpenseRecorded": "Repair cost recorded",
   "notifExpenseRecordedText": "{amount} paid for {category} at {place}.",
-  "@notifExpenseRecordedText": {"placeholders": {"amount": {"type": "String", "example": "RWF 25,000"}, "category": {"type": "String", "example": "Water and plumbing"}, "place": {"type": "String", "example": "Kigali Heights · A1"}}}
+  "@notifExpenseRecordedText": {"placeholders": {"amount": {"type": "String", "example": "RWF 25,000"}, "category": {"type": "String", "example": "Water and plumbing"}, "place": {"type": "String", "example": "Kigali Heights · A1"}}},
+  "repairFieldBuilding": "Building",
+  "repairSend": "Send",
+  "repairDetails": "Details",
+  "repairGone": "This repair is no longer here.",
+  "repairAccess": "Access",
+  "repairSeeAll": "See repairs"
 }
