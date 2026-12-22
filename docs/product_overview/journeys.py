@@ -30,7 +30,7 @@ def add():
     h2("5.3 A maintenance request")
     numbered([
         "The tenant reports a problem with photos, a category and urgency.",
-        "The landlord or manager assigns it to a staff member or a vendor; the vendor can send a quote for approval.",
+        "The landlord or manager assigns it to a team member or an outside worker; quotes from vendors come with the vendor marketplace.",
         "Status updates (assigned, in progress, done) reach the tenant, who confirms and rates the job.",
         "The cost is recorded as an expense for the building, ready for statements and tax summaries.",
     ])

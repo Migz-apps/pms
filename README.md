@@ -188,6 +188,19 @@ Notifications live in `backend/notifications/` and, on the phone, in `app/lib/ui
 
 Pushes need a Firebase project. In development, keep its two files outside the repo (they are secrets): the app reads `app/firebase.json` (git-ignored, made from the project's `google-services.json`; `run-app.ps1` passes it when present) and the backend reads the service account file named by `FCM_SERVICE_ACCOUNT_FILE`, with `PUSH_SENDER=fcm`, in `backend/.env`. Without them the app runs with its inbox only and the backend writes pushes to its log.
 
+### Maintenance (repairs)
+
+Repairs live in `backend/maintenance/`, their costs in `backend/expenses/`; on the phone, in `app/lib/ui/maintenance/` (members) and `app/lib/ui/tenant_portal/` (tenants).
+
+| What | How it works |
+|---|---|
+| Reporting | Tenants report online, for the unit of their running lease (`/api/v1/my-repairs`); the lease links them to the repair. Owners, managers and staff report for any unit or a building's common areas, also offline. Each repair has a category, an urgency, a description and the tenant's access wishes |
+| Steps | Reported, assigned, in progress, done, confirmed; "not fixed" sends it back to in progress; cancelled needs a reason. Who may do what is one table, written twice (`backend/maintenance/workflow.py`, `app/lib/data/models/repair.dart`): change both together. Owners and managers do everything; staff act on what they reported or were assigned; tenants add notes, cancel before work starts, then confirm (with an optional 1 to 5 rating and comment, once) or say it is not fixed |
+| Assigning | To a member of the organisation, or to an outside worker by name and optional phone. The tenant sees the name only |
+| Photos | Up to 5 of the problem and 5 of the work done, online only, re-saved without metadata like property photos |
+| Who is told | Every step reaches the tenant, the person assigned, the reporter and the owners and managers (never the one who acted), in the inbox and as a push in the "Repairs" category. A landlord's repair news shows as a badge on the menu button and on Repairs in the sidebar. An offline step the server refuses (someone else moved the repair first) is told to its author |
+| Costs | Owners and managers record what a repair cost, also offline. Each cost is an expense in the ledger (`repair_costs`), against the building and unit; a mistake is undone by a reversal, by the owner within 7 days, then by the platform team ("Expenses" in the admin pages). Places and leases with repairs cannot be deleted |
+
 ### Generated code and translations
 
 | Change | Then run (in `app/` or `backend/`) |
