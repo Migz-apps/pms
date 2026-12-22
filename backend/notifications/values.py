@@ -19,6 +19,24 @@ def about_lease(lease):
     }
 
 
+def repair_place_of(repair):
+    """The place as the app writes it, "Building · Unit", or the building alone for its
+    common areas."""
+    if repair.unit is None:
+        return repair.building.name
+    return f"{repair.building.name}{PLACE_SEPARATOR}{repair.unit.name}"
+
+
+def about_repair(repair):
+    return {
+        "repair": str(repair.pk),
+        "place": repair_place_of(repair),
+        "category": repair.category,
+        "urgency": repair.urgency,
+        "organisation_name": repair.organisation.name,
+    }
+
+
 def label_of(record):
     """A short name for any record, for "your change to … was not saved"."""
     if hasattr(record, "unit") and hasattr(record, "tenant"):

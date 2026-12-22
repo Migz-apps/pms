@@ -3,7 +3,9 @@ import 'package:pms/data/models/app_notification.dart';
 import 'package:pms/data/models/billing.dart';
 import 'package:pms/data/models/lease.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
+import 'package:pms/ui/maintenance/repair_texts.dart';
 import 'package:pms/ui/money/billing_providers.dart';
+import 'package:pms/ui/notifications/repair_notification_texts.dart';
 import 'package:pms/ui/tenants/tenancy_providers.dart';
 
 /// A notification's title and text in the app's language, written from what
@@ -41,9 +43,11 @@ import 'package:pms/ui/tenants/tenancy_providers.dart';
     NotificationKind.recordReversed => (
       texts.notifReversed,
       texts.notifReversedText(
-        n.text('reversed') == 'payment'
-            ? texts.paymentTitle
-            : _charge(texts, n.text('charge_kind')),
+        switch (n.text('reversed')) {
+          'payment' => texts.paymentTitle,
+          'expense' => texts.repairCostTitle,
+          _ => _charge(texts, n.text('charge_kind')),
+        },
         amount('amount'),
         place,
         n.text('reason'),
@@ -134,7 +138,16 @@ import 'package:pms/ui/tenants/tenancy_providers.dart';
         n.text('label').isEmpty ? texts.notifSomeRecord : n.text('label'),
       ),
     ),
+    NotificationKind.expenseRecorded => (
+      texts.notifExpenseRecorded,
+      texts.notifExpenseRecordedText(
+        amount('amount'),
+        repairCategoryText(texts, n.text('repair_category')),
+        n.text('place'),
+      ),
+    ),
     NotificationKind.unknown => (texts.notifUnknown, texts.notifUnknownText),
+    _ => repairNotificationText(texts, n),
   };
 }
 
@@ -156,8 +169,11 @@ IconData notificationIcon(NotificationKind kind) => switch (kind) {
   NotificationKind.tenantReminded => Icons.schedule,
   NotificationKind.leaseReminder => Icons.event_outlined,
   NotificationKind.announcement => Icons.campaign_outlined,
-  NotificationKind.changeRefused => Icons.sync_problem,
+  NotificationKind.changeRefused ||
+  NotificationKind.repairActionRefused => Icons.sync_problem,
+  NotificationKind.expenseRecorded => Icons.payments_outlined,
   NotificationKind.unknown => Icons.notifications_outlined,
+  _ => Icons.build_outlined,
 };
 
 /// When it arrived: the time today, the date before.
@@ -191,6 +207,10 @@ Map<NotificationCategory, (String, String)> categoryNames(
   NotificationCategory.announcements: (
     texts.channelAnnouncements,
     texts.channelAnnouncementsText,
+  ),
+  NotificationCategory.repairs: (
+    texts.channelRepairs,
+    texts.channelRepairsText,
   ),
 };
 

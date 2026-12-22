@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:pms/data/local/app_database.dart';
 import 'package:pms/data/services/sync_api.dart';
 import 'package:pms/data/sync/billing_records.dart';
+import 'package:pms/data/sync/maintenance_records.dart';
 import 'package:pms/data/sync/notification_records.dart';
 import 'package:pms/data/sync/property_records.dart';
 import 'package:pms/data/sync/tenancy_records.dart';
@@ -56,6 +57,7 @@ Map<String, LocalRecords> localRecords(AppDatabase database) => {
   ...propertyRecords(database),
   ...tenancyRecords(database),
   ...billingRecords(database),
+  ...maintenanceRecords(database),
   ...notificationRecords(database),
 };
 
@@ -68,6 +70,7 @@ Future<void> keepOnlyOrganisations(
   Set<String> unsent,
 ) async {
   final keep = {...allowed, ...unsent};
+  await keepOnlyRepairsOf(database, keep);
   await keepOnlyBillingOf(database, keep);
   await keepOnlyTenanciesOf(database, keep);
   await keepOnlyPropertiesOf(database, keep);

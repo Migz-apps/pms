@@ -67,7 +67,7 @@ void main() {
       'Tenants',
       'Money',
       'Inbox',
-      'Maintenance',
+      'Repairs',
       'Staff',
       'Reports',
       'Settings',
@@ -105,7 +105,7 @@ void main() {
       findsNothing,
     );
     expect(
-      find.descendant(of: bar, matching: find.text('Maintenance')),
+      find.descendant(of: bar, matching: find.text('Repairs')),
       findsNothing,
     );
     expect(tester.widget<PortalBottomBar>(bar).selectedIndex, -1);

@@ -21,6 +21,7 @@ const _readOnly = {
   'lease_documents',
   'receipts',
   'notifications',
+  'repair_photos',
 };
 
 const _rent = Money(15000000, 'RWF');
@@ -80,6 +81,34 @@ final Map<String, Json Function(String id)> _records = {
     'payment': 'p1',
     'reason': 'Typed twice',
     'reversed_on': '2027-01-07',
+  },
+  'repair_requests': (id) => {
+    'id': id,
+    'organisation': 'org-1',
+    'building': 'b1',
+    'category': 'water',
+    'urgency': 'urgent',
+    'description': 'The tap leaks',
+    'status': 'reported',
+    'created_at': '2027-01-05T08:00:00Z',
+  },
+  'repair_updates': (id) => {
+    'id': id,
+    'organisation': 'org-1',
+    'repair': 'r1',
+    'kind': 'note',
+    'note': 'After 5 pm',
+    'created_at': '2027-01-05T09:00:00Z',
+  },
+  'expenses': (id) => {
+    'id': id,
+    'organisation': 'org-1',
+    'repair': 'r1',
+    'category': 'repairs',
+    'amount': _rent.toApi(),
+    'paid_on': '2027-01-06',
+    'method': 'cash',
+    'created_at': '2027-01-06T08:00:00Z',
   },
 };
 

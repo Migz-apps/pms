@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/catalogue/billing_samples.dart';
 import 'package:pms/catalogue/import_samples.dart';
+import 'package:pms/catalogue/maintenance_samples.dart';
 import 'package:pms/catalogue/navigation_samples.dart';
 import 'package:pms/catalogue/notification_samples.dart';
 import 'package:pms/catalogue/property_samples.dart';
@@ -122,6 +123,8 @@ class ComponentsPage extends StatelessWidget {
         const ImportSamples(),
         const SectionHeader('Notifications: inbox items, banner'),
         const NotificationSamples(),
+        const SectionHeader('Repairs: status, urgency, rating, history'),
+        const MaintenanceSamples(),
         const SectionHeader('Dialogs'),
         _wrap([
           OutlinedButton(

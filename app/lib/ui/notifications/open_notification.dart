@@ -32,6 +32,7 @@ VoidCallback? targetOf(
             kind == NotificationKind.leaseEnded =>
       () => context.go('/lease'),
     (Portal.tenant, 'leases' || 'payments') => () => context.go('/payments'),
+    (_, 'repair_requests') => () => context.go('/repairs/$id'),
     _ => null,
   };
 }

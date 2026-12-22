@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pms-backend\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 17:50+0200\n"
+"POT-Creation-Date: 2026-12-22 14:44+0200\n"
 "Language: rw\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -178,6 +178,9 @@ msgstr ""
 "Andika nimero ya telefoni igendanwa ikwiye, urugero 0788 123 456 cyangwa "
 "+250788123456."
 
+msgid "A reversal cannot be reversed. Record a new entry instead."
+msgstr "Iseswa ntirishobora guseswa. Andika ikindi cyanditswe gishya."
+
 msgid "This row could not be saved. Check it and try again."
 msgstr "Uyu murongo ntiwabashije kubikwa. Wusuzume maze wongere ugerageze."
 
@@ -204,6 +207,32 @@ msgstr "Umurongo wa %(row)s ufite iyi nimero cyangwa imeyili ku rindi zina."
 #, python-format
 msgid "Choose one of: %(groups)s."
 msgstr "Hitamo kimwe muri ibi: %(groups)s."
+
+msgid "You cannot do this on this repair."
+msgstr "Ntushobora gukora ibi kuri uku gusana."
+
+msgid "This repair is finished: its photos can no longer change."
+msgstr "Uku gusana kwarangiye: amafoto yako ntagishobora guhinduka."
+
+#, python-format
+msgid "Add at most %(count)s photos here."
+msgstr "Shyiraho amafoto atarenze %(count)s hano."
+
+msgid "Say why."
+msgstr "Vuga impamvu."
+
+msgid "Choose one person: a member or a worker from outside."
+msgstr "Hitamo umuntu umwe: umunyamuryango cyangwa umukozi wo hanze."
+
+msgid "This unit is in another building."
+msgstr "Iki gice kiri mu yindi nyubako."
+
+msgid "This place is archived."
+msgstr "Aha hantu harabitswe."
+
+msgid "This repair has moved on since. Open it again to see where it stands."
+msgstr ""
+"Uku gusana kwahindutse kuva icyo gihe. Ongera ukufungure urebe aho kugeze."
 
 msgid "New charge"
 msgstr "Amafaranga mashya yo kwishyura"
@@ -252,6 +281,15 @@ msgstr "Itangazo rishya"
 
 msgid "A change was not saved"
 msgstr "Impinduka ntiyabitswe"
+
+msgid "Repair update"
+msgstr "Amakuru mashya ku gusana"
+
+msgid "New repair request"
+msgstr "Icyifuzo gishya cyo gusana"
+
+msgid "Cost recorded"
+msgstr "Ikiguzi cyanditswe"
 
 msgid "Open the app to see the details."
 msgstr "Fungura porogaramu urebe ibisobanuro."
@@ -355,6 +393,9 @@ msgstr "Ohereza inyubako cyangwa igice, kimwe gusa."
 msgid "This place has a lease. Archive it instead."
 msgstr "Aha hantu hafite amasezerano y'ubukode. Habike aho kuhasiba."
 
+msgid "This place has repairs. Archive it instead."
+msgstr "Aha hantu hafite ibyasanwe. Habike aho kuhasiba."
+
 #, python-format
 msgid "A place can have at most %(count)s photos."
 msgstr "Ahantu hamwe hashobora kugira amafoto atarenze %(count)s."
@@ -404,9 +445,6 @@ msgstr "Ba nyirayo ni bo bonyine bashobora gusesa ibyanditswe by'amafaranga."
 
 msgid "This is more than the deposit held."
 msgstr "Ibi birenze ingwate ifashwe."
-
-msgid "A reversal cannot be reversed. Record a new entry instead."
-msgstr "Iseswa ntirishobora guseswa. Andika ikindi cyanditswe gishya."
 
 msgid "This entry was already reversed."
 msgstr "Iki cyanditswe cyamaze guseswa."
@@ -506,6 +544,9 @@ msgid "This lease has invoices or payments. End it instead."
 msgstr ""
 "Aya masezerano y'ubukode afite fagitire cyangwa ubwishyu. Yarangize aho "
 "kuyasiba."
+
+msgid "This lease has repairs. End it instead."
+msgstr "Aya masezerano y'ubukode afite ibyasanwe. Yarangize aho kuyasiba."
 
 msgid "Deposit records cannot be removed. Add a correction."
 msgstr "Ibyanditswe by'ingwate ntibishobora gusibwa. Ongeraho ikosora."

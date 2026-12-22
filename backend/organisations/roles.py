@@ -30,6 +30,9 @@ class Permission(models.TextChoices):
     REVERSE_MONEY = "reverse_money"
     # Messages to the tenants of a building: owners and managers.
     SEND_ANNOUNCEMENTS = "send_announcements"
+    # Every repair, to assign, change or cancel: owners and managers. Any member reports a
+    # problem, and whoever a repair is assigned to works on it (maintenance.workflow).
+    MANAGE_REPAIRS = "manage_repairs"
 
 
 ROLE_PERMISSIONS = {

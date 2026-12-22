@@ -87,9 +87,10 @@ def add():
 
     h2("6.8 Maintenance")
     features([
-        ("Repair requests", "Tenant reports a problem with photos, category and urgency.", "Tenants", "Phase 1"),
-        ("Assignment and status", "Assign to staff or a vendor; track assigned, in progress, done, confirmed.", "Landlords, staff", "Phase 1"),
-        ("Costs to expenses", "Repair costs are recorded against the building automatically.", "Landlords", "Phase 1"),
+        ("Repair requests", "Tenants report a problem in their home with photos, a category, its urgency and when someone may come in. Landlords, managers and staff report problems in any unit or common area, also without a connection.", "Tenants, landlords, staff", "Available"),
+        ("Assignment and status", "Assign to a team member or an outside worker (name and phone; the tenant sees the name only); track reported, assigned, in progress, done and confirmed, with notes and photos of the work. Everyone involved is told of each change in the app and on the phone.", "Landlords, staff", "Available"),
+        ("Confirmation and rating", "The tenant confirms the work is done, or says it is not fixed and the work starts again, and can rate it from 1 to 5 stars with a comment.", "Tenants", "Available"),
+        ("Costs to expenses", "Repair costs are recorded against the building as expenses in the ledger, also without a connection. A mistake is undone by a visible reversal, made only by the owner within 7 days, or by the platform team after that.", "Landlords", "Available"),
         ("Preventive schedules", "Recurring jobs such as tank cleaning, pest control or generator servicing.", "Landlords, staff", "Phase 2"),
         ("Vendor marketplace", "Verified tradespeople receive jobs, send quotes and are rated. Paying vendors in the app comes with the payment providers.", "Vendors, landlords", "Phase 2"),
     ])

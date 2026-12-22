@@ -15,8 +15,11 @@ OTHER_INCOME = "other_income"
 # What tenants already owed when the landlord started using the platform: not income of
 # the period it is entered in, so it stays out of income totals and tax reports.
 OPENING_BALANCES = "opening_balances"
+# What the landlord paid to repair a building or unit (expenses.Expense).
+REPAIR_COSTS = "repair_costs"
 
-# Cash, bank and mobile money are one account: each payment records how it was paid.
+# Cash, bank and mobile money are one account: each payment records how it was paid, and
+# money paid out (deposit refunds, expenses) leaves it the same way.
 ACCOUNT_TYPES = {
     MONEY_RECEIVED: "asset",
     DEPOSITS_HELD: "liability",
@@ -28,6 +31,12 @@ ACCOUNT_TYPES = {
     LATE_FEE_INCOME: "income",
     OTHER_INCOME: "income",
     OPENING_BALANCES: "equity",
+    REPAIR_COSTS: "expense",
+}
+
+# Per expense category, the account debited when it is paid (money received is credited).
+EXPENSE_ACCOUNTS = {
+    "repairs": REPAIR_COSTS,
 }
 
 # Per deposit entry kind: the ledger transaction kind, the account debited and the account

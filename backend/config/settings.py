@@ -33,6 +33,8 @@ INSTALLED_APPS = [
     "tenancies",
     "ledger",
     "billing",
+    "maintenance",
+    "expenses",
     "imports",
     "audit",
     "sync",

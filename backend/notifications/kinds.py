@@ -19,6 +19,7 @@ class Category(models.TextChoices):
     ACTIONS = "actions", "Actions needed"
     ACCOUNT = "account", "Account"
     ANNOUNCEMENTS = "announcements", "Announcements"
+    REPAIRS = "repairs", "Repairs"
 
 
 class Kind(models.TextChoices):
@@ -40,6 +41,32 @@ class Kind(models.TextChoices):
     LEASE_REMINDER = "lease_reminder", "Lease ending or notice deadline"
     ANNOUNCEMENT = "announcement", "Building announcement"
     CHANGE_REFUSED = "change_refused", "Offline change not saved"
+    REPAIR_REPORTED = "repair_reported", "Repair reported"
+    REPAIR_CHANGED = "repair_changed", "Repair details changed"
+    REPAIR_ASSIGNED = "repair_assigned", "Repair assigned"
+    REPAIR_STARTED = "repair_started", "Repair work started"
+    REPAIR_DONE = "repair_done", "Repair marked done"
+    REPAIR_CONFIRMED = "repair_confirmed", "Repair confirmed by the tenant"
+    REPAIR_NOT_FIXED = "repair_not_fixed", "Repair not fixed, says the tenant"
+    REPAIR_CANCELLED = "repair_cancelled", "Repair cancelled"
+    REPAIR_NOTE = "repair_note", "Note or photos added to a repair"
+    REPAIR_ACTION_REFUSED = "repair_action_refused", "Offline repair action not saved"
+    EXPENSE_RECORDED = "expense_recorded", "Cost recorded"
+
+
+# Every repair notification, which the app counts apart (the Repairs page's badge).
+REPAIR_KINDS = (
+    Kind.REPAIR_REPORTED,
+    Kind.REPAIR_CHANGED,
+    Kind.REPAIR_ASSIGNED,
+    Kind.REPAIR_STARTED,
+    Kind.REPAIR_DONE,
+    Kind.REPAIR_CONFIRMED,
+    Kind.REPAIR_NOT_FIXED,
+    Kind.REPAIR_CANCELLED,
+    Kind.REPAIR_NOTE,
+    Kind.REPAIR_ACTION_REFUSED,
+)
 
 
 CATEGORY_OF = {
@@ -61,6 +88,8 @@ CATEGORY_OF = {
     Kind.LEASE_REMINDER: Category.REMINDERS,
     Kind.ANNOUNCEMENT: Category.ANNOUNCEMENTS,
     Kind.CHANGE_REFUSED: Category.ACCOUNT,
+    **dict.fromkeys(REPAIR_KINDS, Category.REPAIRS),
+    Kind.EXPENSE_RECORDED: Category.MONEY,
 }
 
 PUSH_TITLES = {
@@ -82,6 +111,10 @@ PUSH_TITLES = {
     Kind.LEASE_REMINDER: _("Lease reminder"),
     Kind.ANNOUNCEMENT: _("New announcement"),
     Kind.CHANGE_REFUSED: _("A change was not saved"),
+    **dict.fromkeys(REPAIR_KINDS, _("Repair update")),
+    Kind.REPAIR_REPORTED: _("New repair request"),
+    Kind.REPAIR_ACTION_REFUSED: _("A change was not saved"),
+    Kind.EXPENSE_RECORDED: _("Cost recorded"),
 }
 
 PUSH_BODY = _("Open the app to see the details.")

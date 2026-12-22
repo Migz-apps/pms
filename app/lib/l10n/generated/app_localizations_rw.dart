@@ -120,16 +120,10 @@ class AppLocalizationsRw extends AppLocalizations {
   String get navLease => 'Amasezerano y\'ubukode';
 
   @override
-  String get navRequests => 'Ibisabwa';
-
-  @override
   String get navTasks => 'Imirimo';
 
   @override
   String get navBuildings => 'Inyubako';
-
-  @override
-  String get navMaintenance => 'Gusana';
 
   @override
   String get navStaff => 'Abakozi';
@@ -2306,4 +2300,482 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get announceNeedsConnection => 'Kohereza itangazo bisaba murandasi.';
+
+  @override
+  String get navRepairs => 'Gusana';
+
+  @override
+  String get repairCategoryWater => 'Amazi n\'amatiyo';
+
+  @override
+  String get repairCategoryElectricity => 'Amashanyarazi';
+
+  @override
+  String get repairCategoryAppliances => 'Ibikoresho byo mu nzu';
+
+  @override
+  String get repairCategoryOpenings => 'Inzugi, amadirishya n\'ingufuri';
+
+  @override
+  String get repairCategoryStructure => 'Inkuta, igisenge n\'amakaro';
+
+  @override
+  String get repairCategoryPests => 'Udukoko';
+
+  @override
+  String get repairCategoryCleaning => 'Isuku n\'imyanda';
+
+  @override
+  String get repairCategorySecurity => 'Umutekano';
+
+  @override
+  String get repairCategoryOther => 'Ibindi';
+
+  @override
+  String get repairUrgencyEmergency => 'Byihutirwa cyane';
+
+  @override
+  String get repairUrgencyEmergencyHint =>
+      'Hari akaga, amazi yarengeye, nta mazi cyangwa umuriro, cyangwa ntihafungika.';
+
+  @override
+  String get repairUrgencyUrgent => 'Byihutirwa';
+
+  @override
+  String get repairUrgencyUrgentHint => 'Bigomba gukorwa mu minsi mike.';
+
+  @override
+  String get repairUrgencyNormal => 'Bisanzwe';
+
+  @override
+  String get repairUrgencyNormalHint => 'Bishobora gutegereza igihe kiboneye.';
+
+  @override
+  String get repairStatusReported => 'Byatanzwe';
+
+  @override
+  String get repairStatusAssigned => 'Byahawe umuntu';
+
+  @override
+  String get repairStatusInProgress => 'Birakorwa';
+
+  @override
+  String get repairStatusDone => 'Byarangiye';
+
+  @override
+  String get repairStatusConfirmed => 'Byemejwe';
+
+  @override
+  String get repairStatusCancelled => 'Byahagaritswe';
+
+  @override
+  String repairsOpen(int count) {
+    return 'Bitararangira ($count)';
+  }
+
+  @override
+  String repairsClosed(int count) {
+    return 'Byarangiye ($count)';
+  }
+
+  @override
+  String get repairsEmptyTitle => 'Nta byo gusana';
+
+  @override
+  String get repairsEmptyText =>
+      'Ibibazo byatanzwe n\'abapangayi, abakozi cyangwa wowe bigaragara hano.';
+
+  @override
+  String get myRepairsEmptyText =>
+      'Tanga ikibazo cyo mu nzu yawe ukurikirane hano.';
+
+  @override
+  String get repairsNoneClosed => 'Nta byarangiye birahari.';
+
+  @override
+  String get repairReport => 'Tanga ikibazo';
+
+  @override
+  String get repairCommonAreas => 'Ahahuriweho';
+
+  @override
+  String repairReportedBy(String name, String date) {
+    return 'Byatanzwe na $name ku wa $date';
+  }
+
+  @override
+  String get repairFieldWhere => 'Aho ari';
+
+  @override
+  String get repairFieldCategory => 'Bijyanye n\'iki';
+
+  @override
+  String get repairFieldUrgency => 'Byihutirwa bingana iki';
+
+  @override
+  String get repairFieldDescription => 'Ikibazo ni iki';
+
+  @override
+  String get repairFieldDescriptionHint =>
+      'Urugero: robine yo mu gikoni ihora iva.';
+
+  @override
+  String get repairDescriptionNeeded => 'Vuga ikibazo icyo ari cyo.';
+
+  @override
+  String get repairFieldMayEnter =>
+      'Umuntu ashobora kwinjira umupangayi adahari';
+
+  @override
+  String get repairFieldMayEnterMine => 'Umuntu ashobora kwinjira ntahari';
+
+  @override
+  String get repairFieldVisitTimes => 'Igihe cyiza cyo kuza (si ngombwa)';
+
+  @override
+  String get repairFieldVisitTimesHint =>
+      'Urugero: mu minsi y\'akazi nyuma ya saa kumi n\'imwe';
+
+  @override
+  String get repairEditTitle => 'Hindura amakuru';
+
+  @override
+  String get repairMayEnterNo => 'Ari uko umupangayi ahari gusa';
+
+  @override
+  String get repairAssignedTo => 'Yahawe';
+
+  @override
+  String get repairNotAssigned => 'Ntiharahabwa umuntu';
+
+  @override
+  String get repairWorkerPhone => 'Telefone';
+
+  @override
+  String get repairPhotosProblem => 'Amafoto y\'ikibazo';
+
+  @override
+  String get repairPhotosWork => 'Amafoto y\'ibyakozwe';
+
+  @override
+  String get repairHistory => 'Amateka';
+
+  @override
+  String get repairActionAssign => 'Gena uzabikora';
+
+  @override
+  String get repairActionStart => 'Tangira akazi';
+
+  @override
+  String get repairActionDone => 'Emeza ko byarangiye';
+
+  @override
+  String get repairActionConfirm => 'Byakemutse';
+
+  @override
+  String get repairActionNotFixed => 'Ntibyakemutse';
+
+  @override
+  String get repairActionCancel => 'Hagarika gusana';
+
+  @override
+  String get repairActionNote => 'Ongeraho icyitonderwa';
+
+  @override
+  String repairHistoryReported(String name) {
+    return 'Byatanzwe na $name';
+  }
+
+  @override
+  String repairHistoryChanged(String name) {
+    return '$name yahinduye amakuru';
+  }
+
+  @override
+  String repairHistoryAssigned(String name, String assignee) {
+    return '$name yabihaye $assignee';
+  }
+
+  @override
+  String repairHistoryStarted(String name) {
+    return '$name yatangiye akazi';
+  }
+
+  @override
+  String repairHistoryDone(String name) {
+    return '$name yagaragaje ko byarangiye';
+  }
+
+  @override
+  String repairHistoryConfirmed(String name) {
+    return '$name yemeje ko byakemutse';
+  }
+
+  @override
+  String repairHistoryNotFixed(String name) {
+    return '$name yavuze ko bitakemutse';
+  }
+
+  @override
+  String repairHistoryCancelled(String name) {
+    return '$name yabihagaritse';
+  }
+
+  @override
+  String repairHistoryNote(String name) {
+    return '$name yongeyeho icyitonderwa';
+  }
+
+  @override
+  String get repairYou => 'Wowe';
+
+  @override
+  String repairRating(int rating) {
+    return 'Amanota: $rating kuri 5';
+  }
+
+  @override
+  String get repairWhy => 'Vuga impamvu';
+
+  @override
+  String get repairWhyNeeded => 'Vuga impamvu.';
+
+  @override
+  String get repairDoneNote => 'Ibyakozwe (si ngombwa)';
+
+  @override
+  String get repairAssignTitle => 'Ni nde uzabikora?';
+
+  @override
+  String get repairAssignMember => 'Umuntu wo mu ikipe yawe';
+
+  @override
+  String get repairAssignWorker => 'Umuntu wo hanze';
+
+  @override
+  String get repairWorkerName => 'Izina';
+
+  @override
+  String get repairWorkerNameNeeded => 'Andika izina rye.';
+
+  @override
+  String get repairWorkerPhoneOptional => 'Telefone (si ngombwa)';
+
+  @override
+  String get repairChooseMember => 'Hitamo umuntu.';
+
+  @override
+  String get repairConfirmTitle => 'Byakemutse?';
+
+  @override
+  String get repairRateLabel => 'Akazi kagenze gate? (si ngombwa)';
+
+  @override
+  String repairStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Inyenyeri $count',
+      one: 'Inyenyeri 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repairCommentOptional => 'Igitekerezo (si ngombwa)';
+
+  @override
+  String get repairCancelTitle => 'Uhagarike uku gusana?';
+
+  @override
+  String get repairNotFixedTitle => 'Ni iki kikiri ikibazo?';
+
+  @override
+  String get repairDoneTitle => 'Wemeze ko gusana byarangiye?';
+
+  @override
+  String get repairCosts => 'Ibiguzi';
+
+  @override
+  String get repairCostsTotal => 'Igiteranyo';
+
+  @override
+  String get repairCostRecord => 'Andika ikiguzi';
+
+  @override
+  String get repairCostTitle => 'Ikiguzi cyo gusana';
+
+  @override
+  String get repairCostPaidTo => 'Yishyuwe (si ngombwa)';
+
+  @override
+  String get repairCostReverseTitle => 'Gusesa iki kiguzi?';
+
+  @override
+  String get repairCostsNone => 'Nta kiguzi cyanditswe.';
+
+  @override
+  String tenantHomeRepairs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Gusana $count kurakomeje',
+      one: 'Gusana 1 kurakomeje',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repairTenantDoneHint =>
+      'Akazi kagaragajwe ko karangiye. Byakemutse?';
+
+  @override
+  String get channelRepairs => 'Gusana';
+
+  @override
+  String get channelRepairsText => 'Ibyifuzo byo gusana n\'aho bigeze.';
+
+  @override
+  String get notifRepairReported => 'Icyifuzo gishya cyo gusana';
+
+  @override
+  String get notifRepairEmergency => 'Icyifuzo cyo gusana cyihutirwa cyane';
+
+  @override
+  String notifRepairReportedText(String category, String place, String name) {
+    return '$category kuri $place, byatanzwe na $name.';
+  }
+
+  @override
+  String notifRepairLoggedText(String category, String place) {
+    return 'Nyir\'inzu yanditse ikibazo cyo gusana kikureba: $category kuri $place.';
+  }
+
+  @override
+  String get notifRepairChanged => 'Amakuru yo gusana yahinduwe';
+
+  @override
+  String notifRepairChangedText(String category, String place, String name) {
+    return '$category kuri $place: $name yahinduye amakuru.';
+  }
+
+  @override
+  String get notifRepairAssigned => 'Wahawe ibyo gusana';
+
+  @override
+  String notifRepairPlaceText(String category, String place) {
+    return '$category kuri $place.';
+  }
+
+  @override
+  String get notifRepairMoved => 'Gusana byahawe undi muntu';
+
+  @override
+  String notifRepairMovedText(String category, String place, String assignee) {
+    return '$category kuri $place ubu byahawe $assignee.';
+  }
+
+  @override
+  String get notifRepairTenantAssigned => 'Gusana kwawe kwahawe umuntu';
+
+  @override
+  String notifRepairTenantAssignedText(
+    String assignee,
+    String category,
+    String place,
+  ) {
+    return '$assignee ni we uzakora $category kuri $place.';
+  }
+
+  @override
+  String get notifRepairStarted => 'Gusana byatangiye';
+
+  @override
+  String get notifRepairDone => 'Gusana byagaragajwe ko byarangiye';
+
+  @override
+  String notifRepairDoneByText(String category, String place, String name) {
+    return '$category kuri $place, na $name.';
+  }
+
+  @override
+  String get notifRepairDoneTenant => 'Gusana byarangiye: byakemutse?';
+
+  @override
+  String notifRepairDoneTenantText(String category, String place) {
+    return '$category kuri $place. Byemeze, cyangwa uvuge ko bitakemutse.';
+  }
+
+  @override
+  String get notifRepairConfirmed => 'Gusana byemejwe';
+
+  @override
+  String notifRepairConfirmedText(String category, String place) {
+    return '$category kuri $place: umupangayi yemeje ko byakemutse.';
+  }
+
+  @override
+  String get notifRepairNotFixed => 'Gusana ntibyakemutse';
+
+  @override
+  String notifRepairNoteText(String category, String place, String note) {
+    return '$category kuri $place: $note';
+  }
+
+  @override
+  String get notifRepairCancelled => 'Gusana byahagaritswe';
+
+  @override
+  String get notifRepairNote => 'Icyitonderwa gishya ku gusana';
+
+  @override
+  String get notifRepairPhotos => 'Amafoto mashya yo gusana';
+
+  @override
+  String notifRepairPhotosText(String name, String category, String place) {
+    return '$name yongeyeho amafoto: $category kuri $place.';
+  }
+
+  @override
+  String get notifRepairRefused => 'Ibyo wakoze ku gusana ntibyabitswe';
+
+  @override
+  String notifRepairRefusedText(
+    String category,
+    String place,
+    String status,
+    String action,
+  ) {
+    return '$category kuri $place ubu biri kuri \"$status\": \"$action\" wakoze nta murandasi ntibyabitswe.';
+  }
+
+  @override
+  String get notifExpenseRecorded => 'Ikiguzi cyo gusana cyanditswe';
+
+  @override
+  String notifExpenseRecordedText(
+    String amount,
+    String category,
+    String place,
+  ) {
+    return '$amount byishyuwe kuri $category kuri $place.';
+  }
+
+  @override
+  String get repairFieldBuilding => 'Inyubako';
+
+  @override
+  String get repairSend => 'Ohereza';
+
+  @override
+  String get repairDetails => 'Amakuru';
+
+  @override
+  String get repairGone => 'Uku gusana ntikukiri hano.';
+
+  @override
+  String get repairAccess => 'Kwinjira';
+
+  @override
+  String get repairSeeAll => 'Reba ibyo gusana';
 }

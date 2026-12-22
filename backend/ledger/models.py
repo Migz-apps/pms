@@ -30,12 +30,14 @@ class Account(BaseModel):
         LATE_FEE_INCOME = chart.LATE_FEE_INCOME, "Late fee income"
         OTHER_INCOME = chart.OTHER_INCOME, "Other income"
         OPENING_BALANCES = chart.OPENING_BALANCES, "Opening balances"
+        REPAIR_COSTS = chart.REPAIR_COSTS, "Repair costs"
 
     class Type(models.TextChoices):
         ASSET = "asset", "Asset"
         LIABILITY = "liability", "Liability"
         INCOME = "income", "Income"
         EQUITY = "equity", "Equity"
+        EXPENSE = "expense", "Expense"
 
     organisation = models.ForeignKey(
         Organisation, on_delete=models.PROTECT, related_name="ledger_accounts"
@@ -64,6 +66,7 @@ class LedgerTransaction(BaseModel):
         INVOICE = "invoice", "Invoice"
         CREDIT = "credit", "Credit"
         PAYMENT = "payment", "Payment"
+        EXPENSE = "expense", "Expense"
         REVERSAL = "reversal", "Reversal"
 
     organisation = models.ForeignKey(

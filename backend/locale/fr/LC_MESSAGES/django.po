@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pms-backend\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 17:50+0200\n"
+"POT-Creation-Date: 2026-12-22 14:44+0200\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -183,6 +183,11 @@ msgid "Enter a valid mobile number, e.g. 0788 123 456 or +250788123456."
 msgstr ""
 "Saisissez un numéro de mobile valide, par ex. 0788 123 456 ou +250788123456."
 
+msgid "A reversal cannot be reversed. Record a new entry instead."
+msgstr ""
+"Une contrepassation ne peut pas être contrepassée. Enregistrez plutôt une "
+"nouvelle écriture."
+
 msgid "This row could not be saved. Check it and try again."
 msgstr "Cette ligne n'a pas pu être enregistrée. Vérifiez-la et réessayez."
 
@@ -209,6 +214,31 @@ msgstr "La ligne %(row)s a ce contact pour un autre nom."
 #, python-format
 msgid "Choose one of: %(groups)s."
 msgstr "Choisissez parmi : %(groups)s."
+
+msgid "You cannot do this on this repair."
+msgstr "Vous ne pouvez pas faire cela sur cette réparation."
+
+msgid "This repair is finished: its photos can no longer change."
+msgstr "Cette réparation est terminée : ses photos ne peuvent plus changer."
+
+#, python-format
+msgid "Add at most %(count)s photos here."
+msgstr "Ajoutez au plus %(count)s photos ici."
+
+msgid "Say why."
+msgstr "Indiquez pourquoi."
+
+msgid "Choose one person: a member or a worker from outside."
+msgstr "Choisissez une seule personne : un membre ou un intervenant extérieur."
+
+msgid "This unit is in another building."
+msgstr "Ce logement ou local se trouve dans un autre bâtiment."
+
+msgid "This place is archived."
+msgstr "Ce lieu est archivé."
+
+msgid "This repair has moved on since. Open it again to see where it stands."
+msgstr "Cette réparation a évolué depuis. Rouvrez-la pour voir où elle en est."
 
 msgid "New charge"
 msgstr "Nouveau montant à payer"
@@ -257,6 +287,15 @@ msgstr "Nouvelle annonce"
 
 msgid "A change was not saved"
 msgstr "Une modification n'a pas été enregistrée"
+
+msgid "Repair update"
+msgstr "Mise à jour d'une réparation"
+
+msgid "New repair request"
+msgstr "Nouvelle demande de réparation"
+
+msgid "Cost recorded"
+msgstr "Coût enregistré"
 
 msgid "Open the app to see the details."
 msgstr "Ouvrez l'application pour voir les détails."
@@ -363,6 +402,9 @@ msgstr "Envoyez soit un bâtiment, soit un logement ou local."
 msgid "This place has a lease. Archive it instead."
 msgstr "Ce lieu a un bail. Archivez-le plutôt."
 
+msgid "This place has repairs. Archive it instead."
+msgstr "Ce lieu a des réparations. Archivez-le plutôt."
+
 #, python-format
 msgid "A place can have at most %(count)s photos."
 msgstr "Un lieu peut avoir au plus %(count)s photos."
@@ -412,11 +454,6 @@ msgstr "Seuls les propriétaires peuvent contrepasser des écritures d'argent."
 
 msgid "This is more than the deposit held."
 msgstr "C'est plus que la caution détenue."
-
-msgid "A reversal cannot be reversed. Record a new entry instead."
-msgstr ""
-"Une contrepassation ne peut pas être contrepassée. Enregistrez plutôt une "
-"nouvelle écriture."
 
 msgid "This entry was already reversed."
 msgstr "Cette écriture a déjà été contrepassée."
@@ -514,6 +551,9 @@ msgstr ""
 
 msgid "This lease has invoices or payments. End it instead."
 msgstr "Ce bail a des factures ou des paiements. Terminez-le plutôt."
+
+msgid "This lease has repairs. End it instead."
+msgstr "Ce bail a des réparations. Terminez-le plutôt."
 
 msgid "Deposit records cannot be removed. Add a correction."
 msgstr ""

@@ -45,6 +45,51 @@ const Map<String, Map<String, Object?>> _values = {
     'label': 'Kigali Heights',
     'fields': ['name'],
   },
+  'repair_reported': {
+    'category': 'water',
+    'urgency': 'emergency',
+    'by_name': 'Eric',
+  },
+  'repair_changed': {'category': 'water', 'by_name': 'Jean'},
+  'repair_assigned': {
+    'category': 'water',
+    'assignee_name': 'Claude',
+    'by_name': 'Jean',
+  },
+  'repair_started': {'category': 'water', 'by_name': 'Claude'},
+  'repair_done': {
+    'category': 'water',
+    'by_name': 'Claude',
+    'note': 'New washer.',
+  },
+  'repair_confirmed': {'category': 'water', 'rating': 4, 'by_name': 'Aline'},
+  'repair_not_fixed': {
+    'category': 'water',
+    'note': 'Still leaking.',
+    'by_name': 'Aline',
+  },
+  'repair_cancelled': {
+    'category': 'water',
+    'note': 'Reported twice.',
+    'by_name': 'Jean',
+  },
+  'repair_note': {
+    'category': 'water',
+    'note': 'After 5 pm.',
+    'by_name': 'Aline',
+  },
+  'repair_action_refused': {
+    'category': 'water',
+    'action': 'done',
+    'status': 'cancelled',
+    'note': 'New washer.',
+  },
+  'expense_recorded': {
+    'category': 'repairs',
+    'repair_category': 'water',
+    'amount': _money,
+    'paid_on': '2027-01-06',
+  },
   // Made by a newer server than this app knows.
   'from_a_newer_server': {},
 };

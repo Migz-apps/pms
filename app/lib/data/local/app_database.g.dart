@@ -9983,6 +9983,3099 @@ class NotificationsCompanion extends UpdateCompanion<LocalNotification> {
   }
 }
 
+class $RepairRequestsTable extends RepairRequests
+    with TableInfo<$RepairRequestsTable, LocalRepair> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RepairRequestsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _buildingIdMeta = const VerificationMeta(
+    'buildingId',
+  );
+  @override
+  late final GeneratedColumn<String> buildingId = GeneratedColumn<String>(
+    'building_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitIdMeta = const VerificationMeta('unitId');
+  @override
+  late final GeneratedColumn<String> unitId = GeneratedColumn<String>(
+    'unit_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _leaseIdMeta = const VerificationMeta(
+    'leaseId',
+  );
+  @override
+  late final GeneratedColumn<String> leaseId = GeneratedColumn<String>(
+    'lease_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _reportedByIdMeta = const VerificationMeta(
+    'reportedById',
+  );
+  @override
+  late final GeneratedColumn<String> reportedById = GeneratedColumn<String>(
+    'reported_by_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _reportedByNameMeta = const VerificationMeta(
+    'reportedByName',
+  );
+  @override
+  late final GeneratedColumn<String> reportedByName = GeneratedColumn<String>(
+    'reported_by_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _categoryMeta = const VerificationMeta(
+    'category',
+  );
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+    'category',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _urgencyMeta = const VerificationMeta(
+    'urgency',
+  );
+  @override
+  late final GeneratedColumn<String> urgency = GeneratedColumn<String>(
+    'urgency',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _mayEnterMeta = const VerificationMeta(
+    'mayEnter',
+  );
+  @override
+  late final GeneratedColumn<bool> mayEnter = GeneratedColumn<bool>(
+    'may_enter',
+    aliasedName,
+    true,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("may_enter" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _visitTimesMeta = const VerificationMeta(
+    'visitTimes',
+  );
+  @override
+  late final GeneratedColumn<String> visitTimes = GeneratedColumn<String>(
+    'visit_times',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _assigneeIdMeta = const VerificationMeta(
+    'assigneeId',
+  );
+  @override
+  late final GeneratedColumn<String> assigneeId = GeneratedColumn<String>(
+    'assignee_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _assigneeNameMeta = const VerificationMeta(
+    'assigneeName',
+  );
+  @override
+  late final GeneratedColumn<String> assigneeName = GeneratedColumn<String>(
+    'assignee_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _workerPhoneMeta = const VerificationMeta(
+    'workerPhone',
+  );
+  @override
+  late final GeneratedColumn<String> workerPhone = GeneratedColumn<String>(
+    'worker_phone',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ratingMeta = const VerificationMeta('rating');
+  @override
+  late final GeneratedColumn<int> rating = GeneratedColumn<int>(
+    'rating',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ratingCommentMeta = const VerificationMeta(
+    'ratingComment',
+  );
+  @override
+  late final GeneratedColumn<String> ratingComment = GeneratedColumn<String>(
+    'rating_comment',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    buildingId,
+    unitId,
+    leaseId,
+    reportedById,
+    reportedByName,
+    category,
+    urgency,
+    description,
+    mayEnter,
+    visitTimes,
+    status,
+    assigneeId,
+    assigneeName,
+    workerPhone,
+    rating,
+    ratingComment,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'repair_requests';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalRepair> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('building_id')) {
+      context.handle(
+        _buildingIdMeta,
+        buildingId.isAcceptableOrUnknown(data['building_id']!, _buildingIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_buildingIdMeta);
+    }
+    if (data.containsKey('unit_id')) {
+      context.handle(
+        _unitIdMeta,
+        unitId.isAcceptableOrUnknown(data['unit_id']!, _unitIdMeta),
+      );
+    }
+    if (data.containsKey('lease_id')) {
+      context.handle(
+        _leaseIdMeta,
+        leaseId.isAcceptableOrUnknown(data['lease_id']!, _leaseIdMeta),
+      );
+    }
+    if (data.containsKey('reported_by_id')) {
+      context.handle(
+        _reportedByIdMeta,
+        reportedById.isAcceptableOrUnknown(
+          data['reported_by_id']!,
+          _reportedByIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reported_by_name')) {
+      context.handle(
+        _reportedByNameMeta,
+        reportedByName.isAcceptableOrUnknown(
+          data['reported_by_name']!,
+          _reportedByNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('category')) {
+      context.handle(
+        _categoryMeta,
+        category.isAcceptableOrUnknown(data['category']!, _categoryMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryMeta);
+    }
+    if (data.containsKey('urgency')) {
+      context.handle(
+        _urgencyMeta,
+        urgency.isAcceptableOrUnknown(data['urgency']!, _urgencyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_urgencyMeta);
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_descriptionMeta);
+    }
+    if (data.containsKey('may_enter')) {
+      context.handle(
+        _mayEnterMeta,
+        mayEnter.isAcceptableOrUnknown(data['may_enter']!, _mayEnterMeta),
+      );
+    }
+    if (data.containsKey('visit_times')) {
+      context.handle(
+        _visitTimesMeta,
+        visitTimes.isAcceptableOrUnknown(data['visit_times']!, _visitTimesMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('assignee_id')) {
+      context.handle(
+        _assigneeIdMeta,
+        assigneeId.isAcceptableOrUnknown(data['assignee_id']!, _assigneeIdMeta),
+      );
+    }
+    if (data.containsKey('assignee_name')) {
+      context.handle(
+        _assigneeNameMeta,
+        assigneeName.isAcceptableOrUnknown(
+          data['assignee_name']!,
+          _assigneeNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('worker_phone')) {
+      context.handle(
+        _workerPhoneMeta,
+        workerPhone.isAcceptableOrUnknown(
+          data['worker_phone']!,
+          _workerPhoneMeta,
+        ),
+      );
+    }
+    if (data.containsKey('rating')) {
+      context.handle(
+        _ratingMeta,
+        rating.isAcceptableOrUnknown(data['rating']!, _ratingMeta),
+      );
+    }
+    if (data.containsKey('rating_comment')) {
+      context.handle(
+        _ratingCommentMeta,
+        ratingComment.isAcceptableOrUnknown(
+          data['rating_comment']!,
+          _ratingCommentMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalRepair map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalRepair(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      buildingId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}building_id'],
+      )!,
+      unitId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit_id'],
+      ),
+      leaseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lease_id'],
+      ),
+      reportedById: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reported_by_id'],
+      ),
+      reportedByName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reported_by_name'],
+      )!,
+      category: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category'],
+      )!,
+      urgency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}urgency'],
+      )!,
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      )!,
+      mayEnter: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}may_enter'],
+      ),
+      visitTimes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}visit_times'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      assigneeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}assignee_id'],
+      ),
+      assigneeName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}assignee_name'],
+      )!,
+      workerPhone: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}worker_phone'],
+      ),
+      rating: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rating'],
+      ),
+      ratingComment: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}rating_comment'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $RepairRequestsTable createAlias(String alias) {
+    return $RepairRequestsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalRepair extends DataClass implements Insertable<LocalRepair> {
+  final String id;
+  final String organisationId;
+  final String buildingId;
+  final String? unitId;
+
+  /// The lease running in the unit when it was reported; set by the server.
+  final String? leaseId;
+  final String? reportedById;
+  final String reportedByName;
+  final String category;
+  final String urgency;
+  final String description;
+  final bool? mayEnter;
+  final String visitTimes;
+  final String status;
+
+  /// A member's user ID, or none for a worker from outside (named below).
+  final String? assigneeId;
+  final String assigneeName;
+  final String? workerPhone;
+  final int? rating;
+  final String ratingComment;
+
+  /// When it was reported (ms).
+  final int createdAt;
+  const LocalRepair({
+    required this.id,
+    required this.organisationId,
+    required this.buildingId,
+    this.unitId,
+    this.leaseId,
+    this.reportedById,
+    required this.reportedByName,
+    required this.category,
+    required this.urgency,
+    required this.description,
+    this.mayEnter,
+    required this.visitTimes,
+    required this.status,
+    this.assigneeId,
+    required this.assigneeName,
+    this.workerPhone,
+    this.rating,
+    required this.ratingComment,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    map['building_id'] = Variable<String>(buildingId);
+    if (!nullToAbsent || unitId != null) {
+      map['unit_id'] = Variable<String>(unitId);
+    }
+    if (!nullToAbsent || leaseId != null) {
+      map['lease_id'] = Variable<String>(leaseId);
+    }
+    if (!nullToAbsent || reportedById != null) {
+      map['reported_by_id'] = Variable<String>(reportedById);
+    }
+    map['reported_by_name'] = Variable<String>(reportedByName);
+    map['category'] = Variable<String>(category);
+    map['urgency'] = Variable<String>(urgency);
+    map['description'] = Variable<String>(description);
+    if (!nullToAbsent || mayEnter != null) {
+      map['may_enter'] = Variable<bool>(mayEnter);
+    }
+    map['visit_times'] = Variable<String>(visitTimes);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || assigneeId != null) {
+      map['assignee_id'] = Variable<String>(assigneeId);
+    }
+    map['assignee_name'] = Variable<String>(assigneeName);
+    if (!nullToAbsent || workerPhone != null) {
+      map['worker_phone'] = Variable<String>(workerPhone);
+    }
+    if (!nullToAbsent || rating != null) {
+      map['rating'] = Variable<int>(rating);
+    }
+    map['rating_comment'] = Variable<String>(ratingComment);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  RepairRequestsCompanion toCompanion(bool nullToAbsent) {
+    return RepairRequestsCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      buildingId: Value(buildingId),
+      unitId: unitId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(unitId),
+      leaseId: leaseId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(leaseId),
+      reportedById: reportedById == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reportedById),
+      reportedByName: Value(reportedByName),
+      category: Value(category),
+      urgency: Value(urgency),
+      description: Value(description),
+      mayEnter: mayEnter == null && nullToAbsent
+          ? const Value.absent()
+          : Value(mayEnter),
+      visitTimes: Value(visitTimes),
+      status: Value(status),
+      assigneeId: assigneeId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(assigneeId),
+      assigneeName: Value(assigneeName),
+      workerPhone: workerPhone == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workerPhone),
+      rating: rating == null && nullToAbsent
+          ? const Value.absent()
+          : Value(rating),
+      ratingComment: Value(ratingComment),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory LocalRepair.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalRepair(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      buildingId: serializer.fromJson<String>(json['buildingId']),
+      unitId: serializer.fromJson<String?>(json['unitId']),
+      leaseId: serializer.fromJson<String?>(json['leaseId']),
+      reportedById: serializer.fromJson<String?>(json['reportedById']),
+      reportedByName: serializer.fromJson<String>(json['reportedByName']),
+      category: serializer.fromJson<String>(json['category']),
+      urgency: serializer.fromJson<String>(json['urgency']),
+      description: serializer.fromJson<String>(json['description']),
+      mayEnter: serializer.fromJson<bool?>(json['mayEnter']),
+      visitTimes: serializer.fromJson<String>(json['visitTimes']),
+      status: serializer.fromJson<String>(json['status']),
+      assigneeId: serializer.fromJson<String?>(json['assigneeId']),
+      assigneeName: serializer.fromJson<String>(json['assigneeName']),
+      workerPhone: serializer.fromJson<String?>(json['workerPhone']),
+      rating: serializer.fromJson<int?>(json['rating']),
+      ratingComment: serializer.fromJson<String>(json['ratingComment']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'buildingId': serializer.toJson<String>(buildingId),
+      'unitId': serializer.toJson<String?>(unitId),
+      'leaseId': serializer.toJson<String?>(leaseId),
+      'reportedById': serializer.toJson<String?>(reportedById),
+      'reportedByName': serializer.toJson<String>(reportedByName),
+      'category': serializer.toJson<String>(category),
+      'urgency': serializer.toJson<String>(urgency),
+      'description': serializer.toJson<String>(description),
+      'mayEnter': serializer.toJson<bool?>(mayEnter),
+      'visitTimes': serializer.toJson<String>(visitTimes),
+      'status': serializer.toJson<String>(status),
+      'assigneeId': serializer.toJson<String?>(assigneeId),
+      'assigneeName': serializer.toJson<String>(assigneeName),
+      'workerPhone': serializer.toJson<String?>(workerPhone),
+      'rating': serializer.toJson<int?>(rating),
+      'ratingComment': serializer.toJson<String>(ratingComment),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  LocalRepair copyWith({
+    String? id,
+    String? organisationId,
+    String? buildingId,
+    Value<String?> unitId = const Value.absent(),
+    Value<String?> leaseId = const Value.absent(),
+    Value<String?> reportedById = const Value.absent(),
+    String? reportedByName,
+    String? category,
+    String? urgency,
+    String? description,
+    Value<bool?> mayEnter = const Value.absent(),
+    String? visitTimes,
+    String? status,
+    Value<String?> assigneeId = const Value.absent(),
+    String? assigneeName,
+    Value<String?> workerPhone = const Value.absent(),
+    Value<int?> rating = const Value.absent(),
+    String? ratingComment,
+    int? createdAt,
+  }) => LocalRepair(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    buildingId: buildingId ?? this.buildingId,
+    unitId: unitId.present ? unitId.value : this.unitId,
+    leaseId: leaseId.present ? leaseId.value : this.leaseId,
+    reportedById: reportedById.present ? reportedById.value : this.reportedById,
+    reportedByName: reportedByName ?? this.reportedByName,
+    category: category ?? this.category,
+    urgency: urgency ?? this.urgency,
+    description: description ?? this.description,
+    mayEnter: mayEnter.present ? mayEnter.value : this.mayEnter,
+    visitTimes: visitTimes ?? this.visitTimes,
+    status: status ?? this.status,
+    assigneeId: assigneeId.present ? assigneeId.value : this.assigneeId,
+    assigneeName: assigneeName ?? this.assigneeName,
+    workerPhone: workerPhone.present ? workerPhone.value : this.workerPhone,
+    rating: rating.present ? rating.value : this.rating,
+    ratingComment: ratingComment ?? this.ratingComment,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  LocalRepair copyWithCompanion(RepairRequestsCompanion data) {
+    return LocalRepair(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      buildingId: data.buildingId.present
+          ? data.buildingId.value
+          : this.buildingId,
+      unitId: data.unitId.present ? data.unitId.value : this.unitId,
+      leaseId: data.leaseId.present ? data.leaseId.value : this.leaseId,
+      reportedById: data.reportedById.present
+          ? data.reportedById.value
+          : this.reportedById,
+      reportedByName: data.reportedByName.present
+          ? data.reportedByName.value
+          : this.reportedByName,
+      category: data.category.present ? data.category.value : this.category,
+      urgency: data.urgency.present ? data.urgency.value : this.urgency,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      mayEnter: data.mayEnter.present ? data.mayEnter.value : this.mayEnter,
+      visitTimes: data.visitTimes.present
+          ? data.visitTimes.value
+          : this.visitTimes,
+      status: data.status.present ? data.status.value : this.status,
+      assigneeId: data.assigneeId.present
+          ? data.assigneeId.value
+          : this.assigneeId,
+      assigneeName: data.assigneeName.present
+          ? data.assigneeName.value
+          : this.assigneeName,
+      workerPhone: data.workerPhone.present
+          ? data.workerPhone.value
+          : this.workerPhone,
+      rating: data.rating.present ? data.rating.value : this.rating,
+      ratingComment: data.ratingComment.present
+          ? data.ratingComment.value
+          : this.ratingComment,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalRepair(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('buildingId: $buildingId, ')
+          ..write('unitId: $unitId, ')
+          ..write('leaseId: $leaseId, ')
+          ..write('reportedById: $reportedById, ')
+          ..write('reportedByName: $reportedByName, ')
+          ..write('category: $category, ')
+          ..write('urgency: $urgency, ')
+          ..write('description: $description, ')
+          ..write('mayEnter: $mayEnter, ')
+          ..write('visitTimes: $visitTimes, ')
+          ..write('status: $status, ')
+          ..write('assigneeId: $assigneeId, ')
+          ..write('assigneeName: $assigneeName, ')
+          ..write('workerPhone: $workerPhone, ')
+          ..write('rating: $rating, ')
+          ..write('ratingComment: $ratingComment, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    buildingId,
+    unitId,
+    leaseId,
+    reportedById,
+    reportedByName,
+    category,
+    urgency,
+    description,
+    mayEnter,
+    visitTimes,
+    status,
+    assigneeId,
+    assigneeName,
+    workerPhone,
+    rating,
+    ratingComment,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalRepair &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.buildingId == this.buildingId &&
+          other.unitId == this.unitId &&
+          other.leaseId == this.leaseId &&
+          other.reportedById == this.reportedById &&
+          other.reportedByName == this.reportedByName &&
+          other.category == this.category &&
+          other.urgency == this.urgency &&
+          other.description == this.description &&
+          other.mayEnter == this.mayEnter &&
+          other.visitTimes == this.visitTimes &&
+          other.status == this.status &&
+          other.assigneeId == this.assigneeId &&
+          other.assigneeName == this.assigneeName &&
+          other.workerPhone == this.workerPhone &&
+          other.rating == this.rating &&
+          other.ratingComment == this.ratingComment &&
+          other.createdAt == this.createdAt);
+}
+
+class RepairRequestsCompanion extends UpdateCompanion<LocalRepair> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String> buildingId;
+  final Value<String?> unitId;
+  final Value<String?> leaseId;
+  final Value<String?> reportedById;
+  final Value<String> reportedByName;
+  final Value<String> category;
+  final Value<String> urgency;
+  final Value<String> description;
+  final Value<bool?> mayEnter;
+  final Value<String> visitTimes;
+  final Value<String> status;
+  final Value<String?> assigneeId;
+  final Value<String> assigneeName;
+  final Value<String?> workerPhone;
+  final Value<int?> rating;
+  final Value<String> ratingComment;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const RepairRequestsCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.buildingId = const Value.absent(),
+    this.unitId = const Value.absent(),
+    this.leaseId = const Value.absent(),
+    this.reportedById = const Value.absent(),
+    this.reportedByName = const Value.absent(),
+    this.category = const Value.absent(),
+    this.urgency = const Value.absent(),
+    this.description = const Value.absent(),
+    this.mayEnter = const Value.absent(),
+    this.visitTimes = const Value.absent(),
+    this.status = const Value.absent(),
+    this.assigneeId = const Value.absent(),
+    this.assigneeName = const Value.absent(),
+    this.workerPhone = const Value.absent(),
+    this.rating = const Value.absent(),
+    this.ratingComment = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RepairRequestsCompanion.insert({
+    required String id,
+    required String organisationId,
+    required String buildingId,
+    this.unitId = const Value.absent(),
+    this.leaseId = const Value.absent(),
+    this.reportedById = const Value.absent(),
+    this.reportedByName = const Value.absent(),
+    required String category,
+    required String urgency,
+    required String description,
+    this.mayEnter = const Value.absent(),
+    this.visitTimes = const Value.absent(),
+    required String status,
+    this.assigneeId = const Value.absent(),
+    this.assigneeName = const Value.absent(),
+    this.workerPhone = const Value.absent(),
+    this.rating = const Value.absent(),
+    this.ratingComment = const Value.absent(),
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       buildingId = Value(buildingId),
+       category = Value(category),
+       urgency = Value(urgency),
+       description = Value(description),
+       status = Value(status),
+       createdAt = Value(createdAt);
+  static Insertable<LocalRepair> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? buildingId,
+    Expression<String>? unitId,
+    Expression<String>? leaseId,
+    Expression<String>? reportedById,
+    Expression<String>? reportedByName,
+    Expression<String>? category,
+    Expression<String>? urgency,
+    Expression<String>? description,
+    Expression<bool>? mayEnter,
+    Expression<String>? visitTimes,
+    Expression<String>? status,
+    Expression<String>? assigneeId,
+    Expression<String>? assigneeName,
+    Expression<String>? workerPhone,
+    Expression<int>? rating,
+    Expression<String>? ratingComment,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (buildingId != null) 'building_id': buildingId,
+      if (unitId != null) 'unit_id': unitId,
+      if (leaseId != null) 'lease_id': leaseId,
+      if (reportedById != null) 'reported_by_id': reportedById,
+      if (reportedByName != null) 'reported_by_name': reportedByName,
+      if (category != null) 'category': category,
+      if (urgency != null) 'urgency': urgency,
+      if (description != null) 'description': description,
+      if (mayEnter != null) 'may_enter': mayEnter,
+      if (visitTimes != null) 'visit_times': visitTimes,
+      if (status != null) 'status': status,
+      if (assigneeId != null) 'assignee_id': assigneeId,
+      if (assigneeName != null) 'assignee_name': assigneeName,
+      if (workerPhone != null) 'worker_phone': workerPhone,
+      if (rating != null) 'rating': rating,
+      if (ratingComment != null) 'rating_comment': ratingComment,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RepairRequestsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String>? buildingId,
+    Value<String?>? unitId,
+    Value<String?>? leaseId,
+    Value<String?>? reportedById,
+    Value<String>? reportedByName,
+    Value<String>? category,
+    Value<String>? urgency,
+    Value<String>? description,
+    Value<bool?>? mayEnter,
+    Value<String>? visitTimes,
+    Value<String>? status,
+    Value<String?>? assigneeId,
+    Value<String>? assigneeName,
+    Value<String?>? workerPhone,
+    Value<int?>? rating,
+    Value<String>? ratingComment,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return RepairRequestsCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      buildingId: buildingId ?? this.buildingId,
+      unitId: unitId ?? this.unitId,
+      leaseId: leaseId ?? this.leaseId,
+      reportedById: reportedById ?? this.reportedById,
+      reportedByName: reportedByName ?? this.reportedByName,
+      category: category ?? this.category,
+      urgency: urgency ?? this.urgency,
+      description: description ?? this.description,
+      mayEnter: mayEnter ?? this.mayEnter,
+      visitTimes: visitTimes ?? this.visitTimes,
+      status: status ?? this.status,
+      assigneeId: assigneeId ?? this.assigneeId,
+      assigneeName: assigneeName ?? this.assigneeName,
+      workerPhone: workerPhone ?? this.workerPhone,
+      rating: rating ?? this.rating,
+      ratingComment: ratingComment ?? this.ratingComment,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (buildingId.present) {
+      map['building_id'] = Variable<String>(buildingId.value);
+    }
+    if (unitId.present) {
+      map['unit_id'] = Variable<String>(unitId.value);
+    }
+    if (leaseId.present) {
+      map['lease_id'] = Variable<String>(leaseId.value);
+    }
+    if (reportedById.present) {
+      map['reported_by_id'] = Variable<String>(reportedById.value);
+    }
+    if (reportedByName.present) {
+      map['reported_by_name'] = Variable<String>(reportedByName.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (urgency.present) {
+      map['urgency'] = Variable<String>(urgency.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (mayEnter.present) {
+      map['may_enter'] = Variable<bool>(mayEnter.value);
+    }
+    if (visitTimes.present) {
+      map['visit_times'] = Variable<String>(visitTimes.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (assigneeId.present) {
+      map['assignee_id'] = Variable<String>(assigneeId.value);
+    }
+    if (assigneeName.present) {
+      map['assignee_name'] = Variable<String>(assigneeName.value);
+    }
+    if (workerPhone.present) {
+      map['worker_phone'] = Variable<String>(workerPhone.value);
+    }
+    if (rating.present) {
+      map['rating'] = Variable<int>(rating.value);
+    }
+    if (ratingComment.present) {
+      map['rating_comment'] = Variable<String>(ratingComment.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RepairRequestsCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('buildingId: $buildingId, ')
+          ..write('unitId: $unitId, ')
+          ..write('leaseId: $leaseId, ')
+          ..write('reportedById: $reportedById, ')
+          ..write('reportedByName: $reportedByName, ')
+          ..write('category: $category, ')
+          ..write('urgency: $urgency, ')
+          ..write('description: $description, ')
+          ..write('mayEnter: $mayEnter, ')
+          ..write('visitTimes: $visitTimes, ')
+          ..write('status: $status, ')
+          ..write('assigneeId: $assigneeId, ')
+          ..write('assigneeName: $assigneeName, ')
+          ..write('workerPhone: $workerPhone, ')
+          ..write('rating: $rating, ')
+          ..write('ratingComment: $ratingComment, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RepairUpdatesTable extends RepairUpdates
+    with TableInfo<$RepairUpdatesTable, LocalRepairUpdate> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RepairUpdatesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _repairIdMeta = const VerificationMeta(
+    'repairId',
+  );
+  @override
+  late final GeneratedColumn<String> repairId = GeneratedColumn<String>(
+    'repair_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _changesMeta = const VerificationMeta(
+    'changes',
+  );
+  @override
+  late final GeneratedColumn<String> changes = GeneratedColumn<String>(
+    'changes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
+  static const VerificationMeta _assigneeNameMeta = const VerificationMeta(
+    'assigneeName',
+  );
+  @override
+  late final GeneratedColumn<String> assigneeName = GeneratedColumn<String>(
+    'assignee_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _ratingMeta = const VerificationMeta('rating');
+  @override
+  late final GeneratedColumn<int> rating = GeneratedColumn<int>(
+    'rating',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _byNameMeta = const VerificationMeta('byName');
+  @override
+  late final GeneratedColumn<String> byName = GeneratedColumn<String>(
+    'by_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    repairId,
+    kind,
+    note,
+    changes,
+    assigneeName,
+    rating,
+    byName,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'repair_updates';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalRepairUpdate> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('repair_id')) {
+      context.handle(
+        _repairIdMeta,
+        repairId.isAcceptableOrUnknown(data['repair_id']!, _repairIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_repairIdMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('changes')) {
+      context.handle(
+        _changesMeta,
+        changes.isAcceptableOrUnknown(data['changes']!, _changesMeta),
+      );
+    }
+    if (data.containsKey('assignee_name')) {
+      context.handle(
+        _assigneeNameMeta,
+        assigneeName.isAcceptableOrUnknown(
+          data['assignee_name']!,
+          _assigneeNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('rating')) {
+      context.handle(
+        _ratingMeta,
+        rating.isAcceptableOrUnknown(data['rating']!, _ratingMeta),
+      );
+    }
+    if (data.containsKey('by_name')) {
+      context.handle(
+        _byNameMeta,
+        byName.isAcceptableOrUnknown(data['by_name']!, _byNameMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalRepairUpdate map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalRepairUpdate(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      repairId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}repair_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      )!,
+      changes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}changes'],
+      )!,
+      assigneeName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}assignee_name'],
+      )!,
+      rating: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rating'],
+      ),
+      byName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}by_name'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $RepairUpdatesTable createAlias(String alias) {
+    return $RepairUpdatesTable(attachedDatabase, alias);
+  }
+}
+
+class LocalRepairUpdate extends DataClass
+    implements Insertable<LocalRepairUpdate> {
+  final String id;
+  final String organisationId;
+  final String repairId;
+  final String kind;
+  final String note;
+
+  /// For "changed": {"field": [before, after]}, as JSON.
+  final String changes;
+  final String assigneeName;
+  final int? rating;
+  final String byName;
+  final int createdAt;
+  const LocalRepairUpdate({
+    required this.id,
+    required this.organisationId,
+    required this.repairId,
+    required this.kind,
+    required this.note,
+    required this.changes,
+    required this.assigneeName,
+    this.rating,
+    required this.byName,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    map['repair_id'] = Variable<String>(repairId);
+    map['kind'] = Variable<String>(kind);
+    map['note'] = Variable<String>(note);
+    map['changes'] = Variable<String>(changes);
+    map['assignee_name'] = Variable<String>(assigneeName);
+    if (!nullToAbsent || rating != null) {
+      map['rating'] = Variable<int>(rating);
+    }
+    map['by_name'] = Variable<String>(byName);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  RepairUpdatesCompanion toCompanion(bool nullToAbsent) {
+    return RepairUpdatesCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      repairId: Value(repairId),
+      kind: Value(kind),
+      note: Value(note),
+      changes: Value(changes),
+      assigneeName: Value(assigneeName),
+      rating: rating == null && nullToAbsent
+          ? const Value.absent()
+          : Value(rating),
+      byName: Value(byName),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory LocalRepairUpdate.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalRepairUpdate(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      repairId: serializer.fromJson<String>(json['repairId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      note: serializer.fromJson<String>(json['note']),
+      changes: serializer.fromJson<String>(json['changes']),
+      assigneeName: serializer.fromJson<String>(json['assigneeName']),
+      rating: serializer.fromJson<int?>(json['rating']),
+      byName: serializer.fromJson<String>(json['byName']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'repairId': serializer.toJson<String>(repairId),
+      'kind': serializer.toJson<String>(kind),
+      'note': serializer.toJson<String>(note),
+      'changes': serializer.toJson<String>(changes),
+      'assigneeName': serializer.toJson<String>(assigneeName),
+      'rating': serializer.toJson<int?>(rating),
+      'byName': serializer.toJson<String>(byName),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  LocalRepairUpdate copyWith({
+    String? id,
+    String? organisationId,
+    String? repairId,
+    String? kind,
+    String? note,
+    String? changes,
+    String? assigneeName,
+    Value<int?> rating = const Value.absent(),
+    String? byName,
+    int? createdAt,
+  }) => LocalRepairUpdate(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    repairId: repairId ?? this.repairId,
+    kind: kind ?? this.kind,
+    note: note ?? this.note,
+    changes: changes ?? this.changes,
+    assigneeName: assigneeName ?? this.assigneeName,
+    rating: rating.present ? rating.value : this.rating,
+    byName: byName ?? this.byName,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  LocalRepairUpdate copyWithCompanion(RepairUpdatesCompanion data) {
+    return LocalRepairUpdate(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      repairId: data.repairId.present ? data.repairId.value : this.repairId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      note: data.note.present ? data.note.value : this.note,
+      changes: data.changes.present ? data.changes.value : this.changes,
+      assigneeName: data.assigneeName.present
+          ? data.assigneeName.value
+          : this.assigneeName,
+      rating: data.rating.present ? data.rating.value : this.rating,
+      byName: data.byName.present ? data.byName.value : this.byName,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalRepairUpdate(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('repairId: $repairId, ')
+          ..write('kind: $kind, ')
+          ..write('note: $note, ')
+          ..write('changes: $changes, ')
+          ..write('assigneeName: $assigneeName, ')
+          ..write('rating: $rating, ')
+          ..write('byName: $byName, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    repairId,
+    kind,
+    note,
+    changes,
+    assigneeName,
+    rating,
+    byName,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalRepairUpdate &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.repairId == this.repairId &&
+          other.kind == this.kind &&
+          other.note == this.note &&
+          other.changes == this.changes &&
+          other.assigneeName == this.assigneeName &&
+          other.rating == this.rating &&
+          other.byName == this.byName &&
+          other.createdAt == this.createdAt);
+}
+
+class RepairUpdatesCompanion extends UpdateCompanion<LocalRepairUpdate> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String> repairId;
+  final Value<String> kind;
+  final Value<String> note;
+  final Value<String> changes;
+  final Value<String> assigneeName;
+  final Value<int?> rating;
+  final Value<String> byName;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const RepairUpdatesCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.repairId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.note = const Value.absent(),
+    this.changes = const Value.absent(),
+    this.assigneeName = const Value.absent(),
+    this.rating = const Value.absent(),
+    this.byName = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RepairUpdatesCompanion.insert({
+    required String id,
+    required String organisationId,
+    required String repairId,
+    required String kind,
+    this.note = const Value.absent(),
+    this.changes = const Value.absent(),
+    this.assigneeName = const Value.absent(),
+    this.rating = const Value.absent(),
+    this.byName = const Value.absent(),
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       repairId = Value(repairId),
+       kind = Value(kind),
+       createdAt = Value(createdAt);
+  static Insertable<LocalRepairUpdate> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? repairId,
+    Expression<String>? kind,
+    Expression<String>? note,
+    Expression<String>? changes,
+    Expression<String>? assigneeName,
+    Expression<int>? rating,
+    Expression<String>? byName,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (repairId != null) 'repair_id': repairId,
+      if (kind != null) 'kind': kind,
+      if (note != null) 'note': note,
+      if (changes != null) 'changes': changes,
+      if (assigneeName != null) 'assignee_name': assigneeName,
+      if (rating != null) 'rating': rating,
+      if (byName != null) 'by_name': byName,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RepairUpdatesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String>? repairId,
+    Value<String>? kind,
+    Value<String>? note,
+    Value<String>? changes,
+    Value<String>? assigneeName,
+    Value<int?>? rating,
+    Value<String>? byName,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return RepairUpdatesCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      repairId: repairId ?? this.repairId,
+      kind: kind ?? this.kind,
+      note: note ?? this.note,
+      changes: changes ?? this.changes,
+      assigneeName: assigneeName ?? this.assigneeName,
+      rating: rating ?? this.rating,
+      byName: byName ?? this.byName,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (repairId.present) {
+      map['repair_id'] = Variable<String>(repairId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (changes.present) {
+      map['changes'] = Variable<String>(changes.value);
+    }
+    if (assigneeName.present) {
+      map['assignee_name'] = Variable<String>(assigneeName.value);
+    }
+    if (rating.present) {
+      map['rating'] = Variable<int>(rating.value);
+    }
+    if (byName.present) {
+      map['by_name'] = Variable<String>(byName.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RepairUpdatesCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('repairId: $repairId, ')
+          ..write('kind: $kind, ')
+          ..write('note: $note, ')
+          ..write('changes: $changes, ')
+          ..write('assigneeName: $assigneeName, ')
+          ..write('rating: $rating, ')
+          ..write('byName: $byName, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RepairPhotosTable extends RepairPhotos
+    with TableInfo<$RepairPhotosTable, LocalRepairPhoto> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RepairPhotosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _repairIdMeta = const VerificationMeta(
+    'repairId',
+  );
+  @override
+  late final GeneratedColumn<String> repairId = GeneratedColumn<String>(
+    'repair_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stageMeta = const VerificationMeta('stage');
+  @override
+  late final GeneratedColumn<String> stage = GeneratedColumn<String>(
+    'stage',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _widthMeta = const VerificationMeta('width');
+  @override
+  late final GeneratedColumn<int> width = GeneratedColumn<int>(
+    'width',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _heightMeta = const VerificationMeta('height');
+  @override
+  late final GeneratedColumn<int> height = GeneratedColumn<int>(
+    'height',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _uploadedByIdMeta = const VerificationMeta(
+    'uploadedById',
+  );
+  @override
+  late final GeneratedColumn<String> uploadedById = GeneratedColumn<String>(
+    'uploaded_by_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    repairId,
+    stage,
+    width,
+    height,
+    position,
+    uploadedById,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'repair_photos';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalRepairPhoto> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('repair_id')) {
+      context.handle(
+        _repairIdMeta,
+        repairId.isAcceptableOrUnknown(data['repair_id']!, _repairIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_repairIdMeta);
+    }
+    if (data.containsKey('stage')) {
+      context.handle(
+        _stageMeta,
+        stage.isAcceptableOrUnknown(data['stage']!, _stageMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stageMeta);
+    }
+    if (data.containsKey('width')) {
+      context.handle(
+        _widthMeta,
+        width.isAcceptableOrUnknown(data['width']!, _widthMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_widthMeta);
+    }
+    if (data.containsKey('height')) {
+      context.handle(
+        _heightMeta,
+        height.isAcceptableOrUnknown(data['height']!, _heightMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_heightMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('uploaded_by_id')) {
+      context.handle(
+        _uploadedByIdMeta,
+        uploadedById.isAcceptableOrUnknown(
+          data['uploaded_by_id']!,
+          _uploadedByIdMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalRepairPhoto map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalRepairPhoto(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      repairId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}repair_id'],
+      )!,
+      stage: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}stage'],
+      )!,
+      width: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}width'],
+      )!,
+      height: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}height'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      uploadedById: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uploaded_by_id'],
+      ),
+    );
+  }
+
+  @override
+  $RepairPhotosTable createAlias(String alias) {
+    return $RepairPhotosTable(attachedDatabase, alias);
+  }
+}
+
+class LocalRepairPhoto extends DataClass
+    implements Insertable<LocalRepairPhoto> {
+  final String id;
+  final String organisationId;
+  final String repairId;
+  final String stage;
+  final int width;
+  final int height;
+  final int position;
+  final String? uploadedById;
+  const LocalRepairPhoto({
+    required this.id,
+    required this.organisationId,
+    required this.repairId,
+    required this.stage,
+    required this.width,
+    required this.height,
+    required this.position,
+    this.uploadedById,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    map['repair_id'] = Variable<String>(repairId);
+    map['stage'] = Variable<String>(stage);
+    map['width'] = Variable<int>(width);
+    map['height'] = Variable<int>(height);
+    map['position'] = Variable<int>(position);
+    if (!nullToAbsent || uploadedById != null) {
+      map['uploaded_by_id'] = Variable<String>(uploadedById);
+    }
+    return map;
+  }
+
+  RepairPhotosCompanion toCompanion(bool nullToAbsent) {
+    return RepairPhotosCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      repairId: Value(repairId),
+      stage: Value(stage),
+      width: Value(width),
+      height: Value(height),
+      position: Value(position),
+      uploadedById: uploadedById == null && nullToAbsent
+          ? const Value.absent()
+          : Value(uploadedById),
+    );
+  }
+
+  factory LocalRepairPhoto.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalRepairPhoto(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      repairId: serializer.fromJson<String>(json['repairId']),
+      stage: serializer.fromJson<String>(json['stage']),
+      width: serializer.fromJson<int>(json['width']),
+      height: serializer.fromJson<int>(json['height']),
+      position: serializer.fromJson<int>(json['position']),
+      uploadedById: serializer.fromJson<String?>(json['uploadedById']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'repairId': serializer.toJson<String>(repairId),
+      'stage': serializer.toJson<String>(stage),
+      'width': serializer.toJson<int>(width),
+      'height': serializer.toJson<int>(height),
+      'position': serializer.toJson<int>(position),
+      'uploadedById': serializer.toJson<String?>(uploadedById),
+    };
+  }
+
+  LocalRepairPhoto copyWith({
+    String? id,
+    String? organisationId,
+    String? repairId,
+    String? stage,
+    int? width,
+    int? height,
+    int? position,
+    Value<String?> uploadedById = const Value.absent(),
+  }) => LocalRepairPhoto(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    repairId: repairId ?? this.repairId,
+    stage: stage ?? this.stage,
+    width: width ?? this.width,
+    height: height ?? this.height,
+    position: position ?? this.position,
+    uploadedById: uploadedById.present ? uploadedById.value : this.uploadedById,
+  );
+  LocalRepairPhoto copyWithCompanion(RepairPhotosCompanion data) {
+    return LocalRepairPhoto(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      repairId: data.repairId.present ? data.repairId.value : this.repairId,
+      stage: data.stage.present ? data.stage.value : this.stage,
+      width: data.width.present ? data.width.value : this.width,
+      height: data.height.present ? data.height.value : this.height,
+      position: data.position.present ? data.position.value : this.position,
+      uploadedById: data.uploadedById.present
+          ? data.uploadedById.value
+          : this.uploadedById,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalRepairPhoto(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('repairId: $repairId, ')
+          ..write('stage: $stage, ')
+          ..write('width: $width, ')
+          ..write('height: $height, ')
+          ..write('position: $position, ')
+          ..write('uploadedById: $uploadedById')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    repairId,
+    stage,
+    width,
+    height,
+    position,
+    uploadedById,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalRepairPhoto &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.repairId == this.repairId &&
+          other.stage == this.stage &&
+          other.width == this.width &&
+          other.height == this.height &&
+          other.position == this.position &&
+          other.uploadedById == this.uploadedById);
+}
+
+class RepairPhotosCompanion extends UpdateCompanion<LocalRepairPhoto> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String> repairId;
+  final Value<String> stage;
+  final Value<int> width;
+  final Value<int> height;
+  final Value<int> position;
+  final Value<String?> uploadedById;
+  final Value<int> rowid;
+  const RepairPhotosCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.repairId = const Value.absent(),
+    this.stage = const Value.absent(),
+    this.width = const Value.absent(),
+    this.height = const Value.absent(),
+    this.position = const Value.absent(),
+    this.uploadedById = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RepairPhotosCompanion.insert({
+    required String id,
+    required String organisationId,
+    required String repairId,
+    required String stage,
+    required int width,
+    required int height,
+    required int position,
+    this.uploadedById = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       repairId = Value(repairId),
+       stage = Value(stage),
+       width = Value(width),
+       height = Value(height),
+       position = Value(position);
+  static Insertable<LocalRepairPhoto> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? repairId,
+    Expression<String>? stage,
+    Expression<int>? width,
+    Expression<int>? height,
+    Expression<int>? position,
+    Expression<String>? uploadedById,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (repairId != null) 'repair_id': repairId,
+      if (stage != null) 'stage': stage,
+      if (width != null) 'width': width,
+      if (height != null) 'height': height,
+      if (position != null) 'position': position,
+      if (uploadedById != null) 'uploaded_by_id': uploadedById,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RepairPhotosCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String>? repairId,
+    Value<String>? stage,
+    Value<int>? width,
+    Value<int>? height,
+    Value<int>? position,
+    Value<String?>? uploadedById,
+    Value<int>? rowid,
+  }) {
+    return RepairPhotosCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      repairId: repairId ?? this.repairId,
+      stage: stage ?? this.stage,
+      width: width ?? this.width,
+      height: height ?? this.height,
+      position: position ?? this.position,
+      uploadedById: uploadedById ?? this.uploadedById,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (repairId.present) {
+      map['repair_id'] = Variable<String>(repairId.value);
+    }
+    if (stage.present) {
+      map['stage'] = Variable<String>(stage.value);
+    }
+    if (width.present) {
+      map['width'] = Variable<int>(width.value);
+    }
+    if (height.present) {
+      map['height'] = Variable<int>(height.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (uploadedById.present) {
+      map['uploaded_by_id'] = Variable<String>(uploadedById.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RepairPhotosCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('repairId: $repairId, ')
+          ..write('stage: $stage, ')
+          ..write('width: $width, ')
+          ..write('height: $height, ')
+          ..write('position: $position, ')
+          ..write('uploadedById: $uploadedById, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ExpensesTable extends Expenses
+    with TableInfo<$ExpensesTable, LocalExpense> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExpensesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _buildingIdMeta = const VerificationMeta(
+    'buildingId',
+  );
+  @override
+  late final GeneratedColumn<String> buildingId = GeneratedColumn<String>(
+    'building_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _unitIdMeta = const VerificationMeta('unitId');
+  @override
+  late final GeneratedColumn<String> unitId = GeneratedColumn<String>(
+    'unit_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _repairIdMeta = const VerificationMeta(
+    'repairId',
+  );
+  @override
+  late final GeneratedColumn<String> repairId = GeneratedColumn<String>(
+    'repair_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _categoryMeta = const VerificationMeta(
+    'category',
+  );
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+    'category',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<String> amount = GeneratedColumn<String>(
+    'amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta(
+    'currency',
+  );
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paidOnMeta = const VerificationMeta('paidOn');
+  @override
+  late final GeneratedColumn<String> paidOn = GeneratedColumn<String>(
+    'paid_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _methodMeta = const VerificationMeta('method');
+  @override
+  late final GeneratedColumn<String> method = GeneratedColumn<String>(
+    'method',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paidToMeta = const VerificationMeta('paidTo');
+  @override
+  late final GeneratedColumn<String> paidTo = GeneratedColumn<String>(
+    'paid_to',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _reversesMeta = const VerificationMeta(
+    'reverses',
+  );
+  @override
+  late final GeneratedColumn<String> reverses = GeneratedColumn<String>(
+    'reverses',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  @override
+  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
+    'reason',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _madeAtMeta = const VerificationMeta('madeAt');
+  @override
+  late final GeneratedColumn<int> madeAt = GeneratedColumn<int>(
+    'made_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    buildingId,
+    unitId,
+    repairId,
+    category,
+    amount,
+    currency,
+    paidOn,
+    method,
+    paidTo,
+    note,
+    reverses,
+    reason,
+    madeAt,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'expenses';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalExpense> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('building_id')) {
+      context.handle(
+        _buildingIdMeta,
+        buildingId.isAcceptableOrUnknown(data['building_id']!, _buildingIdMeta),
+      );
+    }
+    if (data.containsKey('unit_id')) {
+      context.handle(
+        _unitIdMeta,
+        unitId.isAcceptableOrUnknown(data['unit_id']!, _unitIdMeta),
+      );
+    }
+    if (data.containsKey('repair_id')) {
+      context.handle(
+        _repairIdMeta,
+        repairId.isAcceptableOrUnknown(data['repair_id']!, _repairIdMeta),
+      );
+    }
+    if (data.containsKey('category')) {
+      context.handle(
+        _categoryMeta,
+        category.isAcceptableOrUnknown(data['category']!, _categoryMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryMeta);
+    }
+    if (data.containsKey('amount')) {
+      context.handle(
+        _amountMeta,
+        amount.isAcceptableOrUnknown(data['amount']!, _amountMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_amountMeta);
+    }
+    if (data.containsKey('currency')) {
+      context.handle(
+        _currencyMeta,
+        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_currencyMeta);
+    }
+    if (data.containsKey('paid_on')) {
+      context.handle(
+        _paidOnMeta,
+        paidOn.isAcceptableOrUnknown(data['paid_on']!, _paidOnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_paidOnMeta);
+    }
+    if (data.containsKey('method')) {
+      context.handle(
+        _methodMeta,
+        method.isAcceptableOrUnknown(data['method']!, _methodMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_methodMeta);
+    }
+    if (data.containsKey('paid_to')) {
+      context.handle(
+        _paidToMeta,
+        paidTo.isAcceptableOrUnknown(data['paid_to']!, _paidToMeta),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('reverses')) {
+      context.handle(
+        _reversesMeta,
+        reverses.isAcceptableOrUnknown(data['reverses']!, _reversesMeta),
+      );
+    }
+    if (data.containsKey('reason')) {
+      context.handle(
+        _reasonMeta,
+        reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta),
+      );
+    }
+    if (data.containsKey('made_at')) {
+      context.handle(
+        _madeAtMeta,
+        madeAt.isAcceptableOrUnknown(data['made_at']!, _madeAtMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalExpense map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalExpense(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      buildingId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}building_id'],
+      ),
+      unitId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit_id'],
+      ),
+      repairId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}repair_id'],
+      ),
+      category: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category'],
+      )!,
+      amount: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}amount'],
+      )!,
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      )!,
+      paidOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}paid_on'],
+      )!,
+      method: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}method'],
+      )!,
+      paidTo: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}paid_to'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      )!,
+      reverses: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reverses'],
+      ),
+      reason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reason'],
+      )!,
+      madeAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}made_at'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ExpensesTable createAlias(String alias) {
+    return $ExpensesTable(attachedDatabase, alias);
+  }
+}
+
+class LocalExpense extends DataClass implements Insertable<LocalExpense> {
+  final String id;
+  final String organisationId;
+  final String? buildingId;
+  final String? unitId;
+  final String? repairId;
+  final String category;
+  final String amount;
+  final String currency;
+  final String paidOn;
+  final String method;
+  final String paidTo;
+  final String note;
+  final String? reverses;
+  final String reason;
+  final int? madeAt;
+  final int createdAt;
+  const LocalExpense({
+    required this.id,
+    required this.organisationId,
+    this.buildingId,
+    this.unitId,
+    this.repairId,
+    required this.category,
+    required this.amount,
+    required this.currency,
+    required this.paidOn,
+    required this.method,
+    required this.paidTo,
+    required this.note,
+    this.reverses,
+    required this.reason,
+    this.madeAt,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    if (!nullToAbsent || buildingId != null) {
+      map['building_id'] = Variable<String>(buildingId);
+    }
+    if (!nullToAbsent || unitId != null) {
+      map['unit_id'] = Variable<String>(unitId);
+    }
+    if (!nullToAbsent || repairId != null) {
+      map['repair_id'] = Variable<String>(repairId);
+    }
+    map['category'] = Variable<String>(category);
+    map['amount'] = Variable<String>(amount);
+    map['currency'] = Variable<String>(currency);
+    map['paid_on'] = Variable<String>(paidOn);
+    map['method'] = Variable<String>(method);
+    map['paid_to'] = Variable<String>(paidTo);
+    map['note'] = Variable<String>(note);
+    if (!nullToAbsent || reverses != null) {
+      map['reverses'] = Variable<String>(reverses);
+    }
+    map['reason'] = Variable<String>(reason);
+    if (!nullToAbsent || madeAt != null) {
+      map['made_at'] = Variable<int>(madeAt);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  ExpensesCompanion toCompanion(bool nullToAbsent) {
+    return ExpensesCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      buildingId: buildingId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(buildingId),
+      unitId: unitId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(unitId),
+      repairId: repairId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(repairId),
+      category: Value(category),
+      amount: Value(amount),
+      currency: Value(currency),
+      paidOn: Value(paidOn),
+      method: Value(method),
+      paidTo: Value(paidTo),
+      note: Value(note),
+      reverses: reverses == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reverses),
+      reason: Value(reason),
+      madeAt: madeAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(madeAt),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory LocalExpense.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalExpense(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      buildingId: serializer.fromJson<String?>(json['buildingId']),
+      unitId: serializer.fromJson<String?>(json['unitId']),
+      repairId: serializer.fromJson<String?>(json['repairId']),
+      category: serializer.fromJson<String>(json['category']),
+      amount: serializer.fromJson<String>(json['amount']),
+      currency: serializer.fromJson<String>(json['currency']),
+      paidOn: serializer.fromJson<String>(json['paidOn']),
+      method: serializer.fromJson<String>(json['method']),
+      paidTo: serializer.fromJson<String>(json['paidTo']),
+      note: serializer.fromJson<String>(json['note']),
+      reverses: serializer.fromJson<String?>(json['reverses']),
+      reason: serializer.fromJson<String>(json['reason']),
+      madeAt: serializer.fromJson<int?>(json['madeAt']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'buildingId': serializer.toJson<String?>(buildingId),
+      'unitId': serializer.toJson<String?>(unitId),
+      'repairId': serializer.toJson<String?>(repairId),
+      'category': serializer.toJson<String>(category),
+      'amount': serializer.toJson<String>(amount),
+      'currency': serializer.toJson<String>(currency),
+      'paidOn': serializer.toJson<String>(paidOn),
+      'method': serializer.toJson<String>(method),
+      'paidTo': serializer.toJson<String>(paidTo),
+      'note': serializer.toJson<String>(note),
+      'reverses': serializer.toJson<String?>(reverses),
+      'reason': serializer.toJson<String>(reason),
+      'madeAt': serializer.toJson<int?>(madeAt),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  LocalExpense copyWith({
+    String? id,
+    String? organisationId,
+    Value<String?> buildingId = const Value.absent(),
+    Value<String?> unitId = const Value.absent(),
+    Value<String?> repairId = const Value.absent(),
+    String? category,
+    String? amount,
+    String? currency,
+    String? paidOn,
+    String? method,
+    String? paidTo,
+    String? note,
+    Value<String?> reverses = const Value.absent(),
+    String? reason,
+    Value<int?> madeAt = const Value.absent(),
+    int? createdAt,
+  }) => LocalExpense(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    buildingId: buildingId.present ? buildingId.value : this.buildingId,
+    unitId: unitId.present ? unitId.value : this.unitId,
+    repairId: repairId.present ? repairId.value : this.repairId,
+    category: category ?? this.category,
+    amount: amount ?? this.amount,
+    currency: currency ?? this.currency,
+    paidOn: paidOn ?? this.paidOn,
+    method: method ?? this.method,
+    paidTo: paidTo ?? this.paidTo,
+    note: note ?? this.note,
+    reverses: reverses.present ? reverses.value : this.reverses,
+    reason: reason ?? this.reason,
+    madeAt: madeAt.present ? madeAt.value : this.madeAt,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  LocalExpense copyWithCompanion(ExpensesCompanion data) {
+    return LocalExpense(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      buildingId: data.buildingId.present
+          ? data.buildingId.value
+          : this.buildingId,
+      unitId: data.unitId.present ? data.unitId.value : this.unitId,
+      repairId: data.repairId.present ? data.repairId.value : this.repairId,
+      category: data.category.present ? data.category.value : this.category,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      paidOn: data.paidOn.present ? data.paidOn.value : this.paidOn,
+      method: data.method.present ? data.method.value : this.method,
+      paidTo: data.paidTo.present ? data.paidTo.value : this.paidTo,
+      note: data.note.present ? data.note.value : this.note,
+      reverses: data.reverses.present ? data.reverses.value : this.reverses,
+      reason: data.reason.present ? data.reason.value : this.reason,
+      madeAt: data.madeAt.present ? data.madeAt.value : this.madeAt,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalExpense(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('buildingId: $buildingId, ')
+          ..write('unitId: $unitId, ')
+          ..write('repairId: $repairId, ')
+          ..write('category: $category, ')
+          ..write('amount: $amount, ')
+          ..write('currency: $currency, ')
+          ..write('paidOn: $paidOn, ')
+          ..write('method: $method, ')
+          ..write('paidTo: $paidTo, ')
+          ..write('note: $note, ')
+          ..write('reverses: $reverses, ')
+          ..write('reason: $reason, ')
+          ..write('madeAt: $madeAt, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    buildingId,
+    unitId,
+    repairId,
+    category,
+    amount,
+    currency,
+    paidOn,
+    method,
+    paidTo,
+    note,
+    reverses,
+    reason,
+    madeAt,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalExpense &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.buildingId == this.buildingId &&
+          other.unitId == this.unitId &&
+          other.repairId == this.repairId &&
+          other.category == this.category &&
+          other.amount == this.amount &&
+          other.currency == this.currency &&
+          other.paidOn == this.paidOn &&
+          other.method == this.method &&
+          other.paidTo == this.paidTo &&
+          other.note == this.note &&
+          other.reverses == this.reverses &&
+          other.reason == this.reason &&
+          other.madeAt == this.madeAt &&
+          other.createdAt == this.createdAt);
+}
+
+class ExpensesCompanion extends UpdateCompanion<LocalExpense> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String?> buildingId;
+  final Value<String?> unitId;
+  final Value<String?> repairId;
+  final Value<String> category;
+  final Value<String> amount;
+  final Value<String> currency;
+  final Value<String> paidOn;
+  final Value<String> method;
+  final Value<String> paidTo;
+  final Value<String> note;
+  final Value<String?> reverses;
+  final Value<String> reason;
+  final Value<int?> madeAt;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const ExpensesCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.buildingId = const Value.absent(),
+    this.unitId = const Value.absent(),
+    this.repairId = const Value.absent(),
+    this.category = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.paidOn = const Value.absent(),
+    this.method = const Value.absent(),
+    this.paidTo = const Value.absent(),
+    this.note = const Value.absent(),
+    this.reverses = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.madeAt = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExpensesCompanion.insert({
+    required String id,
+    required String organisationId,
+    this.buildingId = const Value.absent(),
+    this.unitId = const Value.absent(),
+    this.repairId = const Value.absent(),
+    required String category,
+    required String amount,
+    required String currency,
+    required String paidOn,
+    required String method,
+    this.paidTo = const Value.absent(),
+    this.note = const Value.absent(),
+    this.reverses = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.madeAt = const Value.absent(),
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       category = Value(category),
+       amount = Value(amount),
+       currency = Value(currency),
+       paidOn = Value(paidOn),
+       method = Value(method),
+       createdAt = Value(createdAt);
+  static Insertable<LocalExpense> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? buildingId,
+    Expression<String>? unitId,
+    Expression<String>? repairId,
+    Expression<String>? category,
+    Expression<String>? amount,
+    Expression<String>? currency,
+    Expression<String>? paidOn,
+    Expression<String>? method,
+    Expression<String>? paidTo,
+    Expression<String>? note,
+    Expression<String>? reverses,
+    Expression<String>? reason,
+    Expression<int>? madeAt,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (buildingId != null) 'building_id': buildingId,
+      if (unitId != null) 'unit_id': unitId,
+      if (repairId != null) 'repair_id': repairId,
+      if (category != null) 'category': category,
+      if (amount != null) 'amount': amount,
+      if (currency != null) 'currency': currency,
+      if (paidOn != null) 'paid_on': paidOn,
+      if (method != null) 'method': method,
+      if (paidTo != null) 'paid_to': paidTo,
+      if (note != null) 'note': note,
+      if (reverses != null) 'reverses': reverses,
+      if (reason != null) 'reason': reason,
+      if (madeAt != null) 'made_at': madeAt,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExpensesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String?>? buildingId,
+    Value<String?>? unitId,
+    Value<String?>? repairId,
+    Value<String>? category,
+    Value<String>? amount,
+    Value<String>? currency,
+    Value<String>? paidOn,
+    Value<String>? method,
+    Value<String>? paidTo,
+    Value<String>? note,
+    Value<String?>? reverses,
+    Value<String>? reason,
+    Value<int?>? madeAt,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return ExpensesCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      buildingId: buildingId ?? this.buildingId,
+      unitId: unitId ?? this.unitId,
+      repairId: repairId ?? this.repairId,
+      category: category ?? this.category,
+      amount: amount ?? this.amount,
+      currency: currency ?? this.currency,
+      paidOn: paidOn ?? this.paidOn,
+      method: method ?? this.method,
+      paidTo: paidTo ?? this.paidTo,
+      note: note ?? this.note,
+      reverses: reverses ?? this.reverses,
+      reason: reason ?? this.reason,
+      madeAt: madeAt ?? this.madeAt,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (buildingId.present) {
+      map['building_id'] = Variable<String>(buildingId.value);
+    }
+    if (unitId.present) {
+      map['unit_id'] = Variable<String>(unitId.value);
+    }
+    if (repairId.present) {
+      map['repair_id'] = Variable<String>(repairId.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<String>(amount.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (paidOn.present) {
+      map['paid_on'] = Variable<String>(paidOn.value);
+    }
+    if (method.present) {
+      map['method'] = Variable<String>(method.value);
+    }
+    if (paidTo.present) {
+      map['paid_to'] = Variable<String>(paidTo.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (reverses.present) {
+      map['reverses'] = Variable<String>(reverses.value);
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (madeAt.present) {
+      map['made_at'] = Variable<int>(madeAt.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExpensesCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('buildingId: $buildingId, ')
+          ..write('unitId: $unitId, ')
+          ..write('repairId: $repairId, ')
+          ..write('category: $category, ')
+          ..write('amount: $amount, ')
+          ..write('currency: $currency, ')
+          ..write('paidOn: $paidOn, ')
+          ..write('method: $method, ')
+          ..write('paidTo: $paidTo, ')
+          ..write('note: $note, ')
+          ..write('reverses: $reverses, ')
+          ..write('reason: $reason, ')
+          ..write('madeAt: $madeAt, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $OutboxTable extends Outbox with TableInfo<$OutboxTable, QueuedChange> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -11279,6 +14372,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ReceiptsTable receipts = $ReceiptsTable(this);
   late final $ReversalsTable reversals = $ReversalsTable(this);
   late final $NotificationsTable notifications = $NotificationsTable(this);
+  late final $RepairRequestsTable repairRequests = $RepairRequestsTable(this);
+  late final $RepairUpdatesTable repairUpdates = $RepairUpdatesTable(this);
+  late final $RepairPhotosTable repairPhotos = $RepairPhotosTable(this);
+  late final $ExpensesTable expenses = $ExpensesTable(this);
   late final $OutboxTable outbox = $OutboxTable(this);
   late final $ParkedChangesTable parkedChanges = $ParkedChangesTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
@@ -11304,6 +14401,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     receipts,
     reversals,
     notifications,
+    repairRequests,
+    repairUpdates,
+    repairPhotos,
+    expenses,
     outbox,
     parkedChanges,
     settings,
@@ -16346,6 +19447,1505 @@ typedef $$NotificationsTableProcessedTableManager =
       LocalNotification,
       PrefetchHooks Function()
     >;
+typedef $$RepairRequestsTableCreateCompanionBuilder =
+    RepairRequestsCompanion Function({
+      required String id,
+      required String organisationId,
+      required String buildingId,
+      Value<String?> unitId,
+      Value<String?> leaseId,
+      Value<String?> reportedById,
+      Value<String> reportedByName,
+      required String category,
+      required String urgency,
+      required String description,
+      Value<bool?> mayEnter,
+      Value<String> visitTimes,
+      required String status,
+      Value<String?> assigneeId,
+      Value<String> assigneeName,
+      Value<String?> workerPhone,
+      Value<int?> rating,
+      Value<String> ratingComment,
+      required int createdAt,
+      Value<int> rowid,
+    });
+typedef $$RepairRequestsTableUpdateCompanionBuilder =
+    RepairRequestsCompanion Function({
+      Value<String> id,
+      Value<String> organisationId,
+      Value<String> buildingId,
+      Value<String?> unitId,
+      Value<String?> leaseId,
+      Value<String?> reportedById,
+      Value<String> reportedByName,
+      Value<String> category,
+      Value<String> urgency,
+      Value<String> description,
+      Value<bool?> mayEnter,
+      Value<String> visitTimes,
+      Value<String> status,
+      Value<String?> assigneeId,
+      Value<String> assigneeName,
+      Value<String?> workerPhone,
+      Value<int?> rating,
+      Value<String> ratingComment,
+      Value<int> createdAt,
+      Value<int> rowid,
+    });
+
+class $$RepairRequestsTableFilterComposer
+    extends Composer<_$AppDatabase, $RepairRequestsTable> {
+  $$RepairRequestsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unitId => $composableBuilder(
+    column: $table.unitId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get leaseId => $composableBuilder(
+    column: $table.leaseId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reportedById => $composableBuilder(
+    column: $table.reportedById,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reportedByName => $composableBuilder(
+    column: $table.reportedByName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get urgency => $composableBuilder(
+    column: $table.urgency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get mayEnter => $composableBuilder(
+    column: $table.mayEnter,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get visitTimes => $composableBuilder(
+    column: $table.visitTimes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get assigneeId => $composableBuilder(
+    column: $table.assigneeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get assigneeName => $composableBuilder(
+    column: $table.assigneeName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workerPhone => $composableBuilder(
+    column: $table.workerPhone,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get rating => $composableBuilder(
+    column: $table.rating,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ratingComment => $composableBuilder(
+    column: $table.ratingComment,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RepairRequestsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RepairRequestsTable> {
+  $$RepairRequestsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unitId => $composableBuilder(
+    column: $table.unitId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get leaseId => $composableBuilder(
+    column: $table.leaseId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reportedById => $composableBuilder(
+    column: $table.reportedById,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reportedByName => $composableBuilder(
+    column: $table.reportedByName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get urgency => $composableBuilder(
+    column: $table.urgency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get mayEnter => $composableBuilder(
+    column: $table.mayEnter,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get visitTimes => $composableBuilder(
+    column: $table.visitTimes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get assigneeId => $composableBuilder(
+    column: $table.assigneeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get assigneeName => $composableBuilder(
+    column: $table.assigneeName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workerPhone => $composableBuilder(
+    column: $table.workerPhone,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get rating => $composableBuilder(
+    column: $table.rating,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ratingComment => $composableBuilder(
+    column: $table.ratingComment,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RepairRequestsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RepairRequestsTable> {
+  $$RepairRequestsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get unitId =>
+      $composableBuilder(column: $table.unitId, builder: (column) => column);
+
+  GeneratedColumn<String> get leaseId =>
+      $composableBuilder(column: $table.leaseId, builder: (column) => column);
+
+  GeneratedColumn<String> get reportedById => $composableBuilder(
+    column: $table.reportedById,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reportedByName => $composableBuilder(
+    column: $table.reportedByName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<String> get urgency =>
+      $composableBuilder(column: $table.urgency, builder: (column) => column);
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get mayEnter =>
+      $composableBuilder(column: $table.mayEnter, builder: (column) => column);
+
+  GeneratedColumn<String> get visitTimes => $composableBuilder(
+    column: $table.visitTimes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get assigneeId => $composableBuilder(
+    column: $table.assigneeId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get assigneeName => $composableBuilder(
+    column: $table.assigneeName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get workerPhone => $composableBuilder(
+    column: $table.workerPhone,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get rating =>
+      $composableBuilder(column: $table.rating, builder: (column) => column);
+
+  GeneratedColumn<String> get ratingComment => $composableBuilder(
+    column: $table.ratingComment,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$RepairRequestsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RepairRequestsTable,
+          LocalRepair,
+          $$RepairRequestsTableFilterComposer,
+          $$RepairRequestsTableOrderingComposer,
+          $$RepairRequestsTableAnnotationComposer,
+          $$RepairRequestsTableCreateCompanionBuilder,
+          $$RepairRequestsTableUpdateCompanionBuilder,
+          (
+            LocalRepair,
+            BaseReferences<_$AppDatabase, $RepairRequestsTable, LocalRepair>,
+          ),
+          LocalRepair,
+          PrefetchHooks Function()
+        > {
+  $$RepairRequestsTableTableManager(
+    _$AppDatabase db,
+    $RepairRequestsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RepairRequestsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RepairRequestsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RepairRequestsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String> buildingId = const Value.absent(),
+                Value<String?> unitId = const Value.absent(),
+                Value<String?> leaseId = const Value.absent(),
+                Value<String?> reportedById = const Value.absent(),
+                Value<String> reportedByName = const Value.absent(),
+                Value<String> category = const Value.absent(),
+                Value<String> urgency = const Value.absent(),
+                Value<String> description = const Value.absent(),
+                Value<bool?> mayEnter = const Value.absent(),
+                Value<String> visitTimes = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String?> assigneeId = const Value.absent(),
+                Value<String> assigneeName = const Value.absent(),
+                Value<String?> workerPhone = const Value.absent(),
+                Value<int?> rating = const Value.absent(),
+                Value<String> ratingComment = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RepairRequestsCompanion(
+                id: id,
+                organisationId: organisationId,
+                buildingId: buildingId,
+                unitId: unitId,
+                leaseId: leaseId,
+                reportedById: reportedById,
+                reportedByName: reportedByName,
+                category: category,
+                urgency: urgency,
+                description: description,
+                mayEnter: mayEnter,
+                visitTimes: visitTimes,
+                status: status,
+                assigneeId: assigneeId,
+                assigneeName: assigneeName,
+                workerPhone: workerPhone,
+                rating: rating,
+                ratingComment: ratingComment,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                required String buildingId,
+                Value<String?> unitId = const Value.absent(),
+                Value<String?> leaseId = const Value.absent(),
+                Value<String?> reportedById = const Value.absent(),
+                Value<String> reportedByName = const Value.absent(),
+                required String category,
+                required String urgency,
+                required String description,
+                Value<bool?> mayEnter = const Value.absent(),
+                Value<String> visitTimes = const Value.absent(),
+                required String status,
+                Value<String?> assigneeId = const Value.absent(),
+                Value<String> assigneeName = const Value.absent(),
+                Value<String?> workerPhone = const Value.absent(),
+                Value<int?> rating = const Value.absent(),
+                Value<String> ratingComment = const Value.absent(),
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => RepairRequestsCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                buildingId: buildingId,
+                unitId: unitId,
+                leaseId: leaseId,
+                reportedById: reportedById,
+                reportedByName: reportedByName,
+                category: category,
+                urgency: urgency,
+                description: description,
+                mayEnter: mayEnter,
+                visitTimes: visitTimes,
+                status: status,
+                assigneeId: assigneeId,
+                assigneeName: assigneeName,
+                workerPhone: workerPhone,
+                rating: rating,
+                ratingComment: ratingComment,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RepairRequestsTable, LocalRepair>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RepairRequestsTable,
+                    LocalRepair
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RepairRequestsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RepairRequestsTable,
+      LocalRepair,
+      $$RepairRequestsTableFilterComposer,
+      $$RepairRequestsTableOrderingComposer,
+      $$RepairRequestsTableAnnotationComposer,
+      $$RepairRequestsTableCreateCompanionBuilder,
+      $$RepairRequestsTableUpdateCompanionBuilder,
+      (
+        LocalRepair,
+        BaseReferences<_$AppDatabase, $RepairRequestsTable, LocalRepair>,
+      ),
+      LocalRepair,
+      PrefetchHooks Function()
+    >;
+typedef $$RepairUpdatesTableCreateCompanionBuilder =
+    RepairUpdatesCompanion Function({
+      required String id,
+      required String organisationId,
+      required String repairId,
+      required String kind,
+      Value<String> note,
+      Value<String> changes,
+      Value<String> assigneeName,
+      Value<int?> rating,
+      Value<String> byName,
+      required int createdAt,
+      Value<int> rowid,
+    });
+typedef $$RepairUpdatesTableUpdateCompanionBuilder =
+    RepairUpdatesCompanion Function({
+      Value<String> id,
+      Value<String> organisationId,
+      Value<String> repairId,
+      Value<String> kind,
+      Value<String> note,
+      Value<String> changes,
+      Value<String> assigneeName,
+      Value<int?> rating,
+      Value<String> byName,
+      Value<int> createdAt,
+      Value<int> rowid,
+    });
+
+class $$RepairUpdatesTableFilterComposer
+    extends Composer<_$AppDatabase, $RepairUpdatesTable> {
+  $$RepairUpdatesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get repairId => $composableBuilder(
+    column: $table.repairId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get changes => $composableBuilder(
+    column: $table.changes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get assigneeName => $composableBuilder(
+    column: $table.assigneeName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get rating => $composableBuilder(
+    column: $table.rating,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get byName => $composableBuilder(
+    column: $table.byName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RepairUpdatesTableOrderingComposer
+    extends Composer<_$AppDatabase, $RepairUpdatesTable> {
+  $$RepairUpdatesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get repairId => $composableBuilder(
+    column: $table.repairId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get changes => $composableBuilder(
+    column: $table.changes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get assigneeName => $composableBuilder(
+    column: $table.assigneeName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get rating => $composableBuilder(
+    column: $table.rating,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get byName => $composableBuilder(
+    column: $table.byName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RepairUpdatesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RepairUpdatesTable> {
+  $$RepairUpdatesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get repairId =>
+      $composableBuilder(column: $table.repairId, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get changes =>
+      $composableBuilder(column: $table.changes, builder: (column) => column);
+
+  GeneratedColumn<String> get assigneeName => $composableBuilder(
+    column: $table.assigneeName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get rating =>
+      $composableBuilder(column: $table.rating, builder: (column) => column);
+
+  GeneratedColumn<String> get byName =>
+      $composableBuilder(column: $table.byName, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$RepairUpdatesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RepairUpdatesTable,
+          LocalRepairUpdate,
+          $$RepairUpdatesTableFilterComposer,
+          $$RepairUpdatesTableOrderingComposer,
+          $$RepairUpdatesTableAnnotationComposer,
+          $$RepairUpdatesTableCreateCompanionBuilder,
+          $$RepairUpdatesTableUpdateCompanionBuilder,
+          (
+            LocalRepairUpdate,
+            BaseReferences<
+              _$AppDatabase,
+              $RepairUpdatesTable,
+              LocalRepairUpdate
+            >,
+          ),
+          LocalRepairUpdate,
+          PrefetchHooks Function()
+        > {
+  $$RepairUpdatesTableTableManager(_$AppDatabase db, $RepairUpdatesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RepairUpdatesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RepairUpdatesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RepairUpdatesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String> repairId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<String> changes = const Value.absent(),
+                Value<String> assigneeName = const Value.absent(),
+                Value<int?> rating = const Value.absent(),
+                Value<String> byName = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RepairUpdatesCompanion(
+                id: id,
+                organisationId: organisationId,
+                repairId: repairId,
+                kind: kind,
+                note: note,
+                changes: changes,
+                assigneeName: assigneeName,
+                rating: rating,
+                byName: byName,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                required String repairId,
+                required String kind,
+                Value<String> note = const Value.absent(),
+                Value<String> changes = const Value.absent(),
+                Value<String> assigneeName = const Value.absent(),
+                Value<int?> rating = const Value.absent(),
+                Value<String> byName = const Value.absent(),
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => RepairUpdatesCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                repairId: repairId,
+                kind: kind,
+                note: note,
+                changes: changes,
+                assigneeName: assigneeName,
+                rating: rating,
+                byName: byName,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RepairUpdatesTable, LocalRepairUpdate>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RepairUpdatesTable,
+                    LocalRepairUpdate
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RepairUpdatesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RepairUpdatesTable,
+      LocalRepairUpdate,
+      $$RepairUpdatesTableFilterComposer,
+      $$RepairUpdatesTableOrderingComposer,
+      $$RepairUpdatesTableAnnotationComposer,
+      $$RepairUpdatesTableCreateCompanionBuilder,
+      $$RepairUpdatesTableUpdateCompanionBuilder,
+      (
+        LocalRepairUpdate,
+        BaseReferences<_$AppDatabase, $RepairUpdatesTable, LocalRepairUpdate>,
+      ),
+      LocalRepairUpdate,
+      PrefetchHooks Function()
+    >;
+typedef $$RepairPhotosTableCreateCompanionBuilder =
+    RepairPhotosCompanion Function({
+      required String id,
+      required String organisationId,
+      required String repairId,
+      required String stage,
+      required int width,
+      required int height,
+      required int position,
+      Value<String?> uploadedById,
+      Value<int> rowid,
+    });
+typedef $$RepairPhotosTableUpdateCompanionBuilder =
+    RepairPhotosCompanion Function({
+      Value<String> id,
+      Value<String> organisationId,
+      Value<String> repairId,
+      Value<String> stage,
+      Value<int> width,
+      Value<int> height,
+      Value<int> position,
+      Value<String?> uploadedById,
+      Value<int> rowid,
+    });
+
+class $$RepairPhotosTableFilterComposer
+    extends Composer<_$AppDatabase, $RepairPhotosTable> {
+  $$RepairPhotosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get repairId => $composableBuilder(
+    column: $table.repairId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get stage => $composableBuilder(
+    column: $table.stage,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get width => $composableBuilder(
+    column: $table.width,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get height => $composableBuilder(
+    column: $table.height,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uploadedById => $composableBuilder(
+    column: $table.uploadedById,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RepairPhotosTableOrderingComposer
+    extends Composer<_$AppDatabase, $RepairPhotosTable> {
+  $$RepairPhotosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get repairId => $composableBuilder(
+    column: $table.repairId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get stage => $composableBuilder(
+    column: $table.stage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get width => $composableBuilder(
+    column: $table.width,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get height => $composableBuilder(
+    column: $table.height,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get uploadedById => $composableBuilder(
+    column: $table.uploadedById,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RepairPhotosTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RepairPhotosTable> {
+  $$RepairPhotosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get repairId =>
+      $composableBuilder(column: $table.repairId, builder: (column) => column);
+
+  GeneratedColumn<String> get stage =>
+      $composableBuilder(column: $table.stage, builder: (column) => column);
+
+  GeneratedColumn<int> get width =>
+      $composableBuilder(column: $table.width, builder: (column) => column);
+
+  GeneratedColumn<int> get height =>
+      $composableBuilder(column: $table.height, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<String> get uploadedById => $composableBuilder(
+    column: $table.uploadedById,
+    builder: (column) => column,
+  );
+}
+
+class $$RepairPhotosTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RepairPhotosTable,
+          LocalRepairPhoto,
+          $$RepairPhotosTableFilterComposer,
+          $$RepairPhotosTableOrderingComposer,
+          $$RepairPhotosTableAnnotationComposer,
+          $$RepairPhotosTableCreateCompanionBuilder,
+          $$RepairPhotosTableUpdateCompanionBuilder,
+          (
+            LocalRepairPhoto,
+            BaseReferences<_$AppDatabase, $RepairPhotosTable, LocalRepairPhoto>,
+          ),
+          LocalRepairPhoto,
+          PrefetchHooks Function()
+        > {
+  $$RepairPhotosTableTableManager(_$AppDatabase db, $RepairPhotosTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RepairPhotosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RepairPhotosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RepairPhotosTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String> repairId = const Value.absent(),
+                Value<String> stage = const Value.absent(),
+                Value<int> width = const Value.absent(),
+                Value<int> height = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<String?> uploadedById = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RepairPhotosCompanion(
+                id: id,
+                organisationId: organisationId,
+                repairId: repairId,
+                stage: stage,
+                width: width,
+                height: height,
+                position: position,
+                uploadedById: uploadedById,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                required String repairId,
+                required String stage,
+                required int width,
+                required int height,
+                required int position,
+                Value<String?> uploadedById = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RepairPhotosCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                repairId: repairId,
+                stage: stage,
+                width: width,
+                height: height,
+                position: position,
+                uploadedById: uploadedById,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RepairPhotosTable, LocalRepairPhoto>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RepairPhotosTable,
+                    LocalRepairPhoto
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RepairPhotosTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RepairPhotosTable,
+      LocalRepairPhoto,
+      $$RepairPhotosTableFilterComposer,
+      $$RepairPhotosTableOrderingComposer,
+      $$RepairPhotosTableAnnotationComposer,
+      $$RepairPhotosTableCreateCompanionBuilder,
+      $$RepairPhotosTableUpdateCompanionBuilder,
+      (
+        LocalRepairPhoto,
+        BaseReferences<_$AppDatabase, $RepairPhotosTable, LocalRepairPhoto>,
+      ),
+      LocalRepairPhoto,
+      PrefetchHooks Function()
+    >;
+typedef $$ExpensesTableCreateCompanionBuilder = ExpensesCompanion Function({
+  required String id,
+  required String organisationId,
+  Value<String?> buildingId,
+  Value<String?> unitId,
+  Value<String?> repairId,
+  required String category,
+  required String amount,
+  required String currency,
+  required String paidOn,
+  required String method,
+  Value<String> paidTo,
+  Value<String> note,
+  Value<String?> reverses,
+  Value<String> reason,
+  Value<int?> madeAt,
+  required int createdAt,
+  Value<int> rowid,
+});
+typedef $$ExpensesTableUpdateCompanionBuilder = ExpensesCompanion Function({
+  Value<String> id,
+  Value<String> organisationId,
+  Value<String?> buildingId,
+  Value<String?> unitId,
+  Value<String?> repairId,
+  Value<String> category,
+  Value<String> amount,
+  Value<String> currency,
+  Value<String> paidOn,
+  Value<String> method,
+  Value<String> paidTo,
+  Value<String> note,
+  Value<String?> reverses,
+  Value<String> reason,
+  Value<int?> madeAt,
+  Value<int> createdAt,
+  Value<int> rowid,
+});
+
+class $$ExpensesTableFilterComposer
+    extends Composer<_$AppDatabase, $ExpensesTable> {
+  $$ExpensesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unitId => $composableBuilder(
+    column: $table.unitId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get repairId => $composableBuilder(
+    column: $table.repairId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paidOn => $composableBuilder(
+    column: $table.paidOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get method => $composableBuilder(
+    column: $table.method,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paidTo => $composableBuilder(
+    column: $table.paidTo,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reverses => $composableBuilder(
+    column: $table.reverses,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get madeAt => $composableBuilder(
+    column: $table.madeAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ExpensesTableOrderingComposer
+    extends Composer<_$AppDatabase, $ExpensesTable> {
+  $$ExpensesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unitId => $composableBuilder(
+    column: $table.unitId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get repairId => $composableBuilder(
+    column: $table.repairId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paidOn => $composableBuilder(
+    column: $table.paidOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get method => $composableBuilder(
+    column: $table.method,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paidTo => $composableBuilder(
+    column: $table.paidTo,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reverses => $composableBuilder(
+    column: $table.reverses,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get madeAt => $composableBuilder(
+    column: $table.madeAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ExpensesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ExpensesTable> {
+  $$ExpensesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get unitId =>
+      $composableBuilder(column: $table.unitId, builder: (column) => column);
+
+  GeneratedColumn<String> get repairId =>
+      $composableBuilder(column: $table.repairId, builder: (column) => column);
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<String> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<String> get paidOn =>
+      $composableBuilder(column: $table.paidOn, builder: (column) => column);
+
+  GeneratedColumn<String> get method =>
+      $composableBuilder(column: $table.method, builder: (column) => column);
+
+  GeneratedColumn<String> get paidTo =>
+      $composableBuilder(column: $table.paidTo, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get reverses =>
+      $composableBuilder(column: $table.reverses, builder: (column) => column);
+
+  GeneratedColumn<String> get reason =>
+      $composableBuilder(column: $table.reason, builder: (column) => column);
+
+  GeneratedColumn<int> get madeAt =>
+      $composableBuilder(column: $table.madeAt, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$ExpensesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ExpensesTable,
+          LocalExpense,
+          $$ExpensesTableFilterComposer,
+          $$ExpensesTableOrderingComposer,
+          $$ExpensesTableAnnotationComposer,
+          $$ExpensesTableCreateCompanionBuilder,
+          $$ExpensesTableUpdateCompanionBuilder,
+          (
+            LocalExpense,
+            BaseReferences<_$AppDatabase, $ExpensesTable, LocalExpense>,
+          ),
+          LocalExpense,
+          PrefetchHooks Function()
+        > {
+  $$ExpensesTableTableManager(_$AppDatabase db, $ExpensesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExpensesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ExpensesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ExpensesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String?> buildingId = const Value.absent(),
+                Value<String?> unitId = const Value.absent(),
+                Value<String?> repairId = const Value.absent(),
+                Value<String> category = const Value.absent(),
+                Value<String> amount = const Value.absent(),
+                Value<String> currency = const Value.absent(),
+                Value<String> paidOn = const Value.absent(),
+                Value<String> method = const Value.absent(),
+                Value<String> paidTo = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<String?> reverses = const Value.absent(),
+                Value<String> reason = const Value.absent(),
+                Value<int?> madeAt = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExpensesCompanion(
+                id: id,
+                organisationId: organisationId,
+                buildingId: buildingId,
+                unitId: unitId,
+                repairId: repairId,
+                category: category,
+                amount: amount,
+                currency: currency,
+                paidOn: paidOn,
+                method: method,
+                paidTo: paidTo,
+                note: note,
+                reverses: reverses,
+                reason: reason,
+                madeAt: madeAt,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                Value<String?> buildingId = const Value.absent(),
+                Value<String?> unitId = const Value.absent(),
+                Value<String?> repairId = const Value.absent(),
+                required String category,
+                required String amount,
+                required String currency,
+                required String paidOn,
+                required String method,
+                Value<String> paidTo = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<String?> reverses = const Value.absent(),
+                Value<String> reason = const Value.absent(),
+                Value<int?> madeAt = const Value.absent(),
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ExpensesCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                buildingId: buildingId,
+                unitId: unitId,
+                repairId: repairId,
+                category: category,
+                amount: amount,
+                currency: currency,
+                paidOn: paidOn,
+                method: method,
+                paidTo: paidTo,
+                note: note,
+                reverses: reverses,
+                reason: reason,
+                madeAt: madeAt,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ExpensesTable, LocalExpense>(table),
+                  BaseReferences<_$AppDatabase, $ExpensesTable, LocalExpense>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ExpensesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ExpensesTable,
+      LocalExpense,
+      $$ExpensesTableFilterComposer,
+      $$ExpensesTableOrderingComposer,
+      $$ExpensesTableAnnotationComposer,
+      $$ExpensesTableCreateCompanionBuilder,
+      $$ExpensesTableUpdateCompanionBuilder,
+      (
+        LocalExpense,
+        BaseReferences<_$AppDatabase, $ExpensesTable, LocalExpense>,
+      ),
+      LocalExpense,
+      PrefetchHooks Function()
+    >;
 typedef $$OutboxTableCreateCompanionBuilder = OutboxCompanion Function({
   Value<int> sequence,
   required String changeId,
@@ -17056,6 +21656,14 @@ class $AppDatabaseManager {
       $$ReversalsTableTableManager(_db, _db.reversals);
   $$NotificationsTableTableManager get notifications =>
       $$NotificationsTableTableManager(_db, _db.notifications);
+  $$RepairRequestsTableTableManager get repairRequests =>
+      $$RepairRequestsTableTableManager(_db, _db.repairRequests);
+  $$RepairUpdatesTableTableManager get repairUpdates =>
+      $$RepairUpdatesTableTableManager(_db, _db.repairUpdates);
+  $$RepairPhotosTableTableManager get repairPhotos =>
+      $$RepairPhotosTableTableManager(_db, _db.repairPhotos);
+  $$ExpensesTableTableManager get expenses =>
+      $$ExpensesTableTableManager(_db, _db.expenses);
   $$OutboxTableTableManager get outbox =>
       $$OutboxTableTableManager(_db, _db.outbox);
   $$ParkedChangesTableTableManager get parkedChanges =>

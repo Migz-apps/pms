@@ -14,9 +14,11 @@ import 'package:pms/ui/core/ui/empty_state.dart';
 import 'package:pms/ui/core/ui/page_states.dart';
 import 'package:pms/ui/core/ui/section_card.dart';
 import 'package:pms/ui/core/ui/stat_card.dart';
+import 'package:pms/ui/maintenance/maintenance_providers.dart';
 import 'package:pms/ui/money/billing_providers.dart';
 import 'package:pms/ui/notifications/push_banner.dart';
 import 'package:pms/ui/tenant_portal/my_payments_page.dart';
+import 'package:pms/ui/tenant_portal/my_repair_form_screen.dart';
 import 'package:pms/ui/tenant_portal/tenant_providers.dart';
 import 'package:pms/ui/tenants/my_lease_page.dart';
 import 'package:pms/ui/tenants/tenancy_providers.dart';
@@ -97,7 +99,48 @@ class TenantHomePage extends ConsumerWidget {
             label: Text(texts.seePayments),
           ),
         ),
+        _repairs(context, ref, texts),
       ],
+    );
+  }
+
+  /// Repairs live in the sidebar: reporting one stays a tap away from Home.
+  Widget _repairs(BuildContext context, WidgetRef ref, AppLocalizations texts) {
+    final repairs = ref.watch(myRepairsProvider(organisationId)).value;
+    final open = repairs?.where((repair) => repair.status.open).length ?? 0;
+    final section = '/${Destination.repairs.segment}';
+    return SectionCard(
+      title: texts.navRepairs,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (open > 0) ...[
+            Text(texts.tenantHomeRepairs(open)),
+            const SizedBox(height: Spacing.md),
+          ],
+          Wrap(
+            spacing: Spacing.sm,
+            runSpacing: Spacing.sm,
+            children: [
+              FilledButton.icon(
+                onPressed: () async {
+                  final id = await openMyRepairForm(context, organisationId);
+                  if (id == null || !context.mounted) return;
+                  ref.invalidate(myRepairsProvider(organisationId));
+                  context.go('$section/$id');
+                },
+                icon: const Icon(Icons.build_outlined),
+                label: Text(texts.repairReport),
+              ),
+              if (open > 0)
+                OutlinedButton(
+                  onPressed: () => context.go(section),
+                  child: Text(texts.repairSeeAll),
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 

@@ -35,6 +35,22 @@ class NotificationRepository {
     return query.map((row) => row.read(count)!).watchSingle();
   }
 
+  /// Marks read every notification about the record [targetId] of [entity]
+  /// (sync's name), for example once the repair they are about is opened.
+  Future<void> markReadAbout(String entity, String targetId) async {
+    final unread =
+        await (_database.select(_database.notifications)..where(
+              (row) =>
+                  row.readAt.isNull() &
+                  row.targetEntity.equals(entity) &
+                  row.targetId.equals(targetId),
+            ))
+            .get();
+    for (final row in unread) {
+      await markRead(AppNotification(row));
+    }
+  }
+
   Future<AppNotification?> find(String id) async {
     final row = await (_database.select(
       _database.notifications,
@@ -103,4 +119,32 @@ final StreamProvider<List<AppNotification>> inboxProvider =
 
 final StreamProvider<int> unreadCountProvider = StreamProvider<int>(
   (ref) => ref.watch(notificationRepositoryProvider).watchUnreadCount(),
+);
+
+/// Unread repair news: the count on the Repairs page and, where that page is
+/// only in the sidebar, on the menu button. Read from the inbox the shell
+/// already keeps.
+final Provider<int> unreadRepairsProvider = Provider<int>(
+  (ref) =>
+      ref
+          .watch(inboxProvider)
+          .value
+          ?.where(
+            (notification) =>
+                notification.unread &&
+                notification.row.category == NotificationCategory.repairs.id,
+          )
+          .length ??
+      0,
+);
+
+/// The repairs with unread news, by ID.
+final Provider<Set<String>> repairsWithNewsProvider = Provider<Set<String>>(
+  (ref) => {
+    for (final notification
+        in ref.watch(inboxProvider).value ?? const <AppNotification>[])
+      if (notification.unread &&
+          notification.row.targetEntity == 'repair_requests')
+        notification.row.targetId,
+  },
 );

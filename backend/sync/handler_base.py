@@ -73,3 +73,7 @@ class Handler:
 
     def delete(self, request, instance):
         raise not_offline()
+
+    def refused(self, request, mutation):
+        """Called once a change was refused and nothing of it kept. The phone then shows the
+        server's version; record types whose authors must also be told tell them here."""

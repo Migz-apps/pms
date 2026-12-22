@@ -23,7 +23,7 @@ def add():
     r.font.size = Pt(13)
     r.font.color.rgb = MUTED
     doc.add_paragraph()
-    for line in ("Document version 1.2 · 20 December 2026",
+    for line in ("Document version 1.3 · 22 December 2026",
                  "Product stage: in development (nothing is live yet)",
                  "Audience: investors and partners",
                  "This is a living document. It is updated every time a feature is built and checked."):

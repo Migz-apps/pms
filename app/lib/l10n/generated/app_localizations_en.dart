@@ -120,16 +120,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navLease => 'Lease';
 
   @override
-  String get navRequests => 'Requests';
-
-  @override
   String get navTasks => 'Tasks';
 
   @override
   String get navBuildings => 'Buildings';
-
-  @override
-  String get navMaintenance => 'Maintenance';
 
   @override
   String get navStaff => 'Staff';
@@ -2285,4 +2279,480 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get announceNeedsConnection =>
       'Sending an announcement needs a connection.';
+
+  @override
+  String get navRepairs => 'Repairs';
+
+  @override
+  String get repairCategoryWater => 'Water and plumbing';
+
+  @override
+  String get repairCategoryElectricity => 'Electricity';
+
+  @override
+  String get repairCategoryAppliances => 'Appliances';
+
+  @override
+  String get repairCategoryOpenings => 'Doors, windows and locks';
+
+  @override
+  String get repairCategoryStructure => 'Walls, roof and floors';
+
+  @override
+  String get repairCategoryPests => 'Pests';
+
+  @override
+  String get repairCategoryCleaning => 'Cleaning and waste';
+
+  @override
+  String get repairCategorySecurity => 'Security';
+
+  @override
+  String get repairCategoryOther => 'Other';
+
+  @override
+  String get repairUrgencyEmergency => 'Emergency';
+
+  @override
+  String get repairUrgencyEmergencyHint =>
+      'Danger, flooding, no water or power, or the place cannot be locked.';
+
+  @override
+  String get repairUrgencyUrgent => 'Urgent';
+
+  @override
+  String get repairUrgencyUrgentHint => 'To fix within a few days.';
+
+  @override
+  String get repairUrgencyNormal => 'Normal';
+
+  @override
+  String get repairUrgencyNormalHint => 'Can wait for a convenient time.';
+
+  @override
+  String get repairStatusReported => 'Reported';
+
+  @override
+  String get repairStatusAssigned => 'Assigned';
+
+  @override
+  String get repairStatusInProgress => 'In progress';
+
+  @override
+  String get repairStatusDone => 'Done';
+
+  @override
+  String get repairStatusConfirmed => 'Confirmed';
+
+  @override
+  String get repairStatusCancelled => 'Cancelled';
+
+  @override
+  String repairsOpen(int count) {
+    return 'Open ($count)';
+  }
+
+  @override
+  String repairsClosed(int count) {
+    return 'Closed ($count)';
+  }
+
+  @override
+  String get repairsEmptyTitle => 'No repairs';
+
+  @override
+  String get repairsEmptyText =>
+      'Problems reported by tenants, staff or you appear here.';
+
+  @override
+  String get myRepairsEmptyText =>
+      'Report a problem in your home and follow it here.';
+
+  @override
+  String get repairsNoneClosed => 'No closed repairs yet.';
+
+  @override
+  String get repairReport => 'Report a problem';
+
+  @override
+  String get repairCommonAreas => 'Common areas';
+
+  @override
+  String repairReportedBy(String name, String date) {
+    return 'Reported by $name on $date';
+  }
+
+  @override
+  String get repairFieldWhere => 'Where';
+
+  @override
+  String get repairFieldCategory => 'What it is about';
+
+  @override
+  String get repairFieldUrgency => 'How urgent';
+
+  @override
+  String get repairFieldDescription => 'What is wrong';
+
+  @override
+  String get repairFieldDescriptionHint =>
+      'For example: the kitchen tap leaks all the time.';
+
+  @override
+  String get repairDescriptionNeeded => 'Say what is wrong.';
+
+  @override
+  String get repairFieldMayEnter =>
+      'Someone may come in while the tenant is away';
+
+  @override
+  String get repairFieldMayEnterMine => 'Someone may come in while I am away';
+
+  @override
+  String get repairFieldVisitTimes => 'Best time to visit (optional)';
+
+  @override
+  String get repairFieldVisitTimesHint => 'For example: weekdays after 5 pm';
+
+  @override
+  String get repairEditTitle => 'Change the details';
+
+  @override
+  String get repairMayEnterNo => 'Only when the tenant is home';
+
+  @override
+  String get repairAssignedTo => 'Assigned to';
+
+  @override
+  String get repairNotAssigned => 'Not assigned yet';
+
+  @override
+  String get repairWorkerPhone => 'Phone';
+
+  @override
+  String get repairPhotosProblem => 'Photos of the problem';
+
+  @override
+  String get repairPhotosWork => 'Photos of the work done';
+
+  @override
+  String get repairHistory => 'History';
+
+  @override
+  String get repairActionAssign => 'Assign';
+
+  @override
+  String get repairActionStart => 'Start work';
+
+  @override
+  String get repairActionDone => 'Mark done';
+
+  @override
+  String get repairActionConfirm => 'It is fixed';
+
+  @override
+  String get repairActionNotFixed => 'Not fixed';
+
+  @override
+  String get repairActionCancel => 'Cancel the repair';
+
+  @override
+  String get repairActionNote => 'Add a note';
+
+  @override
+  String repairHistoryReported(String name) {
+    return 'Reported by $name';
+  }
+
+  @override
+  String repairHistoryChanged(String name) {
+    return '$name changed the details';
+  }
+
+  @override
+  String repairHistoryAssigned(String name, String assignee) {
+    return '$name assigned it to $assignee';
+  }
+
+  @override
+  String repairHistoryStarted(String name) {
+    return '$name started the work';
+  }
+
+  @override
+  String repairHistoryDone(String name) {
+    return '$name marked it done';
+  }
+
+  @override
+  String repairHistoryConfirmed(String name) {
+    return '$name confirmed it is fixed';
+  }
+
+  @override
+  String repairHistoryNotFixed(String name) {
+    return '$name said it is not fixed';
+  }
+
+  @override
+  String repairHistoryCancelled(String name) {
+    return '$name cancelled it';
+  }
+
+  @override
+  String repairHistoryNote(String name) {
+    return '$name added a note';
+  }
+
+  @override
+  String get repairYou => 'You';
+
+  @override
+  String repairRating(int rating) {
+    return 'Rating: $rating out of 5';
+  }
+
+  @override
+  String get repairWhy => 'Say why';
+
+  @override
+  String get repairWhyNeeded => 'Say why.';
+
+  @override
+  String get repairDoneNote => 'What was done (optional)';
+
+  @override
+  String get repairAssignTitle => 'Who fixes it?';
+
+  @override
+  String get repairAssignMember => 'Someone in your team';
+
+  @override
+  String get repairAssignWorker => 'Someone from outside';
+
+  @override
+  String get repairWorkerName => 'Name';
+
+  @override
+  String get repairWorkerNameNeeded => 'Give their name.';
+
+  @override
+  String get repairWorkerPhoneOptional => 'Phone (optional)';
+
+  @override
+  String get repairChooseMember => 'Choose a person.';
+
+  @override
+  String get repairConfirmTitle => 'Is it fixed?';
+
+  @override
+  String get repairRateLabel => 'How was the work? (optional)';
+
+  @override
+  String repairStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repairCommentOptional => 'Comment (optional)';
+
+  @override
+  String get repairCancelTitle => 'Cancel this repair?';
+
+  @override
+  String get repairNotFixedTitle => 'What is still wrong?';
+
+  @override
+  String get repairDoneTitle => 'Mark the repair done?';
+
+  @override
+  String get repairCosts => 'Costs';
+
+  @override
+  String get repairCostsTotal => 'Total';
+
+  @override
+  String get repairCostRecord => 'Record a cost';
+
+  @override
+  String get repairCostTitle => 'Repair cost';
+
+  @override
+  String get repairCostPaidTo => 'Paid to (optional)';
+
+  @override
+  String get repairCostReverseTitle => 'Reverse this cost?';
+
+  @override
+  String get repairCostsNone => 'No costs recorded.';
+
+  @override
+  String tenantHomeRepairs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repairs in progress',
+      one: '1 repair in progress',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repairTenantDoneHint => 'The work is marked done. Is it fixed?';
+
+  @override
+  String get channelRepairs => 'Repairs';
+
+  @override
+  String get channelRepairsText => 'Repair requests and how they progress.';
+
+  @override
+  String get notifRepairReported => 'New repair request';
+
+  @override
+  String get notifRepairEmergency => 'Emergency repair request';
+
+  @override
+  String notifRepairReportedText(String category, String place, String name) {
+    return '$category at $place, reported by $name.';
+  }
+
+  @override
+  String notifRepairLoggedText(String category, String place) {
+    return 'Your landlord logged a repair for you: $category at $place.';
+  }
+
+  @override
+  String get notifRepairChanged => 'Repair details changed';
+
+  @override
+  String notifRepairChangedText(String category, String place, String name) {
+    return '$category at $place: $name changed the details.';
+  }
+
+  @override
+  String get notifRepairAssigned => 'Repair assigned to you';
+
+  @override
+  String notifRepairPlaceText(String category, String place) {
+    return '$category at $place.';
+  }
+
+  @override
+  String get notifRepairMoved => 'Repair moved to someone else';
+
+  @override
+  String notifRepairMovedText(String category, String place, String assignee) {
+    return '$category at $place is now with $assignee.';
+  }
+
+  @override
+  String get notifRepairTenantAssigned => 'Your repair was assigned';
+
+  @override
+  String notifRepairTenantAssignedText(
+    String assignee,
+    String category,
+    String place,
+  ) {
+    return '$assignee will fix $category at $place.';
+  }
+
+  @override
+  String get notifRepairStarted => 'Repair work started';
+
+  @override
+  String get notifRepairDone => 'Repair marked done';
+
+  @override
+  String notifRepairDoneByText(String category, String place, String name) {
+    return '$category at $place, by $name.';
+  }
+
+  @override
+  String get notifRepairDoneTenant => 'Repair done: is it fixed?';
+
+  @override
+  String notifRepairDoneTenantText(String category, String place) {
+    return '$category at $place. Confirm it, or say it is not fixed.';
+  }
+
+  @override
+  String get notifRepairConfirmed => 'Repair confirmed';
+
+  @override
+  String notifRepairConfirmedText(String category, String place) {
+    return '$category at $place: the tenant confirmed it is fixed.';
+  }
+
+  @override
+  String get notifRepairNotFixed => 'Repair not fixed';
+
+  @override
+  String notifRepairNoteText(String category, String place, String note) {
+    return '$category at $place: $note';
+  }
+
+  @override
+  String get notifRepairCancelled => 'Repair cancelled';
+
+  @override
+  String get notifRepairNote => 'New note on a repair';
+
+  @override
+  String get notifRepairPhotos => 'New photos on a repair';
+
+  @override
+  String notifRepairPhotosText(String name, String category, String place) {
+    return '$name added photos: $category at $place.';
+  }
+
+  @override
+  String get notifRepairRefused => 'Your repair change was not saved';
+
+  @override
+  String notifRepairRefusedText(
+    String category,
+    String place,
+    String status,
+    String action,
+  ) {
+    return '$category at $place is now $status: \"$action\", made offline, was not saved.';
+  }
+
+  @override
+  String get notifExpenseRecorded => 'Repair cost recorded';
+
+  @override
+  String notifExpenseRecordedText(
+    String amount,
+    String category,
+    String place,
+  ) {
+    return '$amount paid for $category at $place.';
+  }
+
+  @override
+  String get repairFieldBuilding => 'Building';
+
+  @override
+  String get repairSend => 'Send';
+
+  @override
+  String get repairDetails => 'Details';
+
+  @override
+  String get repairGone => 'This repair is no longer here.';
+
+  @override
+  String get repairAccess => 'Access';
+
+  @override
+  String get repairSeeAll => 'See repairs';
 }
