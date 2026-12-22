@@ -94,7 +94,7 @@ void main() {
     await tester.pump(waitingCheckInterval);
     await tester.pumpAndSettle();
 
-    expect(find.text('Properties'), findsWidgets);
+    expect(find.text('Money'), findsWidgets);
   });
 
   testWidgets('joining your own organisation is explained, not blamed on '

@@ -12,9 +12,6 @@ import '../test_app.dart';
 // A 360 px phone, like the Samsung A23 where labels broke mid-word (#53).
 const _smallPhone = Size(360, 640);
 const _textSizes = [1.0, 1.15, 2.0];
-// Too long for a tenant's five-page bar even at the smallest label size:
-// they end with "…" and keep their full text for tooltips and screen readers.
-const _tooLongForTenants = {"Amasezerano y'ubukode", 'Igenamiterere'};
 
 void main() {
   setUpAll(loadAppFont);
@@ -71,9 +68,8 @@ void main() {
               greaterThanOrEqualTo(minBottomBarLabelSize),
               reason: text,
             );
-            final mayShorten =
-                portal == Portal.tenant && _tooLongForTenants.contains(text);
-            expect(paragraph.didExceedMaxLines, mayShorten, reason: text);
+            // With 3 or 4 pages, every label fits whole.
+            expect(paragraph.didExceedMaxLines, isFalse, reason: text);
           }
         });
       }
@@ -96,9 +92,33 @@ void main() {
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
-    await pumpShell(tester, Portal.tenant, locale: const Locale('rw'));
-
+    setScreenSize(tester, _smallPhone);
+    // A label too long even at the smallest label size: the tenant's
+    // former four-page bar in Kinyarwanda.
     const lease = "Amasezerano y'ubukode";
+    await tester.pumpWidget(
+      testApp(
+        Scaffold(
+          bottomNavigationBar: PortalBottomBar(
+            selectedIndex: 0,
+            onDestinationSelected: (_) {},
+            destinations: [
+              for (final label in ['Ahabanza', 'Ubwishyu', lease, 'Ubutumwa'])
+                PortalBottomBarDestination(
+                  icon: Icons.circle_outlined,
+                  selectedIcon: Icons.circle,
+                  label: label,
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final shortened = labels(tester)
+        .singleWhere((paragraph) => paragraph.text.toPlainText() == lease);
+    expect(shortened.didExceedMaxLines, isTrue);
     // The app's Tooltip (material_ui), which find.byTooltip does not know.
     expect(
       find.byWidgetPredicate((w) => w is Tooltip && w.message == lease),
@@ -120,7 +140,7 @@ void main() {
     expect(find.widgetWithText(AppBar, 'Tenants'), findsOneWidget);
     expect(find.byIcon(Icons.people), findsOneWidget);
     expect(
-      tester.getSemantics(find.byType(PortalBottomBarDestination).at(2)),
+      tester.getSemantics(find.byType(PortalBottomBarDestination).at(1)),
       isSemantics(label: 'Tenants', isButton: true, isSelected: true),
     );
     expect(

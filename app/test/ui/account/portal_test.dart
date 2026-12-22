@@ -42,7 +42,7 @@ void main() {
   testWidgets('opens the first role, with the sidebar button', (tester) async {
     await _openSignedIn(tester);
 
-    expect(find.text('Properties'), findsWidgets);
+    expect(find.text('Money'), findsWidgets);
     expect(sidebarButton, findsOneWidget);
   });
 
@@ -57,7 +57,7 @@ void main() {
     await tester.tap(find.text('Remera Flats'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Lease'), findsWidgets);
+    expect(find.text('Payments'), findsWidgets);
     expect(await settings.read('activeRole'), tenantRole.key);
   });
 
