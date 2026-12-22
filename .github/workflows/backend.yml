@@ -57,6 +57,8 @@ jobs:
       - name: Format
         run: uv run --frozen ruff format --check .
       - name: Dependency audit
-        run: uv run --frozen pip-audit --skip-editable
+        # CVE-2026-137940: Pillow ImageMath crash, no fixed release yet; the backend never uses ImageMath.
+        # Remove the exception when Pillow publishes a fix (same line in scripts/check.ps1).
+        run: uv run --frozen pip-audit --skip-editable --ignore-vuln CVE-2026-137940
       - name: Tests
         run: uv run --frozen pytest -q
