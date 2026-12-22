@@ -128,6 +128,8 @@ def _expense(event, expense, others):
         "place": repair_place_of(expense),
         "organisation_name": expense.organisation.name,
     }
+    if expense.repair_id is not None:
+        values["repair_category"] = expense.repair.category
     kind = Kind.EXPENSE_RECORDED
     if expense.reverses_id is not None:
         kind = Kind.RECORD_REVERSED

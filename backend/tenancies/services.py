@@ -144,6 +144,10 @@ def _check_can_delete(instance):
             {"lease": _("This lease has invoices or payments. End it instead.")},
             code="has_history",
         )
+    if isinstance(instance, Lease) and instance.repairs.exists():
+        raise ValidationError(
+            {"lease": _("This lease has repairs. End it instead.")}, code="has_history"
+        )
     if isinstance(instance, DepositEntry):
         raise ValidationError(
             {"deposit_entry": _("Deposit records cannot be removed. Add a correction.")},

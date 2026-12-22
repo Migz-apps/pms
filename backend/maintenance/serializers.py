@@ -43,9 +43,19 @@ def rating_field():
     )
 
 
+def assignee_name(record):
+    """A member's name, or the outside worker's."""
+    if record.assignee_id is not None:
+        return record.assignee.full_name
+    return record.worker_name
+
+
 class RepairRequestSerializer(OrganisationRecordsMixin, serializers.ModelSerializer):
     organisation = serializers.PrimaryKeyRelatedField(read_only=True)
     worker_phone = serializers.CharField(read_only=True)
+    # Phones know members' names but not tenants': names come with the repair.
+    reported_by_name = serializers.CharField(source="reported_by.full_name", read_only=True)
+    assignee_name = serializers.SerializerMethodField()
 
     class Meta:
         model = RepairRequest
@@ -56,6 +66,7 @@ class RepairRequestSerializer(OrganisationRecordsMixin, serializers.ModelSeriali
             "unit",
             "lease",
             "reported_by",
+            "reported_by_name",
             "category",
             "urgency",
             "description",
@@ -63,6 +74,7 @@ class RepairRequestSerializer(OrganisationRecordsMixin, serializers.ModelSeriali
             "visit_times",
             "status",
             "assignee",
+            "assignee_name",
             "worker_name",
             "worker_phone",
             "rating",
@@ -86,6 +98,9 @@ class RepairRequestSerializer(OrganisationRecordsMixin, serializers.ModelSeriali
         if self.instance is not None:
             self.fields["building"].read_only = True
             self.fields["unit"].read_only = True
+
+    def get_assignee_name(self, repair):
+        return assignee_name(repair)
 
     def validate(self, attrs):
         if self.instance is None:
@@ -113,6 +128,8 @@ class RepairUpdateSerializer(OrganisationRecordsMixin, serializers.ModelSerializ
         write_only=True, required=False, allow_null=True, allow_blank=True
     )
     rating = rating_field()
+    by_name = serializers.CharField(source="by.full_name", read_only=True)
+    assignee_name = serializers.SerializerMethodField()
 
     class Meta:
         model = RepairUpdate
@@ -124,14 +141,19 @@ class RepairUpdateSerializer(OrganisationRecordsMixin, serializers.ModelSerializ
             "note",
             "changes",
             "assignee",
+            "assignee_name",
             "worker_name",
             "worker_phone",
             "rating",
             "by",
+            "by_name",
             "created_at",
             "updated_at",
         )
         read_only_fields = ("changes", "by")
+
+    def get_assignee_name(self, update):
+        return assignee_name(update)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

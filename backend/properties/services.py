@@ -5,6 +5,7 @@ from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 from rest_framework.exceptions import PermissionDenied, ValidationError
 
+from maintenance.models import RepairRequest
 from organisations.permissions import MANAGERS_ONLY
 from organisations.roles import Permission
 from organisations.services import managers_of
@@ -57,6 +58,7 @@ def delete(request, actor, instance):
     """
     require_property_manager(actor)
     _check_no_leases(instance)
+    _check_no_repairs(instance)
     files = photos.files_of(instance)
     audit.deleted(request, instance)
     _event(request, instance, ChangeEvent.Kind.DELETED, audit.snapshot(instance))
@@ -77,6 +79,20 @@ def _check_no_leases(instance):
         field = "unit" if isinstance(instance, Unit) else "building"
         raise ValidationError(
             {field: _("This place has a lease. Archive it instead.")}, code="has_leases"
+        )
+
+
+def _check_no_repairs(instance):
+    """Repairs keep their place, and their costs stay in its accounts: archive it instead."""
+    if isinstance(instance, Unit):
+        field, repairs = "unit", RepairRequest.objects.filter(unit=instance)
+    elif isinstance(instance, Building):
+        field, repairs = "building", RepairRequest.objects.filter(building=instance)
+    else:
+        return
+    if repairs.exists():
+        raise ValidationError(
+            {field: _("This place has repairs. Archive it instead.")}, code="has_repairs"
         )
 
 

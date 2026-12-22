@@ -4,7 +4,7 @@ nor anything about costs."""
 from rest_framework import serializers
 
 from maintenance.models import RepairPhoto, RepairRequest, RepairUpdate
-from maintenance.serializers import rating_field, validate_action
+from maintenance.serializers import assignee_name, rating_field, validate_action
 from notifications.values import repair_place_of
 from tenancies.models import Lease
 from tenancies.tenant_views import scoped_to_tenant
@@ -12,12 +12,6 @@ from tenancies.tenant_views import scoped_to_tenant
 Kind = RepairUpdate.Kind
 
 TENANT_ACTIONS = (Kind.CONFIRMED, Kind.NOT_FIXED, Kind.CANCELLED, Kind.NOTE)
-
-
-def assignee_name(record):
-    if record.assignee_id is not None:
-        return record.assignee.full_name
-    return record.worker_name
 
 
 class TenantUpdateSerializer(serializers.ModelSerializer):

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pms-backend\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 14:35+0200\n"
+"POT-Creation-Date: 2026-12-22 14:44+0200\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -402,6 +402,9 @@ msgstr "Envoyez soit un bâtiment, soit un logement ou local."
 msgid "This place has a lease. Archive it instead."
 msgstr "Ce lieu a un bail. Archivez-le plutôt."
 
+msgid "This place has repairs. Archive it instead."
+msgstr "Ce lieu a des réparations. Archivez-le plutôt."
+
 #, python-format
 msgid "A place can have at most %(count)s photos."
 msgstr "Un lieu peut avoir au plus %(count)s photos."
@@ -548,6 +551,9 @@ msgstr ""
 
 msgid "This lease has invoices or payments. End it instead."
 msgstr "Ce bail a des factures ou des paiements. Terminez-le plutôt."
+
+msgid "This lease has repairs. End it instead."
+msgstr "Ce bail a des réparations. Terminez-le plutôt."
 
 msgid "Deposit records cannot be removed. Add a correction."
 msgstr ""

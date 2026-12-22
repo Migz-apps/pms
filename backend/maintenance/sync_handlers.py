@@ -25,6 +25,8 @@ class RepairRecordsHandler(Handler):
     model = None
     # How the records lead to their repair, for staff (services.involving).
     repair_path = ""
+    # The people whose names come with each record.
+    people = ()
 
     def queryset(self, user, organisation_ids):
         managing = Membership.objects.filter(
@@ -32,8 +34,10 @@ class RepairRecordsHandler(Handler):
             organisation_id__in=organisation_ids,
             role__in=roles_with(Permission.MANAGE_REPAIRS),
         ).values("organisation_id")
-        return self.model.objects.filter(organisation_id__in=organisation_ids).filter(
-            Q(organisation_id__in=managing) | services.involving(user, self.repair_path)
+        return (
+            self.model.objects.filter(organisation_id__in=organisation_ids)
+            .filter(Q(organisation_id__in=managing) | services.involving(user, self.repair_path))
+            .select_related(*self.people)
         )
 
     def snapshot_filter(self, organisation_ids):
@@ -52,6 +56,7 @@ class RepairRequestHandler(RepairRecordsHandler):
     creatable = DETAILS | {"building", "unit"}
     editable = DETAILS
     references = frozenset({"building", "unit"})
+    people = ("reported_by", "assignee")
 
     def create(self, request, values, organisation_id):
         actor = find_membership(request.user, organisation_id_from(organisation_id))
@@ -82,6 +87,7 @@ class RepairUpdateHandler(RepairRecordsHandler):
     )
     references = frozenset({"repair"})
     keeps_client_id = True
+    people = ("by", "assignee")
 
     def create(self, request, values, organisation_id):
         client_id = values.pop("client_id", None)

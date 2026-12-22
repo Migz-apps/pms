@@ -60,7 +60,9 @@ class RepairRequestViewSet(
     """Repairs, newest first; lists can be narrowed with ?building=<id>. Any member reports a
     problem; owners and managers change its details."""
 
-    queryset = RepairRequest.objects.order_by("-created_at")
+    queryset = RepairRequest.objects.select_related("reported_by", "assignee").order_by(
+        "-created_at"
+    )
     serializer_class = RepairRequestSerializer
     http_method_names = ("get", "post", "patch", "head", "options")
 
@@ -84,7 +86,7 @@ class RepairUpdateViewSet(
     """The history of repairs, newest first (?repair=<id> for one). A new step is an action
     on the repair: assign, start, done, cancel or a note."""
 
-    queryset = RepairUpdate.objects.order_by("created_at")
+    queryset = RepairUpdate.objects.select_related("by", "assignee").order_by("created_at")
     serializer_class = RepairUpdateSerializer
     repair_path = "repair__"
 
