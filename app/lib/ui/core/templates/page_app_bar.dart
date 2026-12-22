@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:pms/ui/core/shell/portal_sidebar.dart';
 import 'package:pms/ui/core/shell/shell_menu.dart';
 
 /// The top bar of every page template. A page that can go back shows the
 /// back button; the first page of a section shows the menu button that opens
-/// the portal's sidebar (phones).
+/// the portal's sidebar (phones), with a count when sidebar pages have news.
 class PageAppBar extends StatelessWidget implements PreferredSizeWidget {
   const new({required this.title, this.actions = const [], super.key});
 
@@ -22,7 +23,7 @@ class PageAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: actions,
       leading: menu != null && !canGoBack
           ? IconButton(
-              icon: const Icon(Icons.menu),
+              icon: badged(Icons.menu, menu.badge),
               tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
               onPressed: menu.open,
             )

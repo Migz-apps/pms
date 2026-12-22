@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pms/data/local/billing_tables.dart';
+import 'package:pms/data/local/maintenance_tables.dart';
 import 'package:pms/data/local/notification_tables.dart';
 import 'package:pms/data/local/tables.dart';
 import 'package:pms/data/local/tenancy_tables.dart';
@@ -32,6 +33,10 @@ const _databaseName = 'pms';
     Receipts,
     Reversals,
     Notifications,
+    RepairRequests,
+    RepairUpdates,
+    RepairPhotos,
+    Expenses,
     Outbox,
     ParkedChanges,
     Settings,
@@ -41,7 +46,7 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -104,6 +109,18 @@ class AppDatabase extends _$AppDatabase {
       if (from < 8) {
         await migrator.createTable(notifications);
         // Pulls before this version skipped notifications: receive them all.
+        await _forgetSyncPosition();
+      }
+      if (from < 9) {
+        for (final table in <TableInfo<Table, dynamic>>[
+          repairRequests,
+          repairUpdates,
+          repairPhotos,
+          expenses,
+        ]) {
+          await migrator.createTable(table);
+        }
+        // Pulls before this version skipped repairs and costs: receive them.
         await _forgetSyncPosition();
       }
     },

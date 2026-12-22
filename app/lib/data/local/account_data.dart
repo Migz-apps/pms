@@ -43,6 +43,10 @@ class AccountData {
     for (final table in <TableInfo<Table, dynamic>>[
       _database.replacedIds,
       _database.notifications,
+      _database.expenses,
+      _database.repairPhotos,
+      _database.repairUpdates,
+      _database.repairRequests,
       _database.reversals,
       _database.receipts,
       _database.payments,

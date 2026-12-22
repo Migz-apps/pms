@@ -25,6 +25,17 @@ enum NotificationKind {
   leaseReminder('lease_reminder'),
   announcement('announcement'),
   changeRefused('change_refused'),
+  repairReported('repair_reported'),
+  repairChanged('repair_changed'),
+  repairAssigned('repair_assigned'),
+  repairStarted('repair_started'),
+  repairDone('repair_done'),
+  repairConfirmed('repair_confirmed'),
+  repairNotFixed('repair_not_fixed'),
+  repairCancelled('repair_cancelled'),
+  repairNote('repair_note'),
+  repairActionRefused('repair_action_refused'),
+  expenseRecorded('expense_recorded'),
   // Made by a newer server than this app knows: shown in general terms.
   unknown('');
 
@@ -43,7 +54,8 @@ enum NotificationCategory {
   reminders('reminders'),
   actions('actions'),
   account('account'),
-  announcements('announcements');
+  announcements('announcements'),
+  repairs('repairs');
 
   new(this.id);
 

@@ -307,12 +307,6 @@ abstract class AppLocalizations {
   /// **'Lease'**
   String get navLease;
 
-  /// Repair requests from tenants.
-  ///
-  /// In en, this message translates to:
-  /// **'Requests'**
-  String get navRequests;
-
   /// No description provided for @navTasks.
   ///
   /// In en, this message translates to:
@@ -324,12 +318,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Buildings'**
   String get navBuildings;
-
-  /// No description provided for @navMaintenance.
-  ///
-  /// In en, this message translates to:
-  /// **'Maintenance'**
-  String get navMaintenance;
 
   /// No description provided for @navStaff.
   ///
@@ -3874,6 +3862,759 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sending an announcement needs a connection.'**
   String get announceNeedsConnection;
+
+  /// No description provided for @navRepairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Repairs'**
+  String get navRepairs;
+
+  /// No description provided for @repairCategoryWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water and plumbing'**
+  String get repairCategoryWater;
+
+  /// No description provided for @repairCategoryElectricity.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity'**
+  String get repairCategoryElectricity;
+
+  /// No description provided for @repairCategoryAppliances.
+  ///
+  /// In en, this message translates to:
+  /// **'Appliances'**
+  String get repairCategoryAppliances;
+
+  /// No description provided for @repairCategoryOpenings.
+  ///
+  /// In en, this message translates to:
+  /// **'Doors, windows and locks'**
+  String get repairCategoryOpenings;
+
+  /// No description provided for @repairCategoryStructure.
+  ///
+  /// In en, this message translates to:
+  /// **'Walls, roof and floors'**
+  String get repairCategoryStructure;
+
+  /// No description provided for @repairCategoryPests.
+  ///
+  /// In en, this message translates to:
+  /// **'Pests'**
+  String get repairCategoryPests;
+
+  /// No description provided for @repairCategoryCleaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaning and waste'**
+  String get repairCategoryCleaning;
+
+  /// No description provided for @repairCategorySecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get repairCategorySecurity;
+
+  /// No description provided for @repairCategoryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get repairCategoryOther;
+
+  /// No description provided for @repairUrgencyEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency'**
+  String get repairUrgencyEmergency;
+
+  /// No description provided for @repairUrgencyEmergencyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger, flooding, no water or power, or the place cannot be locked.'**
+  String get repairUrgencyEmergencyHint;
+
+  /// No description provided for @repairUrgencyUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get repairUrgencyUrgent;
+
+  /// No description provided for @repairUrgencyUrgentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To fix within a few days.'**
+  String get repairUrgencyUrgentHint;
+
+  /// No description provided for @repairUrgencyNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get repairUrgencyNormal;
+
+  /// No description provided for @repairUrgencyNormalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Can wait for a convenient time.'**
+  String get repairUrgencyNormalHint;
+
+  /// No description provided for @repairStatusReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported'**
+  String get repairStatusReported;
+
+  /// No description provided for @repairStatusAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned'**
+  String get repairStatusAssigned;
+
+  /// No description provided for @repairStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get repairStatusInProgress;
+
+  /// No description provided for @repairStatusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get repairStatusDone;
+
+  /// No description provided for @repairStatusConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get repairStatusConfirmed;
+
+  /// No description provided for @repairStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get repairStatusCancelled;
+
+  /// No description provided for @repairsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open ({count})'**
+  String repairsOpen(int count);
+
+  /// No description provided for @repairsClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed ({count})'**
+  String repairsClosed(int count);
+
+  /// No description provided for @repairsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No repairs'**
+  String get repairsEmptyTitle;
+
+  /// No description provided for @repairsEmptyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Problems reported by tenants, staff or you appear here.'**
+  String get repairsEmptyText;
+
+  /// No description provided for @myRepairsEmptyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem in your home and follow it here.'**
+  String get myRepairsEmptyText;
+
+  /// No description provided for @repairsNoneClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'No closed repairs yet.'**
+  String get repairsNoneClosed;
+
+  /// No description provided for @repairReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get repairReport;
+
+  /// No description provided for @repairCommonAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'Common areas'**
+  String get repairCommonAreas;
+
+  /// No description provided for @repairReportedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported by {name} on {date}'**
+  String repairReportedBy(String name, String date);
+
+  /// No description provided for @repairFieldWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get repairFieldWhere;
+
+  /// No description provided for @repairFieldCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is about'**
+  String get repairFieldCategory;
+
+  /// No description provided for @repairFieldUrgency.
+  ///
+  /// In en, this message translates to:
+  /// **'How urgent'**
+  String get repairFieldUrgency;
+
+  /// No description provided for @repairFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'What is wrong'**
+  String get repairFieldDescription;
+
+  /// No description provided for @repairFieldDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: the kitchen tap leaks all the time.'**
+  String get repairFieldDescriptionHint;
+
+  /// No description provided for @repairDescriptionNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what is wrong.'**
+  String get repairDescriptionNeeded;
+
+  /// No description provided for @repairFieldMayEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone may come in while the tenant is away'**
+  String get repairFieldMayEnter;
+
+  /// No description provided for @repairFieldMayEnterMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone may come in while I am away'**
+  String get repairFieldMayEnterMine;
+
+  /// No description provided for @repairFieldVisitTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Best time to visit (optional)'**
+  String get repairFieldVisitTimes;
+
+  /// No description provided for @repairFieldVisitTimesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: weekdays after 5 pm'**
+  String get repairFieldVisitTimesHint;
+
+  /// No description provided for @repairEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the details'**
+  String get repairEditTitle;
+
+  /// No description provided for @repairMayEnterNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Only when the tenant is home'**
+  String get repairMayEnterNo;
+
+  /// No description provided for @repairAssignedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned to'**
+  String get repairAssignedTo;
+
+  /// No description provided for @repairNotAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not assigned yet'**
+  String get repairNotAssigned;
+
+  /// No description provided for @repairWorkerPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get repairWorkerPhone;
+
+  /// No description provided for @repairPhotosProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos of the problem'**
+  String get repairPhotosProblem;
+
+  /// No description provided for @repairPhotosWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos of the work done'**
+  String get repairPhotosWork;
+
+  /// No description provided for @repairHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get repairHistory;
+
+  /// No description provided for @repairActionAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign'**
+  String get repairActionAssign;
+
+  /// No description provided for @repairActionStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start work'**
+  String get repairActionStart;
+
+  /// No description provided for @repairActionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get repairActionDone;
+
+  /// No description provided for @repairActionConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'It is fixed'**
+  String get repairActionConfirm;
+
+  /// No description provided for @repairActionNotFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not fixed'**
+  String get repairActionNotFixed;
+
+  /// No description provided for @repairActionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the repair'**
+  String get repairActionCancel;
+
+  /// No description provided for @repairActionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note'**
+  String get repairActionNote;
+
+  /// No description provided for @repairHistoryReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported by {name}'**
+  String repairHistoryReported(String name);
+
+  /// No description provided for @repairHistoryChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} changed the details'**
+  String repairHistoryChanged(String name);
+
+  /// No description provided for @repairHistoryAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} assigned it to {assignee}'**
+  String repairHistoryAssigned(String name, String assignee);
+
+  /// No description provided for @repairHistoryStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started the work'**
+  String repairHistoryStarted(String name);
+
+  /// No description provided for @repairHistoryDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} marked it done'**
+  String repairHistoryDone(String name);
+
+  /// No description provided for @repairHistoryConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} confirmed it is fixed'**
+  String repairHistoryConfirmed(String name);
+
+  /// No description provided for @repairHistoryNotFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} said it is not fixed'**
+  String repairHistoryNotFixed(String name);
+
+  /// No description provided for @repairHistoryCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cancelled it'**
+  String repairHistoryCancelled(String name);
+
+  /// No description provided for @repairHistoryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added a note'**
+  String repairHistoryNote(String name);
+
+  /// No description provided for @repairYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get repairYou;
+
+  /// No description provided for @repairRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating: {rating} out of 5'**
+  String repairRating(int rating);
+
+  /// No description provided for @repairWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Say why'**
+  String get repairWhy;
+
+  /// No description provided for @repairWhyNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Say why.'**
+  String get repairWhyNeeded;
+
+  /// No description provided for @repairDoneNote.
+  ///
+  /// In en, this message translates to:
+  /// **'What was done (optional)'**
+  String get repairDoneNote;
+
+  /// No description provided for @repairAssignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who fixes it?'**
+  String get repairAssignTitle;
+
+  /// No description provided for @repairAssignMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone in your team'**
+  String get repairAssignMember;
+
+  /// No description provided for @repairAssignWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone from outside'**
+  String get repairAssignWorker;
+
+  /// No description provided for @repairWorkerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get repairWorkerName;
+
+  /// No description provided for @repairWorkerNameNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Give their name.'**
+  String get repairWorkerNameNeeded;
+
+  /// No description provided for @repairWorkerPhoneOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone (optional)'**
+  String get repairWorkerPhoneOptional;
+
+  /// No description provided for @repairChooseMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a person.'**
+  String get repairChooseMember;
+
+  /// No description provided for @repairConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it fixed?'**
+  String get repairConfirmTitle;
+
+  /// No description provided for @repairRateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How was the work? (optional)'**
+  String get repairRateLabel;
+
+  /// No description provided for @repairStars.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 star} other{{count} stars}}'**
+  String repairStars(int count);
+
+  /// No description provided for @repairCommentOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment (optional)'**
+  String get repairCommentOptional;
+
+  /// No description provided for @repairCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this repair?'**
+  String get repairCancelTitle;
+
+  /// No description provided for @repairNotFixedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is still wrong?'**
+  String get repairNotFixedTitle;
+
+  /// No description provided for @repairDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark the repair done?'**
+  String get repairDoneTitle;
+
+  /// No description provided for @repairCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Costs'**
+  String get repairCosts;
+
+  /// No description provided for @repairCostsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {amount}'**
+  String repairCostsTotal(String amount);
+
+  /// No description provided for @repairCostRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a cost'**
+  String get repairCostRecord;
+
+  /// No description provided for @repairCostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair cost'**
+  String get repairCostTitle;
+
+  /// No description provided for @repairCostPaidTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid to (optional)'**
+  String get repairCostPaidTo;
+
+  /// No description provided for @repairCostReverseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse this cost?'**
+  String get repairCostReverseTitle;
+
+  /// No description provided for @repairCostsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No costs recorded.'**
+  String get repairCostsNone;
+
+  /// No description provided for @tenantHomeRepairs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 repair in progress} other{{count} repairs in progress}}'**
+  String tenantHomeRepairs(int count);
+
+  /// No description provided for @repairTenantDoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The work is marked done. Is it fixed?'**
+  String get repairTenantDoneHint;
+
+  /// No description provided for @channelRepairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Repairs'**
+  String get channelRepairs;
+
+  /// No description provided for @channelRepairsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair requests and how they progress.'**
+  String get channelRepairsText;
+
+  /// No description provided for @notifRepairReported.
+  ///
+  /// In en, this message translates to:
+  /// **'New repair request'**
+  String get notifRepairReported;
+
+  /// No description provided for @notifRepairEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency repair request'**
+  String get notifRepairEmergency;
+
+  /// No description provided for @notifRepairReportedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} at {place}, reported by {name}.'**
+  String notifRepairReportedText(String category, String place, String name);
+
+  /// No description provided for @notifRepairLoggedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your landlord logged a repair for you: {category} at {place}.'**
+  String notifRepairLoggedText(String category, String place);
+
+  /// No description provided for @notifRepairChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair details changed'**
+  String get notifRepairChanged;
+
+  /// No description provided for @notifRepairChangedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} at {place}: {name} changed the details.'**
+  String notifRepairChangedText(String category, String place, String name);
+
+  /// No description provided for @notifRepairAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair assigned to you'**
+  String get notifRepairAssigned;
+
+  /// No description provided for @notifRepairPlaceText.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} at {place}.'**
+  String notifRepairPlaceText(String category, String place);
+
+  /// No description provided for @notifRepairMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair moved to someone else'**
+  String get notifRepairMoved;
+
+  /// No description provided for @notifRepairMovedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} at {place} is now with {assignee}.'**
+  String notifRepairMovedText(String category, String place, String assignee);
+
+  /// No description provided for @notifRepairTenantAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Your repair was assigned'**
+  String get notifRepairTenantAssigned;
+
+  /// No description provided for @notifRepairTenantAssignedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{assignee} will fix {category} at {place}.'**
+  String notifRepairTenantAssignedText(
+    String assignee,
+    String category,
+    String place,
+  );
+
+  /// No description provided for @notifRepairStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair work started'**
+  String get notifRepairStarted;
+
+  /// No description provided for @notifRepairDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair marked done'**
+  String get notifRepairDone;
+
+  /// No description provided for @notifRepairDoneByText.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} at {place}, by {name}.'**
+  String notifRepairDoneByText(String category, String place, String name);
+
+  /// No description provided for @notifRepairDoneTenant.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair done: is it fixed?'**
+  String get notifRepairDoneTenant;
+
+  /// No description provided for @notifRepairDoneTenantText.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} at {place}. Confirm it, or say it is not fixed.'**
+  String notifRepairDoneTenantText(String category, String place);
+
+  /// No description provided for @notifRepairConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair confirmed'**
+  String get notifRepairConfirmed;
+
+  /// No description provided for @notifRepairConfirmedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} at {place}: the tenant confirmed it is fixed.'**
+  String notifRepairConfirmedText(String category, String place);
+
+  /// No description provided for @notifRepairNotFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair not fixed'**
+  String get notifRepairNotFixed;
+
+  /// No description provided for @notifRepairNoteText.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} at {place}: {note}'**
+  String notifRepairNoteText(String category, String place, String note);
+
+  /// No description provided for @notifRepairCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair cancelled'**
+  String get notifRepairCancelled;
+
+  /// No description provided for @notifRepairNote.
+  ///
+  /// In en, this message translates to:
+  /// **'New note on a repair'**
+  String get notifRepairNote;
+
+  /// No description provided for @notifRepairPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'New photos on a repair'**
+  String get notifRepairPhotos;
+
+  /// No description provided for @notifRepairPhotosText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added photos: {category} at {place}.'**
+  String notifRepairPhotosText(String name, String category, String place);
+
+  /// No description provided for @notifRepairRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Your repair change was not saved'**
+  String get notifRepairRefused;
+
+  /// No description provided for @notifRepairRefusedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} at {place} is now {status}: \"{action}\", made offline, was not saved.'**
+  String notifRepairRefusedText(
+    String category,
+    String place,
+    String status,
+    String action,
+  );
+
+  /// No description provided for @notifExpenseRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair cost recorded'**
+  String get notifExpenseRecorded;
+
+  /// No description provided for @notifExpenseRecordedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} paid for {category} at {place}.'**
+  String notifExpenseRecordedText(String amount, String category, String place);
 }
 
 class _AppLocalizationsDelegate

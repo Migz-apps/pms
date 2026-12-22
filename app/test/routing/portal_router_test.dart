@@ -56,10 +56,10 @@ void main() {
     await pumpPortal(tester, Portal.landlord, phoneSize);
 
     await tapAndSettle(tester, find.byTooltip('Open navigation menu'));
-    await tapAndSettle(tester, find.text('Maintenance'));
+    await tapAndSettle(tester, find.text('Repairs'));
 
-    expect(path(), '/maintenance');
-    expect(find.widgetWithText(AppBar, 'Maintenance'), findsOneWidget);
+    expect(path(), '/repairs');
+    expect(find.widgetWithText(AppBar, 'Repairs'), findsOneWidget);
     expect(find.byType(BackButton), findsNothing);
 
     await tapAndSettle(tester, find.byTooltip('Open navigation menu'));

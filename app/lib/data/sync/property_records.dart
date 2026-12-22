@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:pms/data/local/app_database.dart';
 import 'package:pms/data/services/sync_api.dart';
 import 'package:pms/data/sync/local_records.dart';
+import 'package:pms/data/sync/maintenance_records.dart';
 
 /// How synced buildings, floors, units and photos are saved on the phone.
 Map<String, LocalRecords> propertyRecords(AppDatabase database) => {
@@ -90,6 +91,7 @@ class _Buildings implements LocalRecords {
     await (_database.update(_database.units)
           ..where((row) => row.buildingId.equals(temporaryId)))
         .write(UnitsCompanion(buildingId: Value(realId)));
+    await giveRepairsTheRealPlace(_database, temporaryId, realId);
   }
 }
 
@@ -169,7 +171,8 @@ class _Units implements LocalRecords {
     )..where((row) => row.id.equals(id))).go();
   }
 
-  /// Leases and tenants created offline may name the unit by its temporary ID.
+  /// Leases, tenants and repairs created offline may name the unit by its
+  /// temporary ID.
   @override
   Future<void> replaceId(String temporaryId, String realId) async {
     await giveRealId(_database, _database.units, temporaryId, realId);
@@ -179,6 +182,7 @@ class _Units implements LocalRecords {
     await (_database.update(_database.tenants)
           ..where((row) => row.currentUnitId.equals(temporaryId)))
         .write(TenantsCompanion(currentUnitId: Value(realId)));
+    await giveRepairsTheRealPlace(_database, temporaryId, realId);
   }
 }
 

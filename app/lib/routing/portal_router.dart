@@ -46,6 +46,8 @@ GoRouter buildPortalRouter(
           badges: {
             if (portal.destinations.contains(Destination.inbox))
               Destination.inbox: ref.watch(unreadCountProvider).value ?? 0,
+            if (portal.destinations.contains(Destination.repairs))
+              Destination.repairs: ref.watch(unreadRepairsProvider),
           },
           child: shell,
         ),

@@ -75,7 +75,7 @@ void main() {
 
     await openSidebar(tester);
 
-    expect(find.text('Maintenance'), findsOneWidget);
+    expect(find.text('Repairs'), findsOneWidget);
     expect(find.text('Reports'), findsOneWidget);
     expect(find.text('Settings'), findsOneWidget);
   });

@@ -50,6 +50,13 @@ class _AdaptiveShellState extends State<AdaptiveShell> {
   int? get _mainIndex =>
       widget.selectedIndex < _portal.main.length ? widget.selectedIndex : null;
 
+  /// News on pages reached only from the sidebar, for the menu button:
+  /// the other pages, and on phones without a bottom bar every page.
+  int _sidebarBadge({required bool inBar}) => [
+    if (!inBar) ..._portal.main,
+    ..._portal.others,
+  ].fold(0, (count, destination) => count + (widget.badges[destination] ?? 0));
+
   void _openSidebar() => _scaffold.currentState?.openDrawer();
 
   Widget _sidebar({required bool closeOnSelect}) => PortalSidebar(
@@ -70,7 +77,11 @@ class _AdaptiveShellState extends State<AdaptiveShell> {
       return Scaffold(
         key: _scaffold,
         drawer: _sidebar(closeOnSelect: true),
-        body: ShellMenu(open: _openSidebar, child: widget.child),
+        body: ShellMenu(
+          open: _openSidebar,
+          badge: _sidebarBadge(inBar: _portal.hasBottomBar),
+          child: widget.child,
+        ),
         bottomNavigationBar: _portal.hasBottomBar
             ? PortalBottomBar(
                 selectedIndex: _mainIndex ?? -1,
@@ -97,7 +108,7 @@ class _AdaptiveShellState extends State<AdaptiveShell> {
             labelType: NavigationRailLabelType.all,
             scrollable: true,
             leading: IconButton(
-              icon: const Icon(Icons.menu),
+              icon: badged(Icons.menu, _sidebarBadge(inBar: true)),
               tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
               onPressed: _openSidebar,
             ),
