@@ -91,13 +91,24 @@ class TenantHomePage extends ConsumerWidget {
               ],
             ),
           ),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: OutlinedButton.icon(
-            onPressed: () => context.go('/${Destination.payments.segment}'),
-            icon: const Icon(Icons.receipt_long_outlined),
-            label: Text(texts.seePayments),
-          ),
+        // Lease is only in the sidebar: it stays one tap from Home (a lease
+        // to confirm has its own button above).
+        Wrap(
+          spacing: Spacing.sm,
+          runSpacing: Spacing.sm,
+          children: [
+            OutlinedButton.icon(
+              onPressed: () => context.go('/${Destination.payments.segment}'),
+              icon: Icon(Destination.payments.icon),
+              label: Text(texts.seePayments),
+            ),
+            if (!toConfirm)
+              OutlinedButton.icon(
+                onPressed: () => context.go('/${Destination.lease.segment}'),
+                icon: Icon(Destination.lease.icon),
+                label: Text(texts.seeLease),
+              ),
+          ],
         ),
         _repairs(context, ref, texts),
       ],

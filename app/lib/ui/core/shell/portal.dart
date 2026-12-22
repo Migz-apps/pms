@@ -61,8 +61,10 @@ enum Destination {
   };
 }
 
-/// Most pages that fit in a phone's bottom bar.
-const maxBottomBarDestinations = 5;
+/// Most pages in a phone's bottom bar: normally 3, and a 4th only for a
+/// section that is urgent for that portal. Every other page is in the
+/// sidebar.
+const maxBottomBarDestinations = 4;
 
 /// The apps people use, each with its own navigation. Pages not built yet
 /// show "Coming soon" until their roadmap step.
@@ -70,32 +72,30 @@ const maxBottomBarDestinations = 5;
 /// The sidebar lists every page: the [main] ones (also in the bottom bar or
 /// rail), then the [others], then Settings, which is only ever in the sidebar.
 enum Portal {
-  /// Landlords and the managers who work for them.
+  /// Landlords and the managers who work for them. Home is their urgent 4th
+  /// page: the overview of what needs attention (roadmap step 14).
   landlord(
     [
       Destination.home,
-      Destination.properties,
       Destination.tenants,
       Destination.money,
       Destination.inbox,
     ],
-    others: [Destination.repairs, Destination.staff, Destination.reports],
+    others: [
+      Destination.properties,
+      Destination.repairs,
+      Destination.staff,
+      Destination.reports,
+    ],
   ),
   tenant(
-    [
-      Destination.home,
-      Destination.payments,
-      Destination.lease,
-      Destination.inbox,
-    ],
-    others: [Destination.repairs],
+    [Destination.home, Destination.payments, Destination.inbox],
+    others: [Destination.lease, Destination.repairs],
   ),
-  staff([
-    Destination.tasks,
-    Destination.buildings,
-    Destination.repairs,
-    Destination.inbox,
-  ]),
+  staff(
+    [Destination.repairs, Destination.buildings, Destination.inbox],
+    others: [Destination.tasks],
+  ),
 
   /// The separate web app for the platform team (roadmap step 15).
   console([

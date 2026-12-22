@@ -17,7 +17,7 @@ void main() {
     await pumpShell(tester, Portal.landlord, phoneSize);
 
     expect(find.byType(PortalBottomBar), findsOneWidget);
-    expect(find.byType(PortalBottomBarDestination), findsNWidgets(5));
+    expect(find.byType(PortalBottomBarDestination), findsNWidgets(4));
     expect(find.byType(NavigationRail), findsNothing);
   });
 
