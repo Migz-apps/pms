@@ -1,0 +1,17 @@
+[
+  {"kind": "changed", "role": "manager", "moves": {"reported": "reported", "assigned": "assigned", "in_progress": "in_progress", "done": "done"}},
+  {"kind": "assigned", "role": "manager", "moves": {"reported": "assigned", "assigned": "assigned", "in_progress": "in_progress"}},
+  {"kind": "started", "role": "manager", "moves": {"reported": "in_progress", "assigned": "in_progress"}},
+  {"kind": "started", "role": "assignee", "moves": {"reported": "in_progress", "assigned": "in_progress"}},
+  {"kind": "done", "role": "manager", "moves": {"reported": "done", "assigned": "done", "in_progress": "done"}},
+  {"kind": "done", "role": "assignee", "moves": {"reported": "done", "assigned": "done", "in_progress": "done"}},
+  {"kind": "confirmed", "role": "tenant", "moves": {"done": "confirmed"}},
+  {"kind": "not_fixed", "role": "tenant", "moves": {"done": "in_progress"}},
+  {"kind": "cancelled", "role": "manager", "moves": {"reported": "cancelled", "assigned": "cancelled", "in_progress": "cancelled", "done": "cancelled"}},
+  {"kind": "cancelled", "role": "tenant", "moves": {"reported": "cancelled", "assigned": "cancelled"}},
+  {"kind": "cancelled", "role": "reporter", "moves": {"reported": "cancelled", "assigned": "cancelled"}},
+  {"kind": "note", "role": "manager", "moves": {"reported": "reported", "assigned": "assigned", "in_progress": "in_progress", "done": "done"}},
+  {"kind": "note", "role": "assignee", "moves": {"reported": "reported", "assigned": "assigned", "in_progress": "in_progress", "done": "done"}},
+  {"kind": "note", "role": "tenant", "moves": {"reported": "reported", "assigned": "assigned", "in_progress": "in_progress", "done": "done"}},
+  {"kind": "note", "role": "reporter", "moves": {"reported": "reported", "assigned": "assigned", "in_progress": "in_progress", "done": "done"}}
+]

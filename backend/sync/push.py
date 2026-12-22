@@ -76,6 +76,9 @@ def apply_once(batch, mutation):
     except APIException as exc:
         # Not stored: the same change may succeed later (for example once a role is granted).
         code, detail, errors = problem_parts(exc)
+        handler = HANDLERS.get(mutation["entity"])
+        if handler is not None:
+            handler.refused(batch.request, mutation)
         return {
             **_rejected(mutation, code, detail, errors),
             **_current_record(batch, mutation),

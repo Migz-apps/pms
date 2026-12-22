@@ -18,6 +18,7 @@ EDITS = {
     "units": ("name", "1A", "1B"),
     "tenants": ("full_name", "Aline", "Aline Uwase"),
     "leases": ("notice_days", 30, 10),
+    "repair_requests": ("description", "Tap leaks", "Kitchen tap leaks"),
 }
 
 
@@ -63,6 +64,7 @@ def creations():
             rent_period_months=1,
             due_day=5,
         ),
+        create("repair_requests", building=ids["buildings"], unit=ids["units"], category="water"),
     ]
 
 

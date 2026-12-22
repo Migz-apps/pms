@@ -9,6 +9,7 @@ can word it for each.
 from billing.models import Invoice
 from billing.position import position_of
 from billing.serializers import MANUAL_KINDS
+from notifications import repair_rules
 from notifications.kinds import Kind
 from notifications.services import notify
 from notifications.values import about_lease, label_of
@@ -199,4 +200,6 @@ RULES = {
     "memberships": _membership,
     "tenant_requests": _tenant_request,
     "landlord_applications": _landlord_application,
+    "repair_updates": repair_rules.on_update,
+    "repair_photos": repair_rules.on_photo,
 }
