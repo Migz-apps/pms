@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     "ledger",
     "billing",
     "maintenance",
+    "expenses",
     "imports",
     "audit",
     "sync",

@@ -19,11 +19,15 @@ class LedgerError(ValueError):
 
 @dataclass(frozen=True)
 class Line:
-    """One side of a posting: debits positive, credits negative."""
+    """One side of a posting: debits positive, credits negative. A line names its lease
+    (which gives its tenant, unit and building), or for money not tied to a lease, such as
+    an expense, its building and unit."""
 
     account: str
     amount: Money
     lease: object = None
+    building: object = None
+    unit: object = None
 
 
 def organisation_currency(organisation):
@@ -86,20 +90,25 @@ def post(*, organisation, occurred_on, kind, source, lines, created_by=None):
         created_by=created_by,
     )
     LedgerLine.objects.bulk_create(
-        _line(posted, account(organisation, line.account), line.amount, line.lease)
-        for line in lines
+        _line(posted, account(organisation, line.account), line) for line in lines
     )
     return posted
 
 
-def _line(posted, to_account, amount, lease):
-    line = LedgerLine(transaction=posted, account=to_account, lease=lease)
-    line.amount = amount
-    if lease is not None:
-        line.tenant_id = lease.tenant_id
-        line.unit_id = lease.unit_id
-        line.building_id = lease.unit.building_id
-    return line
+def _line(posted, to_account, line):
+    saved = LedgerLine(
+        transaction=posted,
+        account=to_account,
+        lease=line.lease,
+        building=line.building,
+        unit=line.unit,
+    )
+    saved.amount = line.amount
+    if line.lease is not None:
+        saved.tenant_id = line.lease.tenant_id
+        saved.unit_id = line.lease.unit_id
+        saved.building_id = line.lease.unit.building_id
+    return saved
 
 
 @transaction.atomic

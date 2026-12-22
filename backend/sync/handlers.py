@@ -11,6 +11,7 @@ from billing.sync_handlers import (
 )
 from countries.models import Country
 from countries.serializers import CountrySerializer
+from expenses.sync_handlers import ExpenseHandler
 from maintenance.sync_handlers import RepairPhotoHandler, RepairRequestHandler, RepairUpdateHandler
 from notifications.sync_handlers import NotificationHandler
 from organisations import services
@@ -130,6 +131,7 @@ HANDLERS = {
         RepairRequestHandler(),
         RepairUpdateHandler(),
         RepairPhotoHandler(),
+        ExpenseHandler(),
         NotificationHandler(),
     )
 }

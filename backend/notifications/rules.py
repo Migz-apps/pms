@@ -12,7 +12,7 @@ from billing.serializers import MANUAL_KINDS
 from notifications import repair_rules
 from notifications.kinds import Kind
 from notifications.services import notify
-from notifications.values import about_lease, label_of
+from notifications.values import about_lease, label_of, repair_place_of
 from organisations.models import TenantRequest
 from sync.models import ChangeEvent
 from tenancies.models import DepositEntry
@@ -116,6 +116,37 @@ def _deposit(event, entry, others):
     _both(event, entry.lease, Kind.DEPOSIT_RECORDED, others, values, ("leases", entry.lease_id))
 
 
+def _expense(event, expense, others):
+    """Money paid out: only owners and managers are among `others`, never tenants or staff."""
+    if event.kind != CREATED:
+        return
+    values = {
+        "amount": expense.amount.as_api(),
+        "paid_on": expense.paid_on,
+        "method": expense.method,
+        "category": expense.category,
+        "place": repair_place_of(expense),
+        "organisation_name": expense.organisation.name,
+    }
+    kind = Kind.EXPENSE_RECORDED
+    if expense.reverses_id is not None:
+        kind = Kind.RECORD_REVERSED
+        values |= {"reversed": "expense", "reason": expense.reason}
+    target = (
+        ("repair_requests", expense.repair_id)
+        if expense.repair_id is not None
+        else ("expenses", expense.pk)
+    )
+    notify(
+        others,
+        kind,
+        {**values, "audience": MANAGER},
+        organisation_id=expense.organisation_id,
+        target=target,
+        event=event,
+    )
+
+
 def _lease(event, lease, others):
     tenant, managers = _split(lease, others)
     target = ("leases", lease.pk)
@@ -202,4 +233,5 @@ RULES = {
     "landlord_applications": _landlord_application,
     "repair_updates": repair_rules.on_update,
     "repair_photos": repair_rules.on_photo,
+    "expenses": _expense,
 }

@@ -51,6 +51,7 @@ class Kind(models.TextChoices):
     REPAIR_CANCELLED = "repair_cancelled", "Repair cancelled"
     REPAIR_NOTE = "repair_note", "Note or photos added to a repair"
     REPAIR_ACTION_REFUSED = "repair_action_refused", "Offline repair action not saved"
+    EXPENSE_RECORDED = "expense_recorded", "Cost recorded"
 
 
 # Every repair notification, which the app counts apart (the Repairs page's badge).
@@ -88,6 +89,7 @@ CATEGORY_OF = {
     Kind.ANNOUNCEMENT: Category.ANNOUNCEMENTS,
     Kind.CHANGE_REFUSED: Category.ACCOUNT,
     **dict.fromkeys(REPAIR_KINDS, Category.REPAIRS),
+    Kind.EXPENSE_RECORDED: Category.MONEY,
 }
 
 PUSH_TITLES = {
@@ -112,6 +114,7 @@ PUSH_TITLES = {
     **dict.fromkeys(REPAIR_KINDS, _("Repair update")),
     Kind.REPAIR_REPORTED: _("New repair request"),
     Kind.REPAIR_ACTION_REFUSED: _("A change was not saved"),
+    Kind.EXPENSE_RECORDED: _("Cost recorded"),
 }
 
 PUSH_BODY = _("Open the app to see the details.")

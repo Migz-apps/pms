@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pms-backend\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 13:57+0200\n"
+"POT-Creation-Date: 2026-12-22 14:35+0200\n"
 "Language: rw\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -178,6 +178,9 @@ msgstr ""
 "Andika nimero ya telefoni igendanwa ikwiye, urugero 0788 123 456 cyangwa "
 "+250788123456."
 
+msgid "A reversal cannot be reversed. Record a new entry instead."
+msgstr "Iseswa ntirishobora guseswa. Andika ikindi cyanditswe gishya."
+
 msgid "This row could not be saved. Check it and try again."
 msgstr "Uyu murongo ntiwabashije kubikwa. Wusuzume maze wongere ugerageze."
 
@@ -228,7 +231,8 @@ msgid "This place is archived."
 msgstr "Aha hantu harabitswe."
 
 msgid "This repair has moved on since. Open it again to see where it stands."
-msgstr "Uku gusana kwahindutse kuva icyo gihe. Ongera ukufungure urebe aho kugeze."
+msgstr ""
+"Uku gusana kwahindutse kuva icyo gihe. Ongera ukufungure urebe aho kugeze."
 
 msgid "New charge"
 msgstr "Amafaranga mashya yo kwishyura"
@@ -283,6 +287,9 @@ msgstr "Amakuru mashya ku gusana"
 
 msgid "New repair request"
 msgstr "Icyifuzo gishya cyo gusana"
+
+msgid "Cost recorded"
+msgstr "Ikiguzi cyanditswe"
 
 msgid "Open the app to see the details."
 msgstr "Fungura porogaramu urebe ibisobanuro."
@@ -435,9 +442,6 @@ msgstr "Ba nyirayo ni bo bonyine bashobora gusesa ibyanditswe by'amafaranga."
 
 msgid "This is more than the deposit held."
 msgstr "Ibi birenze ingwate ifashwe."
-
-msgid "A reversal cannot be reversed. Record a new entry instead."
-msgstr "Iseswa ntirishobora guseswa. Andika ikindi cyanditswe gishya."
 
 msgid "This entry was already reversed."
 msgstr "Iki cyanditswe cyamaze guseswa."
