@@ -31,7 +31,9 @@ Invoke-Check 'Max 300 lines per code file' '.' { Get-CodeFiles | python scripts/
 
 Invoke-Check 'Backend lint (ruff)' 'backend' { uv run --frozen ruff check . }
 Invoke-Check 'Backend format (ruff)' 'backend' { uv run --frozen ruff format --check . }
-Invoke-Check 'Backend dependency audit (pip-audit)' 'backend' { uv run --frozen pip-audit --skip-editable }
+# CVE-2026-137940: Pillow ImageMath crash, no fixed release yet; the backend never uses ImageMath.
+# Remove the exception when Pillow publishes a fix (same line in .github/workflows/backend.yml).
+Invoke-Check 'Backend dependency audit (pip-audit)' 'backend' { uv run --frozen pip-audit --skip-editable --ignore-vuln CVE-2026-137940 }
 Invoke-Check 'Backend tests (pytest)' 'backend' { uv run --frozen pytest -q }
 
 Invoke-Check 'App format (dart)' 'app' { dart format --output=none --set-exit-if-changed lib test }
