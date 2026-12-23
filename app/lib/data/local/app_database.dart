@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pms/data/local/billing_tables.dart';
 import 'package:pms/data/local/maintenance_tables.dart';
 import 'package:pms/data/local/notification_tables.dart';
+import 'package:pms/data/local/staff_tables.dart';
 import 'package:pms/data/local/tables.dart';
 import 'package:pms/data/local/tenancy_tables.dart';
 import 'package:pms/data/sync/sync_service.dart' show cursorKey;
@@ -37,6 +38,10 @@ const _databaseName = 'pms';
     RepairUpdates,
     RepairPhotos,
     Expenses,
+    Tasks,
+    TaskUpdates,
+    TaskPhotos,
+    BuildingAssignments,
     Outbox,
     ParkedChanges,
     Settings,
@@ -46,7 +51,7 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -121,6 +126,20 @@ class AppDatabase extends _$AppDatabase {
           await migrator.createTable(table);
         }
         // Pulls before this version skipped repairs and costs: receive them.
+        await _forgetSyncPosition();
+      }
+      if (from < 10) {
+        for (final table in <TableInfo<Table, dynamic>>[
+          tasks,
+          taskUpdates,
+          taskPhotos,
+          buildingAssignments,
+        ]) {
+          await migrator.createTable(table);
+        }
+        await _addColumnIfMissing(migrator, memberships, memberships.jobTitle);
+        // Pulls before this version skipped tasks and staff's buildings:
+        // receive them.
         await _forgetSyncPosition();
       }
     },

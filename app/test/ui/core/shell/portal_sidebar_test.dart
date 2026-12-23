@@ -28,7 +28,7 @@ List<AccountRoleEntry> _roles(int count, void Function(String) chose) => [
 Widget _shell(
   Size size, {
   int roles = 2,
-  int selected = 2,
+  int selected = 1,
   void Function(String)? chose,
   void Function(int)? onSelected,
   Locale locale = const Locale('en'),

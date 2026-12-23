@@ -1,6 +1,9 @@
 from django.db.models import OuterRef, Subquery
-from rest_framework import mixins, viewsets
+from rest_framework import mixins, status, viewsets
+from rest_framework.decorators import action
+from rest_framework.exceptions import MethodNotAllowed
 from rest_framework.permissions import SAFE_METHODS, BasePermission, IsAuthenticated
+from rest_framework.response import Response
 
 from core.api.idempotency import IdempotentCreateMixin
 from organisations import services
@@ -9,7 +12,7 @@ from organisations.permissions import MANAGERS_ONLY, CanManageOrganisationForWri
 from organisations.roles import MANAGING_ROLES
 from organisations.scoping import OrganisationScopedMixin
 from organisations.serializers import (
-    MembershipCreateSerializer,
+    MembershipBuildingsSerializer,
     MembershipSerializer,
     OrganisationSerializer,
 )
@@ -53,24 +56,40 @@ class OrganisationViewSet(
         services.update_organisation(self.request, actor, serializer)
 
 
-class MembershipViewSet(IdempotentCreateMixin, OrganisationScopedMixin, viewsets.ModelViewSet):
-    """Members of the active organisation (X-Organisation-ID header)."""
+class MembershipViewSet(
+    OrganisationScopedMixin,
+    mixins.ListModelMixin,
+    mixins.RetrieveModelMixin,
+    mixins.UpdateModelMixin,
+    mixins.DestroyModelMixin,
+    viewsets.GenericViewSet,
+):
+    """Members of the active organisation (X-Organisation-ID header). People join by
+    accepting an invitation (member-invitations)."""
 
     queryset = Membership.objects.select_related("user")
+    serializer_class = MembershipSerializer
     permission_classes = (IsAuthenticated, CanManageOrganisationForWrites)
-    http_method_names = ("get", "post", "patch", "delete", "head", "options")
+    http_method_names = ("get", "put", "patch", "delete", "head", "options")
 
-    def get_serializer_class(self):
-        return MembershipCreateSerializer if self.action == "create" else MembershipSerializer
+    def update(self, request, *args, **kwargs):
+        # PUT is only for the buildings below: members are changed field by field (PATCH).
+        if not kwargs.get("partial"):
+            raise MethodNotAllowed(request.method)
+        return super().update(request, *args, **kwargs)
 
-    def get_serializer_context(self):
-        context = super().get_serializer_context()
-        if self.request is not None and self.request.user.is_authenticated:
-            context["organisation"] = self.active_membership.organisation
-        return context
-
-    def perform_create(self, serializer):
-        services.add_member(self.request, self.active_membership, serializer)
+    @action(detail=True, methods=["put"])
+    def buildings(self, request, pk=None):
+        """PUT {"buildings": [ids]}: the buildings a staff member works in."""
+        membership = self.get_object()
+        serializer = MembershipBuildingsSerializer(
+            data=request.data, context={"organisation": membership.organisation}
+        )
+        serializer.is_valid(raise_exception=True)
+        services.set_buildings(
+            request, self.active_membership, membership, serializer.validated_data["buildings"]
+        )
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
     def perform_update(self, serializer):
         services.change_role(self.request, self.active_membership, serializer)

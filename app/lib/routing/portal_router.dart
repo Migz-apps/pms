@@ -15,6 +15,7 @@ import 'package:pms/ui/properties/properties_page.dart';
 import 'package:pms/ui/properties/property_providers.dart';
 import 'package:pms/ui/properties/unit_screen.dart';
 import 'package:pms/ui/settings/settings_screen.dart';
+import 'package:pms/ui/tasks/team_routes.dart';
 import 'package:pms/ui/tenant_portal/my_payments_page.dart';
 import 'package:pms/ui/tenant_portal/tenant_home_page.dart';
 import 'package:pms/ui/tenants/my_lease_page.dart';
@@ -49,6 +50,12 @@ GoRouter buildPortalRouter(
               Destination.inbox: ref.watch(unreadCountProvider).value ?? 0,
             if (portal.destinations.contains(Destination.repairs))
               Destination.repairs: ref.watch(unreadRepairsProvider),
+            if (portal.destinations.contains(Destination.tasks))
+              Destination.tasks: ref.watch(unreadTasksProvider),
+            if (portal.destinations.contains(Destination.work))
+              Destination.work:
+                  ref.watch(unreadRepairsProvider) +
+                  ref.watch(unreadTasksProvider),
           },
           child: shell,
         ),
@@ -117,6 +124,8 @@ GoRoute _route(
       ...inboxRoutes(portal, organisationId, canManage: canManage),
     if (destination == Destination.repairs && organisationId != null)
       ...repairRoutes(portal, canManage: canManage),
+    if (organisationId != null)
+      ...teamRoutes(portal, destination, organisationId, canManage: canManage),
     // Before ':tenantId', which would otherwise take "import" for an ID.
     if (_isTenantsSection(portal, destination, organisationId) && canManage)
       GoRoute(
@@ -174,7 +183,17 @@ Widget _page(
   required bool canManage,
 }) {
   final texts = AppLocalizations.of(context);
+  final team = organisationId == null
+      ? null
+      : teamPage(
+          context,
+          portal,
+          destination,
+          organisationId,
+          canManage: canManage,
+        );
   return switch (destination) {
+    _ when team != null => team,
     _ when properties != null => PropertiesPage(
       access: properties,
       title: destination.label(texts),

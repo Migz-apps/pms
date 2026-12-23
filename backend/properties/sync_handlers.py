@@ -1,6 +1,7 @@
 """Offline changes to buildings, floors and units, and the list of photos (uploaded online
 only). Registered in sync.handlers."""
 
+from organisations.buildings import in_my_buildings
 from organisations.scoping import find_membership
 from properties import services
 from properties.models import Building, Floor, PropertyPhoto, Unit
@@ -30,12 +31,17 @@ UNIT_FIELDS = frozenset(
 
 
 class OrganisationRecordsHandler(Handler):
-    """Reads the `model` records of the user's organisations."""
+    """Reads the `model` records of the user's organisations; staff only those of the
+    buildings they work in."""
 
     model = None
+    # How the records lead to their building (organisations.buildings).
+    building_paths = ()
 
     def queryset(self, user, organisation_ids):
-        return self.model.objects.filter(organisation_id__in=organisation_ids)
+        return self.model.objects.filter(organisation_id__in=organisation_ids).filter(
+            in_my_buildings(user, organisation_ids, *self.building_paths)
+        )
 
 
 class PropertyRecordHandler(OrganisationRecordsHandler):
@@ -69,6 +75,7 @@ class BuildingHandler(PropertyRecordHandler):
     entity = "buildings"
     model = Building
     serializer_class = BuildingSerializer
+    building_paths = ("pk",)
     creatable = frozenset({"name", "address", "landmark", "latitude", "longitude"})
     editable = creatable | {"archived"}
     # Archiving applies only to the state the phone saw, never over someone else's change.
@@ -79,6 +86,7 @@ class FloorHandler(PropertyRecordHandler):
     entity = "floors"
     model = Floor
     serializer_class = FloorSerializer
+    building_paths = ("building",)
     creatable = frozenset({"building", "name", "level"})
     editable = frozenset({"name", "level"})
     references = frozenset({"building"})
@@ -88,6 +96,7 @@ class UnitHandler(PropertyRecordHandler):
     entity = "units"
     model = Unit
     serializer_class = UnitSerializer
+    building_paths = ("building",)
     creatable = UNIT_FIELDS | {"building"}
     editable = UNIT_FIELDS | {"archived"}
     server_wins = frozenset({"archived"})
@@ -100,3 +109,4 @@ class PropertyPhotoHandler(OrganisationRecordsHandler):
     entity = "property_photos"
     model = PropertyPhoto
     serializer_class = PropertyPhotoSerializer
+    building_paths = ("building", "unit__building")

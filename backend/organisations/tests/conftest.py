@@ -5,7 +5,13 @@ from rest_framework.test import APIClient
 
 from accounts.models import User
 from countries.models import Country
-from organisations.models import LandlordApplication, Membership, Organisation, Role
+from organisations.models import (
+    BuildingAssignment,
+    LandlordApplication,
+    Membership,
+    Organisation,
+    Role,
+)
 
 
 @pytest.fixture
@@ -66,3 +72,11 @@ def client_for():
         return client
 
     return make
+
+
+def assign_buildings(membership, *buildings):
+    """Staff see only the buildings assigned to them."""
+    for building in buildings:
+        BuildingAssignment.objects.create(
+            organisation=membership.organisation, membership=membership, building=building
+        )

@@ -4,6 +4,7 @@ from django.urls import reverse
 
 from audit.models import AuditEvent
 from organisations.roles import Permission, role_can
+from organisations.tests.conftest import assign_buildings
 from properties.models import Building, Floor, Unit
 from sync.models import ChangeEvent, SyncTombstone
 
@@ -77,6 +78,7 @@ def test_only_owners_and_managers_manage_properties():
 @pytest.mark.django_db
 def test_staff_see_buildings_but_cannot_change_them(landlord, staff_client, make_building):
     building = make_building(landlord.organisation)
+    assign_buildings(staff_client.membership, building)
 
     listed = staff_client.get(BUILDINGS_URL)
     created = staff_client.post(BUILDINGS_URL, {"name": "X", "address": "Y"}, format="json")

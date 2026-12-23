@@ -36,6 +36,15 @@ enum NotificationKind {
   repairNote('repair_note'),
   repairActionRefused('repair_action_refused'),
   expenseRecorded('expense_recorded'),
+  memberInvited('member_invited'),
+  memberJoined('member_joined'),
+  taskAssigned('task_assigned'),
+  taskChanged('task_changed'),
+  taskDone('task_done'),
+  taskReopened('task_reopened'),
+  taskCancelled('task_cancelled'),
+  taskDue('task_due'),
+  taskOverdue('task_overdue'),
   // Made by a newer server than this app knows: shown in general terms.
   unknown('');
 
@@ -55,7 +64,8 @@ enum NotificationCategory {
   actions('actions'),
   account('account'),
   announcements('announcements'),
-  repairs('repairs');
+  repairs('repairs'),
+  tasks('tasks');
 
   new(this.id);
 

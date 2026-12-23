@@ -2778,4 +2778,324 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get repairSeeAll => 'Reba ibyo gusana';
+
+  @override
+  String get channelTasks => 'Imirimo';
+
+  @override
+  String get channelTasksText =>
+      'Imirimo uhawe, n\'igihe yakozwe cyangwa igomba gukorwa.';
+
+  @override
+  String get notifMemberInvited => 'Waratumiwe';
+
+  @override
+  String notifMemberInvitedText(String organisation, String role) {
+    return '$organisation igutumiye kwinjira nka $role. Subiza muri Igenamiterere.';
+  }
+
+  @override
+  String get notifMemberJoined => 'Umunyamuryango mushya w\'itsinda';
+
+  @override
+  String notifMemberJoinedText(String name, String role) {
+    return '$name yinjiye nka $role.';
+  }
+
+  @override
+  String get notifBuildingsChanged => 'Inyubako ukoreramo zahindutse';
+
+  @override
+  String notifBuildingsChangedText(String organisation) {
+    return '$organisation yahinduye inyubako ukoreramo.';
+  }
+
+  @override
+  String get notifTaskAssigned => 'Umurimo mushya';
+
+  @override
+  String notifTaskAssignedText(String name, String title, String place) {
+    return '$name yaguhaye umurimo: $title ($place).';
+  }
+
+  @override
+  String get notifTaskChanged => 'Umurimo wahinduwe';
+
+  @override
+  String notifTaskChangedText(String name, String title, String place) {
+    return '$name yahinduye $title ($place).';
+  }
+
+  @override
+  String get notifTaskDone => 'Umurimo warangiye';
+
+  @override
+  String notifTaskDoneText(String name, String title, String place) {
+    return '$name yarangije $title ($place).';
+  }
+
+  @override
+  String get notifTaskReopened => 'Umurimo wongeye gufungurwa';
+
+  @override
+  String notifTaskReopenedText(String name, String title, String place) {
+    return '$name yongeye gufungura $title ($place).';
+  }
+
+  @override
+  String get notifTaskCancelled => 'Umurimo wahagaritswe';
+
+  @override
+  String notifTaskCancelledText(String name, String title, String place) {
+    return '$name yahagaritse $title ($place).';
+  }
+
+  @override
+  String get notifTaskDue => 'Umurimo ugomba gukorwa uyu munsi';
+
+  @override
+  String notifTaskDueText(String title, String place) {
+    return '$title ($place) igomba gukorwa uyu munsi.';
+  }
+
+  @override
+  String get notifTaskOverdue => 'Umurimo warengeje igihe';
+
+  @override
+  String notifTaskOverdueText(String title, String place, String date) {
+    return '$title ($place) yagombaga gukorwa ku wa $date.';
+  }
+
+  @override
+  String get navMyWork => 'Akazi kanjye';
+
+  @override
+  String get tasksGive => 'Tanga umurimo';
+
+  @override
+  String tasksOpen(int count) {
+    return 'Ikomeje ($count)';
+  }
+
+  @override
+  String tasksClosed(int count) {
+    return 'Yarangiye ($count)';
+  }
+
+  @override
+  String get tasksEmptyTitle => 'Nta mirimo irahari';
+
+  @override
+  String get tasksEmptyText =>
+      'Ha itsinda ryawe imirimo yo gukora, ifite itariki n\'amafoto y\'akazi kakozwe.';
+
+  @override
+  String get tasksNoneClosed => 'Nta murimo urarangira';
+
+  @override
+  String get taskEditTitle => 'Hindura umurimo';
+
+  @override
+  String get taskFieldTitle => 'Igikwiye gukorwa';
+
+  @override
+  String get taskFieldDetails => 'Ibisobanuro (si ngombwa)';
+
+  @override
+  String get taskFieldAssignee => 'Uhabwa';
+
+  @override
+  String get taskFieldDue => 'Itariki ntarengwa (si ngombwa)';
+
+  @override
+  String get taskFieldPhotoNeeded => 'Hakenewe ifoto y\'akazi kakozwe';
+
+  @override
+  String get taskFieldGivenBy => 'Yatanzwe na';
+
+  @override
+  String get taskStatusOpen => 'Urakomeje';
+
+  @override
+  String get taskStatusDone => 'Warangiye';
+
+  @override
+  String get taskStatusCancelled => 'Wahagaritswe';
+
+  @override
+  String taskDueOn(String date) {
+    return 'Ugomba gukorwa ku wa $date';
+  }
+
+  @override
+  String get taskOverdue => 'Warengeje igihe';
+
+  @override
+  String get taskActionDone => 'Emeza ko wakozwe';
+
+  @override
+  String get taskActionReopen => 'Ongera ufungure';
+
+  @override
+  String get taskActionCancel => 'Hagarika umurimo';
+
+  @override
+  String get taskReopenTitle => 'Wongere ufungure umurimo?';
+
+  @override
+  String get taskCancelTitle => 'Uhagarike umurimo?';
+
+  @override
+  String get taskPhotoFirst => 'Banza wongereho ifoto y\'akazi kakozwe.';
+
+  @override
+  String get taskPhotosTitle => 'Amafoto y\'akazi';
+
+  @override
+  String get taskGone => 'Uyu murimo ntukiri hano.';
+
+  @override
+  String taskHistoryCreated(String name, String assignee) {
+    return '$name yawuhaye $assignee';
+  }
+
+  @override
+  String taskHistoryChanged(String name) {
+    return '$name yahinduye ibisobanuro';
+  }
+
+  @override
+  String taskHistoryDone(String name) {
+    return '$name yemeje ko wakozwe';
+  }
+
+  @override
+  String taskHistoryReopened(String name) {
+    return '$name yongeye kuwufungura';
+  }
+
+  @override
+  String taskHistoryCancelled(String name) {
+    return '$name yawuhagaritse';
+  }
+
+  @override
+  String myWorkTasks(int count) {
+    return 'Imirimo ($count)';
+  }
+
+  @override
+  String myWorkRepairs(int count) {
+    return 'Gusana ($count)';
+  }
+
+  @override
+  String get myWorkEmpty => 'Nta kintu cyo gukora ubu.';
+
+  @override
+  String get teamTitle => 'Itsinda';
+
+  @override
+  String get teamInvite => 'Tumira';
+
+  @override
+  String get teamInvitations => 'Ubutumire';
+
+  @override
+  String teamInvitationPending(String date) {
+    return 'Bitegerejwe kugeza ku wa $date';
+  }
+
+  @override
+  String get teamInvitationExpired => 'Bwarangiye';
+
+  @override
+  String get teamInvitationDeclined => 'Bwanzwe';
+
+  @override
+  String get teamCancelInvitation => 'Hagarika ubutumire';
+
+  @override
+  String teamBuildingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Inyubako $count',
+      one: 'Inyubako 1',
+      zero: 'Nta nyubako',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteMemberTitle => 'Tumira umuntu';
+
+  @override
+  String get inviteContact => 'Nimero ya telefone cyangwa imeri';
+
+  @override
+  String get inviteContactHint => 'Yemera amaze kwinjira ayikoresheje.';
+
+  @override
+  String get inviteRole => 'Inshingano';
+
+  @override
+  String get inviteJobTitle => 'Akazi (si ngombwa)';
+
+  @override
+  String get inviteBuildings => 'Inyubako azakoreramo';
+
+  @override
+  String get inviteSend => 'Ohereza ubutumire';
+
+  @override
+  String inviteSent(String contact) {
+    return 'Ubutumire bwoherejwe. Musabe gufungura porogaramu no kwinjira akoresheje $contact.';
+  }
+
+  @override
+  String get jobCaretaker => 'Umukozi wita ku nyubako';
+
+  @override
+  String get jobSecurity => 'Umurinzi';
+
+  @override
+  String get jobCleaner => 'Umukozi w\'isuku';
+
+  @override
+  String get jobAccountant => 'Umucungamari';
+
+  @override
+  String get jobOther => 'Ibindi';
+
+  @override
+  String get memberNoBuildings =>
+      'Nta nyubako arahabwa: abona imirimo n\'ibyo gusana bimureba gusa.';
+
+  @override
+  String get memberGone => 'Uyu muntu ntakiri mu itsinda.';
+
+  @override
+  String get memberRemove => 'Mukure mu itsinda';
+
+  @override
+  String memberRemoveTitle(String name) {
+    return 'Ukure $name mu itsinda?';
+  }
+
+  @override
+  String myInvitationTitle(String organisation) {
+    return 'Ubutumire bwa $organisation';
+  }
+
+  @override
+  String myInvitationText(String name, String role) {
+    return '$name agutumiye kwinjira nka $role.';
+  }
+
+  @override
+  String get myInvitationAccept => 'Emera';
+
+  @override
+  String get myInvitationDecline => 'Hakana';
 }

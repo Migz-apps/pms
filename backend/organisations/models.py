@@ -1,9 +1,11 @@
 from django.conf import settings
 from django.db import models
 
+from accounts.encryption import EncryptedTextField
+from accounts.models import FINGERPRINT_LENGTH
 from core.models import BaseModel
 from countries.models import Country
-from organisations.roles import Permission, Role, role_can
+from organisations.roles import JobTitle, Permission, Role, role_can
 from sync.models import SyncTrackedModel
 
 
@@ -42,6 +44,7 @@ class Membership(OrganisationOwnedModel):
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="memberships"
     )
     role = models.CharField(max_length=16, choices=Role.choices)
+    job_title = models.CharField(max_length=16, choices=JobTitle.choices, blank=True)
 
     class Meta:
         constraints = (
@@ -59,6 +62,64 @@ class Membership(OrganisationOwnedModel):
 
     def can(self, permission):
         return role_can(self.role, permission)
+
+
+class BuildingAssignment(OrganisationOwnedModel):
+    """A building a staff member works in. Staff see only the buildings assigned to them;
+    owners and managers see every building, so theirs are not kept."""
+
+    membership = models.ForeignKey(
+        Membership, on_delete=models.CASCADE, related_name="building_assignments"
+    )
+    building = models.ForeignKey("properties.Building", on_delete=models.CASCADE, related_name="+")
+
+    class Meta:
+        constraints = (
+            models.UniqueConstraint(
+                fields=("membership", "building"), name="building_assignment_once"
+            ),
+        )
+
+    def __str__(self):
+        return f"{self.membership} in {self.building_id}"
+
+
+class MemberInvitation(BaseModel):
+    """An invitation to join an organisation, for a phone number or an email. Online only:
+    the person accepts it after signing in with that number or email, which proves it is
+    theirs. The contact is stored encrypted and found by its fingerprint; it works once and
+    expires."""
+
+    organisation = models.ForeignKey(
+        Organisation, on_delete=models.CASCADE, related_name="member_invitations"
+    )
+    contact = EncryptedTextField()
+    contact_fingerprint = models.CharField(max_length=FINGERPRINT_LENGTH, db_index=True)
+    role = models.CharField(max_length=16, choices=Role.choices)
+    job_title = models.CharField(max_length=16, choices=JobTitle.choices, blank=True)
+    # For staff: the buildings they will work in.
+    buildings = models.ManyToManyField("properties.Building", blank=True, related_name="+")
+    expires_at = models.DateTimeField()
+    accepted_at = models.DateTimeField(null=True, blank=True)
+    declined_at = models.DateTimeField(null=True, blank=True)
+    cancelled_at = models.DateTimeField(null=True, blank=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+
+    class Meta:
+        constraints = (
+            models.UniqueConstraint(
+                fields=("organisation", "contact_fingerprint"),
+                condition=models.Q(
+                    accepted_at__isnull=True, declined_at__isnull=True, cancelled_at__isnull=True
+                ),
+                name="member_invitation_one_open",
+            ),
+        )
+
+    def __str__(self):
+        return f"Invitation to {self.organisation} ({self.get_role_display()})"
 
 
 class LandlordApplication(BaseModel):

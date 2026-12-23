@@ -104,16 +104,23 @@ def test_the_applicant_hears_the_platform_decision(make_user, approve):
 
 
 @pytest.mark.django_db
-def test_a_new_member_hears_they_were_added_and_the_owner_does_not(landlord, make_user, client_for):
+def test_an_invited_person_hears_it_and_the_owner_hears_when_they_join(
+    landlord, make_user, client_for
+):
     newcomer = make_user(phone="+250788999111")
     response = landlord.client.post(
-        reverse("membership-list"), {"identifier": "0788 999 111", "role": Role.MANAGER}
+        reverse("member-invitation-list"), {"contact": "0788 999 111", "role": Role.MANAGER}
     )
     assert response.status_code == 201, response.json()
-
-    (added,) = inbox(newcomer, Kind.MEMBERSHIP_CHANGED)
-    assert (added.values["change"], added.values["role"]) == ("added", "manager")
+    (invited,) = inbox(newcomer, Kind.MEMBER_INVITED)
+    assert invited.values["role"] == "manager"
     assert inbox(landlord.owner) == []
+
+    client_for(newcomer).post(reverse("my-invitation-accept", args=[response.json()["id"]]))
+
+    (joined,) = inbox(landlord.owner, Kind.MEMBER_JOINED)
+    assert joined.values["role"] == "manager"
+    assert inbox(newcomer, Kind.MEMBERSHIP_CHANGED) == []
 
 
 @pytest.mark.django_db

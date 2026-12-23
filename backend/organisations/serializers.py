@@ -1,10 +1,9 @@
-from django.contrib.auth import get_user_model
 from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 
 from countries.models import Country
-from countries.phone import normalize_phone
-from organisations.models import Membership, Organisation
+from organisations.models import BuildingAssignment, Membership, Organisation
+from properties.models import Building
 
 
 class OrganisationSerializer(serializers.ModelSerializer):
@@ -41,41 +40,28 @@ class MembershipSerializer(serializers.ModelSerializer):
             "email",
             "full_name",
             "role",
+            "job_title",
             "created_at",
             "updated_at",
         )
 
 
-class MembershipCreateSerializer(serializers.ModelSerializer):
-    """Adds an existing account to the organisation. Invitations replace this in step 13."""
-
-    identifier = serializers.CharField(
-        write_only=True, help_text="Phone number or email of an existing account."
-    )
+class BuildingAssignmentSerializer(serializers.ModelSerializer):
+    organisation = serializers.PrimaryKeyRelatedField(read_only=True)
 
     class Meta:
-        model = Membership
-        fields = ("identifier", "role")
+        model = BuildingAssignment
+        fields = ("id", "organisation", "membership", "building", "created_at", "updated_at")
 
-    def validate_identifier(self, identifier):
-        user_model = get_user_model()
-        if "@" not in identifier:
-            identifier = normalize_phone(identifier)
-        try:
-            return user_model.objects.get_by_phone_or_email(identifier)
-        except user_model.DoesNotExist:
-            raise serializers.ValidationError(
-                _("No account uses this phone number or email."), code="user_not_found"
-            ) from None
 
-    def validate(self, attrs):
+class MembershipBuildingsSerializer(serializers.Serializer):
+    """The buildings a staff member works in, all of them at once."""
+
+    buildings = serializers.PrimaryKeyRelatedField(many=True, queryset=Building.objects.none())
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
         organisation = self.context["organisation"]
-        if Membership.objects.filter(organisation=organisation, user=attrs["identifier"]).exists():
-            raise serializers.ValidationError(
-                {"identifier": _("This person is already a member.")}, code="already_member"
-            )
-        attrs["user"] = attrs.pop("identifier")
-        return attrs
-
-    def to_representation(self, instance):
-        return MembershipSerializer(instance, context=self.context).data
+        self.fields["buildings"].child_relation.queryset = Building.objects.filter(
+            organisation=organisation
+        )

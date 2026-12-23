@@ -42,7 +42,7 @@ def committed(work):
 
 @pytest.fixture
 def joined_later(client_for, monkeypatch):
-    """A staff member who joined "Late Homes" after its buildings, and who also belongs to
+    """A manager who joined "Late Homes" after its buildings, and who also belongs to
     "Other Homes"; pages hold 2 rows."""
 
     def make():
@@ -52,7 +52,7 @@ def joined_later(client_for, monkeypatch):
         Membership.objects.create(organisation=other, user=user, role=Role.STAFF)
         for number in range(BUILDINGS):
             Building.objects.create(organisation=late, name=f"Late {number}", address="KG 1 Ave")
-        membership = Membership.objects.create(organisation=late, user=user, role=Role.STAFF)
+        membership = Membership.objects.create(organisation=late, user=user, role=Role.MANAGER)
         return user, late, other, membership
 
     def remove():
@@ -99,7 +99,7 @@ def test_a_membership_change_asks_the_phone_to_start_again(joined_later):
     _names, cursor = pull_everything(client)
     assert pull(client, cursor)["reset"] == []
 
-    committed(lambda: Membership.objects.filter(pk=membership.pk).update(role=Role.MANAGER))
+    committed(lambda: Membership.objects.filter(pk=membership.pk).update(role=Role.STAFF))
 
     assert pull(client, cursor)["reset"] == [str(late.pk)]
     assert str(other.pk) in pull(client, cursor)["access"]["organisation_ids"]

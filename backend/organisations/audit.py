@@ -9,7 +9,15 @@ def organisation_snapshot(organisation):
 
 
 def membership_snapshot(membership):
-    return {"user": str(membership.user_id), "role": membership.role}
+    snapshot = {"user": str(membership.user_id), "role": membership.role}
+    if membership.job_title:
+        snapshot["job_title"] = membership.job_title
+    return snapshot
+
+
+def invitation_snapshot(invitation):
+    """Never the contact: the audit log keeps no phone numbers or emails."""
+    return {"role": invitation.role, "job_title": invitation.job_title}
 
 
 def organisation_created(request, organisation):
@@ -64,4 +72,25 @@ def membership_deleted(request, membership):
         organisation=membership.organisation,
         request=request,
         changes=changes_between(membership_snapshot(membership), {}),
+    )
+
+
+def membership_buildings_changed(request, membership, before, after):
+    record(
+        actions.MEMBERSHIP_BUILDINGS_CHANGED,
+        target=membership,
+        organisation=membership.organisation,
+        request=request,
+        changes=changes_between({"buildings": before}, {"buildings": after}),
+    )
+
+
+def invitation(request, action, invitation):
+    """`action`: one of the member_invitation actions."""
+    record(
+        action,
+        target=invitation,
+        organisation=invitation.organisation,
+        request=request,
+        changes=changes_between({}, invitation_snapshot(invitation)),
     )

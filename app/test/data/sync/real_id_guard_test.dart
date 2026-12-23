@@ -22,6 +22,8 @@ const _readOnly = {
   'receipts',
   'notifications',
   'repair_photos',
+  'task_photos',
+  'building_assignments',
 };
 
 const _rent = Money(15000000, 'RWF');
@@ -98,6 +100,22 @@ final Map<String, Json Function(String id)> _records = {
     'repair': 'r1',
     'kind': 'note',
     'note': 'After 5 pm',
+    'created_at': '2027-01-05T09:00:00Z',
+  },
+  'tasks': (id) => {
+    'id': id,
+    'organisation': 'org-1',
+    'building': 'b1',
+    'title': 'Clean the stairs',
+    'assignee': 'user-1',
+    'status': 'open',
+    'created_at': '2027-01-05T08:00:00Z',
+  },
+  'task_updates': (id) => {
+    'id': id,
+    'organisation': 'org-1',
+    'task': 't1',
+    'kind': 'done',
     'created_at': '2027-01-05T09:00:00Z',
   },
   'expenses': (id) => {

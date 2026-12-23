@@ -2780,4 +2780,325 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get repairSeeAll => 'Voir les réparations';
+
+  @override
+  String get channelTasks => 'Tâches';
+
+  @override
+  String get channelTasksText =>
+      'Les tâches qui vous sont confiées, faites ou à faire.';
+
+  @override
+  String get notifMemberInvited => 'Vous avez une invitation';
+
+  @override
+  String notifMemberInvitedText(String organisation, String role) {
+    return '$organisation vous invite à rejoindre l\'équipe en tant que $role. Répondez dans les Paramètres.';
+  }
+
+  @override
+  String get notifMemberJoined => 'Nouveau membre de l\'équipe';
+
+  @override
+  String notifMemberJoinedText(String name, String role) {
+    return '$name a rejoint l\'équipe en tant que $role.';
+  }
+
+  @override
+  String get notifBuildingsChanged => 'Vos bâtiments ont changé';
+
+  @override
+  String notifBuildingsChangedText(String organisation) {
+    return '$organisation a changé les bâtiments où vous travaillez.';
+  }
+
+  @override
+  String get notifTaskAssigned => 'Nouvelle tâche';
+
+  @override
+  String notifTaskAssignedText(String name, String title, String place) {
+    return '$name vous a confié une tâche : $title ($place).';
+  }
+
+  @override
+  String get notifTaskChanged => 'Tâche modifiée';
+
+  @override
+  String notifTaskChangedText(String name, String title, String place) {
+    return '$name a modifié $title ($place).';
+  }
+
+  @override
+  String get notifTaskDone => 'Tâche terminée';
+
+  @override
+  String notifTaskDoneText(String name, String title, String place) {
+    return '$name a terminé $title ($place).';
+  }
+
+  @override
+  String get notifTaskReopened => 'Tâche rouverte';
+
+  @override
+  String notifTaskReopenedText(String name, String title, String place) {
+    return '$name a rouvert $title ($place).';
+  }
+
+  @override
+  String get notifTaskCancelled => 'Tâche annulée';
+
+  @override
+  String notifTaskCancelledText(String name, String title, String place) {
+    return '$name a annulé $title ($place).';
+  }
+
+  @override
+  String get notifTaskDue => 'Tâche à faire aujourd\'hui';
+
+  @override
+  String notifTaskDueText(String title, String place) {
+    return '$title ($place) est à faire aujourd\'hui.';
+  }
+
+  @override
+  String get notifTaskOverdue => 'Tâche en retard';
+
+  @override
+  String notifTaskOverdueText(String title, String place, String date) {
+    return '$title ($place) était à faire le $date.';
+  }
+
+  @override
+  String get navMyWork => 'Mon travail';
+
+  @override
+  String get tasksGive => 'Confier une tâche';
+
+  @override
+  String tasksOpen(int count) {
+    return 'Ouvertes ($count)';
+  }
+
+  @override
+  String tasksClosed(int count) {
+    return 'Closes ($count)';
+  }
+
+  @override
+  String get tasksEmptyTitle => 'Aucune tâche pour l\'instant';
+
+  @override
+  String get tasksEmptyText =>
+      'Confiez des tâches à votre équipe, avec une date et des photos du travail.';
+
+  @override
+  String get tasksNoneClosed => 'Aucune tâche close';
+
+  @override
+  String get taskEditTitle => 'Modifier la tâche';
+
+  @override
+  String get taskFieldTitle => 'Ce qu\'il faut faire';
+
+  @override
+  String get taskFieldDetails => 'Détails (facultatif)';
+
+  @override
+  String get taskFieldAssignee => 'Confiée à';
+
+  @override
+  String get taskFieldDue => 'À faire avant le (facultatif)';
+
+  @override
+  String get taskFieldPhotoNeeded => 'Une photo du travail est demandée';
+
+  @override
+  String get taskFieldGivenBy => 'Confiée par';
+
+  @override
+  String get taskStatusOpen => 'Ouverte';
+
+  @override
+  String get taskStatusDone => 'Terminée';
+
+  @override
+  String get taskStatusCancelled => 'Annulée';
+
+  @override
+  String taskDueOn(String date) {
+    return 'À faire le $date';
+  }
+
+  @override
+  String get taskOverdue => 'En retard';
+
+  @override
+  String get taskActionDone => 'Marquer comme faite';
+
+  @override
+  String get taskActionReopen => 'Rouvrir';
+
+  @override
+  String get taskActionCancel => 'Annuler la tâche';
+
+  @override
+  String get taskReopenTitle => 'Rouvrir la tâche ?';
+
+  @override
+  String get taskCancelTitle => 'Annuler la tâche ?';
+
+  @override
+  String get taskPhotoFirst => 'Ajoutez d\'abord une photo du travail.';
+
+  @override
+  String get taskPhotosTitle => 'Photos du travail';
+
+  @override
+  String get taskGone => 'Cette tâche n\'est plus là.';
+
+  @override
+  String taskHistoryCreated(String name, String assignee) {
+    return '$name l\'a confiée à $assignee';
+  }
+
+  @override
+  String taskHistoryChanged(String name) {
+    return '$name a modifié les détails';
+  }
+
+  @override
+  String taskHistoryDone(String name) {
+    return '$name l\'a marquée comme faite';
+  }
+
+  @override
+  String taskHistoryReopened(String name) {
+    return '$name l\'a rouverte';
+  }
+
+  @override
+  String taskHistoryCancelled(String name) {
+    return '$name l\'a annulée';
+  }
+
+  @override
+  String myWorkTasks(int count) {
+    return 'Tâches ($count)';
+  }
+
+  @override
+  String myWorkRepairs(int count) {
+    return 'Réparations ($count)';
+  }
+
+  @override
+  String get myWorkEmpty => 'Rien à faire pour l\'instant.';
+
+  @override
+  String get teamTitle => 'Équipe';
+
+  @override
+  String get teamInvite => 'Inviter';
+
+  @override
+  String get teamInvitations => 'Invitations';
+
+  @override
+  String teamInvitationPending(String date) {
+    return 'En attente jusqu\'au $date';
+  }
+
+  @override
+  String get teamInvitationExpired => 'Expirée';
+
+  @override
+  String get teamInvitationDeclined => 'Refusée';
+
+  @override
+  String get teamCancelInvitation => 'Annuler l\'invitation';
+
+  @override
+  String teamBuildingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bâtiments',
+      one: '1 bâtiment',
+      zero: 'Aucun bâtiment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteMemberTitle => 'Inviter quelqu\'un';
+
+  @override
+  String get inviteContact => 'Numéro de téléphone ou e-mail';
+
+  @override
+  String get inviteContactHint =>
+      'La personne accepte après s\'être connectée avec.';
+
+  @override
+  String get inviteRole => 'Rôle';
+
+  @override
+  String get inviteJobTitle => 'Poste (facultatif)';
+
+  @override
+  String get inviteBuildings => 'Bâtiments où la personne travaille';
+
+  @override
+  String get inviteSend => 'Envoyer l\'invitation';
+
+  @override
+  String inviteSent(String contact) {
+    return 'Invitation envoyée. Demandez-lui d\'ouvrir l\'application et de se connecter avec $contact.';
+  }
+
+  @override
+  String get jobCaretaker => 'Gardien';
+
+  @override
+  String get jobSecurity => 'Sécurité';
+
+  @override
+  String get jobCleaner => 'Agent d\'entretien';
+
+  @override
+  String get jobAccountant => 'Comptable';
+
+  @override
+  String get jobOther => 'Autre';
+
+  @override
+  String get memberNoBuildings =>
+      'Aucun bâtiment pour l\'instant : la personne ne voit que ses tâches et réparations.';
+
+  @override
+  String get memberGone => 'Cette personne ne fait plus partie de l\'équipe.';
+
+  @override
+  String get memberRemove => 'Retirer de l\'équipe';
+
+  @override
+  String memberRemoveTitle(String name) {
+    return 'Retirer $name de l\'équipe ?';
+  }
+
+  @override
+  String myInvitationTitle(String organisation) {
+    return 'Invitation de $organisation';
+  }
+
+  @override
+  String myInvitationText(String name, String role) {
+    return '$name vous invite à rejoindre l\'équipe en tant que $role.';
+  }
+
+  @override
+  String get myInvitationAccept => 'Accepter';
+
+  @override
+  String get myInvitationDecline => 'Refuser';
 }

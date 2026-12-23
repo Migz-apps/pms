@@ -48,10 +48,12 @@ def test_member_changes_are_audited(make_organisation, make_user, client_for):
     newcomer = make_user()
     client = client_for(owner, organisation)
 
-    response = client.post(
-        reverse("membership-list"), {"identifier": newcomer.phone, "role": Role.STAFF}
-    )
-    url = reverse("membership-detail", args=[response.json()["id"]])
+    invitation = client.post(
+        reverse("member-invitation-list"), {"contact": newcomer.phone, "role": Role.STAFF}
+    ).json()
+    client_for(newcomer).post(reverse("my-invitation-accept", args=[invitation["id"]]))
+    membership = Membership.objects.get(organisation=organisation, user=newcomer)
+    url = reverse("membership-detail", args=[membership.id])
     client.patch(url, {"role": Role.MANAGER})
     client.delete(url)
 
@@ -61,9 +63,10 @@ def test_member_changes_are_audited(make_organisation, make_user, client_for):
     assert added.changes == {"role": [None, "staff"], "user": [None, str(newcomer.id)]}
     assert changed.changes == {"role": ["staff", "manager"]}
     assert removed.changes == {"role": ["manager", None], "user": [str(newcomer.id), None]}
-    assert added.target_id == changed.target_id == removed.target_id == response.json()["id"]
+    assert added.target_id == changed.target_id == removed.target_id == str(membership.id)
     assert {e.organisation_id for e in (added, changed, removed)} == {organisation.id}
-    assert {e.actor_id for e in (added, changed, removed)} == {owner.id}
+    # The newcomer joined by accepting; the owner changed and removed them.
+    assert (added.actor_id, changed.actor_id, removed.actor_id) == (newcomer.id, owner.id, owner.id)
 
 
 @pytest.mark.django_db

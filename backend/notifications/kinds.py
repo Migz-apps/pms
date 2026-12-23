@@ -20,6 +20,7 @@ class Category(models.TextChoices):
     ACCOUNT = "account", "Account"
     ANNOUNCEMENTS = "announcements", "Announcements"
     REPAIRS = "repairs", "Repairs"
+    TASKS = "tasks", "Tasks"
 
 
 class Kind(models.TextChoices):
@@ -52,6 +53,15 @@ class Kind(models.TextChoices):
     REPAIR_NOTE = "repair_note", "Note or photos added to a repair"
     REPAIR_ACTION_REFUSED = "repair_action_refused", "Offline repair action not saved"
     EXPENSE_RECORDED = "expense_recorded", "Cost recorded"
+    MEMBER_INVITED = "member_invited", "Invited to join an organisation"
+    MEMBER_JOINED = "member_joined", "Someone accepted an invitation"
+    TASK_ASSIGNED = "task_assigned", "Task given"
+    TASK_CHANGED = "task_changed", "Task changed"
+    TASK_DONE = "task_done", "Task done"
+    TASK_REOPENED = "task_reopened", "Task reopened"
+    TASK_CANCELLED = "task_cancelled", "Task cancelled"
+    TASK_DUE = "task_due", "Task due today"
+    TASK_OVERDUE = "task_overdue", "Task overdue"
 
 
 # Every repair notification, which the app counts apart (the Repairs page's badge).
@@ -68,6 +78,17 @@ REPAIR_KINDS = (
     Kind.REPAIR_ACTION_REFUSED,
 )
 
+# Every task notification, which the app counts apart (the badge of tasks and My work).
+TASK_KINDS = (
+    Kind.TASK_ASSIGNED,
+    Kind.TASK_CHANGED,
+    Kind.TASK_DONE,
+    Kind.TASK_REOPENED,
+    Kind.TASK_CANCELLED,
+    Kind.TASK_DUE,
+    Kind.TASK_OVERDUE,
+)
+
 
 CATEGORY_OF = {
     Kind.CHARGE_ISSUED: Category.REMINDERS,
@@ -81,6 +102,8 @@ CATEGORY_OF = {
     Kind.JOIN_REQUEST_DECIDED: Category.ACCOUNT,
     Kind.LANDLORD_DECIDED: Category.ACCOUNT,
     Kind.MEMBERSHIP_CHANGED: Category.ACCOUNT,
+    Kind.MEMBER_INVITED: Category.ACTIONS,
+    Kind.MEMBER_JOINED: Category.ACCOUNT,
     Kind.RENT_DUE: Category.REMINDERS,
     Kind.RENT_LATE: Category.REMINDERS,
     Kind.TENANT_LATE: Category.REMINDERS,
@@ -90,6 +113,7 @@ CATEGORY_OF = {
     Kind.CHANGE_REFUSED: Category.ACCOUNT,
     **dict.fromkeys(REPAIR_KINDS, Category.REPAIRS),
     Kind.EXPENSE_RECORDED: Category.MONEY,
+    **dict.fromkeys(TASK_KINDS, Category.TASKS),
 }
 
 PUSH_TITLES = {
@@ -104,6 +128,8 @@ PUSH_TITLES = {
     Kind.JOIN_REQUEST_DECIDED: _("Your request was answered"),
     Kind.LANDLORD_DECIDED: _("Your landlord application was answered"),
     Kind.MEMBERSHIP_CHANGED: _("Account update"),
+    Kind.MEMBER_INVITED: _("You are invited"),
+    Kind.MEMBER_JOINED: _("New team member"),
     Kind.RENT_DUE: _("Rent reminder"),
     Kind.RENT_LATE: _("Rent reminder"),
     Kind.TENANT_LATE: _("Late rent"),
@@ -115,6 +141,13 @@ PUSH_TITLES = {
     Kind.REPAIR_REPORTED: _("New repair request"),
     Kind.REPAIR_ACTION_REFUSED: _("A change was not saved"),
     Kind.EXPENSE_RECORDED: _("Cost recorded"),
+    Kind.TASK_ASSIGNED: _("New task"),
+    Kind.TASK_CHANGED: _("Task changed"),
+    Kind.TASK_DONE: _("Task done"),
+    Kind.TASK_REOPENED: _("Task reopened"),
+    Kind.TASK_CANCELLED: _("Task cancelled"),
+    Kind.TASK_DUE: _("Task due today"),
+    Kind.TASK_OVERDUE: _("Task overdue"),
 }
 
 PUSH_BODY = _("Open the app to see the details.")

@@ -4651,6 +4651,522 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See repairs'**
   String get repairSeeAll;
+
+  /// No description provided for @channelTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get channelTasks;
+
+  /// No description provided for @channelTasksText.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks given to you, and when they are done or due.'**
+  String get channelTasksText;
+
+  /// No description provided for @notifMemberInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'You are invited'**
+  String get notifMemberInvited;
+
+  /// No description provided for @notifMemberInvitedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{organisation} invites you to join as {role}. Answer in Settings.'**
+  String notifMemberInvitedText(String organisation, String role);
+
+  /// No description provided for @notifMemberJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'New team member'**
+  String get notifMemberJoined;
+
+  /// No description provided for @notifMemberJoinedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} joined as {role}.'**
+  String notifMemberJoinedText(String name, String role);
+
+  /// No description provided for @notifBuildingsChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your buildings changed'**
+  String get notifBuildingsChanged;
+
+  /// No description provided for @notifBuildingsChangedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{organisation} changed the buildings you work in.'**
+  String notifBuildingsChangedText(String organisation);
+
+  /// No description provided for @notifTaskAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get notifTaskAssigned;
+
+  /// No description provided for @notifTaskAssignedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} gave you a task: {title} ({place}).'**
+  String notifTaskAssignedText(String name, String title, String place);
+
+  /// No description provided for @notifTaskChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Task changed'**
+  String get notifTaskChanged;
+
+  /// No description provided for @notifTaskChangedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} changed {title} ({place}).'**
+  String notifTaskChangedText(String name, String title, String place);
+
+  /// No description provided for @notifTaskDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Task done'**
+  String get notifTaskDone;
+
+  /// No description provided for @notifTaskDoneText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} finished {title} ({place}).'**
+  String notifTaskDoneText(String name, String title, String place);
+
+  /// No description provided for @notifTaskReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Task reopened'**
+  String get notifTaskReopened;
+
+  /// No description provided for @notifTaskReopenedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} reopened {title} ({place}).'**
+  String notifTaskReopenedText(String name, String title, String place);
+
+  /// No description provided for @notifTaskCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Task cancelled'**
+  String get notifTaskCancelled;
+
+  /// No description provided for @notifTaskCancelledText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cancelled {title} ({place}).'**
+  String notifTaskCancelledText(String name, String title, String place);
+
+  /// No description provided for @notifTaskDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Task due today'**
+  String get notifTaskDue;
+
+  /// No description provided for @notifTaskDueText.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} ({place}) is due today.'**
+  String notifTaskDueText(String title, String place);
+
+  /// No description provided for @notifTaskOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Task overdue'**
+  String get notifTaskOverdue;
+
+  /// No description provided for @notifTaskOverdueText.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} ({place}) was due on {date}.'**
+  String notifTaskOverdueText(String title, String place, String date);
+
+  /// No description provided for @navMyWork.
+  ///
+  /// In en, this message translates to:
+  /// **'My work'**
+  String get navMyWork;
+
+  /// No description provided for @tasksGive.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a task'**
+  String get tasksGive;
+
+  /// No description provided for @tasksOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open ({count})'**
+  String tasksOpen(int count);
+
+  /// No description provided for @tasksClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed ({count})'**
+  String tasksClosed(int count);
+
+  /// No description provided for @tasksEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks yet'**
+  String get tasksEmptyTitle;
+
+  /// No description provided for @tasksEmptyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Give your team jobs to do, with a due date and photos of the work.'**
+  String get tasksEmptyText;
+
+  /// No description provided for @tasksNoneClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'No closed tasks'**
+  String get tasksNoneClosed;
+
+  /// No description provided for @taskEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the task'**
+  String get taskEditTitle;
+
+  /// No description provided for @taskFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is to be done'**
+  String get taskFieldTitle;
+
+  /// No description provided for @taskFieldDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details (optional)'**
+  String get taskFieldDetails;
+
+  /// No description provided for @taskFieldAssignee.
+  ///
+  /// In en, this message translates to:
+  /// **'Given to'**
+  String get taskFieldAssignee;
+
+  /// No description provided for @taskFieldDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date (optional)'**
+  String get taskFieldDue;
+
+  /// No description provided for @taskFieldPhotoNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'A photo of the work is needed'**
+  String get taskFieldPhotoNeeded;
+
+  /// No description provided for @taskFieldGivenBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Given by'**
+  String get taskFieldGivenBy;
+
+  /// No description provided for @taskStatusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get taskStatusOpen;
+
+  /// No description provided for @taskStatusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get taskStatusDone;
+
+  /// No description provided for @taskStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get taskStatusCancelled;
+
+  /// No description provided for @taskDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String taskDueOn(String date);
+
+  /// No description provided for @taskOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get taskOverdue;
+
+  /// No description provided for @taskActionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get taskActionDone;
+
+  /// No description provided for @taskActionReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get taskActionReopen;
+
+  /// No description provided for @taskActionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the task'**
+  String get taskActionCancel;
+
+  /// No description provided for @taskReopenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen the task?'**
+  String get taskReopenTitle;
+
+  /// No description provided for @taskCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the task?'**
+  String get taskCancelTitle;
+
+  /// No description provided for @taskPhotoFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo of the work first.'**
+  String get taskPhotoFirst;
+
+  /// No description provided for @taskPhotosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos of the work'**
+  String get taskPhotosTitle;
+
+  /// No description provided for @taskGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This task is no longer here.'**
+  String get taskGone;
+
+  /// No description provided for @taskHistoryCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} gave it to {assignee}'**
+  String taskHistoryCreated(String name, String assignee);
+
+  /// No description provided for @taskHistoryChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} changed the details'**
+  String taskHistoryChanged(String name);
+
+  /// No description provided for @taskHistoryDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} marked it done'**
+  String taskHistoryDone(String name);
+
+  /// No description provided for @taskHistoryReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} reopened it'**
+  String taskHistoryReopened(String name);
+
+  /// No description provided for @taskHistoryCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cancelled it'**
+  String taskHistoryCancelled(String name);
+
+  /// No description provided for @myWorkTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks ({count})'**
+  String myWorkTasks(int count);
+
+  /// No description provided for @myWorkRepairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Repairs ({count})'**
+  String myWorkRepairs(int count);
+
+  /// No description provided for @myWorkEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to do for now.'**
+  String get myWorkEmpty;
+
+  /// No description provided for @teamTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get teamTitle;
+
+  /// No description provided for @teamInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get teamInvite;
+
+  /// No description provided for @teamInvitations.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations'**
+  String get teamInvitations;
+
+  /// No description provided for @teamInvitationPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting until {date}'**
+  String teamInvitationPending(String date);
+
+  /// No description provided for @teamInvitationExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get teamInvitationExpired;
+
+  /// No description provided for @teamInvitationDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get teamInvitationDeclined;
+
+  /// No description provided for @teamCancelInvitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the invitation'**
+  String get teamCancelInvitation;
+
+  /// No description provided for @teamBuildingsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No buildings} =1{1 building} other{{count} buildings}}'**
+  String teamBuildingsCount(int count);
+
+  /// No description provided for @inviteMemberTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite someone'**
+  String get inviteMemberTitle;
+
+  /// No description provided for @inviteContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number or email'**
+  String get inviteContact;
+
+  /// No description provided for @inviteContactHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They accept after signing in with it.'**
+  String get inviteContactHint;
+
+  /// No description provided for @inviteRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get inviteRole;
+
+  /// No description provided for @inviteJobTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Job (optional)'**
+  String get inviteJobTitle;
+
+  /// No description provided for @inviteBuildings.
+  ///
+  /// In en, this message translates to:
+  /// **'Buildings they work in'**
+  String get inviteBuildings;
+
+  /// No description provided for @inviteSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the invitation'**
+  String get inviteSend;
+
+  /// No description provided for @inviteSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent. Ask them to open the app and sign in with {contact}.'**
+  String inviteSent(String contact);
+
+  /// No description provided for @jobCaretaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Caretaker'**
+  String get jobCaretaker;
+
+  /// No description provided for @jobSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get jobSecurity;
+
+  /// No description provided for @jobCleaner.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaner'**
+  String get jobCleaner;
+
+  /// No description provided for @jobAccountant.
+  ///
+  /// In en, this message translates to:
+  /// **'Accountant'**
+  String get jobAccountant;
+
+  /// No description provided for @jobOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get jobOther;
+
+  /// No description provided for @memberNoBuildings.
+  ///
+  /// In en, this message translates to:
+  /// **'No buildings yet: they see only their own tasks and repairs.'**
+  String get memberNoBuildings;
+
+  /// No description provided for @memberGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This person is no longer in the team.'**
+  String get memberGone;
+
+  /// No description provided for @memberRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from the team'**
+  String get memberRemove;
+
+  /// No description provided for @memberRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from the team?'**
+  String memberRemoveTitle(String name);
+
+  /// No description provided for @myInvitationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation from {organisation}'**
+  String myInvitationTitle(String organisation);
+
+  /// No description provided for @myInvitationText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invites you to join as {role}.'**
+  String myInvitationText(String name, String role);
+
+  /// No description provided for @myInvitationAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get myInvitationAccept;
+
+  /// No description provided for @myInvitationDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get myInvitationDecline;
 }
 
 class _AppLocalizationsDelegate

@@ -7,6 +7,7 @@ import 'package:pms/catalogue/maintenance_samples.dart';
 import 'package:pms/catalogue/navigation_samples.dart';
 import 'package:pms/catalogue/notification_samples.dart';
 import 'package:pms/catalogue/property_samples.dart';
+import 'package:pms/catalogue/team_samples.dart';
 import 'package:pms/catalogue/tenancy_samples.dart';
 import 'package:pms/ui/core/themes/dimensions.dart';
 import 'package:pms/ui/core/themes/status_colors.dart';
@@ -125,6 +126,8 @@ class ComponentsPage extends StatelessWidget {
         const NotificationSamples(),
         const SectionHeader('Repairs: status, urgency, rating, history'),
         const MaintenanceSamples(),
+        const SectionHeader('Tasks and team: status, due date, buildings'),
+        const TeamSamples(),
         const SectionHeader('Dialogs'),
         _wrap([
           OutlinedButton(

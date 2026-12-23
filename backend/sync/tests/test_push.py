@@ -8,6 +8,7 @@ from django.utils import timezone
 
 from audit.models import AuditEvent
 from organisations.models import Membership, Organisation, Role
+from properties.models import Building
 from sync.conflicts import edit_time
 from sync.models import ChangeEvent, SyncTombstone
 
@@ -66,20 +67,19 @@ def test_record_created_offline_gets_its_real_id_from_the_server(make_user, clie
 
 @pytest.mark.django_db
 def test_later_changes_may_refer_to_a_temporary_id(make_user, client_for):
-    newcomer = make_user()
     create = new_organisation()
     add = change(
-        "memberships",
+        "buildings",
         "create",
         uuid.uuid4(),
-        fields={"identifier": {"value": newcomer.phone}, "role": {"value": "staff"}},
+        fields={"name": {"value": "Heights"}, "address": {"value": "KG 7 Ave"}},
         organisation=create["record_id"],
     )
 
     created, added = push(client_for(make_user()), create, add)
 
     assert added["status"] == "applied", added
-    assert Membership.objects.get(pk=added["record_id"]).organisation_id == uuid.UUID(
+    assert Building.objects.get(pk=added["record_id"]).organisation_id == uuid.UUID(
         created["record_id"]
     )
 

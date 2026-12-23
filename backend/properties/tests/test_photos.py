@@ -7,6 +7,7 @@ from django.urls import reverse
 from PIL import ExifTags, Image
 
 from audit.models import AuditEvent
+from organisations.tests.conftest import assign_buildings
 from properties import photos
 from properties.models import PropertyPhoto
 
@@ -163,6 +164,7 @@ def test_photo_files_are_served_to_members_only(
     landlord, staff_client, make_organisation, make_building, client_for
 ):
     building = make_building(landlord.organisation)
+    assign_buildings(staff_client.membership, building)
     photo_id = upload(landlord.client, building, camera_photo()).json()["id"]
     file_url = reverse("property-photo-file", args=[photo_id])
     other, stranger = make_organisation(name="Other")

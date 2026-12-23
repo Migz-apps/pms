@@ -5,6 +5,7 @@ import 'package:pms/data/sync/billing_records.dart';
 import 'package:pms/data/sync/maintenance_records.dart';
 import 'package:pms/data/sync/notification_records.dart';
 import 'package:pms/data/sync/property_records.dart';
+import 'package:pms/data/sync/staff_records.dart';
 import 'package:pms/data/sync/tenancy_records.dart';
 
 /// How synced records of one kind are saved in the phone database. Field
@@ -58,6 +59,7 @@ Map<String, LocalRecords> localRecords(AppDatabase database) => {
   ...tenancyRecords(database),
   ...billingRecords(database),
   ...maintenanceRecords(database),
+  ...staffRecords(database),
   ...notificationRecords(database),
 };
 
@@ -70,6 +72,7 @@ Future<void> keepOnlyOrganisations(
   Set<String> unsent,
 ) async {
   final keep = {...allowed, ...unsent};
+  await keepOnlyStaffRecordsOf(database, keep);
   await keepOnlyRepairsOf(database, keep);
   await keepOnlyBillingOf(database, keep);
   await keepOnlyTenanciesOf(database, keep);
@@ -168,6 +171,7 @@ class _Memberships implements LocalRecords {
           email: Value(record['email'] as String?),
           fullName: Value(record['full_name'] as String? ?? ''),
           role: record['role'] as String,
+          jobTitle: Value(record['job_title'] as String? ?? ''),
         ),
       );
 

@@ -4,6 +4,7 @@ import pytest
 from django.urls import reverse
 
 from audit.models import AuditEvent
+from organisations.tests.conftest import assign_buildings
 from tenancies.models import Tenant
 
 LIST = reverse("tenant-list")
@@ -54,6 +55,7 @@ def test_the_same_person_can_rent_from_two_landlords(landlord, make_organisation
 def test_staff_see_name_phone_and_unit_only(landlord, staff_client, make_tenant, unit, make_lease):
     tenant = make_tenant(landlord.organisation, phone="+250788123456", notes="Pays early")
     make_lease(unit, tenant)
+    assign_buildings(staff_client.membership, unit.building)
 
     response = staff_client.get(LIST)
 
