@@ -1,0 +1,7 @@
+[
+  {"kind": "changed", "role": "manager", "moves": {"open": "open"}},
+  {"kind": "done", "role": "manager", "moves": {"open": "done"}},
+  {"kind": "done", "role": "assignee", "moves": {"open": "done"}},
+  {"kind": "reopened", "role": "manager", "moves": {"done": "open"}},
+  {"kind": "cancelled", "role": "manager", "moves": {"open": "cancelled"}}
+]

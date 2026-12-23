@@ -44,6 +44,9 @@ class Permission(models.TextChoices):
     # Every repair, to assign, change or cancel: owners and managers. Any member reports a
     # problem, and whoever a repair is assigned to works on it (maintenance.workflow).
     MANAGE_REPAIRS = "manage_repairs"
+    # Giving, changing, reopening or cancelling tasks: owners and managers. Whoever a task is
+    # given to marks it done (tasks.workflow).
+    MANAGE_TASKS = "manage_tasks"
 
 
 ROLE_PERMISSIONS = {

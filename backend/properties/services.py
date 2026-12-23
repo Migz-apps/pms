@@ -13,6 +13,7 @@ from properties import audit, photos
 from properties.models import Building, Floor, PropertyPhoto, Unit
 from sync.events import record_change
 from sync.models import ChangeEvent
+from tasks.models import Task
 from tenancies.models import Lease
 
 # Sync entity names, as phones know them.
@@ -59,6 +60,7 @@ def delete(request, actor, instance):
     require_property_manager(actor)
     _check_no_leases(instance)
     _check_no_repairs(instance)
+    _check_no_tasks(instance)
     files = photos.files_of(instance)
     audit.deleted(request, instance)
     _event(request, instance, ChangeEvent.Kind.DELETED, audit.snapshot(instance))
@@ -93,6 +95,20 @@ def _check_no_repairs(instance):
     if repairs.exists():
         raise ValidationError(
             {field: _("This place has repairs. Archive it instead.")}, code="has_repairs"
+        )
+
+
+def _check_no_tasks(instance):
+    """Tasks keep their place and its history: archive it instead."""
+    if isinstance(instance, Unit):
+        field, tasks = "unit", Task.objects.filter(unit=instance)
+    elif isinstance(instance, Building):
+        field, tasks = "building", Task.objects.filter(building=instance)
+    else:
+        return
+    if tasks.exists():
+        raise ValidationError(
+            {field: _("This place has tasks. Archive it instead.")}, code="has_tasks"
         )
 
 

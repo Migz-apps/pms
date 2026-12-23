@@ -20,6 +20,7 @@ class Category(models.TextChoices):
     ACCOUNT = "account", "Account"
     ANNOUNCEMENTS = "announcements", "Announcements"
     REPAIRS = "repairs", "Repairs"
+    TASKS = "tasks", "Tasks"
 
 
 class Kind(models.TextChoices):
@@ -54,6 +55,13 @@ class Kind(models.TextChoices):
     EXPENSE_RECORDED = "expense_recorded", "Cost recorded"
     MEMBER_INVITED = "member_invited", "Invited to join an organisation"
     MEMBER_JOINED = "member_joined", "Someone accepted an invitation"
+    TASK_ASSIGNED = "task_assigned", "Task given"
+    TASK_CHANGED = "task_changed", "Task changed"
+    TASK_DONE = "task_done", "Task done"
+    TASK_REOPENED = "task_reopened", "Task reopened"
+    TASK_CANCELLED = "task_cancelled", "Task cancelled"
+    TASK_DUE = "task_due", "Task due today"
+    TASK_OVERDUE = "task_overdue", "Task overdue"
 
 
 # Every repair notification, which the app counts apart (the Repairs page's badge).
@@ -68,6 +76,17 @@ REPAIR_KINDS = (
     Kind.REPAIR_CANCELLED,
     Kind.REPAIR_NOTE,
     Kind.REPAIR_ACTION_REFUSED,
+)
+
+# Every task notification, which the app counts apart (the badge of tasks and My work).
+TASK_KINDS = (
+    Kind.TASK_ASSIGNED,
+    Kind.TASK_CHANGED,
+    Kind.TASK_DONE,
+    Kind.TASK_REOPENED,
+    Kind.TASK_CANCELLED,
+    Kind.TASK_DUE,
+    Kind.TASK_OVERDUE,
 )
 
 
@@ -94,6 +113,7 @@ CATEGORY_OF = {
     Kind.CHANGE_REFUSED: Category.ACCOUNT,
     **dict.fromkeys(REPAIR_KINDS, Category.REPAIRS),
     Kind.EXPENSE_RECORDED: Category.MONEY,
+    **dict.fromkeys(TASK_KINDS, Category.TASKS),
 }
 
 PUSH_TITLES = {
@@ -121,6 +141,13 @@ PUSH_TITLES = {
     Kind.REPAIR_REPORTED: _("New repair request"),
     Kind.REPAIR_ACTION_REFUSED: _("A change was not saved"),
     Kind.EXPENSE_RECORDED: _("Cost recorded"),
+    Kind.TASK_ASSIGNED: _("New task"),
+    Kind.TASK_CHANGED: _("Task changed"),
+    Kind.TASK_DONE: _("Task done"),
+    Kind.TASK_REOPENED: _("Task reopened"),
+    Kind.TASK_CANCELLED: _("Task cancelled"),
+    Kind.TASK_DUE: _("Task due today"),
+    Kind.TASK_OVERDUE: _("Task overdue"),
 }
 
 PUSH_BODY = _("Open the app to see the details.")

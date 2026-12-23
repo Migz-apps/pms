@@ -30,6 +30,7 @@ from properties.sync_handlers import (
     UnitHandler,
 )
 from sync.handler_base import Handler
+from tasks.sync_handlers import TaskHandler, TaskPhotoHandler, TaskUpdateHandler
 from tenancies.sync_handlers import (
     DepositEntryHandler,
     LeaseDocumentHandler,
@@ -135,6 +136,9 @@ HANDLERS = {
         RepairUpdateHandler(),
         RepairPhotoHandler(),
         ExpenseHandler(),
+        TaskHandler(),
+        TaskUpdateHandler(),
+        TaskPhotoHandler(),
         NotificationHandler(),
     )
 }

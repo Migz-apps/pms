@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pms-backend\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 09:49+0200\n"
+"POT-Creation-Date: 2026-12-23 10:17+0200\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -306,6 +306,27 @@ msgstr "Nouvelle demande de réparation"
 msgid "Cost recorded"
 msgstr "Coût enregistré"
 
+msgid "New task"
+msgstr "Nouvelle tâche"
+
+msgid "Task changed"
+msgstr "Tâche modifiée"
+
+msgid "Task done"
+msgstr "Tâche terminée"
+
+msgid "Task reopened"
+msgstr "Tâche rouverte"
+
+msgid "Task cancelled"
+msgstr "Tâche annulée"
+
+msgid "Task due today"
+msgstr "Tâche à faire aujourd'hui"
+
+msgid "Task overdue"
+msgstr "Tâche en retard"
+
 msgid "Open the app to see the details."
 msgstr "Ouvrez l'application pour voir les détails."
 
@@ -423,6 +444,9 @@ msgstr "Ce lieu a un bail. Archivez-le plutôt."
 msgid "This place has repairs. Archive it instead."
 msgstr "Ce lieu a des réparations. Archivez-le plutôt."
 
+msgid "This place has tasks. Archive it instead."
+msgstr "Ce lieu a des tâches. Archivez-le plutôt."
+
 #, python-format
 msgid "A place can have at most %(count)s photos."
 msgstr "Un lieu peut avoir au plus %(count)s photos."
@@ -444,6 +468,21 @@ msgstr "Cette modification est déjà en cours d'application."
 
 msgid "Use the cursor from the previous pull."
 msgstr "Utilisez le curseur de la synchronisation précédente."
+
+msgid "You cannot do this on this task."
+msgstr "Vous ne pouvez pas faire ceci sur cette tâche."
+
+msgid "This task is closed: its photos can no longer change."
+msgstr "Cette tâche est close : ses photos ne peuvent plus changer."
+
+msgid "Say what is to be done."
+msgstr "Dites ce qu'il faut faire."
+
+msgid "Add a photo of the work first."
+msgstr "Ajoutez d'abord une photo du travail."
+
+msgid "This task has moved on since. Open it again to see where it stands."
+msgstr "Cette tâche a évolué depuis. Ouvrez-la à nouveau pour voir où elle en est."
 
 #, python-format
 msgid "This amount must be in %(currency)s."

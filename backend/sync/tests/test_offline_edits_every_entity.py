@@ -19,6 +19,7 @@ EDITS = {
     "tenants": ("full_name", "Aline", "Aline Uwase"),
     "leases": ("notice_days", 30, 10),
     "repair_requests": ("description", "Tap leaks", "Kitchen tap leaks"),
+    "tasks": ("title", "Clean stairs", "Clean the stairs"),
 }
 
 
@@ -31,8 +32,9 @@ def offline_entities():
     }
 
 
-def creations():
-    """One record of each type, created offline in the order the phone would."""
+def creations(member):
+    """One record of each type, created offline in the order the phone would, by `member`
+    (an account ID), who is given the task."""
     ids = {entity: str(uuid.uuid4()) for entity in EDITS}
     organisation = ids["organisations"]
 
@@ -65,6 +67,7 @@ def creations():
             due_day=5,
         ),
         create("repair_requests", building=ids["buildings"], unit=ids["units"], category="water"),
+        create("tasks", building=ids["buildings"], assignee=member),
     ]
 
 
@@ -74,7 +77,8 @@ def test_every_record_type_edited_offline_is_covered():
 
 @pytest.mark.django_db
 def test_edits_made_before_the_first_sync_are_kept_for_every_record_type(make_user, client_for):
-    ids, creates = creations()
+    user = make_user()
+    ids, creates = creations(str(user.pk))
     edits = [
         change(
             entity,
@@ -86,7 +90,7 @@ def test_edits_made_before_the_first_sync_are_kept_for_every_record_type(make_us
         for entity, (field, created, edited) in EDITS.items()
     ]
 
-    results = push(client_for(make_user()), *creates, *edits)
+    results = push(client_for(user), *creates, *edits)
 
     created_results, edit_results = results[: len(creates)], results[len(creates) :]
     assert [result["status"] for result in created_results] == ["applied"] * len(creates), (
