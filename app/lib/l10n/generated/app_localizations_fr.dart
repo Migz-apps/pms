@@ -2780,4 +2780,91 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get repairSeeAll => 'Voir les réparations';
+
+  @override
+  String get channelTasks => 'Tâches';
+
+  @override
+  String get channelTasksText =>
+      'Les tâches qui vous sont confiées, faites ou à faire.';
+
+  @override
+  String get notifMemberInvited => 'Vous avez une invitation';
+
+  @override
+  String notifMemberInvitedText(String organisation, String role) {
+    return '$organisation vous invite à rejoindre l\'équipe en tant que $role. Répondez dans les Paramètres.';
+  }
+
+  @override
+  String get notifMemberJoined => 'Nouveau membre de l\'équipe';
+
+  @override
+  String notifMemberJoinedText(String name, String role) {
+    return '$name a rejoint l\'équipe en tant que $role.';
+  }
+
+  @override
+  String get notifBuildingsChanged => 'Vos bâtiments ont changé';
+
+  @override
+  String notifBuildingsChangedText(String organisation) {
+    return '$organisation a changé les bâtiments où vous travaillez.';
+  }
+
+  @override
+  String get notifTaskAssigned => 'Nouvelle tâche';
+
+  @override
+  String notifTaskAssignedText(String name, String title, String place) {
+    return '$name vous a confié une tâche : $title ($place).';
+  }
+
+  @override
+  String get notifTaskChanged => 'Tâche modifiée';
+
+  @override
+  String notifTaskChangedText(String name, String title, String place) {
+    return '$name a modifié $title ($place).';
+  }
+
+  @override
+  String get notifTaskDone => 'Tâche terminée';
+
+  @override
+  String notifTaskDoneText(String name, String title, String place) {
+    return '$name a terminé $title ($place).';
+  }
+
+  @override
+  String get notifTaskReopened => 'Tâche rouverte';
+
+  @override
+  String notifTaskReopenedText(String name, String title, String place) {
+    return '$name a rouvert $title ($place).';
+  }
+
+  @override
+  String get notifTaskCancelled => 'Tâche annulée';
+
+  @override
+  String notifTaskCancelledText(String name, String title, String place) {
+    return '$name a annulé $title ($place).';
+  }
+
+  @override
+  String get notifTaskDue => 'Tâche à faire aujourd\'hui';
+
+  @override
+  String notifTaskDueText(String title, String place) {
+    return '$title ($place) est à faire aujourd\'hui.';
+  }
+
+  @override
+  String get notifTaskOverdue => 'Tâche en retard';
+
+  @override
+  String notifTaskOverdueText(String title, String place, String date) {
+    return '$title ($place) était à faire le $date.';
+  }
 }

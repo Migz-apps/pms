@@ -2778,4 +2778,91 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get repairSeeAll => 'Reba ibyo gusana';
+
+  @override
+  String get channelTasks => 'Imirimo';
+
+  @override
+  String get channelTasksText =>
+      'Imirimo uhawe, n\'igihe yakozwe cyangwa igomba gukorwa.';
+
+  @override
+  String get notifMemberInvited => 'Waratumiwe';
+
+  @override
+  String notifMemberInvitedText(String organisation, String role) {
+    return '$organisation igutumiye kwinjira nka $role. Subiza muri Igenamiterere.';
+  }
+
+  @override
+  String get notifMemberJoined => 'Umunyamuryango mushya w\'itsinda';
+
+  @override
+  String notifMemberJoinedText(String name, String role) {
+    return '$name yinjiye nka $role.';
+  }
+
+  @override
+  String get notifBuildingsChanged => 'Inyubako ukoreramo zahindutse';
+
+  @override
+  String notifBuildingsChangedText(String organisation) {
+    return '$organisation yahinduye inyubako ukoreramo.';
+  }
+
+  @override
+  String get notifTaskAssigned => 'Umurimo mushya';
+
+  @override
+  String notifTaskAssignedText(String name, String title, String place) {
+    return '$name yaguhaye umurimo: $title ($place).';
+  }
+
+  @override
+  String get notifTaskChanged => 'Umurimo wahinduwe';
+
+  @override
+  String notifTaskChangedText(String name, String title, String place) {
+    return '$name yahinduye $title ($place).';
+  }
+
+  @override
+  String get notifTaskDone => 'Umurimo warangiye';
+
+  @override
+  String notifTaskDoneText(String name, String title, String place) {
+    return '$name yarangije $title ($place).';
+  }
+
+  @override
+  String get notifTaskReopened => 'Umurimo wongeye gufungurwa';
+
+  @override
+  String notifTaskReopenedText(String name, String title, String place) {
+    return '$name yongeye gufungura $title ($place).';
+  }
+
+  @override
+  String get notifTaskCancelled => 'Umurimo wahagaritswe';
+
+  @override
+  String notifTaskCancelledText(String name, String title, String place) {
+    return '$name yahagaritse $title ($place).';
+  }
+
+  @override
+  String get notifTaskDue => 'Umurimo ugomba gukorwa uyu munsi';
+
+  @override
+  String notifTaskDueText(String title, String place) {
+    return '$title ($place) igomba gukorwa uyu munsi.';
+  }
+
+  @override
+  String get notifTaskOverdue => 'Umurimo warengeje igihe';
+
+  @override
+  String notifTaskOverdueText(String title, String place, String date) {
+    return '$title ($place) yagombaga gukorwa ku wa $date.';
+  }
 }

@@ -4651,6 +4651,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See repairs'**
   String get repairSeeAll;
+
+  /// No description provided for @channelTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get channelTasks;
+
+  /// No description provided for @channelTasksText.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks given to you, and when they are done or due.'**
+  String get channelTasksText;
+
+  /// No description provided for @notifMemberInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'You are invited'**
+  String get notifMemberInvited;
+
+  /// No description provided for @notifMemberInvitedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{organisation} invites you to join as {role}. Answer in Settings.'**
+  String notifMemberInvitedText(String organisation, String role);
+
+  /// No description provided for @notifMemberJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'New team member'**
+  String get notifMemberJoined;
+
+  /// No description provided for @notifMemberJoinedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} joined as {role}.'**
+  String notifMemberJoinedText(String name, String role);
+
+  /// No description provided for @notifBuildingsChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your buildings changed'**
+  String get notifBuildingsChanged;
+
+  /// No description provided for @notifBuildingsChangedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{organisation} changed the buildings you work in.'**
+  String notifBuildingsChangedText(String organisation);
+
+  /// No description provided for @notifTaskAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get notifTaskAssigned;
+
+  /// No description provided for @notifTaskAssignedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} gave you a task: {title} ({place}).'**
+  String notifTaskAssignedText(String name, String title, String place);
+
+  /// No description provided for @notifTaskChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Task changed'**
+  String get notifTaskChanged;
+
+  /// No description provided for @notifTaskChangedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} changed {title} ({place}).'**
+  String notifTaskChangedText(String name, String title, String place);
+
+  /// No description provided for @notifTaskDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Task done'**
+  String get notifTaskDone;
+
+  /// No description provided for @notifTaskDoneText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} finished {title} ({place}).'**
+  String notifTaskDoneText(String name, String title, String place);
+
+  /// No description provided for @notifTaskReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Task reopened'**
+  String get notifTaskReopened;
+
+  /// No description provided for @notifTaskReopenedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} reopened {title} ({place}).'**
+  String notifTaskReopenedText(String name, String title, String place);
+
+  /// No description provided for @notifTaskCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Task cancelled'**
+  String get notifTaskCancelled;
+
+  /// No description provided for @notifTaskCancelledText.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cancelled {title} ({place}).'**
+  String notifTaskCancelledText(String name, String title, String place);
+
+  /// No description provided for @notifTaskDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Task due today'**
+  String get notifTaskDue;
+
+  /// No description provided for @notifTaskDueText.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} ({place}) is due today.'**
+  String notifTaskDueText(String title, String place);
+
+  /// No description provided for @notifTaskOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Task overdue'**
+  String get notifTaskOverdue;
+
+  /// No description provided for @notifTaskOverdueText.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} ({place}) was due on {date}.'**
+  String notifTaskOverdueText(String title, String place, String date);
 }
 
 class _AppLocalizationsDelegate

@@ -90,6 +90,23 @@ const Map<String, Map<String, Object?>> _values = {
     'amount': _money,
     'paid_on': '2027-01-06',
   },
+  'member_invited': {'role': 'staff'},
+  'member_joined': {'name': 'Eric', 'role': 'staff'},
+  'task_assigned': {'title': 'Clean the stairs', 'by_name': 'Jean'},
+  'task_changed': {'title': 'Clean the stairs', 'by_name': 'Jean'},
+  'task_done': {'title': 'Clean the stairs', 'by_name': 'Eric'},
+  'task_reopened': {
+    'title': 'Clean the stairs',
+    'by_name': 'Jean',
+    'note': 'Still dirty.',
+  },
+  'task_cancelled': {
+    'title': 'Clean the stairs',
+    'by_name': 'Jean',
+    'note': 'Not needed.',
+  },
+  'task_due': {'title': 'Clean the stairs', 'due_on': '2027-01-08'},
+  'task_overdue': {'title': 'Clean the stairs', 'due_on': '2027-01-08'},
   // Made by a newer server than this app knows.
   'from_a_newer_server': {},
 };

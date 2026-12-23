@@ -1067,6 +1067,18 @@ class $MembershipsTable extends Memberships
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _jobTitleMeta = const VerificationMeta(
+    'jobTitle',
+  );
+  @override
+  late final GeneratedColumn<String> jobTitle = GeneratedColumn<String>(
+    'job_title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1076,6 +1088,7 @@ class $MembershipsTable extends Memberships
     email,
     fullName,
     role,
+    jobTitle,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1137,6 +1150,12 @@ class $MembershipsTable extends Memberships
     } else if (isInserting) {
       context.missing(_roleMeta);
     }
+    if (data.containsKey('job_title')) {
+      context.handle(
+        _jobTitleMeta,
+        jobTitle.isAcceptableOrUnknown(data['job_title']!, _jobTitleMeta),
+      );
+    }
     return context;
   }
 
@@ -1174,6 +1193,10 @@ class $MembershipsTable extends Memberships
         DriftSqlType.string,
         data['${effectivePrefix}role'],
       )!,
+      jobTitle: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}job_title'],
+      )!,
     );
   }
 
@@ -1191,6 +1214,9 @@ class LocalMembership extends DataClass implements Insertable<LocalMembership> {
   final String? email;
   final String fullName;
   final String role;
+
+  /// What a staff member does (caretaker, security...), or empty.
+  final String jobTitle;
   const LocalMembership({
     required this.id,
     required this.organisationId,
@@ -1199,6 +1225,7 @@ class LocalMembership extends DataClass implements Insertable<LocalMembership> {
     this.email,
     required this.fullName,
     required this.role,
+    required this.jobTitle,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1216,6 +1243,7 @@ class LocalMembership extends DataClass implements Insertable<LocalMembership> {
     }
     map['full_name'] = Variable<String>(fullName);
     map['role'] = Variable<String>(role);
+    map['job_title'] = Variable<String>(jobTitle);
     return map;
   }
 
@@ -1234,6 +1262,7 @@ class LocalMembership extends DataClass implements Insertable<LocalMembership> {
           : Value(email),
       fullName: Value(fullName),
       role: Value(role),
+      jobTitle: Value(jobTitle),
     );
   }
 
@@ -1250,6 +1279,7 @@ class LocalMembership extends DataClass implements Insertable<LocalMembership> {
       email: serializer.fromJson<String?>(json['email']),
       fullName: serializer.fromJson<String>(json['fullName']),
       role: serializer.fromJson<String>(json['role']),
+      jobTitle: serializer.fromJson<String>(json['jobTitle']),
     );
   }
   @override
@@ -1263,6 +1293,7 @@ class LocalMembership extends DataClass implements Insertable<LocalMembership> {
       'email': serializer.toJson<String?>(email),
       'fullName': serializer.toJson<String>(fullName),
       'role': serializer.toJson<String>(role),
+      'jobTitle': serializer.toJson<String>(jobTitle),
     };
   }
 
@@ -1274,6 +1305,7 @@ class LocalMembership extends DataClass implements Insertable<LocalMembership> {
     Value<String?> email = const Value.absent(),
     String? fullName,
     String? role,
+    String? jobTitle,
   }) => LocalMembership(
     id: id ?? this.id,
     organisationId: organisationId ?? this.organisationId,
@@ -1282,6 +1314,7 @@ class LocalMembership extends DataClass implements Insertable<LocalMembership> {
     email: email.present ? email.value : this.email,
     fullName: fullName ?? this.fullName,
     role: role ?? this.role,
+    jobTitle: jobTitle ?? this.jobTitle,
   );
   LocalMembership copyWithCompanion(MembershipsCompanion data) {
     return LocalMembership(
@@ -1294,6 +1327,7 @@ class LocalMembership extends DataClass implements Insertable<LocalMembership> {
       email: data.email.present ? data.email.value : this.email,
       fullName: data.fullName.present ? data.fullName.value : this.fullName,
       role: data.role.present ? data.role.value : this.role,
+      jobTitle: data.jobTitle.present ? data.jobTitle.value : this.jobTitle,
     );
   }
 
@@ -1306,14 +1340,23 @@ class LocalMembership extends DataClass implements Insertable<LocalMembership> {
           ..write('phone: $phone, ')
           ..write('email: $email, ')
           ..write('fullName: $fullName, ')
-          ..write('role: $role')
+          ..write('role: $role, ')
+          ..write('jobTitle: $jobTitle')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, organisationId, userId, phone, email, fullName, role);
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    userId,
+    phone,
+    email,
+    fullName,
+    role,
+    jobTitle,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1324,7 +1367,8 @@ class LocalMembership extends DataClass implements Insertable<LocalMembership> {
           other.phone == this.phone &&
           other.email == this.email &&
           other.fullName == this.fullName &&
-          other.role == this.role);
+          other.role == this.role &&
+          other.jobTitle == this.jobTitle);
 }
 
 class MembershipsCompanion extends UpdateCompanion<LocalMembership> {
@@ -1335,6 +1379,7 @@ class MembershipsCompanion extends UpdateCompanion<LocalMembership> {
   final Value<String?> email;
   final Value<String> fullName;
   final Value<String> role;
+  final Value<String> jobTitle;
   final Value<int> rowid;
   const MembershipsCompanion({
     this.id = const Value.absent(),
@@ -1344,6 +1389,7 @@ class MembershipsCompanion extends UpdateCompanion<LocalMembership> {
     this.email = const Value.absent(),
     this.fullName = const Value.absent(),
     this.role = const Value.absent(),
+    this.jobTitle = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   MembershipsCompanion.insert({
@@ -1354,6 +1400,7 @@ class MembershipsCompanion extends UpdateCompanion<LocalMembership> {
     this.email = const Value.absent(),
     this.fullName = const Value.absent(),
     required String role,
+    this.jobTitle = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        organisationId = Value(organisationId),
@@ -1366,6 +1413,7 @@ class MembershipsCompanion extends UpdateCompanion<LocalMembership> {
     Expression<String>? email,
     Expression<String>? fullName,
     Expression<String>? role,
+    Expression<String>? jobTitle,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1376,6 +1424,7 @@ class MembershipsCompanion extends UpdateCompanion<LocalMembership> {
       if (email != null) 'email': email,
       if (fullName != null) 'full_name': fullName,
       if (role != null) 'role': role,
+      if (jobTitle != null) 'job_title': jobTitle,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1388,6 +1437,7 @@ class MembershipsCompanion extends UpdateCompanion<LocalMembership> {
     Value<String?>? email,
     Value<String>? fullName,
     Value<String>? role,
+    Value<String>? jobTitle,
     Value<int>? rowid,
   }) {
     return MembershipsCompanion(
@@ -1398,6 +1448,7 @@ class MembershipsCompanion extends UpdateCompanion<LocalMembership> {
       email: email ?? this.email,
       fullName: fullName ?? this.fullName,
       role: role ?? this.role,
+      jobTitle: jobTitle ?? this.jobTitle,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1426,6 +1477,9 @@ class MembershipsCompanion extends UpdateCompanion<LocalMembership> {
     if (role.present) {
       map['role'] = Variable<String>(role.value);
     }
+    if (jobTitle.present) {
+      map['job_title'] = Variable<String>(jobTitle.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1442,6 +1496,7 @@ class MembershipsCompanion extends UpdateCompanion<LocalMembership> {
           ..write('email: $email, ')
           ..write('fullName: $fullName, ')
           ..write('role: $role, ')
+          ..write('jobTitle: $jobTitle, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -13076,6 +13131,2282 @@ class ExpensesCompanion extends UpdateCompanion<LocalExpense> {
   }
 }
 
+class $TasksTable extends Tasks with TableInfo<$TasksTable, LocalTask> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TasksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _buildingIdMeta = const VerificationMeta(
+    'buildingId',
+  );
+  @override
+  late final GeneratedColumn<String> buildingId = GeneratedColumn<String>(
+    'building_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _buildingNameMeta = const VerificationMeta(
+    'buildingName',
+  );
+  @override
+  late final GeneratedColumn<String> buildingName = GeneratedColumn<String>(
+    'building_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _unitIdMeta = const VerificationMeta('unitId');
+  @override
+  late final GeneratedColumn<String> unitId = GeneratedColumn<String>(
+    'unit_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _unitNameMeta = const VerificationMeta(
+    'unitName',
+  );
+  @override
+  late final GeneratedColumn<String> unitName = GeneratedColumn<String>(
+    'unit_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _detailsMeta = const VerificationMeta(
+    'details',
+  );
+  @override
+  late final GeneratedColumn<String> details = GeneratedColumn<String>(
+    'details',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _assigneeIdMeta = const VerificationMeta(
+    'assigneeId',
+  );
+  @override
+  late final GeneratedColumn<String> assigneeId = GeneratedColumn<String>(
+    'assignee_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _assigneeNameMeta = const VerificationMeta(
+    'assigneeName',
+  );
+  @override
+  late final GeneratedColumn<String> assigneeName = GeneratedColumn<String>(
+    'assignee_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _dueOnMeta = const VerificationMeta('dueOn');
+  @override
+  late final GeneratedColumn<String> dueOn = GeneratedColumn<String>(
+    'due_on',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _photoNeededMeta = const VerificationMeta(
+    'photoNeeded',
+  );
+  @override
+  late final GeneratedColumn<bool> photoNeeded = GeneratedColumn<bool>(
+    'photo_needed',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("photo_needed" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdByIdMeta = const VerificationMeta(
+    'createdById',
+  );
+  @override
+  late final GeneratedColumn<String> createdById = GeneratedColumn<String>(
+    'created_by_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdByNameMeta = const VerificationMeta(
+    'createdByName',
+  );
+  @override
+  late final GeneratedColumn<String> createdByName = GeneratedColumn<String>(
+    'created_by_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    buildingId,
+    buildingName,
+    unitId,
+    unitName,
+    title,
+    details,
+    assigneeId,
+    assigneeName,
+    dueOn,
+    photoNeeded,
+    status,
+    createdById,
+    createdByName,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'tasks';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalTask> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('building_id')) {
+      context.handle(
+        _buildingIdMeta,
+        buildingId.isAcceptableOrUnknown(data['building_id']!, _buildingIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_buildingIdMeta);
+    }
+    if (data.containsKey('building_name')) {
+      context.handle(
+        _buildingNameMeta,
+        buildingName.isAcceptableOrUnknown(
+          data['building_name']!,
+          _buildingNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('unit_id')) {
+      context.handle(
+        _unitIdMeta,
+        unitId.isAcceptableOrUnknown(data['unit_id']!, _unitIdMeta),
+      );
+    }
+    if (data.containsKey('unit_name')) {
+      context.handle(
+        _unitNameMeta,
+        unitName.isAcceptableOrUnknown(data['unit_name']!, _unitNameMeta),
+      );
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('details')) {
+      context.handle(
+        _detailsMeta,
+        details.isAcceptableOrUnknown(data['details']!, _detailsMeta),
+      );
+    }
+    if (data.containsKey('assignee_id')) {
+      context.handle(
+        _assigneeIdMeta,
+        assigneeId.isAcceptableOrUnknown(data['assignee_id']!, _assigneeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_assigneeIdMeta);
+    }
+    if (data.containsKey('assignee_name')) {
+      context.handle(
+        _assigneeNameMeta,
+        assigneeName.isAcceptableOrUnknown(
+          data['assignee_name']!,
+          _assigneeNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('due_on')) {
+      context.handle(
+        _dueOnMeta,
+        dueOn.isAcceptableOrUnknown(data['due_on']!, _dueOnMeta),
+      );
+    }
+    if (data.containsKey('photo_needed')) {
+      context.handle(
+        _photoNeededMeta,
+        photoNeeded.isAcceptableOrUnknown(
+          data['photo_needed']!,
+          _photoNeededMeta,
+        ),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('created_by_id')) {
+      context.handle(
+        _createdByIdMeta,
+        createdById.isAcceptableOrUnknown(
+          data['created_by_id']!,
+          _createdByIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_by_name')) {
+      context.handle(
+        _createdByNameMeta,
+        createdByName.isAcceptableOrUnknown(
+          data['created_by_name']!,
+          _createdByNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalTask map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalTask(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      buildingId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}building_id'],
+      )!,
+      buildingName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}building_name'],
+      )!,
+      unitId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit_id'],
+      ),
+      unitName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit_name'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      details: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}details'],
+      )!,
+      assigneeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}assignee_id'],
+      )!,
+      assigneeName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}assignee_name'],
+      )!,
+      dueOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}due_on'],
+      ),
+      photoNeeded: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}photo_needed'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      createdById: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_by_id'],
+      ),
+      createdByName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_by_name'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $TasksTable createAlias(String alias) {
+    return $TasksTable(attachedDatabase, alias);
+  }
+}
+
+class LocalTask extends DataClass implements Insertable<LocalTask> {
+  final String id;
+  final String organisationId;
+  final String buildingId;
+  final String buildingName;
+  final String? unitId;
+  final String unitName;
+  final String title;
+  final String details;
+  final String assigneeId;
+  final String assigneeName;
+
+  /// The day it is due (YYYY-MM-DD), if any.
+  final String? dueOn;
+  final bool photoNeeded;
+  final String status;
+  final String? createdById;
+  final String createdByName;
+
+  /// When it was given (ms).
+  final int createdAt;
+  const LocalTask({
+    required this.id,
+    required this.organisationId,
+    required this.buildingId,
+    required this.buildingName,
+    this.unitId,
+    required this.unitName,
+    required this.title,
+    required this.details,
+    required this.assigneeId,
+    required this.assigneeName,
+    this.dueOn,
+    required this.photoNeeded,
+    required this.status,
+    this.createdById,
+    required this.createdByName,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    map['building_id'] = Variable<String>(buildingId);
+    map['building_name'] = Variable<String>(buildingName);
+    if (!nullToAbsent || unitId != null) {
+      map['unit_id'] = Variable<String>(unitId);
+    }
+    map['unit_name'] = Variable<String>(unitName);
+    map['title'] = Variable<String>(title);
+    map['details'] = Variable<String>(details);
+    map['assignee_id'] = Variable<String>(assigneeId);
+    map['assignee_name'] = Variable<String>(assigneeName);
+    if (!nullToAbsent || dueOn != null) {
+      map['due_on'] = Variable<String>(dueOn);
+    }
+    map['photo_needed'] = Variable<bool>(photoNeeded);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || createdById != null) {
+      map['created_by_id'] = Variable<String>(createdById);
+    }
+    map['created_by_name'] = Variable<String>(createdByName);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  TasksCompanion toCompanion(bool nullToAbsent) {
+    return TasksCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      buildingId: Value(buildingId),
+      buildingName: Value(buildingName),
+      unitId: unitId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(unitId),
+      unitName: Value(unitName),
+      title: Value(title),
+      details: Value(details),
+      assigneeId: Value(assigneeId),
+      assigneeName: Value(assigneeName),
+      dueOn: dueOn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dueOn),
+      photoNeeded: Value(photoNeeded),
+      status: Value(status),
+      createdById: createdById == null && nullToAbsent
+          ? const Value.absent()
+          : Value(createdById),
+      createdByName: Value(createdByName),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory LocalTask.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalTask(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      buildingId: serializer.fromJson<String>(json['buildingId']),
+      buildingName: serializer.fromJson<String>(json['buildingName']),
+      unitId: serializer.fromJson<String?>(json['unitId']),
+      unitName: serializer.fromJson<String>(json['unitName']),
+      title: serializer.fromJson<String>(json['title']),
+      details: serializer.fromJson<String>(json['details']),
+      assigneeId: serializer.fromJson<String>(json['assigneeId']),
+      assigneeName: serializer.fromJson<String>(json['assigneeName']),
+      dueOn: serializer.fromJson<String?>(json['dueOn']),
+      photoNeeded: serializer.fromJson<bool>(json['photoNeeded']),
+      status: serializer.fromJson<String>(json['status']),
+      createdById: serializer.fromJson<String?>(json['createdById']),
+      createdByName: serializer.fromJson<String>(json['createdByName']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'buildingId': serializer.toJson<String>(buildingId),
+      'buildingName': serializer.toJson<String>(buildingName),
+      'unitId': serializer.toJson<String?>(unitId),
+      'unitName': serializer.toJson<String>(unitName),
+      'title': serializer.toJson<String>(title),
+      'details': serializer.toJson<String>(details),
+      'assigneeId': serializer.toJson<String>(assigneeId),
+      'assigneeName': serializer.toJson<String>(assigneeName),
+      'dueOn': serializer.toJson<String?>(dueOn),
+      'photoNeeded': serializer.toJson<bool>(photoNeeded),
+      'status': serializer.toJson<String>(status),
+      'createdById': serializer.toJson<String?>(createdById),
+      'createdByName': serializer.toJson<String>(createdByName),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  LocalTask copyWith({
+    String? id,
+    String? organisationId,
+    String? buildingId,
+    String? buildingName,
+    Value<String?> unitId = const Value.absent(),
+    String? unitName,
+    String? title,
+    String? details,
+    String? assigneeId,
+    String? assigneeName,
+    Value<String?> dueOn = const Value.absent(),
+    bool? photoNeeded,
+    String? status,
+    Value<String?> createdById = const Value.absent(),
+    String? createdByName,
+    int? createdAt,
+  }) => LocalTask(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    buildingId: buildingId ?? this.buildingId,
+    buildingName: buildingName ?? this.buildingName,
+    unitId: unitId.present ? unitId.value : this.unitId,
+    unitName: unitName ?? this.unitName,
+    title: title ?? this.title,
+    details: details ?? this.details,
+    assigneeId: assigneeId ?? this.assigneeId,
+    assigneeName: assigneeName ?? this.assigneeName,
+    dueOn: dueOn.present ? dueOn.value : this.dueOn,
+    photoNeeded: photoNeeded ?? this.photoNeeded,
+    status: status ?? this.status,
+    createdById: createdById.present ? createdById.value : this.createdById,
+    createdByName: createdByName ?? this.createdByName,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  LocalTask copyWithCompanion(TasksCompanion data) {
+    return LocalTask(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      buildingId: data.buildingId.present
+          ? data.buildingId.value
+          : this.buildingId,
+      buildingName: data.buildingName.present
+          ? data.buildingName.value
+          : this.buildingName,
+      unitId: data.unitId.present ? data.unitId.value : this.unitId,
+      unitName: data.unitName.present ? data.unitName.value : this.unitName,
+      title: data.title.present ? data.title.value : this.title,
+      details: data.details.present ? data.details.value : this.details,
+      assigneeId: data.assigneeId.present
+          ? data.assigneeId.value
+          : this.assigneeId,
+      assigneeName: data.assigneeName.present
+          ? data.assigneeName.value
+          : this.assigneeName,
+      dueOn: data.dueOn.present ? data.dueOn.value : this.dueOn,
+      photoNeeded: data.photoNeeded.present
+          ? data.photoNeeded.value
+          : this.photoNeeded,
+      status: data.status.present ? data.status.value : this.status,
+      createdById: data.createdById.present
+          ? data.createdById.value
+          : this.createdById,
+      createdByName: data.createdByName.present
+          ? data.createdByName.value
+          : this.createdByName,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalTask(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('buildingId: $buildingId, ')
+          ..write('buildingName: $buildingName, ')
+          ..write('unitId: $unitId, ')
+          ..write('unitName: $unitName, ')
+          ..write('title: $title, ')
+          ..write('details: $details, ')
+          ..write('assigneeId: $assigneeId, ')
+          ..write('assigneeName: $assigneeName, ')
+          ..write('dueOn: $dueOn, ')
+          ..write('photoNeeded: $photoNeeded, ')
+          ..write('status: $status, ')
+          ..write('createdById: $createdById, ')
+          ..write('createdByName: $createdByName, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    buildingId,
+    buildingName,
+    unitId,
+    unitName,
+    title,
+    details,
+    assigneeId,
+    assigneeName,
+    dueOn,
+    photoNeeded,
+    status,
+    createdById,
+    createdByName,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalTask &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.buildingId == this.buildingId &&
+          other.buildingName == this.buildingName &&
+          other.unitId == this.unitId &&
+          other.unitName == this.unitName &&
+          other.title == this.title &&
+          other.details == this.details &&
+          other.assigneeId == this.assigneeId &&
+          other.assigneeName == this.assigneeName &&
+          other.dueOn == this.dueOn &&
+          other.photoNeeded == this.photoNeeded &&
+          other.status == this.status &&
+          other.createdById == this.createdById &&
+          other.createdByName == this.createdByName &&
+          other.createdAt == this.createdAt);
+}
+
+class TasksCompanion extends UpdateCompanion<LocalTask> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String> buildingId;
+  final Value<String> buildingName;
+  final Value<String?> unitId;
+  final Value<String> unitName;
+  final Value<String> title;
+  final Value<String> details;
+  final Value<String> assigneeId;
+  final Value<String> assigneeName;
+  final Value<String?> dueOn;
+  final Value<bool> photoNeeded;
+  final Value<String> status;
+  final Value<String?> createdById;
+  final Value<String> createdByName;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const TasksCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.buildingId = const Value.absent(),
+    this.buildingName = const Value.absent(),
+    this.unitId = const Value.absent(),
+    this.unitName = const Value.absent(),
+    this.title = const Value.absent(),
+    this.details = const Value.absent(),
+    this.assigneeId = const Value.absent(),
+    this.assigneeName = const Value.absent(),
+    this.dueOn = const Value.absent(),
+    this.photoNeeded = const Value.absent(),
+    this.status = const Value.absent(),
+    this.createdById = const Value.absent(),
+    this.createdByName = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TasksCompanion.insert({
+    required String id,
+    required String organisationId,
+    required String buildingId,
+    this.buildingName = const Value.absent(),
+    this.unitId = const Value.absent(),
+    this.unitName = const Value.absent(),
+    required String title,
+    this.details = const Value.absent(),
+    required String assigneeId,
+    this.assigneeName = const Value.absent(),
+    this.dueOn = const Value.absent(),
+    this.photoNeeded = const Value.absent(),
+    required String status,
+    this.createdById = const Value.absent(),
+    this.createdByName = const Value.absent(),
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       buildingId = Value(buildingId),
+       title = Value(title),
+       assigneeId = Value(assigneeId),
+       status = Value(status),
+       createdAt = Value(createdAt);
+  static Insertable<LocalTask> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? buildingId,
+    Expression<String>? buildingName,
+    Expression<String>? unitId,
+    Expression<String>? unitName,
+    Expression<String>? title,
+    Expression<String>? details,
+    Expression<String>? assigneeId,
+    Expression<String>? assigneeName,
+    Expression<String>? dueOn,
+    Expression<bool>? photoNeeded,
+    Expression<String>? status,
+    Expression<String>? createdById,
+    Expression<String>? createdByName,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (buildingId != null) 'building_id': buildingId,
+      if (buildingName != null) 'building_name': buildingName,
+      if (unitId != null) 'unit_id': unitId,
+      if (unitName != null) 'unit_name': unitName,
+      if (title != null) 'title': title,
+      if (details != null) 'details': details,
+      if (assigneeId != null) 'assignee_id': assigneeId,
+      if (assigneeName != null) 'assignee_name': assigneeName,
+      if (dueOn != null) 'due_on': dueOn,
+      if (photoNeeded != null) 'photo_needed': photoNeeded,
+      if (status != null) 'status': status,
+      if (createdById != null) 'created_by_id': createdById,
+      if (createdByName != null) 'created_by_name': createdByName,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TasksCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String>? buildingId,
+    Value<String>? buildingName,
+    Value<String?>? unitId,
+    Value<String>? unitName,
+    Value<String>? title,
+    Value<String>? details,
+    Value<String>? assigneeId,
+    Value<String>? assigneeName,
+    Value<String?>? dueOn,
+    Value<bool>? photoNeeded,
+    Value<String>? status,
+    Value<String?>? createdById,
+    Value<String>? createdByName,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return TasksCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      buildingId: buildingId ?? this.buildingId,
+      buildingName: buildingName ?? this.buildingName,
+      unitId: unitId ?? this.unitId,
+      unitName: unitName ?? this.unitName,
+      title: title ?? this.title,
+      details: details ?? this.details,
+      assigneeId: assigneeId ?? this.assigneeId,
+      assigneeName: assigneeName ?? this.assigneeName,
+      dueOn: dueOn ?? this.dueOn,
+      photoNeeded: photoNeeded ?? this.photoNeeded,
+      status: status ?? this.status,
+      createdById: createdById ?? this.createdById,
+      createdByName: createdByName ?? this.createdByName,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (buildingId.present) {
+      map['building_id'] = Variable<String>(buildingId.value);
+    }
+    if (buildingName.present) {
+      map['building_name'] = Variable<String>(buildingName.value);
+    }
+    if (unitId.present) {
+      map['unit_id'] = Variable<String>(unitId.value);
+    }
+    if (unitName.present) {
+      map['unit_name'] = Variable<String>(unitName.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (details.present) {
+      map['details'] = Variable<String>(details.value);
+    }
+    if (assigneeId.present) {
+      map['assignee_id'] = Variable<String>(assigneeId.value);
+    }
+    if (assigneeName.present) {
+      map['assignee_name'] = Variable<String>(assigneeName.value);
+    }
+    if (dueOn.present) {
+      map['due_on'] = Variable<String>(dueOn.value);
+    }
+    if (photoNeeded.present) {
+      map['photo_needed'] = Variable<bool>(photoNeeded.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (createdById.present) {
+      map['created_by_id'] = Variable<String>(createdById.value);
+    }
+    if (createdByName.present) {
+      map['created_by_name'] = Variable<String>(createdByName.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TasksCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('buildingId: $buildingId, ')
+          ..write('buildingName: $buildingName, ')
+          ..write('unitId: $unitId, ')
+          ..write('unitName: $unitName, ')
+          ..write('title: $title, ')
+          ..write('details: $details, ')
+          ..write('assigneeId: $assigneeId, ')
+          ..write('assigneeName: $assigneeName, ')
+          ..write('dueOn: $dueOn, ')
+          ..write('photoNeeded: $photoNeeded, ')
+          ..write('status: $status, ')
+          ..write('createdById: $createdById, ')
+          ..write('createdByName: $createdByName, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TaskUpdatesTable extends TaskUpdates
+    with TableInfo<$TaskUpdatesTable, LocalTaskUpdate> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TaskUpdatesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _taskIdMeta = const VerificationMeta('taskId');
+  @override
+  late final GeneratedColumn<String> taskId = GeneratedColumn<String>(
+    'task_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _changesMeta = const VerificationMeta(
+    'changes',
+  );
+  @override
+  late final GeneratedColumn<String> changes = GeneratedColumn<String>(
+    'changes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
+  static const VerificationMeta _assigneeNameMeta = const VerificationMeta(
+    'assigneeName',
+  );
+  @override
+  late final GeneratedColumn<String> assigneeName = GeneratedColumn<String>(
+    'assignee_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _byNameMeta = const VerificationMeta('byName');
+  @override
+  late final GeneratedColumn<String> byName = GeneratedColumn<String>(
+    'by_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    taskId,
+    kind,
+    note,
+    changes,
+    assigneeName,
+    byName,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'task_updates';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalTaskUpdate> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('task_id')) {
+      context.handle(
+        _taskIdMeta,
+        taskId.isAcceptableOrUnknown(data['task_id']!, _taskIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_taskIdMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('changes')) {
+      context.handle(
+        _changesMeta,
+        changes.isAcceptableOrUnknown(data['changes']!, _changesMeta),
+      );
+    }
+    if (data.containsKey('assignee_name')) {
+      context.handle(
+        _assigneeNameMeta,
+        assigneeName.isAcceptableOrUnknown(
+          data['assignee_name']!,
+          _assigneeNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('by_name')) {
+      context.handle(
+        _byNameMeta,
+        byName.isAcceptableOrUnknown(data['by_name']!, _byNameMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalTaskUpdate map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalTaskUpdate(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      taskId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}task_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      )!,
+      changes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}changes'],
+      )!,
+      assigneeName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}assignee_name'],
+      )!,
+      byName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}by_name'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $TaskUpdatesTable createAlias(String alias) {
+    return $TaskUpdatesTable(attachedDatabase, alias);
+  }
+}
+
+class LocalTaskUpdate extends DataClass implements Insertable<LocalTaskUpdate> {
+  final String id;
+  final String organisationId;
+  final String taskId;
+  final String kind;
+  final String note;
+
+  /// For "changed": {"field": [before, after]}, as JSON.
+  final String changes;
+  final String assigneeName;
+  final String byName;
+  final int createdAt;
+  const LocalTaskUpdate({
+    required this.id,
+    required this.organisationId,
+    required this.taskId,
+    required this.kind,
+    required this.note,
+    required this.changes,
+    required this.assigneeName,
+    required this.byName,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    map['task_id'] = Variable<String>(taskId);
+    map['kind'] = Variable<String>(kind);
+    map['note'] = Variable<String>(note);
+    map['changes'] = Variable<String>(changes);
+    map['assignee_name'] = Variable<String>(assigneeName);
+    map['by_name'] = Variable<String>(byName);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  TaskUpdatesCompanion toCompanion(bool nullToAbsent) {
+    return TaskUpdatesCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      taskId: Value(taskId),
+      kind: Value(kind),
+      note: Value(note),
+      changes: Value(changes),
+      assigneeName: Value(assigneeName),
+      byName: Value(byName),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory LocalTaskUpdate.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalTaskUpdate(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      taskId: serializer.fromJson<String>(json['taskId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      note: serializer.fromJson<String>(json['note']),
+      changes: serializer.fromJson<String>(json['changes']),
+      assigneeName: serializer.fromJson<String>(json['assigneeName']),
+      byName: serializer.fromJson<String>(json['byName']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'taskId': serializer.toJson<String>(taskId),
+      'kind': serializer.toJson<String>(kind),
+      'note': serializer.toJson<String>(note),
+      'changes': serializer.toJson<String>(changes),
+      'assigneeName': serializer.toJson<String>(assigneeName),
+      'byName': serializer.toJson<String>(byName),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  LocalTaskUpdate copyWith({
+    String? id,
+    String? organisationId,
+    String? taskId,
+    String? kind,
+    String? note,
+    String? changes,
+    String? assigneeName,
+    String? byName,
+    int? createdAt,
+  }) => LocalTaskUpdate(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    taskId: taskId ?? this.taskId,
+    kind: kind ?? this.kind,
+    note: note ?? this.note,
+    changes: changes ?? this.changes,
+    assigneeName: assigneeName ?? this.assigneeName,
+    byName: byName ?? this.byName,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  LocalTaskUpdate copyWithCompanion(TaskUpdatesCompanion data) {
+    return LocalTaskUpdate(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      taskId: data.taskId.present ? data.taskId.value : this.taskId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      note: data.note.present ? data.note.value : this.note,
+      changes: data.changes.present ? data.changes.value : this.changes,
+      assigneeName: data.assigneeName.present
+          ? data.assigneeName.value
+          : this.assigneeName,
+      byName: data.byName.present ? data.byName.value : this.byName,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalTaskUpdate(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('taskId: $taskId, ')
+          ..write('kind: $kind, ')
+          ..write('note: $note, ')
+          ..write('changes: $changes, ')
+          ..write('assigneeName: $assigneeName, ')
+          ..write('byName: $byName, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    taskId,
+    kind,
+    note,
+    changes,
+    assigneeName,
+    byName,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalTaskUpdate &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.taskId == this.taskId &&
+          other.kind == this.kind &&
+          other.note == this.note &&
+          other.changes == this.changes &&
+          other.assigneeName == this.assigneeName &&
+          other.byName == this.byName &&
+          other.createdAt == this.createdAt);
+}
+
+class TaskUpdatesCompanion extends UpdateCompanion<LocalTaskUpdate> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String> taskId;
+  final Value<String> kind;
+  final Value<String> note;
+  final Value<String> changes;
+  final Value<String> assigneeName;
+  final Value<String> byName;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const TaskUpdatesCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.taskId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.note = const Value.absent(),
+    this.changes = const Value.absent(),
+    this.assigneeName = const Value.absent(),
+    this.byName = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TaskUpdatesCompanion.insert({
+    required String id,
+    required String organisationId,
+    required String taskId,
+    required String kind,
+    this.note = const Value.absent(),
+    this.changes = const Value.absent(),
+    this.assigneeName = const Value.absent(),
+    this.byName = const Value.absent(),
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       taskId = Value(taskId),
+       kind = Value(kind),
+       createdAt = Value(createdAt);
+  static Insertable<LocalTaskUpdate> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? taskId,
+    Expression<String>? kind,
+    Expression<String>? note,
+    Expression<String>? changes,
+    Expression<String>? assigneeName,
+    Expression<String>? byName,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (taskId != null) 'task_id': taskId,
+      if (kind != null) 'kind': kind,
+      if (note != null) 'note': note,
+      if (changes != null) 'changes': changes,
+      if (assigneeName != null) 'assignee_name': assigneeName,
+      if (byName != null) 'by_name': byName,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TaskUpdatesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String>? taskId,
+    Value<String>? kind,
+    Value<String>? note,
+    Value<String>? changes,
+    Value<String>? assigneeName,
+    Value<String>? byName,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return TaskUpdatesCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      taskId: taskId ?? this.taskId,
+      kind: kind ?? this.kind,
+      note: note ?? this.note,
+      changes: changes ?? this.changes,
+      assigneeName: assigneeName ?? this.assigneeName,
+      byName: byName ?? this.byName,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (taskId.present) {
+      map['task_id'] = Variable<String>(taskId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (changes.present) {
+      map['changes'] = Variable<String>(changes.value);
+    }
+    if (assigneeName.present) {
+      map['assignee_name'] = Variable<String>(assigneeName.value);
+    }
+    if (byName.present) {
+      map['by_name'] = Variable<String>(byName.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TaskUpdatesCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('taskId: $taskId, ')
+          ..write('kind: $kind, ')
+          ..write('note: $note, ')
+          ..write('changes: $changes, ')
+          ..write('assigneeName: $assigneeName, ')
+          ..write('byName: $byName, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TaskPhotosTable extends TaskPhotos
+    with TableInfo<$TaskPhotosTable, LocalTaskPhoto> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TaskPhotosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _taskIdMeta = const VerificationMeta('taskId');
+  @override
+  late final GeneratedColumn<String> taskId = GeneratedColumn<String>(
+    'task_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _widthMeta = const VerificationMeta('width');
+  @override
+  late final GeneratedColumn<int> width = GeneratedColumn<int>(
+    'width',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _heightMeta = const VerificationMeta('height');
+  @override
+  late final GeneratedColumn<int> height = GeneratedColumn<int>(
+    'height',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _uploadedByIdMeta = const VerificationMeta(
+    'uploadedById',
+  );
+  @override
+  late final GeneratedColumn<String> uploadedById = GeneratedColumn<String>(
+    'uploaded_by_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    taskId,
+    width,
+    height,
+    position,
+    uploadedById,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'task_photos';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalTaskPhoto> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('task_id')) {
+      context.handle(
+        _taskIdMeta,
+        taskId.isAcceptableOrUnknown(data['task_id']!, _taskIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_taskIdMeta);
+    }
+    if (data.containsKey('width')) {
+      context.handle(
+        _widthMeta,
+        width.isAcceptableOrUnknown(data['width']!, _widthMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_widthMeta);
+    }
+    if (data.containsKey('height')) {
+      context.handle(
+        _heightMeta,
+        height.isAcceptableOrUnknown(data['height']!, _heightMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_heightMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('uploaded_by_id')) {
+      context.handle(
+        _uploadedByIdMeta,
+        uploadedById.isAcceptableOrUnknown(
+          data['uploaded_by_id']!,
+          _uploadedByIdMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalTaskPhoto map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalTaskPhoto(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      taskId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}task_id'],
+      )!,
+      width: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}width'],
+      )!,
+      height: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}height'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      uploadedById: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uploaded_by_id'],
+      ),
+    );
+  }
+
+  @override
+  $TaskPhotosTable createAlias(String alias) {
+    return $TaskPhotosTable(attachedDatabase, alias);
+  }
+}
+
+class LocalTaskPhoto extends DataClass implements Insertable<LocalTaskPhoto> {
+  final String id;
+  final String organisationId;
+  final String taskId;
+  final int width;
+  final int height;
+  final int position;
+  final String? uploadedById;
+  const LocalTaskPhoto({
+    required this.id,
+    required this.organisationId,
+    required this.taskId,
+    required this.width,
+    required this.height,
+    required this.position,
+    this.uploadedById,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    map['task_id'] = Variable<String>(taskId);
+    map['width'] = Variable<int>(width);
+    map['height'] = Variable<int>(height);
+    map['position'] = Variable<int>(position);
+    if (!nullToAbsent || uploadedById != null) {
+      map['uploaded_by_id'] = Variable<String>(uploadedById);
+    }
+    return map;
+  }
+
+  TaskPhotosCompanion toCompanion(bool nullToAbsent) {
+    return TaskPhotosCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      taskId: Value(taskId),
+      width: Value(width),
+      height: Value(height),
+      position: Value(position),
+      uploadedById: uploadedById == null && nullToAbsent
+          ? const Value.absent()
+          : Value(uploadedById),
+    );
+  }
+
+  factory LocalTaskPhoto.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalTaskPhoto(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      taskId: serializer.fromJson<String>(json['taskId']),
+      width: serializer.fromJson<int>(json['width']),
+      height: serializer.fromJson<int>(json['height']),
+      position: serializer.fromJson<int>(json['position']),
+      uploadedById: serializer.fromJson<String?>(json['uploadedById']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'taskId': serializer.toJson<String>(taskId),
+      'width': serializer.toJson<int>(width),
+      'height': serializer.toJson<int>(height),
+      'position': serializer.toJson<int>(position),
+      'uploadedById': serializer.toJson<String?>(uploadedById),
+    };
+  }
+
+  LocalTaskPhoto copyWith({
+    String? id,
+    String? organisationId,
+    String? taskId,
+    int? width,
+    int? height,
+    int? position,
+    Value<String?> uploadedById = const Value.absent(),
+  }) => LocalTaskPhoto(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    taskId: taskId ?? this.taskId,
+    width: width ?? this.width,
+    height: height ?? this.height,
+    position: position ?? this.position,
+    uploadedById: uploadedById.present ? uploadedById.value : this.uploadedById,
+  );
+  LocalTaskPhoto copyWithCompanion(TaskPhotosCompanion data) {
+    return LocalTaskPhoto(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      taskId: data.taskId.present ? data.taskId.value : this.taskId,
+      width: data.width.present ? data.width.value : this.width,
+      height: data.height.present ? data.height.value : this.height,
+      position: data.position.present ? data.position.value : this.position,
+      uploadedById: data.uploadedById.present
+          ? data.uploadedById.value
+          : this.uploadedById,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalTaskPhoto(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('taskId: $taskId, ')
+          ..write('width: $width, ')
+          ..write('height: $height, ')
+          ..write('position: $position, ')
+          ..write('uploadedById: $uploadedById')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    taskId,
+    width,
+    height,
+    position,
+    uploadedById,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalTaskPhoto &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.taskId == this.taskId &&
+          other.width == this.width &&
+          other.height == this.height &&
+          other.position == this.position &&
+          other.uploadedById == this.uploadedById);
+}
+
+class TaskPhotosCompanion extends UpdateCompanion<LocalTaskPhoto> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String> taskId;
+  final Value<int> width;
+  final Value<int> height;
+  final Value<int> position;
+  final Value<String?> uploadedById;
+  final Value<int> rowid;
+  const TaskPhotosCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.taskId = const Value.absent(),
+    this.width = const Value.absent(),
+    this.height = const Value.absent(),
+    this.position = const Value.absent(),
+    this.uploadedById = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TaskPhotosCompanion.insert({
+    required String id,
+    required String organisationId,
+    required String taskId,
+    required int width,
+    required int height,
+    required int position,
+    this.uploadedById = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       taskId = Value(taskId),
+       width = Value(width),
+       height = Value(height),
+       position = Value(position);
+  static Insertable<LocalTaskPhoto> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? taskId,
+    Expression<int>? width,
+    Expression<int>? height,
+    Expression<int>? position,
+    Expression<String>? uploadedById,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (taskId != null) 'task_id': taskId,
+      if (width != null) 'width': width,
+      if (height != null) 'height': height,
+      if (position != null) 'position': position,
+      if (uploadedById != null) 'uploaded_by_id': uploadedById,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TaskPhotosCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String>? taskId,
+    Value<int>? width,
+    Value<int>? height,
+    Value<int>? position,
+    Value<String?>? uploadedById,
+    Value<int>? rowid,
+  }) {
+    return TaskPhotosCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      taskId: taskId ?? this.taskId,
+      width: width ?? this.width,
+      height: height ?? this.height,
+      position: position ?? this.position,
+      uploadedById: uploadedById ?? this.uploadedById,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (taskId.present) {
+      map['task_id'] = Variable<String>(taskId.value);
+    }
+    if (width.present) {
+      map['width'] = Variable<int>(width.value);
+    }
+    if (height.present) {
+      map['height'] = Variable<int>(height.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (uploadedById.present) {
+      map['uploaded_by_id'] = Variable<String>(uploadedById.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TaskPhotosCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('taskId: $taskId, ')
+          ..write('width: $width, ')
+          ..write('height: $height, ')
+          ..write('position: $position, ')
+          ..write('uploadedById: $uploadedById, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $BuildingAssignmentsTable extends BuildingAssignments
+    with TableInfo<$BuildingAssignmentsTable, LocalBuildingAssignment> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BuildingAssignmentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _membershipIdMeta = const VerificationMeta(
+    'membershipId',
+  );
+  @override
+  late final GeneratedColumn<String> membershipId = GeneratedColumn<String>(
+    'membership_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _buildingIdMeta = const VerificationMeta(
+    'buildingId',
+  );
+  @override
+  late final GeneratedColumn<String> buildingId = GeneratedColumn<String>(
+    'building_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    membershipId,
+    buildingId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'building_assignments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalBuildingAssignment> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('membership_id')) {
+      context.handle(
+        _membershipIdMeta,
+        membershipId.isAcceptableOrUnknown(
+          data['membership_id']!,
+          _membershipIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_membershipIdMeta);
+    }
+    if (data.containsKey('building_id')) {
+      context.handle(
+        _buildingIdMeta,
+        buildingId.isAcceptableOrUnknown(data['building_id']!, _buildingIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_buildingIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalBuildingAssignment map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalBuildingAssignment(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      membershipId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}membership_id'],
+      )!,
+      buildingId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}building_id'],
+      )!,
+    );
+  }
+
+  @override
+  $BuildingAssignmentsTable createAlias(String alias) {
+    return $BuildingAssignmentsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalBuildingAssignment extends DataClass
+    implements Insertable<LocalBuildingAssignment> {
+  final String id;
+  final String organisationId;
+  final String membershipId;
+  final String buildingId;
+  const LocalBuildingAssignment({
+    required this.id,
+    required this.organisationId,
+    required this.membershipId,
+    required this.buildingId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    map['membership_id'] = Variable<String>(membershipId);
+    map['building_id'] = Variable<String>(buildingId);
+    return map;
+  }
+
+  BuildingAssignmentsCompanion toCompanion(bool nullToAbsent) {
+    return BuildingAssignmentsCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      membershipId: Value(membershipId),
+      buildingId: Value(buildingId),
+    );
+  }
+
+  factory LocalBuildingAssignment.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalBuildingAssignment(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      membershipId: serializer.fromJson<String>(json['membershipId']),
+      buildingId: serializer.fromJson<String>(json['buildingId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'membershipId': serializer.toJson<String>(membershipId),
+      'buildingId': serializer.toJson<String>(buildingId),
+    };
+  }
+
+  LocalBuildingAssignment copyWith({
+    String? id,
+    String? organisationId,
+    String? membershipId,
+    String? buildingId,
+  }) => LocalBuildingAssignment(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    membershipId: membershipId ?? this.membershipId,
+    buildingId: buildingId ?? this.buildingId,
+  );
+  LocalBuildingAssignment copyWithCompanion(BuildingAssignmentsCompanion data) {
+    return LocalBuildingAssignment(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      membershipId: data.membershipId.present
+          ? data.membershipId.value
+          : this.membershipId,
+      buildingId: data.buildingId.present
+          ? data.buildingId.value
+          : this.buildingId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalBuildingAssignment(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('membershipId: $membershipId, ')
+          ..write('buildingId: $buildingId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, organisationId, membershipId, buildingId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalBuildingAssignment &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.membershipId == this.membershipId &&
+          other.buildingId == this.buildingId);
+}
+
+class BuildingAssignmentsCompanion
+    extends UpdateCompanion<LocalBuildingAssignment> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String> membershipId;
+  final Value<String> buildingId;
+  final Value<int> rowid;
+  const BuildingAssignmentsCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.membershipId = const Value.absent(),
+    this.buildingId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  BuildingAssignmentsCompanion.insert({
+    required String id,
+    required String organisationId,
+    required String membershipId,
+    required String buildingId,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       membershipId = Value(membershipId),
+       buildingId = Value(buildingId);
+  static Insertable<LocalBuildingAssignment> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? membershipId,
+    Expression<String>? buildingId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (membershipId != null) 'membership_id': membershipId,
+      if (buildingId != null) 'building_id': buildingId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  BuildingAssignmentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String>? membershipId,
+    Value<String>? buildingId,
+    Value<int>? rowid,
+  }) {
+    return BuildingAssignmentsCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      membershipId: membershipId ?? this.membershipId,
+      buildingId: buildingId ?? this.buildingId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (membershipId.present) {
+      map['membership_id'] = Variable<String>(membershipId.value);
+    }
+    if (buildingId.present) {
+      map['building_id'] = Variable<String>(buildingId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BuildingAssignmentsCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('membershipId: $membershipId, ')
+          ..write('buildingId: $buildingId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $OutboxTable extends Outbox with TableInfo<$OutboxTable, QueuedChange> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -14376,6 +16707,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $RepairUpdatesTable repairUpdates = $RepairUpdatesTable(this);
   late final $RepairPhotosTable repairPhotos = $RepairPhotosTable(this);
   late final $ExpensesTable expenses = $ExpensesTable(this);
+  late final $TasksTable tasks = $TasksTable(this);
+  late final $TaskUpdatesTable taskUpdates = $TaskUpdatesTable(this);
+  late final $TaskPhotosTable taskPhotos = $TaskPhotosTable(this);
+  late final $BuildingAssignmentsTable buildingAssignments =
+      $BuildingAssignmentsTable(this);
   late final $OutboxTable outbox = $OutboxTable(this);
   late final $ParkedChangesTable parkedChanges = $ParkedChangesTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
@@ -14405,6 +16741,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     repairUpdates,
     repairPhotos,
     expenses,
+    tasks,
+    taskUpdates,
+    taskPhotos,
+    buildingAssignments,
     outbox,
     parkedChanges,
     settings,
@@ -14950,6 +17290,7 @@ typedef $$MembershipsTableCreateCompanionBuilder =
       Value<String?> email,
       Value<String> fullName,
       required String role,
+      Value<String> jobTitle,
       Value<int> rowid,
     });
 typedef $$MembershipsTableUpdateCompanionBuilder =
@@ -14961,6 +17302,7 @@ typedef $$MembershipsTableUpdateCompanionBuilder =
       Value<String?> email,
       Value<String> fullName,
       Value<String> role,
+      Value<String> jobTitle,
       Value<int> rowid,
     });
 
@@ -15005,6 +17347,11 @@ class $$MembershipsTableFilterComposer
 
   ColumnFilters<String> get role => $composableBuilder(
     column: $table.role,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get jobTitle => $composableBuilder(
+    column: $table.jobTitle,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -15052,6 +17399,11 @@ class $$MembershipsTableOrderingComposer
     column: $table.role,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get jobTitle => $composableBuilder(
+    column: $table.jobTitle,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$MembershipsTableAnnotationComposer
@@ -15085,6 +17437,9 @@ class $$MembershipsTableAnnotationComposer
 
   GeneratedColumn<String> get role =>
       $composableBuilder(column: $table.role, builder: (column) => column);
+
+  GeneratedColumn<String> get jobTitle =>
+      $composableBuilder(column: $table.jobTitle, builder: (column) => column);
 }
 
 class $$MembershipsTableTableManager
@@ -15125,6 +17480,7 @@ class $$MembershipsTableTableManager
                 Value<String?> email = const Value.absent(),
                 Value<String> fullName = const Value.absent(),
                 Value<String> role = const Value.absent(),
+                Value<String> jobTitle = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MembershipsCompanion(
                 id: id,
@@ -15134,6 +17490,7 @@ class $$MembershipsTableTableManager
                 email: email,
                 fullName: fullName,
                 role: role,
+                jobTitle: jobTitle,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -15145,6 +17502,7 @@ class $$MembershipsTableTableManager
                 Value<String?> email = const Value.absent(),
                 Value<String> fullName = const Value.absent(),
                 required String role,
+                Value<String> jobTitle = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MembershipsCompanion.insert(
                 id: id,
@@ -15154,6 +17512,7 @@ class $$MembershipsTableTableManager
                 email: email,
                 fullName: fullName,
                 role: role,
+                jobTitle: jobTitle,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -20946,6 +23305,1184 @@ typedef $$ExpensesTableProcessedTableManager =
       LocalExpense,
       PrefetchHooks Function()
     >;
+typedef $$TasksTableCreateCompanionBuilder = TasksCompanion Function({
+  required String id,
+  required String organisationId,
+  required String buildingId,
+  Value<String> buildingName,
+  Value<String?> unitId,
+  Value<String> unitName,
+  required String title,
+  Value<String> details,
+  required String assigneeId,
+  Value<String> assigneeName,
+  Value<String?> dueOn,
+  Value<bool> photoNeeded,
+  required String status,
+  Value<String?> createdById,
+  Value<String> createdByName,
+  required int createdAt,
+  Value<int> rowid,
+});
+typedef $$TasksTableUpdateCompanionBuilder = TasksCompanion Function({
+  Value<String> id,
+  Value<String> organisationId,
+  Value<String> buildingId,
+  Value<String> buildingName,
+  Value<String?> unitId,
+  Value<String> unitName,
+  Value<String> title,
+  Value<String> details,
+  Value<String> assigneeId,
+  Value<String> assigneeName,
+  Value<String?> dueOn,
+  Value<bool> photoNeeded,
+  Value<String> status,
+  Value<String?> createdById,
+  Value<String> createdByName,
+  Value<int> createdAt,
+  Value<int> rowid,
+});
+
+class $$TasksTableFilterComposer extends Composer<_$AppDatabase, $TasksTable> {
+  $$TasksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get buildingName => $composableBuilder(
+    column: $table.buildingName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unitId => $composableBuilder(
+    column: $table.unitId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unitName => $composableBuilder(
+    column: $table.unitName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get details => $composableBuilder(
+    column: $table.details,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get assigneeId => $composableBuilder(
+    column: $table.assigneeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get assigneeName => $composableBuilder(
+    column: $table.assigneeName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dueOn => $composableBuilder(
+    column: $table.dueOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get photoNeeded => $composableBuilder(
+    column: $table.photoNeeded,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdById => $composableBuilder(
+    column: $table.createdById,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdByName => $composableBuilder(
+    column: $table.createdByName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TasksTableOrderingComposer
+    extends Composer<_$AppDatabase, $TasksTable> {
+  $$TasksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get buildingName => $composableBuilder(
+    column: $table.buildingName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unitId => $composableBuilder(
+    column: $table.unitId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unitName => $composableBuilder(
+    column: $table.unitName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get details => $composableBuilder(
+    column: $table.details,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get assigneeId => $composableBuilder(
+    column: $table.assigneeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get assigneeName => $composableBuilder(
+    column: $table.assigneeName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dueOn => $composableBuilder(
+    column: $table.dueOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get photoNeeded => $composableBuilder(
+    column: $table.photoNeeded,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdById => $composableBuilder(
+    column: $table.createdById,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdByName => $composableBuilder(
+    column: $table.createdByName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TasksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TasksTable> {
+  $$TasksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get buildingName => $composableBuilder(
+    column: $table.buildingName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get unitId =>
+      $composableBuilder(column: $table.unitId, builder: (column) => column);
+
+  GeneratedColumn<String> get unitName =>
+      $composableBuilder(column: $table.unitName, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get details =>
+      $composableBuilder(column: $table.details, builder: (column) => column);
+
+  GeneratedColumn<String> get assigneeId => $composableBuilder(
+    column: $table.assigneeId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get assigneeName => $composableBuilder(
+    column: $table.assigneeName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get dueOn =>
+      $composableBuilder(column: $table.dueOn, builder: (column) => column);
+
+  GeneratedColumn<bool> get photoNeeded => $composableBuilder(
+    column: $table.photoNeeded,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get createdById => $composableBuilder(
+    column: $table.createdById,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get createdByName => $composableBuilder(
+    column: $table.createdByName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$TasksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TasksTable,
+          LocalTask,
+          $$TasksTableFilterComposer,
+          $$TasksTableOrderingComposer,
+          $$TasksTableAnnotationComposer,
+          $$TasksTableCreateCompanionBuilder,
+          $$TasksTableUpdateCompanionBuilder,
+          (LocalTask, BaseReferences<_$AppDatabase, $TasksTable, LocalTask>),
+          LocalTask,
+          PrefetchHooks Function()
+        > {
+  $$TasksTableTableManager(_$AppDatabase db, $TasksTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TasksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TasksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TasksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String> buildingId = const Value.absent(),
+                Value<String> buildingName = const Value.absent(),
+                Value<String?> unitId = const Value.absent(),
+                Value<String> unitName = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> details = const Value.absent(),
+                Value<String> assigneeId = const Value.absent(),
+                Value<String> assigneeName = const Value.absent(),
+                Value<String?> dueOn = const Value.absent(),
+                Value<bool> photoNeeded = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String?> createdById = const Value.absent(),
+                Value<String> createdByName = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TasksCompanion(
+                id: id,
+                organisationId: organisationId,
+                buildingId: buildingId,
+                buildingName: buildingName,
+                unitId: unitId,
+                unitName: unitName,
+                title: title,
+                details: details,
+                assigneeId: assigneeId,
+                assigneeName: assigneeName,
+                dueOn: dueOn,
+                photoNeeded: photoNeeded,
+                status: status,
+                createdById: createdById,
+                createdByName: createdByName,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                required String buildingId,
+                Value<String> buildingName = const Value.absent(),
+                Value<String?> unitId = const Value.absent(),
+                Value<String> unitName = const Value.absent(),
+                required String title,
+                Value<String> details = const Value.absent(),
+                required String assigneeId,
+                Value<String> assigneeName = const Value.absent(),
+                Value<String?> dueOn = const Value.absent(),
+                Value<bool> photoNeeded = const Value.absent(),
+                required String status,
+                Value<String?> createdById = const Value.absent(),
+                Value<String> createdByName = const Value.absent(),
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => TasksCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                buildingId: buildingId,
+                buildingName: buildingName,
+                unitId: unitId,
+                unitName: unitName,
+                title: title,
+                details: details,
+                assigneeId: assigneeId,
+                assigneeName: assigneeName,
+                dueOn: dueOn,
+                photoNeeded: photoNeeded,
+                status: status,
+                createdById: createdById,
+                createdByName: createdByName,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TasksTable, LocalTask>(table),
+                  BaseReferences<_$AppDatabase, $TasksTable, LocalTask>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TasksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TasksTable,
+      LocalTask,
+      $$TasksTableFilterComposer,
+      $$TasksTableOrderingComposer,
+      $$TasksTableAnnotationComposer,
+      $$TasksTableCreateCompanionBuilder,
+      $$TasksTableUpdateCompanionBuilder,
+      (LocalTask, BaseReferences<_$AppDatabase, $TasksTable, LocalTask>),
+      LocalTask,
+      PrefetchHooks Function()
+    >;
+typedef $$TaskUpdatesTableCreateCompanionBuilder =
+    TaskUpdatesCompanion Function({
+      required String id,
+      required String organisationId,
+      required String taskId,
+      required String kind,
+      Value<String> note,
+      Value<String> changes,
+      Value<String> assigneeName,
+      Value<String> byName,
+      required int createdAt,
+      Value<int> rowid,
+    });
+typedef $$TaskUpdatesTableUpdateCompanionBuilder =
+    TaskUpdatesCompanion Function({
+      Value<String> id,
+      Value<String> organisationId,
+      Value<String> taskId,
+      Value<String> kind,
+      Value<String> note,
+      Value<String> changes,
+      Value<String> assigneeName,
+      Value<String> byName,
+      Value<int> createdAt,
+      Value<int> rowid,
+    });
+
+class $$TaskUpdatesTableFilterComposer
+    extends Composer<_$AppDatabase, $TaskUpdatesTable> {
+  $$TaskUpdatesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get taskId => $composableBuilder(
+    column: $table.taskId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get changes => $composableBuilder(
+    column: $table.changes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get assigneeName => $composableBuilder(
+    column: $table.assigneeName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get byName => $composableBuilder(
+    column: $table.byName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TaskUpdatesTableOrderingComposer
+    extends Composer<_$AppDatabase, $TaskUpdatesTable> {
+  $$TaskUpdatesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get taskId => $composableBuilder(
+    column: $table.taskId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get changes => $composableBuilder(
+    column: $table.changes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get assigneeName => $composableBuilder(
+    column: $table.assigneeName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get byName => $composableBuilder(
+    column: $table.byName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TaskUpdatesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TaskUpdatesTable> {
+  $$TaskUpdatesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get taskId =>
+      $composableBuilder(column: $table.taskId, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get changes =>
+      $composableBuilder(column: $table.changes, builder: (column) => column);
+
+  GeneratedColumn<String> get assigneeName => $composableBuilder(
+    column: $table.assigneeName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get byName =>
+      $composableBuilder(column: $table.byName, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$TaskUpdatesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TaskUpdatesTable,
+          LocalTaskUpdate,
+          $$TaskUpdatesTableFilterComposer,
+          $$TaskUpdatesTableOrderingComposer,
+          $$TaskUpdatesTableAnnotationComposer,
+          $$TaskUpdatesTableCreateCompanionBuilder,
+          $$TaskUpdatesTableUpdateCompanionBuilder,
+          (
+            LocalTaskUpdate,
+            BaseReferences<_$AppDatabase, $TaskUpdatesTable, LocalTaskUpdate>,
+          ),
+          LocalTaskUpdate,
+          PrefetchHooks Function()
+        > {
+  $$TaskUpdatesTableTableManager(_$AppDatabase db, $TaskUpdatesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TaskUpdatesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TaskUpdatesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TaskUpdatesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String> taskId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<String> changes = const Value.absent(),
+                Value<String> assigneeName = const Value.absent(),
+                Value<String> byName = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TaskUpdatesCompanion(
+                id: id,
+                organisationId: organisationId,
+                taskId: taskId,
+                kind: kind,
+                note: note,
+                changes: changes,
+                assigneeName: assigneeName,
+                byName: byName,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                required String taskId,
+                required String kind,
+                Value<String> note = const Value.absent(),
+                Value<String> changes = const Value.absent(),
+                Value<String> assigneeName = const Value.absent(),
+                Value<String> byName = const Value.absent(),
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => TaskUpdatesCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                taskId: taskId,
+                kind: kind,
+                note: note,
+                changes: changes,
+                assigneeName: assigneeName,
+                byName: byName,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TaskUpdatesTable, LocalTaskUpdate>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $TaskUpdatesTable,
+                    LocalTaskUpdate
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TaskUpdatesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TaskUpdatesTable,
+      LocalTaskUpdate,
+      $$TaskUpdatesTableFilterComposer,
+      $$TaskUpdatesTableOrderingComposer,
+      $$TaskUpdatesTableAnnotationComposer,
+      $$TaskUpdatesTableCreateCompanionBuilder,
+      $$TaskUpdatesTableUpdateCompanionBuilder,
+      (
+        LocalTaskUpdate,
+        BaseReferences<_$AppDatabase, $TaskUpdatesTable, LocalTaskUpdate>,
+      ),
+      LocalTaskUpdate,
+      PrefetchHooks Function()
+    >;
+typedef $$TaskPhotosTableCreateCompanionBuilder = TaskPhotosCompanion Function({
+  required String id,
+  required String organisationId,
+  required String taskId,
+  required int width,
+  required int height,
+  required int position,
+  Value<String?> uploadedById,
+  Value<int> rowid,
+});
+typedef $$TaskPhotosTableUpdateCompanionBuilder = TaskPhotosCompanion Function({
+  Value<String> id,
+  Value<String> organisationId,
+  Value<String> taskId,
+  Value<int> width,
+  Value<int> height,
+  Value<int> position,
+  Value<String?> uploadedById,
+  Value<int> rowid,
+});
+
+class $$TaskPhotosTableFilterComposer
+    extends Composer<_$AppDatabase, $TaskPhotosTable> {
+  $$TaskPhotosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get taskId => $composableBuilder(
+    column: $table.taskId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get width => $composableBuilder(
+    column: $table.width,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get height => $composableBuilder(
+    column: $table.height,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uploadedById => $composableBuilder(
+    column: $table.uploadedById,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TaskPhotosTableOrderingComposer
+    extends Composer<_$AppDatabase, $TaskPhotosTable> {
+  $$TaskPhotosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get taskId => $composableBuilder(
+    column: $table.taskId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get width => $composableBuilder(
+    column: $table.width,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get height => $composableBuilder(
+    column: $table.height,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get uploadedById => $composableBuilder(
+    column: $table.uploadedById,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TaskPhotosTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TaskPhotosTable> {
+  $$TaskPhotosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get taskId =>
+      $composableBuilder(column: $table.taskId, builder: (column) => column);
+
+  GeneratedColumn<int> get width =>
+      $composableBuilder(column: $table.width, builder: (column) => column);
+
+  GeneratedColumn<int> get height =>
+      $composableBuilder(column: $table.height, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<String> get uploadedById => $composableBuilder(
+    column: $table.uploadedById,
+    builder: (column) => column,
+  );
+}
+
+class $$TaskPhotosTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TaskPhotosTable,
+          LocalTaskPhoto,
+          $$TaskPhotosTableFilterComposer,
+          $$TaskPhotosTableOrderingComposer,
+          $$TaskPhotosTableAnnotationComposer,
+          $$TaskPhotosTableCreateCompanionBuilder,
+          $$TaskPhotosTableUpdateCompanionBuilder,
+          (
+            LocalTaskPhoto,
+            BaseReferences<_$AppDatabase, $TaskPhotosTable, LocalTaskPhoto>,
+          ),
+          LocalTaskPhoto,
+          PrefetchHooks Function()
+        > {
+  $$TaskPhotosTableTableManager(_$AppDatabase db, $TaskPhotosTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TaskPhotosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TaskPhotosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TaskPhotosTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String> taskId = const Value.absent(),
+                Value<int> width = const Value.absent(),
+                Value<int> height = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<String?> uploadedById = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TaskPhotosCompanion(
+                id: id,
+                organisationId: organisationId,
+                taskId: taskId,
+                width: width,
+                height: height,
+                position: position,
+                uploadedById: uploadedById,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                required String taskId,
+                required int width,
+                required int height,
+                required int position,
+                Value<String?> uploadedById = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TaskPhotosCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                taskId: taskId,
+                width: width,
+                height: height,
+                position: position,
+                uploadedById: uploadedById,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TaskPhotosTable, LocalTaskPhoto>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $TaskPhotosTable,
+                    LocalTaskPhoto
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TaskPhotosTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TaskPhotosTable,
+      LocalTaskPhoto,
+      $$TaskPhotosTableFilterComposer,
+      $$TaskPhotosTableOrderingComposer,
+      $$TaskPhotosTableAnnotationComposer,
+      $$TaskPhotosTableCreateCompanionBuilder,
+      $$TaskPhotosTableUpdateCompanionBuilder,
+      (
+        LocalTaskPhoto,
+        BaseReferences<_$AppDatabase, $TaskPhotosTable, LocalTaskPhoto>,
+      ),
+      LocalTaskPhoto,
+      PrefetchHooks Function()
+    >;
+typedef $$BuildingAssignmentsTableCreateCompanionBuilder =
+    BuildingAssignmentsCompanion Function({
+      required String id,
+      required String organisationId,
+      required String membershipId,
+      required String buildingId,
+      Value<int> rowid,
+    });
+typedef $$BuildingAssignmentsTableUpdateCompanionBuilder =
+    BuildingAssignmentsCompanion Function({
+      Value<String> id,
+      Value<String> organisationId,
+      Value<String> membershipId,
+      Value<String> buildingId,
+      Value<int> rowid,
+    });
+
+class $$BuildingAssignmentsTableFilterComposer
+    extends Composer<_$AppDatabase, $BuildingAssignmentsTable> {
+  $$BuildingAssignmentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get membershipId => $composableBuilder(
+    column: $table.membershipId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$BuildingAssignmentsTableOrderingComposer
+    extends Composer<_$AppDatabase, $BuildingAssignmentsTable> {
+  $$BuildingAssignmentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get membershipId => $composableBuilder(
+    column: $table.membershipId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$BuildingAssignmentsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BuildingAssignmentsTable> {
+  $$BuildingAssignmentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get membershipId => $composableBuilder(
+    column: $table.membershipId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get buildingId => $composableBuilder(
+    column: $table.buildingId,
+    builder: (column) => column,
+  );
+}
+
+class $$BuildingAssignmentsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $BuildingAssignmentsTable,
+          LocalBuildingAssignment,
+          $$BuildingAssignmentsTableFilterComposer,
+          $$BuildingAssignmentsTableOrderingComposer,
+          $$BuildingAssignmentsTableAnnotationComposer,
+          $$BuildingAssignmentsTableCreateCompanionBuilder,
+          $$BuildingAssignmentsTableUpdateCompanionBuilder,
+          (
+            LocalBuildingAssignment,
+            BaseReferences<
+              _$AppDatabase,
+              $BuildingAssignmentsTable,
+              LocalBuildingAssignment
+            >,
+          ),
+          LocalBuildingAssignment,
+          PrefetchHooks Function()
+        > {
+  $$BuildingAssignmentsTableTableManager(
+    _$AppDatabase db,
+    $BuildingAssignmentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BuildingAssignmentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BuildingAssignmentsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$BuildingAssignmentsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String> membershipId = const Value.absent(),
+                Value<String> buildingId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BuildingAssignmentsCompanion(
+                id: id,
+                organisationId: organisationId,
+                membershipId: membershipId,
+                buildingId: buildingId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                required String membershipId,
+                required String buildingId,
+                Value<int> rowid = const Value.absent(),
+              }) => BuildingAssignmentsCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                membershipId: membershipId,
+                buildingId: buildingId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $BuildingAssignmentsTable,
+                    LocalBuildingAssignment
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $BuildingAssignmentsTable,
+                    LocalBuildingAssignment
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$BuildingAssignmentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $BuildingAssignmentsTable,
+      LocalBuildingAssignment,
+      $$BuildingAssignmentsTableFilterComposer,
+      $$BuildingAssignmentsTableOrderingComposer,
+      $$BuildingAssignmentsTableAnnotationComposer,
+      $$BuildingAssignmentsTableCreateCompanionBuilder,
+      $$BuildingAssignmentsTableUpdateCompanionBuilder,
+      (
+        LocalBuildingAssignment,
+        BaseReferences<
+          _$AppDatabase,
+          $BuildingAssignmentsTable,
+          LocalBuildingAssignment
+        >,
+      ),
+      LocalBuildingAssignment,
+      PrefetchHooks Function()
+    >;
 typedef $$OutboxTableCreateCompanionBuilder = OutboxCompanion Function({
   Value<int> sequence,
   required String changeId,
@@ -21664,6 +25201,14 @@ class $AppDatabaseManager {
       $$RepairPhotosTableTableManager(_db, _db.repairPhotos);
   $$ExpensesTableTableManager get expenses =>
       $$ExpensesTableTableManager(_db, _db.expenses);
+  $$TasksTableTableManager get tasks =>
+      $$TasksTableTableManager(_db, _db.tasks);
+  $$TaskUpdatesTableTableManager get taskUpdates =>
+      $$TaskUpdatesTableTableManager(_db, _db.taskUpdates);
+  $$TaskPhotosTableTableManager get taskPhotos =>
+      $$TaskPhotosTableTableManager(_db, _db.taskPhotos);
+  $$BuildingAssignmentsTableTableManager get buildingAssignments =>
+      $$BuildingAssignmentsTableTableManager(_db, _db.buildingAssignments);
   $$OutboxTableTableManager get outbox =>
       $$OutboxTableTableManager(_db, _db.outbox);
   $$ParkedChangesTableTableManager get parkedChanges =>

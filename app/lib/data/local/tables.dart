@@ -57,6 +57,9 @@ class Memberships extends Table {
   TextColumn get fullName => text().withDefault(const Constant(''))();
   TextColumn get role => text()();
 
+  /// What a staff member does (caretaker, security...), or empty.
+  TextColumn get jobTitle => text().withDefault(const Constant(''))();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }

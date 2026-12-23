@@ -301,25 +301,25 @@ msgid "Cost recorded"
 msgstr "Ikiguzi cyanditswe"
 
 msgid "New task"
-msgstr "Igikorwa gishya"
+msgstr "Umurimo mushya"
 
 msgid "Task changed"
-msgstr "Igikorwa cyahinduwe"
+msgstr "Umurimo wahinduwe"
 
 msgid "Task done"
-msgstr "Igikorwa cyarangiye"
+msgstr "Umurimo warangiye"
 
 msgid "Task reopened"
-msgstr "Igikorwa cyongeye gufungurwa"
+msgstr "Umurimo wongeye gufungurwa"
 
 msgid "Task cancelled"
-msgstr "Igikorwa cyahagaritswe"
+msgstr "Umurimo wahagaritswe"
 
 msgid "Task due today"
-msgstr "Igikorwa kigomba gukorwa uyu munsi"
+msgstr "Umurimo ugomba gukorwa uyu munsi"
 
 msgid "Task overdue"
-msgstr "Igikorwa cyarenze igihe"
+msgstr "Umurimo warengeje igihe"
 
 msgid "Open the app to see the details."
 msgstr "Fungura porogaramu urebe ibisobanuro."
@@ -436,7 +436,7 @@ msgid "This place has repairs. Archive it instead."
 msgstr "Aha hantu hafite ibyasanwe. Habike aho kuhasiba."
 
 msgid "This place has tasks. Archive it instead."
-msgstr "Aha hantu hafite ibikorwa. Habike aho kuhasiba."
+msgstr "Aha hantu hafite imirimo. Habike aho kuhasiba."
 
 #, python-format
 msgid "A place can have at most %(count)s photos."
@@ -461,10 +461,10 @@ msgid "Use the cursor from the previous pull."
 msgstr "Koresha cursor yo mu guhuza amakuru guheruka."
 
 msgid "You cannot do this on this task."
-msgstr "Ntushobora gukora ibi kuri iki gikorwa."
+msgstr "Ntushobora gukora ibi kuri uyu murimo."
 
 msgid "This task is closed: its photos can no longer change."
-msgstr "Iki gikorwa cyafunzwe: amafoto yacyo ntagishobora guhinduka."
+msgstr "Uyu murimo warafunzwe: amafoto yawo ntagishobora guhinduka."
 
 msgid "Say what is to be done."
 msgstr "Vuga igikwiye gukorwa."
@@ -473,7 +473,7 @@ msgid "Add a photo of the work first."
 msgstr "Banza wongereho ifoto y'akazi kakozwe."
 
 msgid "This task has moved on since. Open it again to see where it stands."
-msgstr "Iki gikorwa cyahindutse kuva icyo gihe. Ongera ugifungure urebe aho kigeze."
+msgstr "Uyu murimo wahindutse kuva icyo gihe. Ongera uwufungure urebe aho ugeze."
 
 #, python-format
 msgid "This amount must be in %(currency)s."

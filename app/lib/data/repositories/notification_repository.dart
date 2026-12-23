@@ -138,6 +138,32 @@ final Provider<int> unreadRepairsProvider = Provider<int>(
       0,
 );
 
+/// Unread task news: the count on the Tasks page and on My work, and on the
+/// menu button where Tasks is only in the sidebar.
+final Provider<int> unreadTasksProvider = Provider<int>(
+  (ref) =>
+      ref
+          .watch(inboxProvider)
+          .value
+          ?.where(
+            (notification) =>
+                notification.unread &&
+                notification.row.category == NotificationCategory.tasks.id,
+          )
+          .length ??
+      0,
+);
+
+/// The tasks with unread news, by ID.
+final Provider<Set<String>> tasksWithNewsProvider = Provider<Set<String>>(
+  (ref) => {
+    for (final notification
+        in ref.watch(inboxProvider).value ?? const <AppNotification>[])
+      if (notification.unread && notification.row.targetEntity == 'tasks')
+        notification.row.targetId,
+  },
+);
+
 /// The repairs with unread news, by ID.
 final Provider<Set<String>> repairsWithNewsProvider = Provider<Set<String>>(
   (ref) => {

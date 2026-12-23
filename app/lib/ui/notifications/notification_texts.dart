@@ -6,6 +6,7 @@ import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/maintenance/repair_texts.dart';
 import 'package:pms/ui/money/billing_providers.dart';
 import 'package:pms/ui/notifications/repair_notification_texts.dart';
+import 'package:pms/ui/notifications/team_notification_texts.dart';
 import 'package:pms/ui/tenants/tenancy_providers.dart';
 
 /// A notification's title and text in the app's language, written from what
@@ -98,6 +99,12 @@ import 'package:pms/ui/tenants/tenancy_providers.dart';
       texts.notifLandlordRefused,
       texts.notifLandlordRefusedText(n.text('reason')),
     ),
+    NotificationKind.membershipChanged
+        when n.text('change') == 'buildings_changed' =>
+      (
+        texts.notifBuildingsChanged,
+        texts.notifBuildingsChangedText(n.text('organisation_name')),
+      ),
     NotificationKind.membershipChanged => (
       n.text('change') == 'added'
           ? texts.notifMemberAdded(n.text('organisation_name'))
@@ -147,6 +154,12 @@ import 'package:pms/ui/tenants/tenancy_providers.dart';
       ),
     ),
     NotificationKind.unknown => (texts.notifUnknown, texts.notifUnknownText),
+    _ when _teamKinds.contains(n.kind) => teamNotificationText(
+      texts,
+      n,
+      role: (role) => _role(texts, role),
+      day: day,
+    ),
     _ => repairNotificationText(texts, n),
   };
 }
@@ -172,8 +185,24 @@ IconData notificationIcon(NotificationKind kind) => switch (kind) {
   NotificationKind.changeRefused ||
   NotificationKind.repairActionRefused => Icons.sync_problem,
   NotificationKind.expenseRecorded => Icons.payments_outlined,
+  NotificationKind.memberInvited ||
+  NotificationKind.memberJoined => Icons.badge_outlined,
   NotificationKind.unknown => Icons.notifications_outlined,
+  _ when _teamKinds.contains(kind) => Icons.task_alt,
   _ => Icons.build_outlined,
+};
+
+/// The kinds teamNotificationText words: invitations and tasks.
+const Set<NotificationKind> _teamKinds = {
+  NotificationKind.memberInvited,
+  NotificationKind.memberJoined,
+  NotificationKind.taskAssigned,
+  NotificationKind.taskChanged,
+  NotificationKind.taskDone,
+  NotificationKind.taskReopened,
+  NotificationKind.taskCancelled,
+  NotificationKind.taskDue,
+  NotificationKind.taskOverdue,
 };
 
 /// When it arrived: the time today, the date before.
@@ -212,6 +241,7 @@ Map<NotificationCategory, (String, String)> categoryNames(
     texts.channelRepairs,
     texts.channelRepairsText,
   ),
+  NotificationCategory.tasks: (texts.channelTasks, texts.channelTasksText),
 };
 
 String _charge(AppLocalizations texts, String kind) {

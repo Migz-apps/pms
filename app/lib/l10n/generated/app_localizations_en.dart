@@ -2755,4 +2755,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get repairSeeAll => 'See repairs';
+
+  @override
+  String get channelTasks => 'Tasks';
+
+  @override
+  String get channelTasksText =>
+      'Tasks given to you, and when they are done or due.';
+
+  @override
+  String get notifMemberInvited => 'You are invited';
+
+  @override
+  String notifMemberInvitedText(String organisation, String role) {
+    return '$organisation invites you to join as $role. Answer in Settings.';
+  }
+
+  @override
+  String get notifMemberJoined => 'New team member';
+
+  @override
+  String notifMemberJoinedText(String name, String role) {
+    return '$name joined as $role.';
+  }
+
+  @override
+  String get notifBuildingsChanged => 'Your buildings changed';
+
+  @override
+  String notifBuildingsChangedText(String organisation) {
+    return '$organisation changed the buildings you work in.';
+  }
+
+  @override
+  String get notifTaskAssigned => 'New task';
+
+  @override
+  String notifTaskAssignedText(String name, String title, String place) {
+    return '$name gave you a task: $title ($place).';
+  }
+
+  @override
+  String get notifTaskChanged => 'Task changed';
+
+  @override
+  String notifTaskChangedText(String name, String title, String place) {
+    return '$name changed $title ($place).';
+  }
+
+  @override
+  String get notifTaskDone => 'Task done';
+
+  @override
+  String notifTaskDoneText(String name, String title, String place) {
+    return '$name finished $title ($place).';
+  }
+
+  @override
+  String get notifTaskReopened => 'Task reopened';
+
+  @override
+  String notifTaskReopenedText(String name, String title, String place) {
+    return '$name reopened $title ($place).';
+  }
+
+  @override
+  String get notifTaskCancelled => 'Task cancelled';
+
+  @override
+  String notifTaskCancelledText(String name, String title, String place) {
+    return '$name cancelled $title ($place).';
+  }
+
+  @override
+  String get notifTaskDue => 'Task due today';
+
+  @override
+  String notifTaskDueText(String title, String place) {
+    return '$title ($place) is due today.';
+  }
+
+  @override
+  String get notifTaskOverdue => 'Task overdue';
+
+  @override
+  String notifTaskOverdueText(String title, String place, String date) {
+    return '$title ($place) was due on $date.';
+  }
 }
