@@ -37,9 +37,6 @@ class OrganisationRecordsHandler(Handler):
     def queryset(self, user, organisation_ids):
         return self.model.objects.filter(organisation_id__in=organisation_ids)
 
-    def snapshot_filter(self, organisation_ids):
-        return {"organisation_id__in": organisation_ids}
-
 
 class PropertyRecordHandler(OrganisationRecordsHandler):
     """Records that can also be created, edited and deleted offline."""

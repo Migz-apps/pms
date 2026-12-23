@@ -3,6 +3,11 @@
 The cursor is a transaction ID. Only rows written by transactions that have finished are
 returned (below the oldest transaction still running), so a save that started earlier but
 commits later is picked up by the next pull instead of being skipped for ever.
+
+When the caller's membership of an organisation changed after their cursor (they joined, or
+their role changed), what they may see there changed too, also among records older than the
+cursor. The pull then names that organisation under "reset": the phone drops its data and
+pulls everything again from cursor 0, which pages through every record once.
 """
 
 from django.db import connection
@@ -40,16 +45,14 @@ def version_window(cursor, upper, own):
     return window | Q(sync_version=own) if own is not None else window
 
 
-def changed_rows(queryset, cursor, bounds, extra=None):
-    """Rows changed in [cursor, upper), plus `extra` rows (filter kwargs) in full, oldest first.
+def changed_rows(queryset, cursor, bounds):
+    """Rows changed in [cursor, upper), oldest first.
 
     Returns (rows, next_cursor): when more than PAGE_LIMIT rows changed, the next cursor stops
     after the last version returned (rows sharing that version are all included).
     """
     upper, own = bounds
     window = version_window(cursor, upper, own)
-    if extra:
-        window |= Q(**extra) & version_window(0, upper, own)
     rows = list(queryset.filter(window).order_by("sync_version", "pk")[: PAGE_LIMIT + 1])
     if len(rows) <= PAGE_LIMIT:
         return rows, upper
@@ -80,16 +83,14 @@ def pull(request, cursor):
         else []
     )
     organisation_ids = [organisation_id for organisation_id, _ in memberships]
-    # Joined (or role changed) since the cursor: send those organisations in full, because
-    # their older rows are below the cursor.
-    joined = [org for org, version in memberships if version is not None and version >= cursor]
+    # Joined or role changed since the cursor. A pull from 0 sends everything anyway.
+    reset = [
+        org for org, version in memberships if cursor and version is not None and version >= cursor
+    ]
 
     changes, next_cursor = {}, upper
     for entity, handler in visible_handlers(user):
-        extra = handler.snapshot_filter(joined) if joined else None
-        rows, entity_cursor = changed_rows(
-            handler.queryset(user, organisation_ids), cursor, bounds, extra
-        )
+        rows, entity_cursor = changed_rows(handler.queryset(user, organisation_ids), cursor, bounds)
         changes[entity] = [handler.representation(row, request) for row in rows]
         next_cursor = min(next_cursor, entity_cursor)
 
@@ -110,4 +111,5 @@ def pull(request, cursor):
         "deleted": deleted,
         # The phone removes the data of any organisation missing from this list.
         "access": {"organisation_ids": [str(org) for org in organisation_ids]},
+        "reset": [str(org) for org in reset],
     }

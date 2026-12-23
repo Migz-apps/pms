@@ -40,9 +40,6 @@ class RepairRecordsHandler(Handler):
             .select_related(*self.people)
         )
 
-    def snapshot_filter(self, organisation_ids):
-        return {"organisation_id__in": organisation_ids}
-
     def _serializer(self, request, organisation, **kwargs):
         return self.serializer_class(
             context={"request": request, "organisation": organisation}, **kwargs

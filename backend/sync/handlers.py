@@ -61,9 +61,6 @@ class OrganisationHandler(Handler):
             .select_related("country")
         )
 
-    def snapshot_filter(self, organisation_ids):
-        return {"id__in": organisation_ids}
-
     def create(self, request, values, organisation_id):
         serializer = OrganisationSerializer(data=values, context={"request": request})
         serializer.is_valid(raise_exception=True)
@@ -87,9 +84,6 @@ class MembershipHandler(Handler):
         return Membership.objects.filter(organisation_id__in=organisation_ids).select_related(
             "user"
         )
-
-    def snapshot_filter(self, organisation_ids):
-        return {"organisation_id__in": organisation_ids}
 
     def create(self, request, values, organisation_id):
         actor = find_membership(request.user, organisation_id_from(organisation_id))
