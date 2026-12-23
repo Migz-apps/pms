@@ -36,7 +36,7 @@ def add():
     ])
     h2("5.4 Staff")
     numbered([
-        "Invited by the landlord by SMS.",
+        "Invited by the landlord by phone number or email (by SMS once a provider exists), and joins after signing in.",
         "Sees only the buildings and tasks assigned to them.",
         "Updates tasks with photos and logs visitors where the building uses it.",
     ])

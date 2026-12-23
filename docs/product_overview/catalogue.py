@@ -18,7 +18,7 @@ def add():
         ("Joining a landlord", "Tenants find their landlord by phone number or email and ask to join; the landlord accepts or declines.", "Tenants, landlords", "Available"),
         ("One account, several roles", "Switch between landlord, tenant and staff views without a second account.", "Everyone", "Available"),
         ("Profile", "Name, phone number and email, and the devices signed in. Phone numbers and emails are stored encrypted.", "Everyone", "Available"),
-        ("Permissions", "Each role sees only what it needs; staff will see only their assigned buildings once buildings exist.", "Landlords, staff", "Available"),
+        ("Permissions", "Each role sees only what it needs; staff see only the buildings assigned to them, and their phones drop what they may no longer see.", "Landlords, staff", "Available"),
         ("Languages", "Kinyarwanda, English and French; chosen on first launch and changeable at any time.", "Everyone", "Available"),
         ("Works offline", "Data is kept on the phone and stays usable without a connection; changes made offline are sent automatically when the connection returns.", "Everyone", "Available"),
         ("Light and dark mode", "Follows the phone's setting, or chosen in Settings.", "Everyone", "Available"),
@@ -97,8 +97,8 @@ def add():
 
     h2("6.9 Staff and operations")
     features([
-        ("Staff accounts", "Caretakers, security, accountants and managers with their own permissions.", "Landlords, staff", "Phase 1"),
-        ("Task lists", "Assigned tasks with due dates and photo proof.", "Staff", "Phase 1"),
+        ("Staff accounts", "Caretakers, security, cleaners, accountants and managers, invited by phone number or email and joining after signing in with it. Staff work in the buildings assigned to them; finer permissions per job come with organisations and teams.", "Landlords, staff", "Available"),
+        ("Task lists", "Tasks given to a team member with a due date and photo proof, also without a connection; reminders on the due day and when overdue. Staff find their tasks and repairs together in My work.", "Staff, landlords", "Available"),
         ("Visitor log", "Record visitors at the gate; useful for compounds and commercial buildings.", "Staff", "Phase 2"),
     ])
 
