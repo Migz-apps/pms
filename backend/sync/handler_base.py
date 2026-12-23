@@ -42,10 +42,6 @@ class Handler:
     def queryset(self, user, organisation_ids):
         raise NotImplementedError
 
-    def snapshot_filter(self, organisation_ids):
-        """Rows to send in full when the user just joined these organisations."""
-        return None
-
     def representation(self, instance, request):
         return self.serializer_class(instance, context={"request": request}).data
 

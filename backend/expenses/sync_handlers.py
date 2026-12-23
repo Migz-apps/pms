@@ -40,9 +40,6 @@ class ExpenseHandler(Handler):
         ).values("organisation_id")
         return Expense.objects.filter(organisation_id__in=recorders)
 
-    def snapshot_filter(self, organisation_ids):
-        return {"organisation_id__in": organisation_ids}
-
     def create(self, request, values, organisation_id):
         client_id = values.pop("client_id", None)
         actor = find_membership(request.user, organisation_id_from(organisation_id))

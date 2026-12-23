@@ -56,9 +56,6 @@ class TenancyHandler(Handler):
     def queryset(self, user, organisation_ids):
         return self.model.objects.filter(organisation_id__in=lease_viewers(user, organisation_ids))
 
-    def snapshot_filter(self, organisation_ids):
-        return {"organisation_id__in": organisation_ids}
-
     def _serializer(self, request, organisation, **kwargs):
         return self.serializer_class(
             context={"request": request, "organisation": organisation}, **kwargs

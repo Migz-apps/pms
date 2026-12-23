@@ -11,6 +11,9 @@ import 'package:pms/data/sync/outbox_repository.dart';
 const maxChangesPerPush = 200;
 const cursorKey = 'sync.cursor';
 const lastSyncedKey = 'sync.lastSyncedAt';
+
+/// Set while a pull from cursor 0 is under way, across app restarts.
+const fullPullKey = 'sync.fullPull';
 const _firstCursor = '0';
 // The server is busy with this very change: keep it queued and retry.
 const _retryLaterCode = 'idempotency_request_in_progress';
@@ -145,6 +148,8 @@ class SyncService {
       final pulledFrom = saved;
       final body = await _api.pull(pulledFrom ?? _firstCursor);
       final nextCursor = body['cursor'] as String;
+      final lastPage = body['has_more'] != true;
+      var restarted = false;
       final applied = await _database.transaction(() async {
         // Signing in or out resets the cursor: a page pulled before that
         // belongs to someone else, and its cursor would skip the new person's
@@ -153,14 +158,53 @@ class SyncService {
             await _settings.read(cursorKey) != pulledFrom) {
           return false;
         }
+        final full = pulledFrom == null || pulledFrom == _firstCursor;
+        if (!full && await _settings.read(fullPullKey) == null) {
+          restarted = await _resetIfAsked(body);
+          if (restarted) return true;
+        }
         await _applyPull(body);
         await _settings.write(cursorKey, nextCursor);
+        if (lastPage) {
+          await _settings.delete(fullPullKey);
+        } else if (full) {
+          await _settings.write(fullPullKey, 'true');
+        }
         return true;
       });
       if (!applied) return false;
+      if (restarted) {
+        saved = _firstCursor;
+        continue;
+      }
       saved = nextCursor;
-      if (body['has_more'] != true) return true;
+      if (lastPage) return true;
     }
+  }
+
+  /// The person's place in an organisation changed, so what they may see
+  /// there changed, also among records older than the cursor: drop that
+  /// organisation's data and pull everything again from cursor 0. A full pull
+  /// already under way ignores this: its later pages are asked too, since the
+  /// change is newer than their cursor. A change made while it runs therefore
+  /// only takes effect at the person's next membership change.
+  Future<bool> _resetIfAsked(Json body) async {
+    final reset = ((body['reset'] as List<dynamic>?) ?? const [])
+        .cast<String>()
+        .toSet();
+    if (reset.isEmpty) return false;
+    final access = body['access'] as Json;
+    await keepOnlyOrganisations(
+      _database,
+      (access['organisation_ids'] as List<dynamic>)
+          .cast<String>()
+          .toSet()
+          .difference(reset),
+      await _outbox.unsentCreations('organisations'),
+    );
+    await _settings.write(cursorKey, _firstCursor);
+    await _settings.write(fullPullKey, 'true');
+    return true;
   }
 
   Future<void> _applyPull(Json body) async {
