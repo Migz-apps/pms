@@ -24,16 +24,32 @@ Future<String?> askRepairNote(BuildContext context, RepairAction action) {
     RepairAction.done => texts.repairDoneNote,
     _ => texts.repairWhy,
   };
-  return showDialog<String>(
-    context: context,
-    builder: (_) => _NoteDialog(
-      title: title,
-      label: label,
-      confirmLabel: repairActionLabel(texts, action),
-      required: action.needsNote,
-    ),
+  return askNote(
+    context,
+    title: title,
+    label: label,
+    confirmLabel: repairActionLabel(texts, action),
+    required: action.needsNote,
   );
 }
+
+/// Asks for a note to go with an action, such as the reason for cancelling
+/// something; [required] when it cannot be left empty. Null when cancelled.
+Future<String?> askNote(
+  BuildContext context, {
+  required String title,
+  required String label,
+  required String confirmLabel,
+  required bool required,
+}) => showDialog<String>(
+  context: context,
+  builder: (_) => _NoteDialog(
+    title: title,
+    label: label,
+    confirmLabel: confirmLabel,
+    required: required,
+  ),
+);
 
 class _NoteDialog extends StatefulWidget {
   const new({

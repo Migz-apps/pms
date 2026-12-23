@@ -8,9 +8,11 @@ import 'package:pms/ui/core/shell/portal.dart';
 import 'package:pms/ui/core/ui/section_header.dart';
 import 'package:pms/ui/onboarding/landlord_request_screen.dart';
 import 'package:pms/ui/onboarding/tenant_request_screen.dart';
+import 'package:pms/ui/staff/my_invitations_section.dart';
 
-/// Settings: asking for another role on this account (renting from a
-/// landlord, becoming one). Switching between roles is in the sidebar.
+/// Settings: answering invitations to a landlord's team, and asking for
+/// another role on this account (renting from a landlord, becoming one).
+/// Switching between roles is in the sidebar.
 class RolesSection extends ConsumerWidget {
   const new({super.key});
 
@@ -22,6 +24,7 @@ class RolesSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        const MyInvitationsSection(),
         SectionHeader(texts.welcomeChoose),
         if (!isLandlord)
           ListTile(

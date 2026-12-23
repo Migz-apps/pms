@@ -183,7 +183,15 @@ void main() {
           createdAt: 0,
         ),
       ];
-    final database = await _open(tester, fakes, portal: Portal.staff);
+    final database = await _open(
+      tester,
+      fakes,
+      location: '/work',
+      portal: Portal.staff,
+    );
+    // Staff find repairs in My work, beside their tasks.
+    await tester.tap(find.textContaining('Repairs ('));
+    await tester.pumpAndSettle();
 
     final gate = find.widgetWithText(RepairTile, 'Security');
     expect(tester.widget<RepairTile>(gate).unread, isTrue);

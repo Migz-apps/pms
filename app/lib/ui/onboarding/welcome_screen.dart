@@ -18,6 +18,8 @@ import 'package:pms/ui/onboarding/invitation_code_screen.dart';
 import 'package:pms/ui/onboarding/landlord_request_screen.dart';
 import 'package:pms/ui/onboarding/name_screen.dart';
 import 'package:pms/ui/onboarding/tenant_request_screen.dart';
+import 'package:pms/ui/staff/my_invitations_section.dart';
+import 'package:pms/ui/staff/team_providers.dart';
 
 /// How often a waiting person's requests are checked, so an approval opens
 /// the portal by itself. Push notifications replace this in step 11.
@@ -52,7 +54,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
 
   void _checkAgain() {
     unawaited(ref.read(accessProvider.notifier).refresh());
-    ref.invalidate(myTenantRequestsProvider);
+    ref
+      ..invalidate(myTenantRequestsProvider)
+      ..invalidate(myInvitationsProvider);
   }
 
   @override
@@ -79,6 +83,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
         ),
       ],
       children: [
+        const MyInvitationsSection(),
         if (application != null) _ApplicationStatus(application),
         if (tenantRequests.isNotEmpty) ...[
           SectionHeader(texts.myRequestsTitle),

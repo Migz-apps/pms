@@ -32,7 +32,10 @@ VoidCallback? targetOf(
             kind == NotificationKind.leaseEnded =>
       () => context.go('/lease'),
     (Portal.tenant, 'leases' || 'payments') => () => context.go('/payments'),
+    (Portal.staff, 'repair_requests') => () => context.go('/work/repairs/$id'),
     (_, 'repair_requests') => () => context.go('/repairs/$id'),
+    (Portal.staff, 'tasks') => () => context.go('/work/tasks/$id'),
+    (Portal.landlord, 'tasks') => () => context.go('/tasks/$id'),
     _ => null,
   };
 }

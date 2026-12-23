@@ -11,6 +11,7 @@ enum Destination {
   lease(Icons.description_outlined, Icons.description),
   repairs(Icons.build_outlined, Icons.build),
   tasks(Icons.task_alt, Icons.task_alt),
+  work(Icons.work_outline, Icons.work),
   buildings(Icons.business_outlined, Icons.business),
   staff(Icons.badge_outlined, Icons.badge),
   reports(Icons.bar_chart_outlined, Icons.bar_chart),
@@ -45,6 +46,7 @@ enum Destination {
     Destination.lease => texts.navLease,
     Destination.repairs => texts.navRepairs,
     Destination.tasks => texts.navTasks,
+    Destination.work => texts.navMyWork,
     Destination.buildings => texts.navBuildings,
     Destination.staff => texts.navStaff,
     Destination.reports => texts.navReports,
@@ -84,6 +86,7 @@ enum Portal {
     others: [
       Destination.properties,
       Destination.repairs,
+      Destination.tasks,
       Destination.staff,
       Destination.reports,
     ],
@@ -92,10 +95,9 @@ enum Portal {
     [Destination.home, Destination.payments, Destination.inbox],
     others: [Destination.lease, Destination.repairs],
   ),
-  staff(
-    [Destination.repairs, Destination.buildings, Destination.inbox],
-    others: [Destination.tasks],
-  ),
+
+  /// My work holds their tasks and repairs.
+  staff([Destination.work, Destination.buildings, Destination.inbox]),
 
   /// The separate web app for the platform team (roadmap step 15).
   console([

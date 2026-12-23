@@ -15,7 +15,7 @@ void main() {
       Destination.inbox,
     ]);
     expect(Portal.staff.main, [
-      Destination.repairs,
+      Destination.work,
       Destination.buildings,
       Destination.inbox,
     ]);
@@ -25,11 +25,12 @@ void main() {
     expect(Portal.landlord.others, [
       Destination.properties,
       Destination.repairs,
+      Destination.tasks,
       Destination.staff,
       Destination.reports,
     ]);
     expect(Portal.tenant.others, [Destination.lease, Destination.repairs]);
-    expect(Portal.staff.others, [Destination.tasks]);
+    expect(Portal.staff.others, isEmpty);
     for (final portal in Portal.values) {
       expect(portal.destinations.last, Destination.settings);
       expect(portal.main, isNot(contains(Destination.settings)));

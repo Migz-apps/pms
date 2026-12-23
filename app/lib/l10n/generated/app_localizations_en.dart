@@ -2842,4 +2842,237 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifTaskOverdueText(String title, String place, String date) {
     return '$title ($place) was due on $date.';
   }
+
+  @override
+  String get navMyWork => 'My work';
+
+  @override
+  String get tasksGive => 'Give a task';
+
+  @override
+  String tasksOpen(int count) {
+    return 'Open ($count)';
+  }
+
+  @override
+  String tasksClosed(int count) {
+    return 'Closed ($count)';
+  }
+
+  @override
+  String get tasksEmptyTitle => 'No tasks yet';
+
+  @override
+  String get tasksEmptyText =>
+      'Give your team jobs to do, with a due date and photos of the work.';
+
+  @override
+  String get tasksNoneClosed => 'No closed tasks';
+
+  @override
+  String get taskEditTitle => 'Change the task';
+
+  @override
+  String get taskFieldTitle => 'What is to be done';
+
+  @override
+  String get taskFieldDetails => 'Details (optional)';
+
+  @override
+  String get taskFieldAssignee => 'Given to';
+
+  @override
+  String get taskFieldDue => 'Due date (optional)';
+
+  @override
+  String get taskFieldPhotoNeeded => 'A photo of the work is needed';
+
+  @override
+  String get taskFieldGivenBy => 'Given by';
+
+  @override
+  String get taskStatusOpen => 'Open';
+
+  @override
+  String get taskStatusDone => 'Done';
+
+  @override
+  String get taskStatusCancelled => 'Cancelled';
+
+  @override
+  String taskDueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get taskOverdue => 'Overdue';
+
+  @override
+  String get taskActionDone => 'Mark done';
+
+  @override
+  String get taskActionReopen => 'Reopen';
+
+  @override
+  String get taskActionCancel => 'Cancel the task';
+
+  @override
+  String get taskReopenTitle => 'Reopen the task?';
+
+  @override
+  String get taskCancelTitle => 'Cancel the task?';
+
+  @override
+  String get taskPhotoFirst => 'Add a photo of the work first.';
+
+  @override
+  String get taskPhotosTitle => 'Photos of the work';
+
+  @override
+  String get taskGone => 'This task is no longer here.';
+
+  @override
+  String taskHistoryCreated(String name, String assignee) {
+    return '$name gave it to $assignee';
+  }
+
+  @override
+  String taskHistoryChanged(String name) {
+    return '$name changed the details';
+  }
+
+  @override
+  String taskHistoryDone(String name) {
+    return '$name marked it done';
+  }
+
+  @override
+  String taskHistoryReopened(String name) {
+    return '$name reopened it';
+  }
+
+  @override
+  String taskHistoryCancelled(String name) {
+    return '$name cancelled it';
+  }
+
+  @override
+  String myWorkTasks(int count) {
+    return 'Tasks ($count)';
+  }
+
+  @override
+  String myWorkRepairs(int count) {
+    return 'Repairs ($count)';
+  }
+
+  @override
+  String get myWorkEmpty => 'Nothing to do for now.';
+
+  @override
+  String get teamTitle => 'Team';
+
+  @override
+  String get teamInvite => 'Invite';
+
+  @override
+  String get teamInvitations => 'Invitations';
+
+  @override
+  String teamInvitationPending(String date) {
+    return 'Waiting until $date';
+  }
+
+  @override
+  String get teamInvitationExpired => 'Expired';
+
+  @override
+  String get teamInvitationDeclined => 'Declined';
+
+  @override
+  String get teamCancelInvitation => 'Cancel the invitation';
+
+  @override
+  String teamBuildingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count buildings',
+      one: '1 building',
+      zero: 'No buildings',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteMemberTitle => 'Invite someone';
+
+  @override
+  String get inviteContact => 'Phone number or email';
+
+  @override
+  String get inviteContactHint => 'They accept after signing in with it.';
+
+  @override
+  String get inviteRole => 'Role';
+
+  @override
+  String get inviteJobTitle => 'Job (optional)';
+
+  @override
+  String get inviteBuildings => 'Buildings they work in';
+
+  @override
+  String get inviteSend => 'Send the invitation';
+
+  @override
+  String inviteSent(String contact) {
+    return 'Invitation sent. Ask them to open the app and sign in with $contact.';
+  }
+
+  @override
+  String get jobCaretaker => 'Caretaker';
+
+  @override
+  String get jobSecurity => 'Security';
+
+  @override
+  String get jobCleaner => 'Cleaner';
+
+  @override
+  String get jobAccountant => 'Accountant';
+
+  @override
+  String get jobOther => 'Other';
+
+  @override
+  String get memberNoBuildings =>
+      'No buildings yet: they see only their own tasks and repairs.';
+
+  @override
+  String get memberGone => 'This person is no longer in the team.';
+
+  @override
+  String get memberRemove => 'Remove from the team';
+
+  @override
+  String memberRemoveTitle(String name) {
+    return 'Remove $name from the team?';
+  }
+
+  @override
+  String myInvitationTitle(String organisation) {
+    return 'Invitation from $organisation';
+  }
+
+  @override
+  String myInvitationText(String name, String role) {
+    return '$name invites you to join as $role.';
+  }
+
+  @override
+  String get myInvitationAccept => 'Accept';
+
+  @override
+  String get myInvitationDecline => 'Decline';
 }

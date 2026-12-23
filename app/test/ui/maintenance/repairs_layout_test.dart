@@ -24,7 +24,7 @@ final Map<String, (Portal, String, _Steps)> _pages = {
   'report form': (Portal.landlord, '/repairs', (t) => [t.repairReport]),
   'cost form': (Portal.landlord, '/repairs/r1', (t) => [t.repairCostRecord]),
   'assign': (Portal.landlord, '/repairs/r1', (t) => [t.repairActionAssign]),
-  'staff repair': (Portal.staff, '/repairs/r2', (t) => []),
+  'staff repair': (Portal.staff, '/work/repairs/r2', (t) => []),
   'tenant repairs': (Portal.tenant, '/repairs', (t) => []),
   'tenant repair': (Portal.tenant, '/repairs/t-r1', (t) => []),
   'tenant confirms': (

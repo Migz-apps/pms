@@ -21,6 +21,7 @@ import 'package:pms/ui/core/ui/page_states.dart';
 import 'package:pms/ui/notifications/notification_bridge.dart';
 import 'package:pms/ui/onboarding/welcome_screen.dart';
 import 'package:pms/ui/settings/settings_screen.dart';
+import 'package:pms/ui/staff/team_providers.dart';
 import 'package:pms/ui/tenants/tenancy_providers.dart';
 
 /// The phone app. What it shows follows where the person is: choosing a
@@ -130,6 +131,9 @@ class _PortalAppState extends ConsumerState<_PortalApp> {
   // The roles allowed to reverse money entries (REVERSE_MONEY, same file).
   static const _moneyReversers = {'owner'};
 
+  // Only owners invite owners (GIVE_OWNER_ROLE, same file).
+  static const _ownerRole = 'owner';
+
   // Roles given or removed while the app was in the background show on
   // return, for example a landlord accepting this person as a tenant.
   late final AppLifecycleListener _lifecycle;
@@ -163,6 +167,7 @@ class _PortalAppState extends ConsumerState<_PortalApp> {
         canReverseMoneyProvider.overrideWithValue(
           _moneyReversers.contains(widget.role.role),
         ),
+        isOwnerProvider.overrideWithValue(widget.role.role == _ownerRole),
       ],
       child: _portal(),
     );
