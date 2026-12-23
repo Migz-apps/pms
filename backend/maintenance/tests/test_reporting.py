@@ -1,5 +1,5 @@
-"""Reporting a problem: members for any unit or a building's common areas, tenants for the
-unit of a running lease."""
+"""Reporting a problem: members for any unit or a building's common areas (staff in the
+buildings they work in), tenants for the unit of a running lease."""
 
 import pytest
 from django.urls import reverse
@@ -7,6 +7,7 @@ from django.urls import reverse
 from audit.models import AuditEvent
 from maintenance.models import RepairRequest, RepairUpdate, Status
 from maintenance.tests.conftest import REPORT
+from organisations.tests.conftest import assign_buildings
 
 REPAIRS = reverse("repair-list")
 
@@ -43,6 +44,7 @@ def test_a_problem_in_a_let_unit_follows_its_running_lease(landlord, unit, lease
 
 @pytest.mark.django_db
 def test_staff_report_problems_too(landlord, unit, staff, client_for):
+    assign_buildings(staff.memberships.get(), unit.building)
     body = problem(building=str(unit.building_id), unit=str(unit.pk))
 
     response = client_for(staff, landlord.organisation).post(REPAIRS, body, format="json")

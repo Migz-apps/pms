@@ -52,6 +52,8 @@ class Kind(models.TextChoices):
     REPAIR_NOTE = "repair_note", "Note or photos added to a repair"
     REPAIR_ACTION_REFUSED = "repair_action_refused", "Offline repair action not saved"
     EXPENSE_RECORDED = "expense_recorded", "Cost recorded"
+    MEMBER_INVITED = "member_invited", "Invited to join an organisation"
+    MEMBER_JOINED = "member_joined", "Someone accepted an invitation"
 
 
 # Every repair notification, which the app counts apart (the Repairs page's badge).
@@ -81,6 +83,8 @@ CATEGORY_OF = {
     Kind.JOIN_REQUEST_DECIDED: Category.ACCOUNT,
     Kind.LANDLORD_DECIDED: Category.ACCOUNT,
     Kind.MEMBERSHIP_CHANGED: Category.ACCOUNT,
+    Kind.MEMBER_INVITED: Category.ACTIONS,
+    Kind.MEMBER_JOINED: Category.ACCOUNT,
     Kind.RENT_DUE: Category.REMINDERS,
     Kind.RENT_LATE: Category.REMINDERS,
     Kind.TENANT_LATE: Category.REMINDERS,
@@ -104,6 +108,8 @@ PUSH_TITLES = {
     Kind.JOIN_REQUEST_DECIDED: _("Your request was answered"),
     Kind.LANDLORD_DECIDED: _("Your landlord application was answered"),
     Kind.MEMBERSHIP_CHANGED: _("Account update"),
+    Kind.MEMBER_INVITED: _("You are invited"),
+    Kind.MEMBER_JOINED: _("New team member"),
     Kind.RENT_DUE: _("Rent reminder"),
     Kind.RENT_LATE: _("Rent reminder"),
     Kind.TENANT_LATE: _("Late rent"),

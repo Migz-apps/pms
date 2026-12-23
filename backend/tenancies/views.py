@@ -7,9 +7,11 @@ from rest_framework.response import Response
 
 from core.api.idempotency import IdempotentCreateMixin
 from notifications.reach import reach_of
+from organisations.models import BuildingAssignment
 from organisations.permissions import MANAGERS_ONLY
-from organisations.roles import Permission
+from organisations.roles import Permission, Role
 from organisations.scoping import OrganisationScopedMixin, get_active_membership
+from properties.models import Unit
 from tenancies import deposits, documents, invitations, services
 from tenancies.deposit_serializers import DepositEntrySerializer
 from tenancies.models import DepositEntry, Lease, LeaseDocument, Tenant, TenantInvitation
@@ -95,7 +97,13 @@ class TenantViewSet(TenancyRecordViewSet, viewsets.ModelViewSet):
     http_method_names = ("get", "post", "patch", "delete", "head", "options")
 
     def get_queryset(self):
-        return with_current_unit(super().get_queryset())
+        tenants = with_current_unit(super().get_queryset())
+        membership = self.active_membership
+        if membership.role != Role.STAFF:
+            return tenants
+        # Staff: the tenants living in the buildings they work in.
+        mine = BuildingAssignment.objects.filter(membership=membership).values("building_id")
+        return tenants.filter(current_unit_id__in=Unit.objects.filter(building__in=mine))
 
     def get_serializer_class(self):
         if self.active_membership.can(Permission.VIEW_LEASES):

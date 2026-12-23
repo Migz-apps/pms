@@ -8,19 +8,20 @@ from core.api.pagination import MAX_PAGE_SIZE, NewestFirstCursorPagination
 from organisations.models import Role
 
 MEMBERS_URL = reverse("membership-list")
+INVITATIONS_URL = reverse("member-invitation-list")
 
 
 @pytest.mark.django_db
 def test_validation_errors_list_each_field_with_its_code(make_organisation, client_for):
     organisation, owner = make_organisation()
 
-    response = client_for(owner, organisation).post(MEMBERS_URL, {"identifier": "0758 123 456"})
+    response = client_for(owner, organisation).post(INVITATIONS_URL, {"contact": "0758 123 456"})
 
     assert response.status_code == 400
     body = response.json()
     assert body["code"] == "validation_error"
     assert {(e["field"], e["code"]) for e in body["errors"]} == {
-        ("identifier", "invalid_phone"),
+        ("contact", "invalid_phone"),
         ("role", "required"),
     }
 
@@ -31,7 +32,7 @@ def test_permission_errors_keep_their_own_code(make_organisation, add_member, cl
     staff = add_member(organisation, Role.STAFF)
 
     response = client_for(staff.user, organisation).post(
-        MEMBERS_URL, {"identifier": "0788 000 111", "role": Role.STAFF}
+        INVITATIONS_URL, {"contact": "0788 000 111", "role": Role.STAFF}
     )
 
     assert response.status_code == 403

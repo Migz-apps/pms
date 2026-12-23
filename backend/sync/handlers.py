@@ -1,7 +1,7 @@
 """What sync can read and change for each kind of record. Changes go through the same
 services as the API, so rules, permissions, audit and change events always apply."""
 
-from django.db.models import OuterRef, Subquery
+from django.db.models import OuterRef, Q, Subquery
 
 from billing.sync_handlers import (
     InvoiceHandler,
@@ -15,10 +15,11 @@ from expenses.sync_handlers import ExpenseHandler
 from maintenance.sync_handlers import RepairPhotoHandler, RepairRequestHandler, RepairUpdateHandler
 from notifications.sync_handlers import NotificationHandler
 from organisations import services
-from organisations.models import Membership, Organisation
+from organisations.buildings import every_building_of
+from organisations.models import BuildingAssignment, Membership, Organisation
 from organisations.scoping import find_membership
 from organisations.serializers import (
-    MembershipCreateSerializer,
+    BuildingAssignmentSerializer,
     MembershipSerializer,
     OrganisationSerializer,
 )
@@ -28,7 +29,7 @@ from properties.sync_handlers import (
     PropertyPhotoHandler,
     UnitHandler,
 )
-from sync.handler_base import Handler, organisation_id_from
+from sync.handler_base import Handler
 from tenancies.sync_handlers import (
     DepositEntryHandler,
     LeaseDocumentHandler,
@@ -74,9 +75,10 @@ class OrganisationHandler(Handler):
 
 
 class MembershipHandler(Handler):
+    """People join by accepting an invitation (online), never by an offline change."""
+
     entity = "memberships"
     serializer_class = MembershipSerializer
-    creatable = frozenset({"identifier", "role"})
     editable = frozenset({"role"})
     server_wins = frozenset({"role"})
 
@@ -84,14 +86,6 @@ class MembershipHandler(Handler):
         return Membership.objects.filter(organisation_id__in=organisation_ids).select_related(
             "user"
         )
-
-    def create(self, request, values, organisation_id):
-        actor = find_membership(request.user, organisation_id_from(organisation_id))
-        serializer = MembershipCreateSerializer(
-            data=values, context={"request": request, "organisation": actor.organisation}
-        )
-        serializer.is_valid(raise_exception=True)
-        return services.add_member(request, actor, serializer)
 
     def update(self, request, instance, values):
         actor = find_membership(request.user, instance.organisation_id)
@@ -104,12 +98,27 @@ class MembershipHandler(Handler):
         services.remove_member(request, actor, instance)
 
 
+class BuildingAssignmentHandler(Handler):
+    """Read only, changed online: every assignment of an organisation for its owners and
+    managers, their own for staff."""
+
+    entity = "building_assignments"
+    serializer_class = BuildingAssignmentSerializer
+
+    def queryset(self, user, organisation_ids):
+        return BuildingAssignment.objects.filter(organisation_id__in=organisation_ids).filter(
+            Q(organisation_id__in=every_building_of(user, organisation_ids))
+            | Q(membership__user=user)
+        )
+
+
 HANDLERS = {
     handler.entity: handler
     for handler in (
         CountryHandler(),
         OrganisationHandler(),
         MembershipHandler(),
+        BuildingAssignmentHandler(),
         BuildingHandler(),
         FloorHandler(),
         UnitHandler(),

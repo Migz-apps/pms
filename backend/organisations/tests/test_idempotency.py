@@ -143,14 +143,14 @@ def test_server_errors_are_not_stored_so_the_client_can_retry(client, monkeypatc
 
 
 @pytest.mark.django_db
-def test_member_creation_accepts_keys(make_organisation, make_user, client_for):
+def test_member_invitations_accept_keys(make_organisation, make_user, client_for):
     organisation, owner = make_organisation()
     newcomer = make_user()
     client = client_for(owner, organisation)
-    payload = {"identifier": newcomer.phone, "role": "staff"}
+    payload = {"contact": newcomer.phone, "role": "staff"}
 
-    first = client.post(reverse("membership-list"), payload, HTTP_IDEMPOTENCY_KEY="m-1")
-    retry = client.post(reverse("membership-list"), payload, HTTP_IDEMPOTENCY_KEY="m-1")
+    first = client.post(reverse("member-invitation-list"), payload, HTTP_IDEMPOTENCY_KEY="m-1")
+    retry = client.post(reverse("member-invitation-list"), payload, HTTP_IDEMPOTENCY_KEY="m-1")
 
     assert first.status_code == retry.status_code == 201
     assert retry["Idempotent-Replayed"] == "true"

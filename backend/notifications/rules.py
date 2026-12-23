@@ -166,12 +166,25 @@ def _lease(event, lease, others):
 
 
 def _membership(event, membership, others):
+    if event.kind == CREATED and event.actor_id == membership.user_id:
+        # They accepted an invitation: the owners and managers (the others) are told.
+        notify(
+            list(others),
+            Kind.MEMBER_JOINED,
+            {"name": membership.user.full_name, "role": membership.role},
+            organisation_id=membership.organisation_id,
+            target=("memberships", membership.pk),
+            event=event,
+        )
+        return
     if membership.user_id not in others:
         return
     if event.kind == CREATED:
         change = "added"
     elif event.kind == UPDATED and "role" in event.fields:
         change = "role_changed"
+    elif event.kind == UPDATED and "buildings" in event.fields:
+        change = "buildings_changed"
     else:
         return
     notify(

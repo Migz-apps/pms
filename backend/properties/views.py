@@ -7,6 +7,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core.api.idempotency import IdempotentCreateMixin
+from organisations.buildings import for_member
 from organisations.permissions import MANAGERS_ONLY
 from organisations.roles import Permission
 from organisations.scoping import OrganisationScopedMixin, get_active_membership
@@ -41,9 +42,11 @@ class PropertyRecordViewSet(IdempotentCreateMixin, OrganisationScopedMixin, view
     http_method_names = ("get", "post", "patch", "delete", "head", "options")
     # The field that links a record to its building, for ?building=<id>.
     building_filter = None
+    # How the records lead to their building; staff see only their own buildings.
+    building_paths = ()
 
     def get_queryset(self):
-        queryset = super().get_queryset()
+        queryset = for_member(super().get_queryset(), self.active_membership, *self.building_paths)
         building = self.request.query_params.get("building")
         if building and self.building_filter and self.action == "list":
             queryset = queryset.filter(**{self.building_filter: building})
@@ -68,17 +71,20 @@ class PropertyRecordViewSet(IdempotentCreateMixin, OrganisationScopedMixin, view
 class BuildingViewSet(PropertyRecordViewSet):
     queryset = Building.objects.order_by("name")
     serializer_class = BuildingSerializer
+    building_paths = ("pk",)
 
 
 class FloorViewSet(PropertyRecordViewSet):
     queryset = Floor.objects.order_by("building", "level")
     serializer_class = FloorSerializer
+    building_paths = ("building",)
     building_filter = "building"
 
 
 class UnitViewSet(PropertyRecordViewSet):
     queryset = Unit.objects.order_by("building", "name")
     serializer_class = UnitSerializer
+    building_paths = ("building",)
     building_filter = "building"
 
 
@@ -116,6 +122,11 @@ class PropertyPhotoViewSet(
     queryset = PropertyPhoto.objects.all()
     serializer_class = PropertyPhotoSerializer
     permission_classes = (IsAuthenticated, CanManagePropertiesForWrites)
+
+    def get_queryset(self):
+        return for_member(
+            super().get_queryset(), self.active_membership, "building", "unit__building"
+        )
 
     def perform_destroy(self, instance):
         services.delete(self.request, self.active_membership, instance)

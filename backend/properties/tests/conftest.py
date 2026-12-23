@@ -24,8 +24,11 @@ def landlord(make_organisation, client_for):
 
 @pytest.fixture
 def staff_client(landlord, add_member, client_for):
-    staff = add_member(landlord.organisation, Role.STAFF).user
-    return client_for(staff, landlord.organisation)
+    """A staff member's client; `.membership` to assign them buildings."""
+    membership = add_member(landlord.organisation, Role.STAFF)
+    client = client_for(membership.user, landlord.organisation)
+    client.membership = membership
+    return client
 
 
 @pytest.fixture

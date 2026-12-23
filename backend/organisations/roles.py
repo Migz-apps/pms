@@ -13,6 +13,17 @@ class Role(models.TextChoices):
     STAFF = "staff", "Staff"
 
 
+class JobTitle(models.TextChoices):
+    """What a staff member does, shown on the team list. Every title has the staff role's
+    permissions."""
+
+    CARETAKER = "caretaker", "Caretaker"
+    SECURITY = "security", "Security"
+    CLEANER = "cleaner", "Cleaner"
+    ACCOUNTANT = "accountant", "Accountant"
+    OTHER = "other", "Other"
+
+
 class Permission(models.TextChoices):
     VIEW_ORGANISATION = "view_organisation"
     MANAGE_ORGANISATION = "manage_organisation"

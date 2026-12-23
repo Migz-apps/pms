@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pms-backend\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 14:44+0200\n"
+"POT-Creation-Date: 2026-12-23 09:49+0200\n"
 "Language: rw\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -230,6 +230,9 @@ msgstr "Iki gice kiri mu yindi nyubako."
 msgid "This place is archived."
 msgstr "Aha hantu harabitswe."
 
+msgid "Report problems in the buildings you work in."
+msgstr "Tanga amakuru y'ibibazo byo mu nyubako ukoreramo."
+
 msgid "This repair has moved on since. Open it again to see where it stands."
 msgstr ""
 "Uku gusana kwahindutse kuva icyo gihe. Ongera ukufungure urebe aho kugeze."
@@ -267,6 +270,12 @@ msgstr "Icyifuzo cyawe cyo kuba nyir'inzu cyasubijwe"
 msgid "Account update"
 msgstr "Amakuru mashya kuri konti"
 
+msgid "You are invited"
+msgstr "Waratumiwe"
+
+msgid "New team member"
+msgstr "Umunyamuryango mushya w'itsinda"
+
 msgid "Rent reminder"
 msgstr "Kwibutsa ubukode"
 
@@ -296,6 +305,21 @@ msgstr "Fungura porogaramu urebe ibisobanuro."
 
 msgid "This field may not be blank."
 msgstr "Aha ntihashobora gusigara ubusa."
+
+msgid "Only staff work in chosen buildings."
+msgstr "Abakozi ni bo bonyine bakora mu nyubako zatoranyijwe."
+
+msgid "Too many invitations today. Try again tomorrow."
+msgstr "Ubutumire bwabaye bwinshi uyu munsi. Ongera ugerageze ejo."
+
+msgid "This person is already a member."
+msgstr "Uyu muntu asanzwe ari umunyamuryango."
+
+msgid "This invitation is no longer open."
+msgstr "Ubu butumire ntibukiriho."
+
+msgid "You are already a member."
+msgstr "Usanzwe uri umunyamuryango."
 
 msgid "You already have landlord access: add organisations from the app."
 msgstr ""
@@ -333,12 +357,6 @@ msgstr "Nimero iranga ikigo si yo."
 
 msgid "The country cannot change after creation."
 msgstr "Igihugu ntigishobora guhindurwa nyuma yo kwandikwa."
-
-msgid "No account uses this phone number or email."
-msgstr "Nta konti ikoresha iyi nimero ya telefoni cyangwa iyi imeli."
-
-msgid "This person is already a member."
-msgstr "Uyu muntu asanzwe ari umunyamuryango."
 
 msgid "You already belong to this organisation."
 msgstr "Usanzwe uri muri iki kigo."

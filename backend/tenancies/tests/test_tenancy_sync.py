@@ -3,6 +3,7 @@ import uuid
 import pytest
 from django.urls import reverse
 
+from organisations.tests.conftest import assign_buildings
 from sync.tests.test_push import change, push
 from tenancies.models import DepositEntry, Lease, Tenant
 from tenancies.tests.conftest import money
@@ -56,6 +57,7 @@ def test_staff_phones_get_tenants_in_part_and_no_money(
     landlord, staff_client, tenant, unit, make_lease
 ):
     lease = make_lease(unit, tenant)
+    assign_buildings(staff_client.membership, unit.building)
     DepositEntry.objects.create(
         organisation=landlord.organisation,
         lease=lease,
@@ -79,6 +81,7 @@ def test_staff_phones_get_tenants_in_part_and_no_money(
 
 @pytest.mark.django_db
 def test_a_new_lease_reaches_staff_through_the_tenant(landlord, staff_client, tenant, unit):
+    assign_buildings(staff_client.membership, unit.building)
     cursor = pull(staff_client)["cursor"]
 
     landlord.client.post(

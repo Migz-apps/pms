@@ -5,11 +5,13 @@ Staff receive tenants with their name, phone and unit only, and no leases, depos
 documents: money and contracts stay with owners and managers.
 """
 
-from django.db.models import OuterRef, Subquery
+from django.db.models import OuterRef, Q, Subquery
 
+from organisations.buildings import assigned_to, in_my_buildings
 from organisations.models import Membership
 from organisations.roles import Permission, role_can, roles_with
 from organisations.scoping import find_membership
+from properties.models import Unit
 from sync.handler_base import Handler, organisation_id_from
 from tenancies import deposits, services
 from tenancies.deposit_serializers import DepositEntrySerializer
@@ -89,13 +91,15 @@ class TenantHandler(TenancyHandler):
     server_wins = frozenset({"archived"})
 
     def queryset(self, user, organisation_ids):
-        # Every member receives tenants; each row knows the reader's role, so staff get less.
+        # Every member receives tenants; each row knows the reader's role, so staff get less,
+        # and only the tenants living in the buildings they work in.
         my_role = Membership.objects.filter(organisation=OuterRef("organisation_id"), user=user)
+        their_units = Unit.objects.filter(building__in=assigned_to(user)).values("pk")
         return with_current_unit(
             Tenant.objects.filter(organisation_id__in=organisation_ids).annotate(
                 reader_role=Subquery(my_role.values("role")[:1])
             )
-        )
+        ).filter(in_my_buildings(user, organisation_ids) | Q(current_unit_id__in=their_units))
 
     def representation(self, instance, request):
         full = role_can(getattr(instance, "reader_role", None), Permission.VIEW_LEASES)

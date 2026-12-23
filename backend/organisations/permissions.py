@@ -16,3 +16,13 @@ class CanManageOrganisationForWrites(BasePermission):
         if request.method in SAFE_METHODS:
             return True
         return get_active_membership(request).can_manage
+
+
+class CanManageOrganisation(BasePermission):
+    """Only owners and managers, also for reading (contacts of people not yet members)."""
+
+    message = MANAGERS_ONLY
+    code = "role_not_allowed"
+
+    def has_permission(self, request, view):
+        return get_active_membership(request).can_manage

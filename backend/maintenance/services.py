@@ -4,10 +4,14 @@ transaction."""
 
 from django.db import transaction
 from django.db.models import Q
+from django.utils.translation import gettext_lazy as _
+from rest_framework.exceptions import PermissionDenied
 
 from audit.services import changes_between
 from maintenance import audit, workflow
 from maintenance.models import RepairPhoto, RepairRequest, RepairUpdate
+from organisations.buildings import works_in
+from organisations.models import BuildingAssignment
 from organisations.roles import Permission
 from organisations.services import managers_of
 from sync.events import record_change
@@ -15,6 +19,8 @@ from sync.models import ChangeEvent
 from tenancies.models import Lease
 
 Kind = RepairUpdate.Kind
+
+NOT_YOUR_BUILDING = _("Report problems in the buildings you work in.")
 
 # Sync entity names, as phones know them.
 ENTITIES = {
@@ -43,10 +49,12 @@ def involving(user, path=""):
 
 
 def visible_to(queryset, user, membership, path=""):
-    """Every repair for owners and managers; for staff, only the repairs involving them."""
+    """Every repair for owners and managers; for staff, the repairs of the buildings they
+    work in and the repairs involving them."""
     if membership.can(Permission.MANAGE_REPAIRS):
         return queryset
-    return queryset.filter(involving(user, path))
+    mine = BuildingAssignment.objects.filter(membership=membership).values("building_id")
+    return queryset.filter(involving(user, path) | Q(**{f"{path}building__in": mine}))
 
 
 def locked(repair):
@@ -62,7 +70,9 @@ def locked(repair):
 @transaction.atomic
 def report(request, actor, serializer):
     """By a member, for a unit or a building's common areas. The unit's running lease is
-    linked, so its tenant follows the repair."""
+    linked, so its tenant follows the repair. Staff report in the buildings they work in."""
+    if not works_in(actor, serializer.validated_data["building"].pk):
+        raise PermissionDenied(NOT_YOUR_BUILDING, code="not_your_building")
     repair = serializer.save(
         organisation=actor.organisation,
         lease=running_lease(serializer.validated_data.get("unit")),

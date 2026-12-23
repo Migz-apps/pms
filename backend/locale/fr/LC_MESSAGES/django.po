@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pms-backend\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 14:44+0200\n"
+"POT-Creation-Date: 2026-12-23 09:49+0200\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -237,6 +237,9 @@ msgstr "Ce logement ou local se trouve dans un autre bâtiment."
 msgid "This place is archived."
 msgstr "Ce lieu est archivé."
 
+msgid "Report problems in the buildings you work in."
+msgstr "Signalez les problèmes dans les bâtiments où vous travaillez."
+
 msgid "This repair has moved on since. Open it again to see where it stands."
 msgstr "Cette réparation a évolué depuis. Rouvrez-la pour voir où elle en est."
 
@@ -273,6 +276,12 @@ msgstr "Votre demande de compte propriétaire a reçu une réponse"
 msgid "Account update"
 msgstr "Mise à jour du compte"
 
+msgid "You are invited"
+msgstr "Vous avez une invitation"
+
+msgid "New team member"
+msgstr "Nouveau membre de l'équipe"
+
 msgid "Rent reminder"
 msgstr "Rappel de loyer"
 
@@ -302,6 +311,21 @@ msgstr "Ouvrez l'application pour voir les détails."
 
 msgid "This field may not be blank."
 msgstr "Ce champ ne peut pas être vide."
+
+msgid "Only staff work in chosen buildings."
+msgstr "Seul le personnel travaille dans des bâtiments choisis."
+
+msgid "Too many invitations today. Try again tomorrow."
+msgstr "Trop d'invitations aujourd'hui. Réessayez demain."
+
+msgid "This person is already a member."
+msgstr "Cette personne est déjà membre."
+
+msgid "This invitation is no longer open."
+msgstr "Cette invitation n'est plus valable."
+
+msgid "You are already a member."
+msgstr "Vous êtes déjà membre."
 
 msgid "You already have landlord access: add organisations from the app."
 msgstr ""
@@ -340,12 +364,6 @@ msgstr "Identifiant d'organisation non valide."
 
 msgid "The country cannot change after creation."
 msgstr "Le pays ne peut pas être modifié après la création."
-
-msgid "No account uses this phone number or email."
-msgstr "Aucun compte n'utilise ce numéro de téléphone ou cette adresse e-mail."
-
-msgid "This person is already a member."
-msgstr "Cette personne est déjà membre."
 
 msgid "You already belong to this organisation."
 msgstr "Vous faites déjà partie de cette organisation."

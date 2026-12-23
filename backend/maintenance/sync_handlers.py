@@ -1,9 +1,7 @@
-"""Repairs on phones: every repair for owners and managers, and for staff the repairs they
-reported, acted on or were ever assigned. Repairs are reported and acted on offline; an
-action keeps the phone's ID so one sent again is never applied twice. Photos are uploaded
-online only. Registered in sync.handlers."""
-
-from django.db.models import Q
+"""Repairs on phones: every repair for owners and managers, and for staff the repairs of the
+buildings they work in and those they reported, acted on or were ever assigned. Repairs are
+reported and acted on offline; an action keeps the phone's ID so one sent again is never
+applied twice. Photos are uploaded online only. Registered in sync.handlers."""
 
 from maintenance import services
 from maintenance.models import RepairPhoto, RepairRequest, RepairUpdate
@@ -13,8 +11,7 @@ from maintenance.serializers import (
     RepairUpdateSerializer,
 )
 from notifications import repair_rules
-from organisations.models import Membership
-from organisations.roles import Permission, roles_with
+from organisations.buildings import in_my_buildings
 from organisations.scoping import find_membership
 from sync.handler_base import Handler, organisation_id_from
 
@@ -29,14 +26,13 @@ class RepairRecordsHandler(Handler):
     people = ()
 
     def queryset(self, user, organisation_ids):
-        managing = Membership.objects.filter(
-            user=user,
-            organisation_id__in=organisation_ids,
-            role__in=roles_with(Permission.MANAGE_REPAIRS),
-        ).values("organisation_id")
+        # Owners and managers see every building, so every repair.
         return (
             self.model.objects.filter(organisation_id__in=organisation_ids)
-            .filter(Q(organisation_id__in=managing) | services.involving(user, self.repair_path))
+            .filter(
+                in_my_buildings(user, organisation_ids, f"{self.repair_path}building")
+                | services.involving(user, self.repair_path)
+            )
             .select_related(*self.people)
         )
 
