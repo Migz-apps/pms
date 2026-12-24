@@ -5,17 +5,22 @@ import 'package:pms/data/local/app_database.dart';
 import 'package:pms/data/services/sync_api.dart';
 import 'package:pms/data/sync/local_records.dart';
 
-/// How synced repairs, their history, photos and costs are saved on the
-/// phone. A repair's history and its costs are never changed once made.
+/// How synced repairs, their history, photos and expenses (with their receipt
+/// photos) are saved on the phone. A repair's history and expenses are never
+/// changed once made.
 Map<String, LocalRecords> maintenanceRecords(AppDatabase database) => {
   'repair_requests': _Repairs(database),
   'repair_updates': _Updates(database),
   'repair_photos': _Photos(database),
   'expenses': _Expenses(database),
+  'expense_photos': _ExpensePhotos(database),
 };
 
-/// Removes the repairs and costs of organisations not in [keep].
+/// Removes the repairs and expenses of organisations not in [keep].
 Future<void> keepOnlyRepairsOf(AppDatabase database, Set<String> keep) async {
+  await (database.delete(
+    database.expensePhotos,
+  )..where((row) => row.organisationId.isNotIn(keep))).go();
   await (database.delete(
     database.expenses,
   )..where((row) => row.organisationId.isNotIn(keep))).go();
@@ -30,8 +35,8 @@ Future<void> keepOnlyRepairsOf(AppDatabase database, Set<String> keep) async {
   )..where((row) => row.organisationId.isNotIn(keep))).go();
 }
 
-/// Repairs reported for a building or unit made offline name its temporary ID
-/// until the server creates it.
+/// Repairs reported, and expenses recorded, for a building or unit made
+/// offline name its temporary ID until the server creates it.
 Future<void> giveRepairsTheRealPlace(
   AppDatabase database,
   String temporaryId,
@@ -43,6 +48,12 @@ Future<void> giveRepairsTheRealPlace(
   await (database.update(database.repairRequests)
         ..where((row) => row.unitId.equals(temporaryId)))
       .write(RepairRequestsCompanion(unitId: Value(realId)));
+  await (database.update(database.expenses)
+        ..where((row) => row.buildingId.equals(temporaryId)))
+      .write(ExpensesCompanion(buildingId: Value(realId)));
+  await (database.update(database.expenses)
+        ..where((row) => row.unitId.equals(temporaryId)))
+      .write(ExpensesCompanion(unitId: Value(realId)));
 }
 
 int _ms(Json record) =>
@@ -222,4 +233,34 @@ class _Expenses implements LocalRecords {
           ..where((row) => row.reverses.equals(temporaryId)))
         .write(ExpensesCompanion(reverses: Value(realId)));
   }
+}
+
+/// Read only: receipt photos are uploaded and removed online.
+class _ExpensePhotos implements LocalRecords {
+  const new(this._database);
+
+  final AppDatabase _database;
+
+  @override
+  Future<void> save(Json record) => _database
+      .into(_database.expensePhotos)
+      .insertOnConflictUpdate(
+        ExpensePhotosCompanion.insert(
+          id: record['id'] as String,
+          organisationId: record['organisation'] as String,
+          expenseId: record['expense'] as String,
+          width: record['width'] as int,
+          height: record['height'] as int,
+          position: record['position'] as int,
+          uploadedById: Value(record['uploaded_by'] as String?),
+        ),
+      );
+
+  @override
+  Future<void> remove(String id) => (_database.delete(
+    _database.expensePhotos,
+  )..where((row) => row.id.equals(id))).go();
+
+  @override
+  Future<void> replaceId(String temporaryId, String realId) async {}
 }

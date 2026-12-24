@@ -24,6 +24,7 @@ const _readOnly = {
   'repair_photos',
   'task_photos',
   'building_assignments',
+  'expense_photos',
 };
 
 const _rent = Money(15000000, 'RWF');

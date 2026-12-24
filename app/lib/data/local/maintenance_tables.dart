@@ -99,3 +99,19 @@ class Expenses extends Table {
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
+
+/// A photo of an expense's receipt. Uploaded online only, by owners and
+/// managers.
+@DataClassName('LocalExpensePhoto')
+class ExpensePhotos extends Table {
+  TextColumn get id => text()();
+  TextColumn get organisationId => text()();
+  TextColumn get expenseId => text()();
+  IntColumn get width => integer()();
+  IntColumn get height => integer()();
+  IntColumn get position => integer()();
+  TextColumn get uploadedById => text().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
