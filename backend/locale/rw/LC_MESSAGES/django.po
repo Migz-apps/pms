@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pms-backend\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 10:17+0200\n"
+"POT-Creation-Date: 2026-12-24 08:32+0200\n"
 "Language: rw\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -178,8 +178,21 @@ msgstr ""
 "Andika nimero ya telefoni igendanwa ikwiye, urugero 0788 123 456 cyangwa "
 "+250788123456."
 
+msgid "Add the receipt to the expense itself, not to its reversal."
+msgstr "Ongeraho inyemezabwishyu ku kiguzi ubwacyo, si ku iseswa ryacyo."
+
+#, python-format
+msgid "Add at most %(count)s photos here."
+msgstr "Shyiraho amafoto atarenze %(count)s hano."
+
+msgid "Choose a unit of this building."
+msgstr "Hitamo igice cy'iyi nyubako."
+
 msgid "A reversal cannot be reversed. Record a new entry instead."
 msgstr "Iseswa ntirishobora guseswa. Andika ikindi cyanditswe gishya."
+
+msgid "Enter a date as YYYY-MM-DD."
+msgstr "Andika itariki uko iteye: YYYY-MM-DD."
 
 msgid "This row could not be saved. Check it and try again."
 msgstr "Uyu murongo ntiwabashije kubikwa. Wusuzume maze wongere ugerageze."
@@ -213,10 +226,6 @@ msgstr "Ntushobora gukora ibi kuri uku gusana."
 
 msgid "This repair is finished: its photos can no longer change."
 msgstr "Uku gusana kwarangiye: amafoto yako ntagishobora guhinduka."
-
-#, python-format
-msgid "Add at most %(count)s photos here."
-msgstr "Shyiraho amafoto atarenze %(count)s hano."
 
 msgid "Say why."
 msgstr "Vuga impamvu."
@@ -442,6 +451,140 @@ msgstr "Aha hantu hafite imirimo. Habike aho kuhasiba."
 msgid "A place can have at most %(count)s photos."
 msgstr "Ahantu hamwe hashobora kugira amafoto atarenze %(count)s."
 
+msgid "Choose one of your buildings."
+msgstr "Hitamo imwe mu nyubako zawe."
+
+msgid "The end comes before the start."
+msgstr "Iherezo riri mbere y'intangiriro."
+
+msgid "Choose a period of one year at most."
+msgstr "Hitamo igihe kitarenze umwaka umwe."
+
+msgid "Rent"
+msgstr "Ubukode"
+
+msgid "Service charges"
+msgstr "Amafaranga ya serivisi"
+
+msgid "Utilities"
+msgstr "Amazi n'amashanyarazi"
+
+msgid "Late fees"
+msgstr "Amande y'ubukererwe"
+
+msgid "Other charges"
+msgstr "Andi mafaranga yo kwishyura"
+
+msgid "Deposit deductions kept"
+msgstr "Ibyakuwe ku ngwate bigumishijwe"
+
+msgid "Repairs"
+msgstr "Gusana"
+
+msgid "Staff wages"
+msgstr "Imishahara y'abakozi"
+
+msgid "Cleaning"
+msgstr "Isuku"
+
+msgid "Security"
+msgstr "Umutekano"
+
+msgid "Insurance"
+msgstr "Ubwishingizi"
+
+msgid "Taxes and fees"
+msgstr "Imisoro n'amahoro"
+
+msgid "Other costs"
+msgstr "Ibindi biguzi"
+
+msgid "All buildings"
+msgstr "Inyubako zose"
+
+#, python-format
+msgid "Statement for %(start)s to %(end)s"
+msgstr "Raporo y'imari kuva %(start)s kugeza %(end)s"
+
+#, python-format
+msgid "Amounts in %(currency)s. Made on %(day)s."
+msgstr "Amafaranga ari muri %(currency)s. Yakozwe ku wa %(day)s."
+
+msgid "Tenants"
+msgstr "Abapangayi"
+
+msgid "Nothing was owed or paid in this period."
+msgstr "Nta mwenda cyangwa ubwishyu muri iki gihe."
+
+msgid "All tenants"
+msgstr "Abapangayi bose"
+
+msgid "Place"
+msgstr "Ahantu"
+
+msgid "Tenant"
+msgstr "Umupangayi"
+
+msgid "Owed at the start"
+msgstr "Umwenda mu ntangiriro"
+
+msgid "Invoiced"
+msgstr "Byasabwe kwishyurwa"
+
+msgid "Paid"
+msgstr "Byishyuwe"
+
+msgid "Owed at the end"
+msgstr "Umwenda ku iherezo"
+
+msgid "Deposits held at the end"
+msgstr "Ingwate zibitswe ku iherezo"
+
+msgid "Income and expenses"
+msgstr "Amafaranga yinjiye n'ayasohotse"
+
+msgid "Income charged"
+msgstr "Inyungu zasabwe kwishyurwa"
+
+msgid "Paid out"
+msgstr "Ayasohotse"
+
+msgid "Money received from tenants"
+msgstr "Amafaranga yakiriwe ku bapangayi"
+
+msgid "Net: money received less money paid out"
+msgstr "Igisigaye: ayinjiye ukuyemo ayasohotse"
+
+msgid ""
+"Charges count on the day they were issued, less credits and reversals. "
+"Opening balances (owed before the platform) are not income; deposits are "
+"held, not earned, and only the deductions kept count as income."
+msgstr "Amafaranga yo kwishyura abarwa ku munsi yasabweho, hakuwemo iminsi isubijwe n'ibyaseswe. Ibyari bisanzwe bibereyemo (mbere ya porogaramu) si inyungu; ingwate zirabikwa, ntabwo ari inyungu, kandi ibyakuwe ku ngwate bigumishijwe ni byo byonyine bibarwa nk'inyungu."
+
+msgid "Money paid out"
+msgstr "Amafaranga yasohotse"
+
+msgid "Nothing was paid out in this period."
+msgstr "Nta mafaranga yasohotse muri iki gihe."
+
+#, python-format
+msgid "%(category)s (reversal)"
+msgstr "%(category)s (byaseswe)"
+
+msgid "Category"
+msgstr "Icyiciro"
+
+msgid "Paid to"
+msgstr "Yishyuwe"
+
+msgid "Statement"
+msgstr "Raporo y'imari"
+
+msgid ""
+"This statement is made from the records kept by the landlord. It is not a "
+"tax document."
+msgstr "Iyi raporo ikozwe hashingiwe ku byanditswe na nyir'inzu. Si inyandiko y'imisoro."
+
 msgid "This change cannot be made offline."
 msgstr "Iki gihinduka ntigishobora gukorwa udafite interineti."
 
@@ -473,7 +616,8 @@ msgid "Add a photo of the work first."
 msgstr "Banza wongereho ifoto y'akazi kakozwe."
 
 msgid "This task has moved on since. Open it again to see where it stands."
-msgstr "Uyu murimo wahindutse kuva icyo gihe. Ongera uwufungure urebe aho ugeze."
+msgstr ""
+"Uyu murimo wahindutse kuva icyo gihe. Ongera uwufungure urebe aho ugeze."
 
 #, python-format
 msgid "This amount must be in %(currency)s."

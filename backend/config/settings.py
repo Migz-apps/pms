@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "maintenance",
     "expenses",
     "tasks",
+    "reports",
     "imports",
     "audit",
     "sync",
