@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/data/local/app_database.dart';
 import 'package:pms/data/models/dashboard.dart';
+import 'package:pms/data/repositories/push_repository.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/core/templates/dashboard_template.dart';
 import 'package:pms/ui/core/templates/list_template.dart';
@@ -102,7 +103,8 @@ class LandlordHomePage extends ConsumerWidget {
         ),
       ],
       sections: [
-        const PushBanner(),
+        if (PushBanner.showsFor(ref.watch(pushStatusProvider).value))
+          const PushBanner(),
         if (attention.isNotEmpty)
           SectionCard(
             title: texts.needsAttention,
