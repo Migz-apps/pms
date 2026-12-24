@@ -9,6 +9,7 @@ from rest_framework.exceptions import NotFound, PermissionDenied, ValidationErro
 
 from audit import actions
 from audit.services import record
+from console.rules import check_not_platform_account
 from countries.phone import normalize_phone
 from organisations.models import Membership, Organisation, TenantRequest
 from organisations.permissions import MANAGERS_ONLY
@@ -64,6 +65,7 @@ def _account_for(identifier):
 @transaction.atomic
 def send(request, organisation, message):
     user = request.user
+    check_not_platform_account(user)
     if (
         organisation.closed_at
         or not Membership.objects.filter(

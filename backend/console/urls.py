@@ -1,0 +1,86 @@
+from django.urls import path
+
+from console import (
+    approval_views,
+    audit_views,
+    auth_views,
+    error_views,
+    failure_views,
+    overview_views,
+    performance_views,
+    reversal_views,
+    support_views,
+    team_views,
+    version_views,
+)
+
+PAGES = [
+    ("overview", overview_views.OverviewView, "console-overview"),
+    ("earnings", overview_views.EarningsView, "console-earnings"),
+    ("landlord-applications", approval_views.ApplicationsView, "console-applications"),
+    (
+        "landlord-applications/<uuid:pk>/approve",
+        approval_views.ApproveView,
+        "console-approve",
+    ),
+    ("landlord-applications/<uuid:pk>/reject", approval_views.RejectView, "console-reject"),
+    ("audit-events", audit_views.AuditEventsView, "console-audit-events"),
+    ("audit-events/actions", audit_views.AuditActionsView, "console-audit-actions"),
+    ("search", support_views.SearchView, "console-search"),
+    ("people/<uuid:pk>", support_views.PersonView, "console-person"),
+    ("people/<uuid:pk>/contact", support_views.ContactView, "console-contact"),
+    ("buildings/<uuid:pk>", support_views.BuildingView, "console-building"),
+    ("leases/<uuid:pk>", support_views.LeaseView, "console-lease"),
+    ("payments/<uuid:pk>", support_views.PaymentView, "console-payment"),
+    ("charges/<uuid:pk>", support_views.ChargeView, "console-charge"),
+    ("payments/<uuid:pk>/reverse", reversal_views.PaymentReversalView, "console-reverse-payment"),
+    ("charges/<uuid:pk>/reverse", reversal_views.ChargeReversalView, "console-reverse-charge"),
+    (
+        "deposit-entries/<uuid:pk>/reverse",
+        reversal_views.DepositReversalView,
+        "console-reverse-deposit",
+    ),
+    ("expenses/<uuid:pk>/reverse", reversal_views.ExpenseReversalView, "console-reverse-expense"),
+    ("errors", error_views.ErrorsView, "console-errors"),
+    ("errors/<uuid:pk>", error_views.ErrorView, "console-error"),
+    ("errors/<uuid:pk>/resolve", error_views.ResolveView, "console-resolve-error"),
+    ("errors/<uuid:pk>/reopen", error_views.ReopenView, "console-reopen-error"),
+    ("performance", performance_views.PerformanceView, "console-performance"),
+    ("performance/slow-requests", performance_views.SlowRequestsView, "console-slow-requests"),
+    ("failures", failure_views.FailuresView, "console-failures"),
+    ("refused-changes", failure_views.RefusedChangesView, "console-refused-changes"),
+    (
+        "refused-changes/<uuid:pk>",
+        failure_views.RefusedChangeValuesView,
+        "console-refused-change",
+    ),
+    ("app-versions", version_views.AppVersionsView, "console-app-versions"),
+    ("app-versions/minimum", version_views.MinimumVersionView, "console-minimum-version"),
+]
+
+urlpatterns = [
+    *(path(f"console/{route}", view.as_view(), name=name) for route, view, name in PAGES),
+    path("console/auth/csrf", auth_views.CsrfView.as_view(), name="console-csrf"),
+    path("console/auth/password", auth_views.PasswordStepView.as_view(), name="console-password"),
+    path("console/auth/code", auth_views.CodeStepView.as_view(), name="console-code"),
+    path("console/auth/setup", auth_views.SetupCodeView.as_view(), name="console-setup"),
+    path(
+        "console/auth/setup/password",
+        auth_views.ChoosePasswordView.as_view(),
+        name="console-choose-password",
+    ),
+    path("console/auth/sign-out", auth_views.SignOutView.as_view(), name="console-sign-out"),
+    path("console/me", auth_views.MeView.as_view(), name="console-me"),
+    path(
+        "console/me/password",
+        auth_views.ChangePasswordView.as_view(),
+        name="console-change-password",
+    ),
+    path("console/team", team_views.TeamView.as_view(), name="console-team"),
+    path("console/team/<uuid:pk>", team_views.MemberView.as_view(), name="console-member"),
+    path(
+        "console/team/<uuid:pk>/reset-sign-in",
+        team_views.ResetSignInView.as_view(),
+        name="console-reset-sign-in",
+    ),
+]

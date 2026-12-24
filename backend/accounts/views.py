@@ -10,12 +10,14 @@ from accounts import codes, deletion, services
 from accounts.models import DeviceToken, SignInCode
 from accounts.serializers import (
     AccountSerializer,
+    AppVersionSerializer,
     CodeCheckSerializer,
     CodeRequestSerializer,
     DeviceSerializer,
     PushSettingsSerializer,
     SignInSerializer,
 )
+from console import versions
 
 CODE_PURPOSE = SignInCode.Purpose
 
@@ -70,17 +72,21 @@ class SignInView(APIView):
 class SignOutView(APIView):
     """POST: signs this device out (its token stops working)."""
 
+    allowed_for_old_apps = True
+
     def post(self, request):
         services.sign_out_device(request, request.auth)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class DeviceViewSet(mixins.ListModelMixin, mixins.DestroyModelMixin, viewsets.GenericViewSet):
-    """The caller's signed-in devices; deleting one signs it out."""
+    """The caller's signed-in devices; deleting one signs it out. Open to apps older than the
+    minimum version, which must still be able to say their version."""
 
     serializer_class = DeviceSerializer
     lookup_field = "device_id"
     pagination_class = None
+    allowed_for_old_apps = True
 
     def get_queryset(self):
         return self.request.user.auth_token_set.order_by("-created")
@@ -103,6 +109,22 @@ class DeviceViewSet(mixins.ListModelMixin, mixins.DestroyModelMixin, viewsets.Ge
                 pk=device.pk
             ).update(push_address="")
         return Response(serializer.data)
+
+    @action(detail=False, methods=["put"], url_path="current/app")
+    def app(self, request):
+        """PUT {platform, version, build}: the app's version on this device, sent when it
+        changes and at least weekly. Answers whether the app must be updated."""
+        if not isinstance(request.auth, DeviceToken):
+            raise NotFound(code="device_not_found")
+        serializer = AppVersionSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        device = request.auth
+        device.app_platform = serializer.validated_data["platform"]
+        device.app_version = serializer.validated_data["version"]
+        device.app_build = serializer.validated_data["build"]
+        device.app_reported_at = timezone.now()
+        device.save(update_fields=("app_platform", "app_version", "app_build", "app_reported_at"))
+        return Response({"update_required": versions.is_below_minimum(device)})
 
 
 class AccountView(generics.RetrieveUpdateAPIView):

@@ -16,7 +16,8 @@ DEBUG = env("DJANGO_DEBUG")
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=[])
 
 INSTALLED_APPS = [
-    "django.contrib.admin",
+    # The Django admin, reached only through a console session (console.admin_site).
+    "console.admin_apps.ConsoleAdminConfig",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -41,6 +42,8 @@ INSTALLED_APPS = [
     "audit",
     "sync",
     "notifications",
+    "monitoring",
+    "console",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
@@ -77,6 +80,8 @@ ADDRESS_LOOKUP_USER_AGENT = env(
 MIDDLEWARE = [
     # First, so every response and log line carries the request ID.
     "core.request_id.RequestIdMiddleware",
+    # Next, so its timing covers everything else the request goes through.
+    "monitoring.middleware.TimingMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     # Answers in the language the app asks for (Accept-Language), English otherwise.
@@ -113,10 +118,24 @@ DATABASES = {"default": env.db("DATABASE_URL")}
 DATABASES["default"]["TEST"] = {
     "TEMPLATE": env("DATABASE_TEST_TEMPLATE", default="template_postgis"),
 }
+# What the platform records about itself (errors, timings, job runs) goes through a second
+# connection to the same database that commits at once, so a record survives the rollback of
+# whatever failed (monitoring.recording). It stays open between requests to keep them cheap.
+DATABASES["monitoring"] = {
+    **DATABASES["default"],
+    "CONN_MAX_AGE": 600,
+    "CONN_HEALTH_CHECKS": True,
+    "TEST": {"MIRROR": "default"},
+}
+MONITORING_ENABLED = env.bool("MONITORING_ENABLED", default=True)
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
-    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    # Passwords are used by the platform team only, in the console, with a code as well.
+    {
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+        "OPTIONS": {"min_length": 12},
+    },
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
@@ -148,9 +167,23 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 
+# Browser sessions exist only for the platform console (console.permissions): they end after
+# 30 minutes without use (renewed on each request) and 12 hours after signing in. Cookies are
+# never sent from other sites; the session cookie is never readable by the page's code.
+SESSION_COOKIE_AGE = 30 * 60
+SESSION_SAVE_EVERY_REQUEST = True
+SESSION_COOKIE_SAMESITE = "Strict"
+CSRF_COOKIE_SAMESITE = "Strict"
+CONSOLE_SESSION_MAX_AGE = timedelta(hours=12)
+# Where the admin's sign-in page sends people: the console signs them in.
+CONSOLE_URL = env("CONSOLE_URL", default="/")
+# Addresses the console is served from when they differ from the API's (development proxy).
+CSRF_TRUSTED_ORIGINS = env.list("DJANGO_CSRF_TRUSTED_ORIGINS", default=[])
+
 REST_FRAMEWORK = {
-    # Only device tokens from one-time-code sign-in; no browser sessions or passwords.
-    "DEFAULT_AUTHENTICATION_CLASSES": ["knox.auth.TokenAuthentication"],
+    # Only device tokens from one-time-code sign-in, refused for apps older than the minimum
+    # version; no browser sessions or passwords (the console's own views use its session).
+    "DEFAULT_AUTHENTICATION_CLASSES": ["accounts.authentication.DeviceTokenAuthentication"],
     # Closed by default: every endpoint must opt in to public access explicitly.
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
@@ -180,7 +213,13 @@ LOGGING = {
             "class": "logging.StreamHandler",
             "filters": ["request_id"],
             "formatter": "standard",
-        }
+        },
+        # Errors logged with their exception, for the console's Errors page.
+        "errors_page": {
+            "class": "monitoring.log_handler.DatabaseErrorHandler",
+            "filters": ["request_id"],
+            "level": "ERROR",
+        },
     },
-    "root": {"handlers": ["console"], "level": "INFO"},
+    "root": {"handlers": ["console", "errors_page"], "level": "INFO"},
 }

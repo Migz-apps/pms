@@ -6,9 +6,8 @@ from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.contrib.auth.forms import AdminUserCreationForm
 from django.contrib.auth.forms import UserChangeForm as BaseUserChangeForm
 from django.core.exceptions import ValidationError
-from django.db.models import Q
 
-from accounts.encryption import contact_fingerprint
+from accounts.contacts import exact_contact
 from accounts.models import User
 from accounts.services import HIDDEN
 from audit import actions
@@ -139,19 +138,8 @@ class UserAdmin(BaseUserAdmin):
         results, may_have_duplicates = super().get_search_results(request, queryset, search_term)
         term = search_term.strip()
         if term:
-            results |= queryset.filter(_exact_contact(term))
+            results |= queryset.filter(exact_contact(term))
         return results, may_have_duplicates
-
-
-def _exact_contact(term):
-    """Accounts whose phone or email is exactly `term`, found through the fingerprints."""
-    if "@" in term:
-        return Q(email_fingerprint=contact_fingerprint("email", term))
-    try:
-        phone = normalize_phone(term)
-    except ValidationError:
-        return Q(pk__in=[])
-    return Q(phone_fingerprint=contact_fingerprint("phone", phone))
 
 
 # Flags whose before and after values are worth keeping; personal details are only named.

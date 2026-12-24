@@ -92,3 +92,20 @@ EXPENSE_RECORDED = "expense.recorded"
 EXPENSE_REVERSED = "expense.reversed"
 EXPENSE_PHOTO_ADDED = "expense_photo.added"
 EXPENSE_PHOTO_DELETED = "expense_photo.deleted"
+
+# The platform team, in the console.
+PLATFORM_SIGNED_IN = "platform.signed_in"
+PLATFORM_SIGNED_OUT = "platform.signed_out"
+PLATFORM_PASSWORD_SET = "platform.password_set"  # noqa: S105 (a name)
+PLATFORM_PASSWORD_CHANGED = "platform.password_changed"  # noqa: S105 (a name)
+PLATFORM_OWNER_SET = "platform_member.founding_owner_set"
+PLATFORM_MEMBER_ADDED = "platform_member.added"
+PLATFORM_MEMBER_ROLE_CHANGED = "platform_member.role_changed"
+PLATFORM_MEMBER_REMOVED = "platform_member.removed"
+PLATFORM_SIGN_IN_RESET = "platform_member.sign_in_reset"
+CONTACT_SHOWN = "account.contact_shown"
+SUPPORT_SEARCHED = "support.searched"
+REFUSED_CHANGE_OPENED = "refused_change.opened"
+ERROR_RESOLVED = "error_group.resolved"
+ERROR_REOPENED = "error_group.reopened"
+MINIMUM_VERSION_SET = "app_version.minimum_set"

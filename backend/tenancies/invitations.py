@@ -12,6 +12,7 @@ from rest_framework.exceptions import Throttled, ValidationError
 
 from accounts.encryption import keyed_hash
 from audit import actions
+from console.rules import check_not_platform_account
 from tenancies import audit, linking
 from tenancies.models import InvitationTry, TenantInvitation
 from tenancies.services import require_tenant_manager
@@ -77,6 +78,7 @@ def cancel(request, actor, invitation):
 def redeem(request, code):
     """Links the caller to the tenant record the code was made for."""
     user = request.user
+    check_not_platform_account(user)
     recent = InvitationTry.objects.filter(user=user, created_at__gte=timezone.now() - ONE_HOUR)
     if recent.count() >= WRONG_TRIES_PER_HOUR:
         raise TooManyTries(wait=int(ONE_HOUR.total_seconds()))
