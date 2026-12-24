@@ -144,12 +144,6 @@ class AppLocalizationsRw extends AppLocalizations {
   String get navPerformance => 'Imikorere';
 
   @override
-  String get navUsers => 'Abakoresha n\'ibigo';
-
-  @override
-  String get navIdentityReviews => 'Igenzura ry\'umwirondoro';
-
-  @override
   String get navAuditLog => 'Amateka y\'ibikorwa';
 
   @override
@@ -3304,4 +3298,824 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get statementShare => 'Sangiza';
+
+  @override
+  String get updateAppTitle => 'Vugurura porogaramu';
+
+  @override
+  String get updateAppMessage =>
+      'Iyi verisiyo ya porogaramu irashaje cyane ku buryo idashobora gukomeza gukora. Yivugurure uyikuye mu iduka rya porogaramu. Ibyo wahinduye nta interineti bigumye kuri iyi telefone kandi bizoherezwa nyuma yo kuvugurura.';
+
+  @override
+  String get updateAppOpenStore => 'Fungura iduka';
+
+  @override
+  String get updateAppCheckAgain => 'Ongera urebe';
+
+  @override
+  String get navFailures => 'Failures';
+
+  @override
+  String get navAppVersions => 'App versions';
+
+  @override
+  String get navLandlordApprovals => 'Landlord approvals';
+
+  @override
+  String get navTeam => 'Team';
+
+  @override
+  String get consoleSignInTitle => 'Platform console sign-in';
+
+  @override
+  String get consoleSignInIntro =>
+      'Your phone number or email and your password. A code is then sent to the same phone or email.';
+
+  @override
+  String get consolePhoneOrEmail => 'Phone number or email';
+
+  @override
+  String get consolePassword => 'Password';
+
+  @override
+  String get consoleNoPasswordYet => 'First sign-in, or a new password?';
+
+  @override
+  String get consoleWrongPassword =>
+      'The phone number, email or password is wrong.';
+
+  @override
+  String get consoleTooManyTries =>
+      'Too many wrong passwords. Wait, then try again.';
+
+  @override
+  String get consolePasswordSetupTitle => 'Choose a password';
+
+  @override
+  String get consolePasswordSetupIntro =>
+      'Your phone number or email. A code is sent to it if it belongs to a team member who has no password yet.';
+
+  @override
+  String consolePasswordSetupCodeSent(String destination) {
+    return 'If $destination belongs to a team member without a password, a 6-digit code was sent to it. Type it here with the password you choose.';
+  }
+
+  @override
+  String get consoleNewPassword => 'New password';
+
+  @override
+  String get consolePasswordAgain => 'The same password again';
+
+  @override
+  String get consolePasswordsDiffer => 'The two passwords are different.';
+
+  @override
+  String consolePasswordRule(int count) {
+    return 'At least $count characters.';
+  }
+
+  @override
+  String get consoleChoosePassword => 'Choose this password';
+
+  @override
+  String get consoleCurrentPassword => 'Current password';
+
+  @override
+  String get consoleChangePassword => 'Change password';
+
+  @override
+  String get consolePasswordChanged =>
+      'Password changed. Your other sessions have ended.';
+
+  @override
+  String get consoleLoadMore => 'Load more';
+
+  @override
+  String get consoleAccount => 'Account';
+
+  @override
+  String get consoleAccounts => 'Accounts';
+
+  @override
+  String get consoleLandlords => 'Landlords';
+
+  @override
+  String get consoleOrganisations => 'Organisations';
+
+  @override
+  String get consoleBuildings => 'Buildings';
+
+  @override
+  String get consoleUnits => 'Units';
+
+  @override
+  String get consoleUnitsLet => 'Units let';
+
+  @override
+  String get consoleTenants => 'Tenant records';
+
+  @override
+  String get consoleActivePeople => 'People active (30 days)';
+
+  @override
+  String consoleActiveRecently(String today, String week) {
+    return '$today today, $week in the last 7 days';
+  }
+
+  @override
+  String get consoleGrowth => 'Growth, month by month';
+
+  @override
+  String get consoleGrowthShows => 'Show';
+
+  @override
+  String get consoleSignUps => 'Sign-ups';
+
+  @override
+  String get consoleActiveCountedDaily =>
+      'People active are counted each night, from the first night the platform kept the count.';
+
+  @override
+  String get consolePlatformEarnings => 'Platform earnings';
+
+  @override
+  String get consolePlatformFees => 'Platform fees';
+
+  @override
+  String get consoleSubscriptions => 'Subscriptions';
+
+  @override
+  String get consoleStartsWithPayments => 'Starts with online payments';
+
+  @override
+  String get consoleInAppPayments => 'Payments made in the app';
+
+  @override
+  String get consoleRentRecorded => 'Rent recorded, month by month';
+
+  @override
+  String get consoleNothingRecorded => 'Nothing recorded';
+
+  @override
+  String consoleLandlordsRecording(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count landlords recorded payments',
+      one: '1 landlord recorded payments',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get consoleErrorStatus => 'Showing';
+
+  @override
+  String get consoleErrorsOpen => 'Open';
+
+  @override
+  String get consoleErrorsResolved => 'Resolved';
+
+  @override
+  String get consoleErrorSource => 'From';
+
+  @override
+  String get consoleAllSources => 'All';
+
+  @override
+  String get consoleSourceServer => 'Server';
+
+  @override
+  String get consoleSourceAndroid => 'Android';
+
+  @override
+  String get consoleSourceIos => 'iOS';
+
+  @override
+  String get consoleSourceWeb => 'Web console';
+
+  @override
+  String get consoleNoOpenErrors => 'No open errors';
+
+  @override
+  String get consoleNoErrors => 'No errors';
+
+  @override
+  String consoleLastSeen(String when) {
+    return 'Last seen $when';
+  }
+
+  @override
+  String get consoleCameBack => 'Came back';
+
+  @override
+  String get consoleLatestOccurrences => 'Latest occurrences';
+
+  @override
+  String get consoleMarkResolved => 'Mark resolved';
+
+  @override
+  String get consoleReopen => 'Open again';
+
+  @override
+  String get consoleWhere => 'Where';
+
+  @override
+  String get consoleOccurrences => 'Occurrences';
+
+  @override
+  String get consoleFirstSeen => 'First seen';
+
+  @override
+  String get consoleLastSeenLabel => 'Last seen';
+
+  @override
+  String get consoleResolved => 'Resolved';
+
+  @override
+  String consoleRequestId(String id) {
+    return 'Request $id';
+  }
+
+  @override
+  String get consoleRequestIdLabel => 'Request ID';
+
+  @override
+  String get consolePeriod => 'Period';
+
+  @override
+  String get consoleLastDay => 'Last 24 hours';
+
+  @override
+  String get consoleLastWeek => 'Last 7 days';
+
+  @override
+  String get consoleRequests => 'Requests';
+
+  @override
+  String get consoleServerErrors => 'Server errors';
+
+  @override
+  String get consoleDatabaseSize => 'Database size';
+
+  @override
+  String get consoleDatabaseConnections => 'Database connections';
+
+  @override
+  String get consoleEndpoints => 'Endpoints, where the most time went first';
+
+  @override
+  String get consoleEndpoint => 'Endpoint';
+
+  @override
+  String get consoleAverage => 'Average';
+
+  @override
+  String get consoleMedian => 'Median';
+
+  @override
+  String get consoleP95 => '95%';
+
+  @override
+  String get consoleSlowest => 'Slowest';
+
+  @override
+  String get consoleOverFiveSeconds => 'over 5 s';
+
+  @override
+  String get consoleNoRequests => 'No requests in this period.';
+
+  @override
+  String get consoleLargestTables => 'Largest tables';
+
+  @override
+  String get consoleSlowRequests => 'Slow requests';
+
+  @override
+  String get consoleNoSlowRequests => 'No slow requests';
+
+  @override
+  String get consoleJobs => 'Scheduled jobs';
+
+  @override
+  String get consoleLate => 'Late';
+
+  @override
+  String get consoleFailed => 'Failed';
+
+  @override
+  String get consoleRunning => 'Running';
+
+  @override
+  String get consoleOk => 'OK';
+
+  @override
+  String get consoleNeverRan => 'Never ran';
+
+  @override
+  String consoleLastStarted(String when) {
+    return 'Last started $when';
+  }
+
+  @override
+  String consoleFailuresInARow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Failed $count times in a row',
+      one: 'Failed once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get consoleBackups => 'Backups';
+
+  @override
+  String get consoleNoBackupRecorded => 'No backup recorded yet.';
+
+  @override
+  String get consoleLastBackup => 'Last backup';
+
+  @override
+  String get consoleBackupResult => 'Result';
+
+  @override
+  String get consoleSize => 'Size';
+
+  @override
+  String get consoleNote => 'Note';
+
+  @override
+  String consoleUndeliveredNotifications(int days) {
+    return 'Notifications not delivered (last $days days)';
+  }
+
+  @override
+  String get consoleTooOldToSend => 'Too old to send';
+
+  @override
+  String get consoleNoDevice => 'No device';
+
+  @override
+  String get consoleRefusedChanges => 'Refused offline changes';
+
+  @override
+  String get consoleSeeAll => 'See all';
+
+  @override
+  String get consoleLast30Days => 'Last 30 days';
+
+  @override
+  String get consoleServer => 'Server';
+
+  @override
+  String get consoleDiskFree => 'Disk free';
+
+  @override
+  String get consoleMemoryAvailable => 'Memory available';
+
+  @override
+  String get consoleLoad => 'Load (1, 5, 15 minutes)';
+
+  @override
+  String get consoleUptime => 'Running for';
+
+  @override
+  String consoleDaysHours(int days, int hours) {
+    return '$days d $hours h';
+  }
+
+  @override
+  String get consoleNotOnThisSystem => 'Not available on this system';
+
+  @override
+  String get consoleNoRefusedChanges => 'No refused changes';
+
+  @override
+  String consoleTyped(String name) {
+    return 'What $name typed';
+  }
+
+  @override
+  String get consoleServerHad => 'What the server had then';
+
+  @override
+  String get consoleSetMinimum => 'Set the minimum';
+
+  @override
+  String get consoleMinimumVersion => 'Minimum version';
+
+  @override
+  String consoleMinimumSet(String version, String day) {
+    return '$version, since $day';
+  }
+
+  @override
+  String get consoleNoMinimum => 'None';
+
+  @override
+  String get consoleNewestBuild => 'Newest build in use';
+
+  @override
+  String consoleWeekOf(String day) {
+    return 'Week of $day';
+  }
+
+  @override
+  String consoleDevices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count devices',
+      one: '1 device',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get consoleVersionsInUse => 'Versions in use';
+
+  @override
+  String get consoleNotCountedYet =>
+      'Not counted yet: the count runs every Monday morning.';
+
+  @override
+  String get consoleVersionNotReported => 'Version not reported yet';
+
+  @override
+  String consoleMinimumFor(String platform) {
+    return 'Minimum version for $platform';
+  }
+
+  @override
+  String get consoleMinimumWarning =>
+      'Apps older than this build stop working and ask to be updated. What their users changed offline stays on their phones until they update.';
+
+  @override
+  String get consoleBuildNumber => 'Build number';
+
+  @override
+  String get consoleNoBuildReported =>
+      'No device has reported its version yet.';
+
+  @override
+  String consoleNewestBuildIs(int build) {
+    return 'The newest build in use is $build.';
+  }
+
+  @override
+  String get consoleAboveNewest =>
+      'No device has reached this build yet: it would stop every phone.';
+
+  @override
+  String get consoleVersionName => 'Version name, as people see it';
+
+  @override
+  String get consoleRemoveMinimum => 'Remove the minimum';
+
+  @override
+  String get consoleWaiting => 'Waiting';
+
+  @override
+  String get consoleApproved => 'Approved';
+
+  @override
+  String get consoleRejected => 'Rejected';
+
+  @override
+  String get consoleWithdrawn => 'Withdrawn';
+
+  @override
+  String get consoleApprove => 'Approve';
+
+  @override
+  String get consoleReject => 'Reject';
+
+  @override
+  String consoleApproveTitle(String organisation) {
+    return 'Approve $organisation?';
+  }
+
+  @override
+  String get consoleApproveMessage =>
+      'This creates the landlord\'s organisation and opens their landlord portal.';
+
+  @override
+  String consoleRejectTitle(String organisation) {
+    return 'Reject $organisation?';
+  }
+
+  @override
+  String get consoleRejectReason => 'Why (the applicant sees this)';
+
+  @override
+  String consoleUnitsInArea(int count, String area) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count units',
+      one: '1 unit',
+    );
+    return '$_temp0 in $area';
+  }
+
+  @override
+  String consoleAskedOn(String when) {
+    return 'Asked $when';
+  }
+
+  @override
+  String get consoleRegisteredByTeam => 'Registered by the platform team';
+
+  @override
+  String consoleReviewed(String when, String who) {
+    return 'Reviewed $when by $who';
+  }
+
+  @override
+  String get consoleRegisterLandlord => 'Register a landlord';
+
+  @override
+  String get consoleShowing => 'Showing';
+
+  @override
+  String get consoleNoneWaiting => 'No request is waiting';
+
+  @override
+  String get consoleNoApplications => 'No requests with this status';
+
+  @override
+  String get consoleRegisterIntro =>
+      'Registers the landlord and approves them at once. Their account is made when the phone number or email is new.';
+
+  @override
+  String get consoleFullName => 'Full name';
+
+  @override
+  String get consoleOrganisationName => 'Organisation name';
+
+  @override
+  String get consoleUnitCount => 'About how many units';
+
+  @override
+  String get consoleArea => 'Where their properties are';
+
+  @override
+  String get consoleRegister => 'Register';
+
+  @override
+  String get consoleSearchLabel => 'Search';
+
+  @override
+  String get consoleSearchHelp =>
+      'People by name, or by their full phone number or email; buildings by name or address; payments by receipt number or reference; charges by number.';
+
+  @override
+  String get consoleNothingFound => 'Nothing found';
+
+  @override
+  String get consolePeople => 'People';
+
+  @override
+  String get consolePayments => 'Payments';
+
+  @override
+  String get consoleCharges => 'Charges';
+
+  @override
+  String consoleJoined(String day) {
+    return 'Joined $day';
+  }
+
+  @override
+  String get consoleDeleted => 'Deleted';
+
+  @override
+  String get consoleSuspended => 'Suspended';
+
+  @override
+  String get consolePlatformTeam => 'Platform team';
+
+  @override
+  String get consoleReversed => 'Reversed';
+
+  @override
+  String get consolePerson => 'Person';
+
+  @override
+  String get consoleShowContact => 'Show';
+
+  @override
+  String get consoleAccountStatus => 'Status';
+
+  @override
+  String get consoleActive => 'Active';
+
+  @override
+  String consoleDeletionAsked(String day) {
+    return 'Deletion asked on $day';
+  }
+
+  @override
+  String get consoleJoinedLabel => 'Joined';
+
+  @override
+  String get consoleLastSignIn => 'Last sign-in';
+
+  @override
+  String get consoleNever => 'Never';
+
+  @override
+  String get consoleRoles => 'Where they work or rent';
+
+  @override
+  String consoleLandlordRequest(String name) {
+    return 'Landlord request: $name';
+  }
+
+  @override
+  String get consoleNoRoles => 'Not a landlord, tenant or staff member.';
+
+  @override
+  String get consoleDevicesTitle => 'Signed-in devices';
+
+  @override
+  String consoleLastUsed(String when) {
+    return 'Last used $when';
+  }
+
+  @override
+  String get consoleNoDevices => 'No signed-in device.';
+
+  @override
+  String get consoleBuilding => 'Building';
+
+  @override
+  String get consoleAddress => 'Address';
+
+  @override
+  String get consoleLandmark => 'Landmark';
+
+  @override
+  String get consoleExpenses => 'Expenses';
+
+  @override
+  String get consoleNoneYet => 'None yet';
+
+  @override
+  String get consoleLease => 'Lease';
+
+  @override
+  String get consoleOrganisation => 'Organisation';
+
+  @override
+  String get consoleRent => 'Rent';
+
+  @override
+  String consoleRentEvery(String amount, int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$amount every $months months',
+      one: '$amount a month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get consoleStarts => 'Starts';
+
+  @override
+  String get consoleEnds => 'Ends';
+
+  @override
+  String get consoleDepositEntries => 'Deposit entries';
+
+  @override
+  String get consolePayment => 'Payment';
+
+  @override
+  String get consoleCharge => 'Charge';
+
+  @override
+  String get consolePaidOn => 'Paid on';
+
+  @override
+  String get consoleDueOn => 'Due on';
+
+  @override
+  String get consoleOpen => 'Open';
+
+  @override
+  String consoleSince(String day) {
+    return 'since $day';
+  }
+
+  @override
+  String get consoleReverse => 'Reverse';
+
+  @override
+  String get consoleReverseTitle => 'Reverse this record?';
+
+  @override
+  String get consoleReverseReason => 'Why (the people involved are told)';
+
+  @override
+  String consoleReversedOn(String day, String reason) {
+    return 'Reversed on $day: $reason';
+  }
+
+  @override
+  String get consoleAction => 'Action';
+
+  @override
+  String get consoleAllActions => 'All actions';
+
+  @override
+  String get consoleOnOrAfter => 'From';
+
+  @override
+  String get consoleOnOrBefore => 'To';
+
+  @override
+  String get consoleNothingLogged => 'Nothing logged';
+
+  @override
+  String get consoleThePlatform => 'The platform';
+
+  @override
+  String get consoleWhen => 'When';
+
+  @override
+  String get consoleWho => 'Who';
+
+  @override
+  String get consoleRecord => 'Record';
+
+  @override
+  String get consoleAmount => 'Amount';
+
+  @override
+  String get consoleAddressIp => 'Internet address';
+
+  @override
+  String get consoleOwner => 'Owner';
+
+  @override
+  String get consoleSupport => 'Support';
+
+  @override
+  String get consoleFoundingOwner => 'Founding owner';
+
+  @override
+  String get consoleNoPasswordYetShort => 'No password yet';
+
+  @override
+  String consoleLastSignedIn(String when) {
+    return 'Last signed in $when';
+  }
+
+  @override
+  String get consoleNeverSignedIn => 'Never signed in';
+
+  @override
+  String get consoleAddMember => 'Add a member';
+
+  @override
+  String get consoleAddMemberIntro =>
+      'They sign in with this phone number or email: at their first sign-in, a code proves it is theirs and they choose a password. An account that works in or rents from an organisation cannot join the team.';
+
+  @override
+  String get consoleRole => 'Role';
+
+  @override
+  String get consoleOwnerCan =>
+      'Owners do everything, including reversing money records and setting the minimum app version.';
+
+  @override
+  String get consoleSupportCan =>
+      'Support members see every page, approve landlords, resolve errors and show contacts, but cannot reverse money records or set the minimum app version.';
+
+  @override
+  String get consoleMakeOwner => 'Make an owner';
+
+  @override
+  String get consoleMakeSupport => 'Make support';
+
+  @override
+  String get consoleResetSignIn => 'Reset sign-in';
+
+  @override
+  String consoleResetSignInMessage(String name) {
+    return '$name\'s sessions end, and a new password is chosen at the next sign-in, after a code.';
+  }
+
+  @override
+  String get consoleRemoveFromTeam => 'Remove from the team';
+
+  @override
+  String consoleRemoveMessage(String name) {
+    return '$name can no longer sign in to the console. The account itself stays.';
+  }
 }

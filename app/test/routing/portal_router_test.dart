@@ -44,10 +44,10 @@ void main() {
     await pumpPortal(tester, Portal.console, webSize);
     expect(path(), '/overview');
 
-    await tapAndSettle(tester, find.text('Identity reviews'));
+    await tapAndSettle(tester, find.text('Landlord approvals'));
 
-    expect(path(), '/identity-reviews');
-    expect(find.widgetWithText(AppBar, 'Identity reviews'), findsOneWidget);
+    expect(path(), '/landlord-approvals');
+    expect(find.widgetWithText(AppBar, 'Landlord approvals'), findsOneWidget);
   });
 
   testWidgets('every page is a section of its own, reached from the sidebar', (

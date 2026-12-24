@@ -43,8 +43,6 @@
   "navEarnings": "Revenus",
   "navErrors": "Erreurs",
   "navPerformance": "Performances",
-  "navUsers": "Utilisateurs et organisations",
-  "navIdentityReviews": "Vérifications d'identité",
   "navAuditLog": "Journal d'audit",
   "navSupportSearch": "Recherche support",
   "signInTitle": "Connexion",
@@ -903,5 +901,9 @@
   "statementTitle": "Relevé",
   "statementText": "La même période et le même bâtiment en PDF : le solde de chaque locataire, les revenus, les dépenses et le net.",
   "statementOpen": "Ouvrir le relevé",
-  "statementShare": "Partager"
+  "statementShare": "Partager",
+  "updateAppTitle": "Mettez à jour l'application",
+  "updateAppMessage": "Cette version de l'application est trop ancienne pour continuer à fonctionner. Mettez-la à jour depuis la boutique d'applications. Ce que vous avez modifié sans connexion reste sur ce téléphone et sera envoyé après la mise à jour.",
+  "updateAppOpenStore": "Ouvrir la boutique",
+  "updateAppCheckAgain": "Vérifier à nouveau"
 }

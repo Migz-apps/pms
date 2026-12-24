@@ -20,8 +20,10 @@ enum Destination {
   earnings(Icons.account_balance_wallet_outlined, Icons.account_balance_wallet),
   errors(Icons.bug_report_outlined, Icons.bug_report),
   performance(Icons.speed_outlined, Icons.speed),
-  users(Icons.groups_outlined, Icons.groups),
-  identityReviews(Icons.verified_user_outlined, Icons.verified_user),
+  failures(Icons.report_problem_outlined, Icons.report_problem),
+  appVersions(Icons.system_update_outlined, Icons.system_update),
+  landlordApprovals(Icons.how_to_reg_outlined, Icons.how_to_reg),
+  team(Icons.groups_outlined, Icons.groups),
   auditLog(Icons.history, Icons.history),
   supportSearch(Icons.manage_search, Icons.manage_search),
   inbox(Icons.notifications_outlined, Icons.notifications),
@@ -56,8 +58,10 @@ enum Destination {
     Destination.earnings => texts.navEarnings,
     Destination.errors => texts.navErrors,
     Destination.performance => texts.navPerformance,
-    Destination.users => texts.navUsers,
-    Destination.identityReviews => texts.navIdentityReviews,
+    Destination.failures => texts.navFailures,
+    Destination.appVersions => texts.navAppVersions,
+    Destination.landlordApprovals => texts.navLandlordApprovals,
+    Destination.team => texts.navTeam,
     Destination.auditLog => texts.navAuditLog,
     Destination.supportSearch => texts.navSupportSearch,
     Destination.inbox => texts.navInbox,
@@ -102,16 +106,18 @@ enum Portal {
   /// My work holds their tasks and repairs.
   staff([Destination.work, Destination.buildings, Destination.inbox]),
 
-  /// The separate web app for the platform team (roadmap step 15).
+  /// The separate web app for the platform team (web only, in English).
   console([
     Destination.overview,
     Destination.earnings,
     Destination.errors,
     Destination.performance,
-    Destination.users,
-    Destination.identityReviews,
-    Destination.auditLog,
+    Destination.failures,
+    Destination.appVersions,
+    Destination.landlordApprovals,
     Destination.supportSearch,
+    Destination.auditLog,
+    Destination.team,
   ]);
 
   new(this.main, {this.others = const []});
