@@ -39,6 +39,8 @@ Invoke-Check 'Backend tests (pytest)' 'backend' { uv run --frozen pytest -q }
 Invoke-Check 'App format (dart)' 'app' { dart format --output=none --set-exit-if-changed lib test }
 Invoke-Check 'App analysis (flutter analyze)' 'app' { flutter analyze }
 Invoke-Check 'App tests (flutter test)' 'app' { flutter test }
+# The platform console is a web app: code it uses must build for the web (no dart:io).
+Invoke-Check 'Console web build' 'app' { flutter build web -t lib/main_console.dart }
 
 if ($script:failed.Count -gt 0) {
     Write-Host "`nFAILED: $($script:failed -join ', ')" -ForegroundColor Red

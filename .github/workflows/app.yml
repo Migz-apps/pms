@@ -35,3 +35,6 @@ jobs:
         run: flutter analyze
       - name: Tests
         run: flutter test
+      - name: Console web build
+        # The platform console is a web app: code it uses must build for the web.
+        run: flutter build web -t lib/main_console.dart
