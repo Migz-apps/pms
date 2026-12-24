@@ -2727,7 +2727,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get notifExpenseRecorded => 'Repair cost recorded';
+  String get notifExpenseRecorded => 'Cost recorded';
 
   @override
   String notifExpenseRecordedText(
@@ -3075,4 +3075,210 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myInvitationDecline => 'Decline';
+
+  @override
+  String get navExpenses => 'Expenses';
+
+  @override
+  String get allBuildings => 'All buildings';
+
+  @override
+  String get allCategories => 'All categories';
+
+  @override
+  String get periodLabel => 'Period';
+
+  @override
+  String get periodThisMonth => 'This month';
+
+  @override
+  String get periodLastMonth => 'Last month';
+
+  @override
+  String get periodLastThreeMonths => 'Last 3 months';
+
+  @override
+  String get periodThisYear => 'This year';
+
+  @override
+  String get periodChoose => 'Choose dates';
+
+  @override
+  String get periodTooLong => 'Choose a period of one year at most.';
+
+  @override
+  String get unitLet => 'Let';
+
+  @override
+  String get dashboardDueThisMonth => 'Due this month';
+
+  @override
+  String dashboardPaidOf(String amount) {
+    return '$amount of it paid';
+  }
+
+  @override
+  String dashboardReceived(String amount) {
+    return 'Received this month: $amount';
+  }
+
+  @override
+  String get dashboardOccupancy => 'Units let';
+
+  @override
+  String dashboardLetOf(int let, int total) {
+    return '$let of $total';
+  }
+
+  @override
+  String get dashboardNoBuildings => 'No buildings yet';
+
+  @override
+  String get dashboardNoBuildingsText =>
+      'Add your buildings in Properties to see your rent and units here.';
+
+  @override
+  String get dashboardNothingNeedsAttention => 'Nothing needs your attention';
+
+  @override
+  String attentionRepairUnassigned(String urgency) {
+    return '$urgency · nobody assigned yet';
+  }
+
+  @override
+  String attentionTaskOverdue(int days, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days overdue',
+      one: '1 day overdue',
+    );
+    return '$_temp0, due $date';
+  }
+
+  @override
+  String get attentionJoinRequest => 'Asks to join as a tenant';
+
+  @override
+  String get moneyPaidOutThisMonth => 'Paid out this month';
+
+  @override
+  String get moneyPaidOutInAll => 'Expenses in all';
+
+  @override
+  String get seeExpenses => 'See expenses';
+
+  @override
+  String get recordExpense => 'Record expense';
+
+  @override
+  String get expenseCategory => 'Category';
+
+  @override
+  String get expenseCategoryNeeded => 'Choose a category.';
+
+  @override
+  String get expenseCategoryRepairs => 'Repairs';
+
+  @override
+  String get expenseCategoryStaff => 'Staff wages';
+
+  @override
+  String get expenseCategoryCleaning => 'Cleaning';
+
+  @override
+  String get expenseCategorySecurity => 'Security';
+
+  @override
+  String get expenseCategoryUtilities => 'Utilities';
+
+  @override
+  String get expenseCategoryInsurance => 'Insurance';
+
+  @override
+  String get expenseCategoryTaxesAndFees => 'Taxes and fees';
+
+  @override
+  String get expenseCategoryOther => 'Other';
+
+  @override
+  String get expenseBuilding => 'Building';
+
+  @override
+  String get expenseUnit => 'Unit';
+
+  @override
+  String get expenseWholeBuilding => 'Whole building';
+
+  @override
+  String get expenseDetails => 'Details';
+
+  @override
+  String get expensePaidTo => 'Paid to';
+
+  @override
+  String get expenseNote => 'Note';
+
+  @override
+  String get expenseSeeRepair => 'See the repair';
+
+  @override
+  String get expenseReceiptPhotos => 'Receipt photos';
+
+  @override
+  String get expenseNoReceipt => 'No photo of the receipt.';
+
+  @override
+  String get expenseGone => 'This expense is no longer here.';
+
+  @override
+  String get noExpensesYet => 'No expenses yet';
+
+  @override
+  String get noExpensesYetText =>
+      'Record what you pay for your buildings: repairs, wages, cleaning and more.';
+
+  @override
+  String get noExpensesFound => 'No expenses for this choice';
+
+  @override
+  String get reportCharged => 'Charged';
+
+  @override
+  String get reportChargedTotal => 'Income charged';
+
+  @override
+  String get reportChargedNote =>
+      'Charges count on the day they were issued, less credits and reversals. Deposits are held, not earned: only deductions kept count. Amounts owed before the app are left out.';
+
+  @override
+  String get reportDepositDeductions => 'Deposit deductions kept';
+
+  @override
+  String get reportMoneyInOut => 'Money in and out';
+
+  @override
+  String get reportReceived => 'Received from tenants';
+
+  @override
+  String get reportPaidOut => 'Paid out';
+
+  @override
+  String get reportNet => 'Received less paid out';
+
+  @override
+  String get reportNothing => 'Nothing charged in this period.';
+
+  @override
+  String get statementTitle => 'Statement';
+
+  @override
+  String get statementText =>
+      'The same period and building as a PDF: each tenant\'s balance, the income, the money paid out and the net.';
+
+  @override
+  String get statementOpen => 'Open the statement';
+
+  @override
+  String get statementShare => 'Share';
 }

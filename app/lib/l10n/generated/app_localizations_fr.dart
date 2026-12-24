@@ -2752,7 +2752,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get notifExpenseRecorded => 'Coût de réparation enregistré';
+  String get notifExpenseRecorded => 'Dépense enregistrée';
 
   @override
   String notifExpenseRecordedText(
@@ -3101,4 +3101,210 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get myInvitationDecline => 'Refuser';
+
+  @override
+  String get navExpenses => 'Dépenses';
+
+  @override
+  String get allBuildings => 'Tous les bâtiments';
+
+  @override
+  String get allCategories => 'Toutes les catégories';
+
+  @override
+  String get periodLabel => 'Période';
+
+  @override
+  String get periodThisMonth => 'Ce mois-ci';
+
+  @override
+  String get periodLastMonth => 'Le mois dernier';
+
+  @override
+  String get periodLastThreeMonths => 'Les 3 derniers mois';
+
+  @override
+  String get periodThisYear => 'Cette année';
+
+  @override
+  String get periodChoose => 'Choisir les dates';
+
+  @override
+  String get periodTooLong => 'Choisissez une période d\'un an au plus.';
+
+  @override
+  String get unitLet => 'Loué';
+
+  @override
+  String get dashboardDueThisMonth => 'À payer ce mois-ci';
+
+  @override
+  String dashboardPaidOf(String amount) {
+    return '$amount déjà payés';
+  }
+
+  @override
+  String dashboardReceived(String amount) {
+    return 'Reçu ce mois-ci : $amount';
+  }
+
+  @override
+  String get dashboardOccupancy => 'Unités louées';
+
+  @override
+  String dashboardLetOf(int let, int total) {
+    return '$let sur $total';
+  }
+
+  @override
+  String get dashboardNoBuildings => 'Aucun bâtiment pour l\'instant';
+
+  @override
+  String get dashboardNoBuildingsText =>
+      'Ajoutez vos bâtiments dans Biens pour voir ici vos loyers et vos unités.';
+
+  @override
+  String get dashboardNothingNeedsAttention => 'Rien à traiter';
+
+  @override
+  String attentionRepairUnassigned(String urgency) {
+    return '$urgency · personne n\'est encore désigné';
+  }
+
+  @override
+  String attentionTaskOverdue(int days, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'En retard de $days jours',
+      one: 'En retard d\'1 jour',
+    );
+    return '$_temp0, prévu le $date';
+  }
+
+  @override
+  String get attentionJoinRequest => 'Demande à devenir locataire';
+
+  @override
+  String get moneyPaidOutThisMonth => 'Dépensé ce mois-ci';
+
+  @override
+  String get moneyPaidOutInAll => 'Total des dépenses';
+
+  @override
+  String get seeExpenses => 'Voir les dépenses';
+
+  @override
+  String get recordExpense => 'Enregistrer une dépense';
+
+  @override
+  String get expenseCategory => 'Catégorie';
+
+  @override
+  String get expenseCategoryNeeded => 'Choisissez une catégorie.';
+
+  @override
+  String get expenseCategoryRepairs => 'Réparations';
+
+  @override
+  String get expenseCategoryStaff => 'Salaires du personnel';
+
+  @override
+  String get expenseCategoryCleaning => 'Nettoyage';
+
+  @override
+  String get expenseCategorySecurity => 'Sécurité';
+
+  @override
+  String get expenseCategoryUtilities => 'Eau et électricité';
+
+  @override
+  String get expenseCategoryInsurance => 'Assurance';
+
+  @override
+  String get expenseCategoryTaxesAndFees => 'Impôts et frais';
+
+  @override
+  String get expenseCategoryOther => 'Autre';
+
+  @override
+  String get expenseBuilding => 'Bâtiment';
+
+  @override
+  String get expenseUnit => 'Unité';
+
+  @override
+  String get expenseWholeBuilding => 'Tout le bâtiment';
+
+  @override
+  String get expenseDetails => 'Détails';
+
+  @override
+  String get expensePaidTo => 'Payé à';
+
+  @override
+  String get expenseNote => 'Note';
+
+  @override
+  String get expenseSeeRepair => 'Voir la réparation';
+
+  @override
+  String get expenseReceiptPhotos => 'Photos du reçu';
+
+  @override
+  String get expenseNoReceipt => 'Aucune photo du reçu.';
+
+  @override
+  String get expenseGone => 'Cette dépense n\'est plus là.';
+
+  @override
+  String get noExpensesYet => 'Aucune dépense pour l\'instant';
+
+  @override
+  String get noExpensesYetText =>
+      'Enregistrez ce que vous payez pour vos bâtiments : réparations, salaires, nettoyage et plus.';
+
+  @override
+  String get noExpensesFound => 'Aucune dépense pour ce choix';
+
+  @override
+  String get reportCharged => 'Facturé';
+
+  @override
+  String get reportChargedTotal => 'Revenus facturés';
+
+  @override
+  String get reportChargedNote =>
+      'Les montants comptent le jour de leur émission, moins les jours rendus et les contrepassations. Les cautions sont détenues, pas gagnées : seules les retenues conservées comptent. Les montants dus auparavant sont exclus.';
+
+  @override
+  String get reportDepositDeductions => 'Retenues sur caution conservées';
+
+  @override
+  String get reportMoneyInOut => 'Entrées et sorties';
+
+  @override
+  String get reportReceived => 'Reçu des locataires';
+
+  @override
+  String get reportPaidOut => 'Dépensé';
+
+  @override
+  String get reportNet => 'Reçu moins dépensé';
+
+  @override
+  String get reportNothing => 'Rien de facturé pendant cette période.';
+
+  @override
+  String get statementTitle => 'Relevé';
+
+  @override
+  String get statementText =>
+      'La même période et le même bâtiment en PDF : le solde de chaque locataire, les revenus, les dépenses et le net.';
+
+  @override
+  String get statementOpen => 'Ouvrir le relevé';
+
+  @override
+  String get statementShare => 'Partager';
 }

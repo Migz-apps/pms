@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/data/models/app_notification.dart';
 import 'package:pms/data/models/billing.dart';
+import 'package:pms/data/models/expense.dart';
 import 'package:pms/data/models/lease.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
+import 'package:pms/ui/expenses/expense_providers.dart';
 import 'package:pms/ui/maintenance/repair_texts.dart';
 import 'package:pms/ui/money/billing_providers.dart';
 import 'package:pms/ui/notifications/repair_notification_texts.dart';
@@ -46,7 +48,7 @@ import 'package:pms/ui/tenants/tenancy_providers.dart';
       texts.notifReversedText(
         switch (n.text('reversed')) {
           'payment' => texts.paymentTitle,
-          'expense' => texts.repairCostTitle,
+          'expense' => _expenseKind(texts, n),
           _ => _charge(texts, n.text('charge_kind')),
         },
         amount('amount'),
@@ -149,8 +151,11 @@ import 'package:pms/ui/tenants/tenancy_providers.dart';
       texts.notifExpenseRecorded,
       texts.notifExpenseRecordedText(
         amount('amount'),
-        repairCategoryText(texts, n.text('repair_category')),
-        n.text('place'),
+        n.text('repair_category').isEmpty
+            ? _expenseKind(texts, n)
+            : repairCategoryText(texts, n.text('repair_category')),
+        // A cost of every building names no place.
+        n.text('place').isEmpty ? texts.allBuildings : n.text('place'),
       ),
     ),
     NotificationKind.unknown => (texts.notifUnknown, texts.notifUnknownText),
@@ -263,3 +268,9 @@ String _role(AppLocalizations texts, String role) => switch (role) {
   'manager' => texts.roleManager,
   _ => texts.roleStaff,
 };
+
+/// A repair's cost, or the category of another expense.
+String _expenseKind(AppLocalizations texts, AppNotification n) =>
+    n.text('repair_category').isEmpty && n.text('category') != 'repairs'
+    ? expenseCategoryLabel(texts, ExpenseCategory.fromValue(n.text('category')))
+    : texts.repairCostTitle;

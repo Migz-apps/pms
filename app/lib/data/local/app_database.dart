@@ -38,6 +38,7 @@ const _databaseName = 'pms';
     RepairUpdates,
     RepairPhotos,
     Expenses,
+    ExpensePhotos,
     Tasks,
     TaskUpdates,
     TaskPhotos,
@@ -51,7 +52,7 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 10;
+  int get schemaVersion => 11;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -142,6 +143,8 @@ class AppDatabase extends _$AppDatabase {
         // receive them.
         await _forgetSyncPosition();
       }
+      // Receipt photos are new: no earlier pull could have skipped any.
+      if (from < 11) await migrator.createTable(expensePhotos);
     },
   );
 

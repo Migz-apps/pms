@@ -31,6 +31,13 @@ class Account(BaseModel):
         OTHER_INCOME = chart.OTHER_INCOME, "Other income"
         OPENING_BALANCES = chart.OPENING_BALANCES, "Opening balances"
         REPAIR_COSTS = chart.REPAIR_COSTS, "Repair costs"
+        STAFF_COSTS = chart.STAFF_COSTS, "Staff wages"
+        CLEANING_COSTS = chart.CLEANING_COSTS, "Cleaning costs"
+        SECURITY_COSTS = chart.SECURITY_COSTS, "Security costs"
+        UTILITY_COSTS = chart.UTILITY_COSTS, "Utilities paid"
+        INSURANCE_COSTS = chart.INSURANCE_COSTS, "Insurance"
+        TAXES_AND_FEES = chart.TAXES_AND_FEES, "Taxes and fees"
+        OTHER_COSTS = chart.OTHER_COSTS, "Other costs"
 
     class Type(models.TextChoices):
         ASSET = "asset", "Asset"

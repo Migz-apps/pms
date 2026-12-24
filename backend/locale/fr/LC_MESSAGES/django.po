@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pms-backend\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 10:17+0200\n"
+"POT-Creation-Date: 2026-12-24 08:32+0200\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -183,10 +183,23 @@ msgid "Enter a valid mobile number, e.g. 0788 123 456 or +250788123456."
 msgstr ""
 "Saisissez un numéro de mobile valide, par ex. 0788 123 456 ou +250788123456."
 
+msgid "Add the receipt to the expense itself, not to its reversal."
+msgstr "Ajoutez le reçu à la dépense elle-même, pas à sa contrepassation."
+
+#, python-format
+msgid "Add at most %(count)s photos here."
+msgstr "Ajoutez au plus %(count)s photos ici."
+
+msgid "Choose a unit of this building."
+msgstr "Choisissez un logement ou local de ce bâtiment."
+
 msgid "A reversal cannot be reversed. Record a new entry instead."
 msgstr ""
 "Une contrepassation ne peut pas être contrepassée. Enregistrez plutôt une "
 "nouvelle écriture."
+
+msgid "Enter a date as YYYY-MM-DD."
+msgstr "Saisissez une date au format AAAA-MM-JJ."
 
 msgid "This row could not be saved. Check it and try again."
 msgstr "Cette ligne n'a pas pu être enregistrée. Vérifiez-la et réessayez."
@@ -220,10 +233,6 @@ msgstr "Vous ne pouvez pas faire cela sur cette réparation."
 
 msgid "This repair is finished: its photos can no longer change."
 msgstr "Cette réparation est terminée : ses photos ne peuvent plus changer."
-
-#, python-format
-msgid "Add at most %(count)s photos here."
-msgstr "Ajoutez au plus %(count)s photos ici."
 
 msgid "Say why."
 msgstr "Indiquez pourquoi."
@@ -451,6 +460,140 @@ msgstr "Ce lieu a des tâches. Archivez-le plutôt."
 msgid "A place can have at most %(count)s photos."
 msgstr "Un lieu peut avoir au plus %(count)s photos."
 
+msgid "Choose one of your buildings."
+msgstr "Choisissez l'un de vos bâtiments."
+
+msgid "The end comes before the start."
+msgstr "La fin est avant le début."
+
+msgid "Choose a period of one year at most."
+msgstr "Choisissez une période d'un an au plus."
+
+msgid "Rent"
+msgstr "Loyer"
+
+msgid "Service charges"
+msgstr "Charges de service"
+
+msgid "Utilities"
+msgstr "Eau et électricité"
+
+msgid "Late fees"
+msgstr "Pénalités de retard"
+
+msgid "Other charges"
+msgstr "Autres montants à payer"
+
+msgid "Deposit deductions kept"
+msgstr "Retenues sur caution conservées"
+
+msgid "Repairs"
+msgstr "Réparations"
+
+msgid "Staff wages"
+msgstr "Salaires du personnel"
+
+msgid "Cleaning"
+msgstr "Nettoyage"
+
+msgid "Security"
+msgstr "Sécurité"
+
+msgid "Insurance"
+msgstr "Assurance"
+
+msgid "Taxes and fees"
+msgstr "Impôts et frais"
+
+msgid "Other costs"
+msgstr "Autres dépenses"
+
+msgid "All buildings"
+msgstr "Tous les bâtiments"
+
+#, python-format
+msgid "Statement for %(start)s to %(end)s"
+msgstr "Relevé du %(start)s au %(end)s"
+
+#, python-format
+msgid "Amounts in %(currency)s. Made on %(day)s."
+msgstr "Montants en %(currency)s. Établi le %(day)s."
+
+msgid "Tenants"
+msgstr "Locataires"
+
+msgid "Nothing was owed or paid in this period."
+msgstr "Rien n'était dû ni payé pendant cette période."
+
+msgid "All tenants"
+msgstr "Tous les locataires"
+
+msgid "Place"
+msgstr "Lieu"
+
+msgid "Tenant"
+msgstr "Locataire"
+
+msgid "Owed at the start"
+msgstr "Dû au début"
+
+msgid "Invoiced"
+msgstr "Facturé"
+
+msgid "Paid"
+msgstr "Payé"
+
+msgid "Owed at the end"
+msgstr "Dû à la fin"
+
+msgid "Deposits held at the end"
+msgstr "Cautions détenues à la fin"
+
+msgid "Income and expenses"
+msgstr "Revenus et dépenses"
+
+msgid "Income charged"
+msgstr "Revenus facturés"
+
+msgid "Paid out"
+msgstr "Dépensé"
+
+msgid "Money received from tenants"
+msgstr "Argent reçu des locataires"
+
+msgid "Net: money received less money paid out"
+msgstr "Net : argent reçu moins argent dépensé"
+
+msgid ""
+"Charges count on the day they were issued, less credits and reversals. "
+"Opening balances (owed before the platform) are not income; deposits are "
+"held, not earned, and only the deductions kept count as income."
+msgstr "Les montants à payer comptent le jour de leur émission, moins les jours rendus et les contrepassations. Les montants dus auparavant (avant la plateforme) ne sont pas des revenus ; les cautions sont détenues, pas gagnées, et seules les retenues conservées comptent comme revenus."
+
+msgid "Money paid out"
+msgstr "Argent dépensé"
+
+msgid "Nothing was paid out in this period."
+msgstr "Rien n'a été dépensé pendant cette période."
+
+#, python-format
+msgid "%(category)s (reversal)"
+msgstr "%(category)s (contrepassation)"
+
+msgid "Category"
+msgstr "Catégorie"
+
+msgid "Paid to"
+msgstr "Payé à"
+
+msgid "Statement"
+msgstr "Relevé"
+
+msgid ""
+"This statement is made from the records kept by the landlord. It is not a "
+"tax document."
+msgstr "Ce relevé est établi à partir des enregistrements tenus par le bailleur. Ce n'est pas un document fiscal."
+
 msgid "This change cannot be made offline."
 msgstr "Cette modification ne peut pas être faite hors ligne."
 
@@ -482,7 +625,8 @@ msgid "Add a photo of the work first."
 msgstr "Ajoutez d'abord une photo du travail."
 
 msgid "This task has moved on since. Open it again to see where it stands."
-msgstr "Cette tâche a évolué depuis. Ouvrez-la à nouveau pour voir où elle en est."
+msgstr ""
+"Cette tâche a évolué depuis. Ouvrez-la à nouveau pour voir où elle en est."
 
 #, python-format
 msgid "This amount must be in %(currency)s."

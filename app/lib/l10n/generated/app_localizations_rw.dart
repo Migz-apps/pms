@@ -2750,7 +2750,7 @@ class AppLocalizationsRw extends AppLocalizations {
   }
 
   @override
-  String get notifExpenseRecorded => 'Ikiguzi cyo gusana cyanditswe';
+  String get notifExpenseRecorded => 'Ikiguzi cyanditswe';
 
   @override
   String notifExpenseRecordedText(
@@ -3098,4 +3098,210 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get myInvitationDecline => 'Hakana';
+
+  @override
+  String get navExpenses => 'Ibyasohotse';
+
+  @override
+  String get allBuildings => 'Inyubako zose';
+
+  @override
+  String get allCategories => 'Ibyiciro byose';
+
+  @override
+  String get periodLabel => 'Igihe';
+
+  @override
+  String get periodThisMonth => 'Uku kwezi';
+
+  @override
+  String get periodLastMonth => 'Ukwezi gushize';
+
+  @override
+  String get periodLastThreeMonths => 'Amezi 3 ashize';
+
+  @override
+  String get periodThisYear => 'Uyu mwaka';
+
+  @override
+  String get periodChoose => 'Hitamo amatariki';
+
+  @override
+  String get periodTooLong => 'Hitamo igihe kitarenze umwaka umwe.';
+
+  @override
+  String get unitLet => 'Gikodeshwa';
+
+  @override
+  String get dashboardDueThisMonth => 'Ibyishyurwa uku kwezi';
+
+  @override
+  String dashboardPaidOf(String amount) {
+    return '$amount byamaze kwishyurwa';
+  }
+
+  @override
+  String dashboardReceived(String amount) {
+    return 'Byakiriwe uku kwezi: $amount';
+  }
+
+  @override
+  String get dashboardOccupancy => 'Ibice bikodeshwa';
+
+  @override
+  String dashboardLetOf(int let, int total) {
+    return '$let kuri $total';
+  }
+
+  @override
+  String get dashboardNoBuildings => 'Nta nyubako uragira';
+
+  @override
+  String get dashboardNoBuildingsText =>
+      'Ongeraho inyubako zawe muri Imitungo kugira ngo urebe hano ubukode n\'ibice byawe.';
+
+  @override
+  String get dashboardNothingNeedsAttention => 'Nta kintu gikeneye kwitabwaho';
+
+  @override
+  String attentionRepairUnassigned(String urgency) {
+    return '$urgency · nta wuhawe aka kazi';
+  }
+
+  @override
+  String attentionTaskOverdue(int days, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Byatinze iminsi $days',
+      one: 'Byatinze umunsi 1',
+    );
+    return '$_temp0, byari biteganyijwe ku ya $date';
+  }
+
+  @override
+  String get attentionJoinRequest => 'Arasaba kuba umupangayi';
+
+  @override
+  String get moneyPaidOutThisMonth => 'Ayasohotse uku kwezi';
+
+  @override
+  String get moneyPaidOutInAll => 'Ibyasohotse byose hamwe';
+
+  @override
+  String get seeExpenses => 'Reba ibyasohotse';
+
+  @override
+  String get recordExpense => 'Andika ikiguzi';
+
+  @override
+  String get expenseCategory => 'Icyiciro';
+
+  @override
+  String get expenseCategoryNeeded => 'Hitamo icyiciro.';
+
+  @override
+  String get expenseCategoryRepairs => 'Gusana';
+
+  @override
+  String get expenseCategoryStaff => 'Imishahara y\'abakozi';
+
+  @override
+  String get expenseCategoryCleaning => 'Isuku';
+
+  @override
+  String get expenseCategorySecurity => 'Umutekano';
+
+  @override
+  String get expenseCategoryUtilities => 'Amazi n\'amashanyarazi';
+
+  @override
+  String get expenseCategoryInsurance => 'Ubwishingizi';
+
+  @override
+  String get expenseCategoryTaxesAndFees => 'Imisoro n\'amahoro';
+
+  @override
+  String get expenseCategoryOther => 'Ibindi';
+
+  @override
+  String get expenseBuilding => 'Inyubako';
+
+  @override
+  String get expenseUnit => 'Igice';
+
+  @override
+  String get expenseWholeBuilding => 'Inyubako yose';
+
+  @override
+  String get expenseDetails => 'Ibisobanuro';
+
+  @override
+  String get expensePaidTo => 'Yishyuwe';
+
+  @override
+  String get expenseNote => 'Icyitonderwa';
+
+  @override
+  String get expenseSeeRepair => 'Reba igikorwa cyo gusana';
+
+  @override
+  String get expenseReceiptPhotos => 'Amafoto y\'inyemezabwishyu';
+
+  @override
+  String get expenseNoReceipt => 'Nta foto y\'inyemezabwishyu.';
+
+  @override
+  String get expenseGone => 'Iki kiguzi ntikikiri hano.';
+
+  @override
+  String get noExpensesYet => 'Nta kiguzi kiranditswe';
+
+  @override
+  String get noExpensesYetText =>
+      'Andika ibyo wishyura ku nyubako zawe: gusana, imishahara, isuku n\'ibindi.';
+
+  @override
+  String get noExpensesFound => 'Nta kiguzi kuri aya mahitamo';
+
+  @override
+  String get reportCharged => 'Byasabwe kwishyurwa';
+
+  @override
+  String get reportChargedTotal => 'Inyungu zasabwe kwishyurwa';
+
+  @override
+  String get reportChargedNote =>
+      'Amafaranga abarwa ku munsi yasabweho, hakuwemo iminsi isubijwe n\'ibyaseswe. Ingwate zirabikwa, si inyungu: ibyakuwe ku ngwate bigumishijwe ni byo byonyine bibarwa. Ibyari bisanzwe bibereyemo ntibibarwa.';
+
+  @override
+  String get reportDepositDeductions => 'Ibyakuwe ku ngwate bigumishijwe';
+
+  @override
+  String get reportMoneyInOut => 'Ayinjiye n\'ayasohotse';
+
+  @override
+  String get reportReceived => 'Byakiriwe ku bapangayi';
+
+  @override
+  String get reportPaidOut => 'Ayasohotse';
+
+  @override
+  String get reportNet => 'Ayinjiye ukuyemo ayasohotse';
+
+  @override
+  String get reportNothing => 'Nta byasabwe kwishyurwa muri iki gihe.';
+
+  @override
+  String get statementTitle => 'Raporo y\'imari';
+
+  @override
+  String get statementText =>
+      'Igihe n\'inyubako bimwe muri PDF: umwenda wa buri mupangayi, inyungu, ayasohotse n\'igisigaye.';
+
+  @override
+  String get statementOpen => 'Fungura raporo';
+
+  @override
+  String get statementShare => 'Sangiza';
 }

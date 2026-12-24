@@ -4607,7 +4607,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifExpenseRecorded.
   ///
   /// In en, this message translates to:
-  /// **'Repair cost recorded'**
+  /// **'Cost recorded'**
   String get notifExpenseRecorded;
 
   /// No description provided for @notifExpenseRecordedText.
@@ -5167,6 +5167,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Decline'**
   String get myInvitationDecline;
+
+  /// No description provided for @navExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get navExpenses;
+
+  /// No description provided for @allBuildings.
+  ///
+  /// In en, this message translates to:
+  /// **'All buildings'**
+  String get allBuildings;
+
+  /// No description provided for @allCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get allCategories;
+
+  /// No description provided for @periodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get periodLabel;
+
+  /// No description provided for @periodThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get periodThisMonth;
+
+  /// No description provided for @periodLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get periodLastMonth;
+
+  /// No description provided for @periodLastThreeMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 3 months'**
+  String get periodLastThreeMonths;
+
+  /// No description provided for @periodThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'This year'**
+  String get periodThisYear;
+
+  /// No description provided for @periodChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose dates'**
+  String get periodChoose;
+
+  /// No description provided for @periodTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a period of one year at most.'**
+  String get periodTooLong;
+
+  /// No description provided for @unitLet.
+  ///
+  /// In en, this message translates to:
+  /// **'Let'**
+  String get unitLet;
+
+  /// No description provided for @dashboardDueThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Due this month'**
+  String get dashboardDueThisMonth;
+
+  /// No description provided for @dashboardPaidOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of it paid'**
+  String dashboardPaidOf(String amount);
+
+  /// No description provided for @dashboardReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received this month: {amount}'**
+  String dashboardReceived(String amount);
+
+  /// No description provided for @dashboardOccupancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Units let'**
+  String get dashboardOccupancy;
+
+  /// No description provided for @dashboardLetOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{let} of {total}'**
+  String dashboardLetOf(int let, int total);
+
+  /// No description provided for @dashboardNoBuildings.
+  ///
+  /// In en, this message translates to:
+  /// **'No buildings yet'**
+  String get dashboardNoBuildings;
+
+  /// No description provided for @dashboardNoBuildingsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your buildings in Properties to see your rent and units here.'**
+  String get dashboardNoBuildingsText;
+
+  /// No description provided for @dashboardNothingNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing needs your attention'**
+  String get dashboardNothingNeedsAttention;
+
+  /// No description provided for @attentionRepairUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'{urgency} · nobody assigned yet'**
+  String attentionRepairUnassigned(String urgency);
+
+  /// No description provided for @attentionTaskOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day overdue} other{{days} days overdue}}, due {date}'**
+  String attentionTaskOverdue(int days, String date);
+
+  /// No description provided for @attentionJoinRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks to join as a tenant'**
+  String get attentionJoinRequest;
+
+  /// No description provided for @moneyPaidOutThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid out this month'**
+  String get moneyPaidOutThisMonth;
+
+  /// No description provided for @moneyPaidOutInAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses in all'**
+  String get moneyPaidOutInAll;
+
+  /// No description provided for @seeExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'See expenses'**
+  String get seeExpenses;
+
+  /// No description provided for @recordExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Record expense'**
+  String get recordExpense;
+
+  /// No description provided for @expenseCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get expenseCategory;
+
+  /// No description provided for @expenseCategoryNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category.'**
+  String get expenseCategoryNeeded;
+
+  /// No description provided for @expenseCategoryRepairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Repairs'**
+  String get expenseCategoryRepairs;
+
+  /// No description provided for @expenseCategoryStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff wages'**
+  String get expenseCategoryStaff;
+
+  /// No description provided for @expenseCategoryCleaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaning'**
+  String get expenseCategoryCleaning;
+
+  /// No description provided for @expenseCategorySecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get expenseCategorySecurity;
+
+  /// No description provided for @expenseCategoryUtilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities'**
+  String get expenseCategoryUtilities;
+
+  /// No description provided for @expenseCategoryInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance'**
+  String get expenseCategoryInsurance;
+
+  /// No description provided for @expenseCategoryTaxesAndFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Taxes and fees'**
+  String get expenseCategoryTaxesAndFees;
+
+  /// No description provided for @expenseCategoryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get expenseCategoryOther;
+
+  /// No description provided for @expenseBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Building'**
+  String get expenseBuilding;
+
+  /// No description provided for @expenseUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get expenseUnit;
+
+  /// No description provided for @expenseWholeBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole building'**
+  String get expenseWholeBuilding;
+
+  /// No description provided for @expenseDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get expenseDetails;
+
+  /// No description provided for @expensePaidTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid to'**
+  String get expensePaidTo;
+
+  /// No description provided for @expenseNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get expenseNote;
+
+  /// No description provided for @expenseSeeRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'See the repair'**
+  String get expenseSeeRepair;
+
+  /// No description provided for @expenseReceiptPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt photos'**
+  String get expenseReceiptPhotos;
+
+  /// No description provided for @expenseNoReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo of the receipt.'**
+  String get expenseNoReceipt;
+
+  /// No description provided for @expenseGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This expense is no longer here.'**
+  String get expenseGone;
+
+  /// No description provided for @noExpensesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses yet'**
+  String get noExpensesYet;
+
+  /// No description provided for @noExpensesYetText.
+  ///
+  /// In en, this message translates to:
+  /// **'Record what you pay for your buildings: repairs, wages, cleaning and more.'**
+  String get noExpensesYetText;
+
+  /// No description provided for @noExpensesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses for this choice'**
+  String get noExpensesFound;
+
+  /// No description provided for @reportCharged.
+  ///
+  /// In en, this message translates to:
+  /// **'Charged'**
+  String get reportCharged;
+
+  /// No description provided for @reportChargedTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Income charged'**
+  String get reportChargedTotal;
+
+  /// No description provided for @reportChargedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Charges count on the day they were issued, less credits and reversals. Deposits are held, not earned: only deductions kept count. Amounts owed before the app are left out.'**
+  String get reportChargedNote;
+
+  /// No description provided for @reportDepositDeductions.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit deductions kept'**
+  String get reportDepositDeductions;
+
+  /// No description provided for @reportMoneyInOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Money in and out'**
+  String get reportMoneyInOut;
+
+  /// No description provided for @reportReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received from tenants'**
+  String get reportReceived;
+
+  /// No description provided for @reportPaidOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid out'**
+  String get reportPaidOut;
+
+  /// No description provided for @reportNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Received less paid out'**
+  String get reportNet;
+
+  /// No description provided for @reportNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing charged in this period.'**
+  String get reportNothing;
+
+  /// No description provided for @statementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement'**
+  String get statementTitle;
+
+  /// No description provided for @statementText.
+  ///
+  /// In en, this message translates to:
+  /// **'The same period and building as a PDF: each tenant\'s balance, the income, the money paid out and the net.'**
+  String get statementText;
+
+  /// No description provided for @statementOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the statement'**
+  String get statementOpen;
+
+  /// No description provided for @statementShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get statementShare;
 }
 
 class _AppLocalizationsDelegate

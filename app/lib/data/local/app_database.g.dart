@@ -13131,6 +13131,478 @@ class ExpensesCompanion extends UpdateCompanion<LocalExpense> {
   }
 }
 
+class $ExpensePhotosTable extends ExpensePhotos
+    with TableInfo<$ExpensePhotosTable, LocalExpensePhoto> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExpensePhotosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _organisationIdMeta = const VerificationMeta(
+    'organisationId',
+  );
+  @override
+  late final GeneratedColumn<String> organisationId = GeneratedColumn<String>(
+    'organisation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _expenseIdMeta = const VerificationMeta(
+    'expenseId',
+  );
+  @override
+  late final GeneratedColumn<String> expenseId = GeneratedColumn<String>(
+    'expense_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _widthMeta = const VerificationMeta('width');
+  @override
+  late final GeneratedColumn<int> width = GeneratedColumn<int>(
+    'width',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _heightMeta = const VerificationMeta('height');
+  @override
+  late final GeneratedColumn<int> height = GeneratedColumn<int>(
+    'height',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _uploadedByIdMeta = const VerificationMeta(
+    'uploadedById',
+  );
+  @override
+  late final GeneratedColumn<String> uploadedById = GeneratedColumn<String>(
+    'uploaded_by_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    organisationId,
+    expenseId,
+    width,
+    height,
+    position,
+    uploadedById,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'expense_photos';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalExpensePhoto> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('organisation_id')) {
+      context.handle(
+        _organisationIdMeta,
+        organisationId.isAcceptableOrUnknown(
+          data['organisation_id']!,
+          _organisationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_organisationIdMeta);
+    }
+    if (data.containsKey('expense_id')) {
+      context.handle(
+        _expenseIdMeta,
+        expenseId.isAcceptableOrUnknown(data['expense_id']!, _expenseIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_expenseIdMeta);
+    }
+    if (data.containsKey('width')) {
+      context.handle(
+        _widthMeta,
+        width.isAcceptableOrUnknown(data['width']!, _widthMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_widthMeta);
+    }
+    if (data.containsKey('height')) {
+      context.handle(
+        _heightMeta,
+        height.isAcceptableOrUnknown(data['height']!, _heightMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_heightMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('uploaded_by_id')) {
+      context.handle(
+        _uploadedByIdMeta,
+        uploadedById.isAcceptableOrUnknown(
+          data['uploaded_by_id']!,
+          _uploadedByIdMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalExpensePhoto map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalExpensePhoto(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      organisationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}organisation_id'],
+      )!,
+      expenseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}expense_id'],
+      )!,
+      width: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}width'],
+      )!,
+      height: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}height'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      uploadedById: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uploaded_by_id'],
+      ),
+    );
+  }
+
+  @override
+  $ExpensePhotosTable createAlias(String alias) {
+    return $ExpensePhotosTable(attachedDatabase, alias);
+  }
+}
+
+class LocalExpensePhoto extends DataClass
+    implements Insertable<LocalExpensePhoto> {
+  final String id;
+  final String organisationId;
+  final String expenseId;
+  final int width;
+  final int height;
+  final int position;
+  final String? uploadedById;
+  const LocalExpensePhoto({
+    required this.id,
+    required this.organisationId,
+    required this.expenseId,
+    required this.width,
+    required this.height,
+    required this.position,
+    this.uploadedById,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['organisation_id'] = Variable<String>(organisationId);
+    map['expense_id'] = Variable<String>(expenseId);
+    map['width'] = Variable<int>(width);
+    map['height'] = Variable<int>(height);
+    map['position'] = Variable<int>(position);
+    if (!nullToAbsent || uploadedById != null) {
+      map['uploaded_by_id'] = Variable<String>(uploadedById);
+    }
+    return map;
+  }
+
+  ExpensePhotosCompanion toCompanion(bool nullToAbsent) {
+    return ExpensePhotosCompanion(
+      id: Value(id),
+      organisationId: Value(organisationId),
+      expenseId: Value(expenseId),
+      width: Value(width),
+      height: Value(height),
+      position: Value(position),
+      uploadedById: uploadedById == null && nullToAbsent
+          ? const Value.absent()
+          : Value(uploadedById),
+    );
+  }
+
+  factory LocalExpensePhoto.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalExpensePhoto(
+      id: serializer.fromJson<String>(json['id']),
+      organisationId: serializer.fromJson<String>(json['organisationId']),
+      expenseId: serializer.fromJson<String>(json['expenseId']),
+      width: serializer.fromJson<int>(json['width']),
+      height: serializer.fromJson<int>(json['height']),
+      position: serializer.fromJson<int>(json['position']),
+      uploadedById: serializer.fromJson<String?>(json['uploadedById']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'organisationId': serializer.toJson<String>(organisationId),
+      'expenseId': serializer.toJson<String>(expenseId),
+      'width': serializer.toJson<int>(width),
+      'height': serializer.toJson<int>(height),
+      'position': serializer.toJson<int>(position),
+      'uploadedById': serializer.toJson<String?>(uploadedById),
+    };
+  }
+
+  LocalExpensePhoto copyWith({
+    String? id,
+    String? organisationId,
+    String? expenseId,
+    int? width,
+    int? height,
+    int? position,
+    Value<String?> uploadedById = const Value.absent(),
+  }) => LocalExpensePhoto(
+    id: id ?? this.id,
+    organisationId: organisationId ?? this.organisationId,
+    expenseId: expenseId ?? this.expenseId,
+    width: width ?? this.width,
+    height: height ?? this.height,
+    position: position ?? this.position,
+    uploadedById: uploadedById.present ? uploadedById.value : this.uploadedById,
+  );
+  LocalExpensePhoto copyWithCompanion(ExpensePhotosCompanion data) {
+    return LocalExpensePhoto(
+      id: data.id.present ? data.id.value : this.id,
+      organisationId: data.organisationId.present
+          ? data.organisationId.value
+          : this.organisationId,
+      expenseId: data.expenseId.present ? data.expenseId.value : this.expenseId,
+      width: data.width.present ? data.width.value : this.width,
+      height: data.height.present ? data.height.value : this.height,
+      position: data.position.present ? data.position.value : this.position,
+      uploadedById: data.uploadedById.present
+          ? data.uploadedById.value
+          : this.uploadedById,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalExpensePhoto(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('expenseId: $expenseId, ')
+          ..write('width: $width, ')
+          ..write('height: $height, ')
+          ..write('position: $position, ')
+          ..write('uploadedById: $uploadedById')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    organisationId,
+    expenseId,
+    width,
+    height,
+    position,
+    uploadedById,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalExpensePhoto &&
+          other.id == this.id &&
+          other.organisationId == this.organisationId &&
+          other.expenseId == this.expenseId &&
+          other.width == this.width &&
+          other.height == this.height &&
+          other.position == this.position &&
+          other.uploadedById == this.uploadedById);
+}
+
+class ExpensePhotosCompanion extends UpdateCompanion<LocalExpensePhoto> {
+  final Value<String> id;
+  final Value<String> organisationId;
+  final Value<String> expenseId;
+  final Value<int> width;
+  final Value<int> height;
+  final Value<int> position;
+  final Value<String?> uploadedById;
+  final Value<int> rowid;
+  const ExpensePhotosCompanion({
+    this.id = const Value.absent(),
+    this.organisationId = const Value.absent(),
+    this.expenseId = const Value.absent(),
+    this.width = const Value.absent(),
+    this.height = const Value.absent(),
+    this.position = const Value.absent(),
+    this.uploadedById = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExpensePhotosCompanion.insert({
+    required String id,
+    required String organisationId,
+    required String expenseId,
+    required int width,
+    required int height,
+    required int position,
+    this.uploadedById = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       organisationId = Value(organisationId),
+       expenseId = Value(expenseId),
+       width = Value(width),
+       height = Value(height),
+       position = Value(position);
+  static Insertable<LocalExpensePhoto> custom({
+    Expression<String>? id,
+    Expression<String>? organisationId,
+    Expression<String>? expenseId,
+    Expression<int>? width,
+    Expression<int>? height,
+    Expression<int>? position,
+    Expression<String>? uploadedById,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (organisationId != null) 'organisation_id': organisationId,
+      if (expenseId != null) 'expense_id': expenseId,
+      if (width != null) 'width': width,
+      if (height != null) 'height': height,
+      if (position != null) 'position': position,
+      if (uploadedById != null) 'uploaded_by_id': uploadedById,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExpensePhotosCompanion copyWith({
+    Value<String>? id,
+    Value<String>? organisationId,
+    Value<String>? expenseId,
+    Value<int>? width,
+    Value<int>? height,
+    Value<int>? position,
+    Value<String?>? uploadedById,
+    Value<int>? rowid,
+  }) {
+    return ExpensePhotosCompanion(
+      id: id ?? this.id,
+      organisationId: organisationId ?? this.organisationId,
+      expenseId: expenseId ?? this.expenseId,
+      width: width ?? this.width,
+      height: height ?? this.height,
+      position: position ?? this.position,
+      uploadedById: uploadedById ?? this.uploadedById,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (organisationId.present) {
+      map['organisation_id'] = Variable<String>(organisationId.value);
+    }
+    if (expenseId.present) {
+      map['expense_id'] = Variable<String>(expenseId.value);
+    }
+    if (width.present) {
+      map['width'] = Variable<int>(width.value);
+    }
+    if (height.present) {
+      map['height'] = Variable<int>(height.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (uploadedById.present) {
+      map['uploaded_by_id'] = Variable<String>(uploadedById.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExpensePhotosCompanion(')
+          ..write('id: $id, ')
+          ..write('organisationId: $organisationId, ')
+          ..write('expenseId: $expenseId, ')
+          ..write('width: $width, ')
+          ..write('height: $height, ')
+          ..write('position: $position, ')
+          ..write('uploadedById: $uploadedById, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $TasksTable extends Tasks with TableInfo<$TasksTable, LocalTask> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -16707,6 +17179,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $RepairUpdatesTable repairUpdates = $RepairUpdatesTable(this);
   late final $RepairPhotosTable repairPhotos = $RepairPhotosTable(this);
   late final $ExpensesTable expenses = $ExpensesTable(this);
+  late final $ExpensePhotosTable expensePhotos = $ExpensePhotosTable(this);
   late final $TasksTable tasks = $TasksTable(this);
   late final $TaskUpdatesTable taskUpdates = $TaskUpdatesTable(this);
   late final $TaskPhotosTable taskPhotos = $TaskPhotosTable(this);
@@ -16741,6 +17214,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     repairUpdates,
     repairPhotos,
     expenses,
+    expensePhotos,
     tasks,
     taskUpdates,
     taskPhotos,
@@ -23305,6 +23779,261 @@ typedef $$ExpensesTableProcessedTableManager =
       LocalExpense,
       PrefetchHooks Function()
     >;
+typedef $$ExpensePhotosTableCreateCompanionBuilder =
+    ExpensePhotosCompanion Function({
+      required String id,
+      required String organisationId,
+      required String expenseId,
+      required int width,
+      required int height,
+      required int position,
+      Value<String?> uploadedById,
+      Value<int> rowid,
+    });
+typedef $$ExpensePhotosTableUpdateCompanionBuilder =
+    ExpensePhotosCompanion Function({
+      Value<String> id,
+      Value<String> organisationId,
+      Value<String> expenseId,
+      Value<int> width,
+      Value<int> height,
+      Value<int> position,
+      Value<String?> uploadedById,
+      Value<int> rowid,
+    });
+
+class $$ExpensePhotosTableFilterComposer
+    extends Composer<_$AppDatabase, $ExpensePhotosTable> {
+  $$ExpensePhotosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get expenseId => $composableBuilder(
+    column: $table.expenseId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get width => $composableBuilder(
+    column: $table.width,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get height => $composableBuilder(
+    column: $table.height,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uploadedById => $composableBuilder(
+    column: $table.uploadedById,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ExpensePhotosTableOrderingComposer
+    extends Composer<_$AppDatabase, $ExpensePhotosTable> {
+  $$ExpensePhotosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get expenseId => $composableBuilder(
+    column: $table.expenseId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get width => $composableBuilder(
+    column: $table.width,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get height => $composableBuilder(
+    column: $table.height,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get uploadedById => $composableBuilder(
+    column: $table.uploadedById,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ExpensePhotosTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ExpensePhotosTable> {
+  $$ExpensePhotosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get organisationId => $composableBuilder(
+    column: $table.organisationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get expenseId =>
+      $composableBuilder(column: $table.expenseId, builder: (column) => column);
+
+  GeneratedColumn<int> get width =>
+      $composableBuilder(column: $table.width, builder: (column) => column);
+
+  GeneratedColumn<int> get height =>
+      $composableBuilder(column: $table.height, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<String> get uploadedById => $composableBuilder(
+    column: $table.uploadedById,
+    builder: (column) => column,
+  );
+}
+
+class $$ExpensePhotosTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ExpensePhotosTable,
+          LocalExpensePhoto,
+          $$ExpensePhotosTableFilterComposer,
+          $$ExpensePhotosTableOrderingComposer,
+          $$ExpensePhotosTableAnnotationComposer,
+          $$ExpensePhotosTableCreateCompanionBuilder,
+          $$ExpensePhotosTableUpdateCompanionBuilder,
+          (
+            LocalExpensePhoto,
+            BaseReferences<
+              _$AppDatabase,
+              $ExpensePhotosTable,
+              LocalExpensePhoto
+            >,
+          ),
+          LocalExpensePhoto,
+          PrefetchHooks Function()
+        > {
+  $$ExpensePhotosTableTableManager(_$AppDatabase db, $ExpensePhotosTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExpensePhotosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ExpensePhotosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ExpensePhotosTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> organisationId = const Value.absent(),
+                Value<String> expenseId = const Value.absent(),
+                Value<int> width = const Value.absent(),
+                Value<int> height = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<String?> uploadedById = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExpensePhotosCompanion(
+                id: id,
+                organisationId: organisationId,
+                expenseId: expenseId,
+                width: width,
+                height: height,
+                position: position,
+                uploadedById: uploadedById,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String organisationId,
+                required String expenseId,
+                required int width,
+                required int height,
+                required int position,
+                Value<String?> uploadedById = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExpensePhotosCompanion.insert(
+                id: id,
+                organisationId: organisationId,
+                expenseId: expenseId,
+                width: width,
+                height: height,
+                position: position,
+                uploadedById: uploadedById,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ExpensePhotosTable, LocalExpensePhoto>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ExpensePhotosTable,
+                    LocalExpensePhoto
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ExpensePhotosTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ExpensePhotosTable,
+      LocalExpensePhoto,
+      $$ExpensePhotosTableFilterComposer,
+      $$ExpensePhotosTableOrderingComposer,
+      $$ExpensePhotosTableAnnotationComposer,
+      $$ExpensePhotosTableCreateCompanionBuilder,
+      $$ExpensePhotosTableUpdateCompanionBuilder,
+      (
+        LocalExpensePhoto,
+        BaseReferences<_$AppDatabase, $ExpensePhotosTable, LocalExpensePhoto>,
+      ),
+      LocalExpensePhoto,
+      PrefetchHooks Function()
+    >;
 typedef $$TasksTableCreateCompanionBuilder = TasksCompanion Function({
   required String id,
   required String organisationId,
@@ -25201,6 +25930,8 @@ class $AppDatabaseManager {
       $$RepairPhotosTableTableManager(_db, _db.repairPhotos);
   $$ExpensesTableTableManager get expenses =>
       $$ExpensesTableTableManager(_db, _db.expenses);
+  $$ExpensePhotosTableTableManager get expensePhotos =>
+      $$ExpensePhotosTableTableManager(_db, _db.expensePhotos);
   $$TasksTableTableManager get tasks =>
       $$TasksTableTableManager(_db, _db.tasks);
   $$TaskUpdatesTableTableManager get taskUpdates =>

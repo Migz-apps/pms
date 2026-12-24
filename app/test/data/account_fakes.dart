@@ -9,6 +9,7 @@ import 'package:pms/data/services/session.dart';
 import 'package:pms/data/services/settings_store.dart';
 import 'package:pms/data/services/sync_api.dart' show syncApiProvider;
 import 'package:pms/ui/core/shell/portal.dart';
+import 'package:pms/ui/properties/property_providers.dart';
 
 import 'sync/fakes.dart';
 
@@ -217,4 +218,7 @@ List<Override> accountOverrides({
   // (test/ui/notifications covers it).
   inboxProvider.overrideWith((ref) => Stream.value(const [])),
   unreadCountProvider.overrideWith((ref) => Stream.value(0)),
+  // The landlord's Home reads the database from its buildings on; with none
+  // it shows its empty state (test/ui/dashboard covers it).
+  buildingsProvider.overrideWith((ref, id) => Stream.value(const [])),
 ];

@@ -36,6 +36,7 @@ VoidCallback? targetOf(
     (_, 'repair_requests') => () => context.go('/repairs/$id'),
     (Portal.staff, 'tasks') => () => context.go('/work/tasks/$id'),
     (Portal.landlord, 'tasks') => () => context.go('/tasks/$id'),
+    (Portal.landlord, 'expenses') => () => context.go('/expenses/$id'),
     _ => null,
   };
 }

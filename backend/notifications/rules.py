@@ -125,7 +125,8 @@ def _expense(event, expense, others):
         "paid_on": expense.paid_on,
         "method": expense.method,
         "category": expense.category,
-        "place": repair_place_of(expense),
+        # Empty for a cost of every building.
+        "place": "" if expense.building_id is None else repair_place_of(expense),
         "organisation_name": expense.organisation.name,
     }
     if expense.repair_id is not None:
@@ -137,7 +138,8 @@ def _expense(event, expense, others):
     target = (
         ("repair_requests", expense.repair_id)
         if expense.repair_id is not None
-        else ("expenses", expense.pk)
+        # A reversal leads to the expense it undoes, where both show.
+        else ("expenses", expense.reverses_id or expense.pk)
     )
     notify(
         others,

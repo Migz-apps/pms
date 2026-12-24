@@ -33,7 +33,7 @@ def add():
         ("Unit types", "Apartment, house, room, office, shop, market stall, warehouse, parking space. Each type has its own fields.", "Landlords", "Available"),
         ("Location", "A street address or well-known building name, a pin on the map (from the phone's position, a search, or coordinates pasted from Google Maps), and a landmark description. Opens in Google Maps.", "Landlords", "Available"),
         ("Photos", "Optional photos, compressed automatically to save data, with the phone's location data removed.", "Landlords", "Available"),
-        ("Building status grid", "Each unit shown as a tile marked paid, partly paid, late or vacant.", "Landlords, managers", "Phase 1"),
+        ("Building status grid", "Each unit shown as a tile marked paid, partly paid, late or vacant; staff see which units are let.", "Landlords, managers", "Available"),
     ])
 
     h2("6.3 Tenants and onboarding")
@@ -112,15 +112,15 @@ def add():
 
     h2("6.11 Dashboards and reports")
     features([
-        ("Landlord dashboard", "Collected this month, expected, arrears, occupancy and items needing attention.", "Landlords", "Phase 1"),
-        ("Owner statements", "Monthly statement per owner and building, as PDF.", "Landlords, owners abroad", "Phase 1"),
-        ("Income and expenses", "Income against costs per building and period.", "Landlords", "Phase 1"),
+        ("Landlord dashboard", "Due this month and how much of it is paid, money received, arrears, units let and items needing attention, also without a connection.", "Landlords", "Available"),
+        ("Owner statements", "Statement per building or for all buildings, for this month, last month, the last 3 months, this year or chosen dates, as PDF: each tenant's balance, the income, the money paid out and the net.", "Landlords, owners abroad", "Available"),
+        ("Income and expenses", "Income against costs per building and period, proven from the ledger.", "Landlords", "Available"),
         ("Exports", "Export data to spreadsheet.", "Landlords, organisations", "Phase 2"),
     ])
 
     h2("6.12 Accounting and tax")
     features([
-        ("Expense tracking", "Record repairs, staff, cleaning and other costs with receipts.", "Landlords", "Phase 1"),
+        ("Expense tracking", "Record repairs, staff wages, cleaning, security, utilities, insurance, taxes and other costs for a building, a unit or every building, with photos of the receipts, also without a connection.", "Landlords", "Available"),
         ("Annual rental income summary", "A yearly summary to help landlords file their rental income tax.", "Landlords", "Phase 2"),
         ("VAT on commercial charges", "VAT added where it applies, for VAT-registered landlords.", "Commercial landlords", "Phase 2"),
         ("Electronic invoicing", "Connection to national electronic invoicing systems where required (for example EBM in Rwanda).", "Commercial landlords", "Later"),

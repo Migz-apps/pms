@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/data/local/app_database.dart';
 import 'package:pms/data/models/geo_point.dart';
-import 'package:pms/data/models/unit_type.dart';
 import 'package:pms/data/services/external_maps.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/core/themes/dimensions.dart';
@@ -63,50 +62,6 @@ class BuildingLocation extends ConsumerWidget {
             label: Text(texts.openInGoogleMaps),
           ),
         ),
-      ],
-    );
-  }
-}
-
-/// A building's units, archived ones marked.
-class BuildingUnits extends ConsumerWidget {
-  const new({required this.building, required this.access, super.key});
-
-  final LocalBuilding building;
-  final PropertyAccess access;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final texts = AppLocalizations.of(context);
-    final units = ref.watch(unitsProvider(building.id)).value ?? const [];
-    final floors = {
-      for (final floor
-          in ref.watch(floorsProvider(building.id)).value ??
-              const <LocalFloor>[])
-        floor.id: floor.name,
-    };
-    if (units.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Spacing.lg),
-        child: Text(texts.noUnits),
-      );
-    }
-    return Column(
-      children: [
-        for (final unit in units)
-          ListTile(
-            leading: Icon(unitTypeIcon(UnitType.fromValue(unit.unitType))),
-            title: Text(unit.name),
-            subtitle: Text(
-              [
-                unitTypeLabel(texts, UnitType.fromValue(unit.unitType)),
-                ?floors[unit.floorId],
-                if (unit.archived) texts.archived,
-              ].join(' · '),
-            ),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.go(access.unitPath(building.id, unit.id)),
-          ),
       ],
     );
   }

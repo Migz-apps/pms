@@ -127,23 +127,22 @@ class RepairCostsSection extends ConsumerWidget {
   Future<void> _reverse(BuildContext context, LocalExpense cost) =>
       showDialog<void>(
         context: context,
-        builder: (_) => _CostReversalDialog(cost: cost),
+        builder: (_) => CostReversalDialog(cost: cost),
       );
 }
 
 /// Asks why a cost is reversed, then records the reversal offline. The cost
 /// stays, marked as reversed.
-class _CostReversalDialog extends ConsumerStatefulWidget {
-  const new({required this.cost});
+class CostReversalDialog extends ConsumerStatefulWidget {
+  const new({required this.cost, super.key});
 
   final LocalExpense cost;
 
   @override
-  ConsumerState<_CostReversalDialog> createState() =>
-      _CostReversalDialogState();
+  ConsumerState<CostReversalDialog> createState() => CostReversalDialogState();
 }
 
-class _CostReversalDialogState extends ConsumerState<_CostReversalDialog> {
+class CostReversalDialogState extends ConsumerState<CostReversalDialog> {
   final _form = GlobalKey<FormState>();
   final _reason = TextEditingController();
   var _saving = false;
