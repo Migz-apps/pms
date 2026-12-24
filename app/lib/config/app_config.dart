@@ -14,6 +14,14 @@ const String mapProvider = String.fromEnvironment(
   defaultValue: 'openfreemap',
 );
 
+/// Where the app is updated: its store page. The app is not published yet
+/// (roadmap Later), so the link works once it is.
+const String storeUrl = String.fromEnvironment(
+  'STORE_URL',
+  defaultValue:
+      'https://play.google.com/store/apps/details?id=com.migzapps.pms',
+);
+
 /// The map's look and tiles, for providers that use a style address.
 const String mapStyleUrl = String.fromEnvironment(
   'MAP_STYLE_URL',
