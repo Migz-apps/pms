@@ -1,11 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/data/local/app_database.dart';
 import 'package:pms/data/models/billing.dart';
+import 'package:pms/data/models/expense.dart';
 import 'package:pms/data/models/lease.dart';
 import 'package:pms/data/models/money.dart';
+import 'package:pms/data/models/repair.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/core/templates/list_template.dart';
 import 'package:pms/ui/core/themes/dimensions.dart';
@@ -15,6 +18,7 @@ import 'package:pms/ui/core/ui/attention_list.dart';
 import 'package:pms/ui/core/ui/empty_state.dart';
 import 'package:pms/ui/core/ui/money_record_tile.dart';
 import 'package:pms/ui/core/ui/section_card.dart';
+import 'package:pms/ui/expenses/expense_providers.dart';
 import 'package:pms/ui/money/billing_providers.dart';
 import 'package:pms/ui/money/payment_screen.dart';
 import 'package:pms/ui/money/record_payment_screen.dart';
@@ -26,8 +30,8 @@ import 'package:pms/ui/tenants/tenancy_providers.dart';
 const _recentPayments = 30;
 
 /// The landlord portal's Money section: who is late and by how much, what
-/// is owed in all, and the latest payments. Dashboards and reports come with
-/// a later step.
+/// is owed in all, what was paid out this month (leading to Expenses), and
+/// the latest payments.
 class MoneyPage extends ConsumerWidget {
   const new({
     required this.organisationId,
@@ -74,6 +78,20 @@ class MoneyPage extends ConsumerWidget {
         if (item.position.arrears(day) case (final amount, final since?))
           (item, amount, since),
     ]..sort((a, b) => a.$3.compareTo(b.$3));
+    final currency =
+        ref.watch(currencyProvider(organisationId)).value ?? defaultCurrency;
+    final expenses =
+        ref.watch(expensesProvider(organisationId)).value ??
+        const <LocalExpense>[];
+    // An expense reversed later no longer counts in the month it was paid.
+    final reversed = reversedExpenseIds(expenses);
+    final paidOut = paidOutTotal([
+      for (final expense in expenses)
+        if (!reversed.contains(expense.id))
+          if (parseDate(expense.paidOn) case final paidOn
+              when paidOn.year == day.year && paidOn.month == day.month)
+            expense,
+    ], currency);
     final recent = (payments.value ?? const <LocalPayment>[])
         .take(_recentPayments)
         .toList();
@@ -87,6 +105,27 @@ class MoneyPage extends ConsumerWidget {
             title: texts.moneySummary,
             child: _totals(context, texts, billing.values, late),
           ),
+        SectionCard(
+          title: texts.moneyPaidOutThisMonth,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              AmountRow(
+                label: texts.moneyPaidOutInAll,
+                amount: moneyText(context, paidOut),
+                emphasis: true,
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  onPressed: () => context.go('/expenses'),
+                  icon: const Icon(Icons.receipt_outlined),
+                  label: Text(texts.seeExpenses),
+                ),
+              ),
+            ],
+          ),
+        ),
         if (late.isNotEmpty)
           SectionCard(
             title: texts.arrearsTitle,

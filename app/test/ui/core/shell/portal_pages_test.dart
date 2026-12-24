@@ -27,6 +27,7 @@ void main() {
       Destination.repairs,
       Destination.tasks,
       Destination.staff,
+      Destination.expenses,
       Destination.reports,
     ]);
     expect(Portal.tenant.others, [Destination.lease, Destination.repairs]);

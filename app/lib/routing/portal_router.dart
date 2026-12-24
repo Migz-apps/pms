@@ -14,6 +14,7 @@ import 'package:pms/ui/properties/building_screen.dart';
 import 'package:pms/ui/properties/properties_page.dart';
 import 'package:pms/ui/properties/property_providers.dart';
 import 'package:pms/ui/properties/unit_screen.dart';
+import 'package:pms/ui/reports/money_routes.dart';
 import 'package:pms/ui/settings/settings_screen.dart';
 import 'package:pms/ui/tasks/team_routes.dart';
 import 'package:pms/ui/tenant_portal/my_payments_page.dart';
@@ -126,6 +127,8 @@ GoRoute _route(
       ...repairRoutes(portal, canManage: canManage),
     if (organisationId != null)
       ...teamRoutes(portal, destination, organisationId, canManage: canManage),
+    if (organisationId != null)
+      ...moneyRoutes(portal, destination, canManage: canManage),
     // Before ':tenantId', which would otherwise take "import" for an ID.
     if (_isTenantsSection(portal, destination, organisationId) && canManage)
       GoRoute(
@@ -192,8 +195,18 @@ Widget _page(
           organisationId,
           canManage: canManage,
         );
+  final money = organisationId == null
+      ? null
+      : moneyPage(
+          context,
+          portal,
+          destination,
+          organisationId,
+          canManage: canManage,
+        );
   return switch (destination) {
     _ when team != null => team,
+    _ when money != null => money,
     _ when properties != null => PropertiesPage(
       access: properties,
       title: destination.label(texts),

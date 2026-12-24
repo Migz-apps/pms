@@ -16,6 +16,7 @@ import 'package:pms/ui/core/ui/section_card.dart';
 import 'package:pms/ui/core/ui/status_badge.dart';
 import 'package:pms/ui/properties/building_form_screen.dart';
 import 'package:pms/ui/properties/building_sections.dart';
+import 'package:pms/ui/properties/building_units.dart';
 import 'package:pms/ui/properties/floor_dialog.dart';
 import 'package:pms/ui/properties/photo_section.dart';
 import 'package:pms/ui/properties/property_providers.dart';
