@@ -34,6 +34,12 @@ def _pushes_stay_in_memory(settings):
     MemoryPushSender.outcomes.clear()
 
 
+@pytest.fixture(autouse=True)
+def _no_monitoring(settings):
+    """Tests record no errors, timings or job runs; monitoring tests switch it back on."""
+    settings.MONITORING_ENABLED = False
+
+
 @pytest.fixture
 def sent_pushes():
     return MemoryPushSender.outbox

@@ -355,18 +355,6 @@ abstract class AppLocalizations {
   /// **'Performance'**
   String get navPerformance;
 
-  /// No description provided for @navUsers.
-  ///
-  /// In en, this message translates to:
-  /// **'Users and organisations'**
-  String get navUsers;
-
-  /// No description provided for @navIdentityReviews.
-  ///
-  /// In en, this message translates to:
-  /// **'Identity reviews'**
-  String get navIdentityReviews;
-
   /// No description provided for @navAuditLog.
   ///
   /// In en, this message translates to:
@@ -5539,6 +5527,1428 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share'**
   String get statementShare;
+
+  /// Shown when the server no longer accepts this version of the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the app'**
+  String get updateAppTitle;
+
+  /// No description provided for @updateAppMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This version of the app is too old to keep working. Update it from the store. What you changed without a connection stays on this phone and is sent after the update.'**
+  String get updateAppMessage;
+
+  /// No description provided for @updateAppOpenStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the store'**
+  String get updateAppOpenStore;
+
+  /// No description provided for @updateAppCheckAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get updateAppCheckAgain;
+
+  /// No description provided for @navFailures.
+  ///
+  /// In en, this message translates to:
+  /// **'Failures'**
+  String get navFailures;
+
+  /// No description provided for @navAppVersions.
+  ///
+  /// In en, this message translates to:
+  /// **'App versions'**
+  String get navAppVersions;
+
+  /// No description provided for @navLandlordApprovals.
+  ///
+  /// In en, this message translates to:
+  /// **'Landlord approvals'**
+  String get navLandlordApprovals;
+
+  /// No description provided for @navTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get navTeam;
+
+  /// Platform console texts (consoleXxx) are English only: the console is in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform console sign-in'**
+  String get consoleSignInTitle;
+
+  /// No description provided for @consoleSignInIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number or email and your password. A code is then sent to the same phone or email.'**
+  String get consoleSignInIntro;
+
+  /// No description provided for @consolePhoneOrEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number or email'**
+  String get consolePhoneOrEmail;
+
+  /// No description provided for @consolePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get consolePassword;
+
+  /// No description provided for @consoleNoPasswordYet.
+  ///
+  /// In en, this message translates to:
+  /// **'First sign-in, or a new password?'**
+  String get consoleNoPasswordYet;
+
+  /// No description provided for @consoleWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone number, email or password is wrong.'**
+  String get consoleWrongPassword;
+
+  /// No description provided for @consoleTooManyTries.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong passwords. Wait, then try again.'**
+  String get consoleTooManyTries;
+
+  /// No description provided for @consolePasswordSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a password'**
+  String get consolePasswordSetupTitle;
+
+  /// No description provided for @consolePasswordSetupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number or email. A code is sent to it if it belongs to a team member who has no password yet.'**
+  String get consolePasswordSetupIntro;
+
+  /// No description provided for @consolePasswordSetupCodeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If {destination} belongs to a team member without a password, a 6-digit code was sent to it. Type it here with the password you choose.'**
+  String consolePasswordSetupCodeSent(String destination);
+
+  /// No description provided for @consoleNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get consoleNewPassword;
+
+  /// No description provided for @consolePasswordAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'The same password again'**
+  String get consolePasswordAgain;
+
+  /// No description provided for @consolePasswordsDiffer.
+  ///
+  /// In en, this message translates to:
+  /// **'The two passwords are different.'**
+  String get consolePasswordsDiffer;
+
+  /// No description provided for @consolePasswordRule.
+  ///
+  /// In en, this message translates to:
+  /// **'At least {count} characters.'**
+  String consolePasswordRule(int count);
+
+  /// No description provided for @consoleChoosePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose this password'**
+  String get consoleChoosePassword;
+
+  /// No description provided for @consoleCurrentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get consoleCurrentPassword;
+
+  /// No description provided for @consoleChangePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get consoleChangePassword;
+
+  /// No description provided for @consolePasswordChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed. Your other sessions have ended.'**
+  String get consolePasswordChanged;
+
+  /// No description provided for @consoleLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get consoleLoadMore;
+
+  /// No description provided for @consoleAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get consoleAccount;
+
+  /// No description provided for @consoleAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get consoleAccounts;
+
+  /// No description provided for @consoleLandlords.
+  ///
+  /// In en, this message translates to:
+  /// **'Landlords'**
+  String get consoleLandlords;
+
+  /// No description provided for @consoleOrganisations.
+  ///
+  /// In en, this message translates to:
+  /// **'Organisations'**
+  String get consoleOrganisations;
+
+  /// No description provided for @consoleBuildings.
+  ///
+  /// In en, this message translates to:
+  /// **'Buildings'**
+  String get consoleBuildings;
+
+  /// No description provided for @consoleUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Units'**
+  String get consoleUnits;
+
+  /// No description provided for @consoleUnitsLet.
+  ///
+  /// In en, this message translates to:
+  /// **'Units let'**
+  String get consoleUnitsLet;
+
+  /// No description provided for @consoleTenants.
+  ///
+  /// In en, this message translates to:
+  /// **'Tenant records'**
+  String get consoleTenants;
+
+  /// No description provided for @consoleActivePeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People active (30 days)'**
+  String get consoleActivePeople;
+
+  /// No description provided for @consoleActiveRecently.
+  ///
+  /// In en, this message translates to:
+  /// **'{today} today, {week} in the last 7 days'**
+  String consoleActiveRecently(String today, String week);
+
+  /// No description provided for @consoleGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'Growth, month by month'**
+  String get consoleGrowth;
+
+  /// No description provided for @consoleGrowthShows.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get consoleGrowthShows;
+
+  /// No description provided for @consoleSignUps.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-ups'**
+  String get consoleSignUps;
+
+  /// No description provided for @consoleActiveCountedDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'People active are counted each night, from the first night the platform kept the count.'**
+  String get consoleActiveCountedDaily;
+
+  /// No description provided for @consolePlatformEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform earnings'**
+  String get consolePlatformEarnings;
+
+  /// No description provided for @consolePlatformFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform fees'**
+  String get consolePlatformFees;
+
+  /// No description provided for @consoleSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get consoleSubscriptions;
+
+  /// No description provided for @consoleStartsWithPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts with online payments'**
+  String get consoleStartsWithPayments;
+
+  /// No description provided for @consoleInAppPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments made in the app'**
+  String get consoleInAppPayments;
+
+  /// No description provided for @consoleRentRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent recorded, month by month'**
+  String get consoleRentRecorded;
+
+  /// No description provided for @consoleNothingRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded'**
+  String get consoleNothingRecorded;
+
+  /// No description provided for @consoleLandlordsRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 landlord recorded payments} other{{count} landlords recorded payments}}'**
+  String consoleLandlordsRecording(int count);
+
+  /// No description provided for @consoleErrorStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing'**
+  String get consoleErrorStatus;
+
+  /// No description provided for @consoleErrorsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get consoleErrorsOpen;
+
+  /// No description provided for @consoleErrorsResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get consoleErrorsResolved;
+
+  /// No description provided for @consoleErrorSource.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get consoleErrorSource;
+
+  /// No description provided for @consoleAllSources.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get consoleAllSources;
+
+  /// No description provided for @consoleSourceServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get consoleSourceServer;
+
+  /// No description provided for @consoleSourceAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Android'**
+  String get consoleSourceAndroid;
+
+  /// No description provided for @consoleSourceIos.
+  ///
+  /// In en, this message translates to:
+  /// **'iOS'**
+  String get consoleSourceIos;
+
+  /// No description provided for @consoleSourceWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Web console'**
+  String get consoleSourceWeb;
+
+  /// No description provided for @consoleNoOpenErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'No open errors'**
+  String get consoleNoOpenErrors;
+
+  /// No description provided for @consoleNoErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'No errors'**
+  String get consoleNoErrors;
+
+  /// No description provided for @consoleLastSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen {when}'**
+  String consoleLastSeen(String when);
+
+  /// No description provided for @consoleCameBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Came back'**
+  String get consoleCameBack;
+
+  /// No description provided for @consoleLatestOccurrences.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest occurrences'**
+  String get consoleLatestOccurrences;
+
+  /// No description provided for @consoleMarkResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark resolved'**
+  String get consoleMarkResolved;
+
+  /// No description provided for @consoleReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open again'**
+  String get consoleReopen;
+
+  /// No description provided for @consoleWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get consoleWhere;
+
+  /// No description provided for @consoleOccurrences.
+  ///
+  /// In en, this message translates to:
+  /// **'Occurrences'**
+  String get consoleOccurrences;
+
+  /// No description provided for @consoleFirstSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'First seen'**
+  String get consoleFirstSeen;
+
+  /// No description provided for @consoleLastSeenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen'**
+  String get consoleLastSeenLabel;
+
+  /// No description provided for @consoleResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get consoleResolved;
+
+  /// No description provided for @consoleRequestId.
+  ///
+  /// In en, this message translates to:
+  /// **'Request {id}'**
+  String consoleRequestId(String id);
+
+  /// No description provided for @consoleRequestIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Request ID'**
+  String get consoleRequestIdLabel;
+
+  /// No description provided for @consolePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get consolePeriod;
+
+  /// No description provided for @consoleLastDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 24 hours'**
+  String get consoleLastDay;
+
+  /// No description provided for @consoleLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get consoleLastWeek;
+
+  /// No description provided for @consoleRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get consoleRequests;
+
+  /// No description provided for @consoleServerErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Server errors'**
+  String get consoleServerErrors;
+
+  /// No description provided for @consoleDatabaseSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Database size'**
+  String get consoleDatabaseSize;
+
+  /// No description provided for @consoleDatabaseConnections.
+  ///
+  /// In en, this message translates to:
+  /// **'Database connections'**
+  String get consoleDatabaseConnections;
+
+  /// No description provided for @consoleEndpoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Endpoints, where the most time went first'**
+  String get consoleEndpoints;
+
+  /// No description provided for @consoleEndpoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Endpoint'**
+  String get consoleEndpoint;
+
+  /// No description provided for @consoleAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get consoleAverage;
+
+  /// No description provided for @consoleMedian.
+  ///
+  /// In en, this message translates to:
+  /// **'Median'**
+  String get consoleMedian;
+
+  /// No description provided for @consoleP95.
+  ///
+  /// In en, this message translates to:
+  /// **'95%'**
+  String get consoleP95;
+
+  /// No description provided for @consoleSlowest.
+  ///
+  /// In en, this message translates to:
+  /// **'Slowest'**
+  String get consoleSlowest;
+
+  /// No description provided for @consoleOverFiveSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'over 5 s'**
+  String get consoleOverFiveSeconds;
+
+  /// No description provided for @consoleNoRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests in this period.'**
+  String get consoleNoRequests;
+
+  /// No description provided for @consoleLargestTables.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest tables'**
+  String get consoleLargestTables;
+
+  /// No description provided for @consoleSlowRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow requests'**
+  String get consoleSlowRequests;
+
+  /// No description provided for @consoleNoSlowRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No slow requests'**
+  String get consoleNoSlowRequests;
+
+  /// No description provided for @consoleJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled jobs'**
+  String get consoleJobs;
+
+  /// No description provided for @consoleLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get consoleLate;
+
+  /// No description provided for @consoleFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get consoleFailed;
+
+  /// No description provided for @consoleRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get consoleRunning;
+
+  /// No description provided for @consoleOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get consoleOk;
+
+  /// No description provided for @consoleNeverRan.
+  ///
+  /// In en, this message translates to:
+  /// **'Never ran'**
+  String get consoleNeverRan;
+
+  /// No description provided for @consoleLastStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Last started {when}'**
+  String consoleLastStarted(String when);
+
+  /// No description provided for @consoleFailuresInARow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Failed once} other{Failed {count} times in a row}}'**
+  String consoleFailuresInARow(int count);
+
+  /// No description provided for @consoleBackups.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups'**
+  String get consoleBackups;
+
+  /// No description provided for @consoleNoBackupRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup recorded yet.'**
+  String get consoleNoBackupRecorded;
+
+  /// No description provided for @consoleLastBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup'**
+  String get consoleLastBackup;
+
+  /// No description provided for @consoleBackupResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get consoleBackupResult;
+
+  /// No description provided for @consoleSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get consoleSize;
+
+  /// No description provided for @consoleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get consoleNote;
+
+  /// No description provided for @consoleUndeliveredNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications not delivered (last {days} days)'**
+  String consoleUndeliveredNotifications(int days);
+
+  /// No description provided for @consoleTooOldToSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Too old to send'**
+  String get consoleTooOldToSend;
+
+  /// No description provided for @consoleNoDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'No device'**
+  String get consoleNoDevice;
+
+  /// No description provided for @consoleRefusedChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused offline changes'**
+  String get consoleRefusedChanges;
+
+  /// No description provided for @consoleSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get consoleSeeAll;
+
+  /// No description provided for @consoleLast30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get consoleLast30Days;
+
+  /// No description provided for @consoleServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get consoleServer;
+
+  /// No description provided for @consoleDiskFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Disk free'**
+  String get consoleDiskFree;
+
+  /// No description provided for @consoleMemoryAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory available'**
+  String get consoleMemoryAvailable;
+
+  /// No description provided for @consoleLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Load (1, 5, 15 minutes)'**
+  String get consoleLoad;
+
+  /// No description provided for @consoleUptime.
+  ///
+  /// In en, this message translates to:
+  /// **'Running for'**
+  String get consoleUptime;
+
+  /// No description provided for @consoleDaysHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} d {hours} h'**
+  String consoleDaysHours(int days, int hours);
+
+  /// No description provided for @consoleNotOnThisSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available on this system'**
+  String get consoleNotOnThisSystem;
+
+  /// No description provided for @consoleNoRefusedChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'No refused changes'**
+  String get consoleNoRefusedChanges;
+
+  /// No description provided for @consoleTyped.
+  ///
+  /// In en, this message translates to:
+  /// **'What {name} typed'**
+  String consoleTyped(String name);
+
+  /// No description provided for @consoleServerHad.
+  ///
+  /// In en, this message translates to:
+  /// **'What the server had then'**
+  String get consoleServerHad;
+
+  /// No description provided for @consoleSetMinimum.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the minimum'**
+  String get consoleSetMinimum;
+
+  /// No description provided for @consoleMinimumVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum version'**
+  String get consoleMinimumVersion;
+
+  /// No description provided for @consoleMinimumSet.
+  ///
+  /// In en, this message translates to:
+  /// **'{version}, since {day}'**
+  String consoleMinimumSet(String version, String day);
+
+  /// No description provided for @consoleNoMinimum.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get consoleNoMinimum;
+
+  /// No description provided for @consoleNewestBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest build in use'**
+  String get consoleNewestBuild;
+
+  /// No description provided for @consoleWeekOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {day}'**
+  String consoleWeekOf(String day);
+
+  /// No description provided for @consoleDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 device} other{{count} devices}}'**
+  String consoleDevices(int count);
+
+  /// No description provided for @consoleVersionsInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Versions in use'**
+  String get consoleVersionsInUse;
+
+  /// No description provided for @consoleNotCountedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted yet: the count runs every Monday morning.'**
+  String get consoleNotCountedYet;
+
+  /// No description provided for @consoleVersionNotReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Version not reported yet'**
+  String get consoleVersionNotReported;
+
+  /// No description provided for @consoleMinimumFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum version for {platform}'**
+  String consoleMinimumFor(String platform);
+
+  /// No description provided for @consoleMinimumWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps older than this build stop working and ask to be updated. What their users changed offline stays on their phones until they update.'**
+  String get consoleMinimumWarning;
+
+  /// No description provided for @consoleBuildNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Build number'**
+  String get consoleBuildNumber;
+
+  /// No description provided for @consoleNoBuildReported.
+  ///
+  /// In en, this message translates to:
+  /// **'No device has reported its version yet.'**
+  String get consoleNoBuildReported;
+
+  /// No description provided for @consoleNewestBuildIs.
+  ///
+  /// In en, this message translates to:
+  /// **'The newest build in use is {build}.'**
+  String consoleNewestBuildIs(int build);
+
+  /// No description provided for @consoleAboveNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'No device has reached this build yet: it would stop every phone.'**
+  String get consoleAboveNewest;
+
+  /// No description provided for @consoleVersionName.
+  ///
+  /// In en, this message translates to:
+  /// **'Version name, as people see it'**
+  String get consoleVersionName;
+
+  /// No description provided for @consoleRemoveMinimum.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the minimum'**
+  String get consoleRemoveMinimum;
+
+  /// No description provided for @consoleWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get consoleWaiting;
+
+  /// No description provided for @consoleApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get consoleApproved;
+
+  /// No description provided for @consoleRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get consoleRejected;
+
+  /// No description provided for @consoleWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get consoleWithdrawn;
+
+  /// No description provided for @consoleApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get consoleApprove;
+
+  /// No description provided for @consoleReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get consoleReject;
+
+  /// No description provided for @consoleApproveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve {organisation}?'**
+  String consoleApproveTitle(String organisation);
+
+  /// No description provided for @consoleApproveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This creates the landlord\'s organisation and opens their landlord portal.'**
+  String get consoleApproveMessage;
+
+  /// No description provided for @consoleRejectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject {organisation}?'**
+  String consoleRejectTitle(String organisation);
+
+  /// No description provided for @consoleRejectReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Why (the applicant sees this)'**
+  String get consoleRejectReason;
+
+  /// No description provided for @consoleUnitsInArea.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unit} other{{count} units}} in {area}'**
+  String consoleUnitsInArea(int count, String area);
+
+  /// No description provided for @consoleAskedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked {when}'**
+  String consoleAskedOn(String when);
+
+  /// No description provided for @consoleRegisteredByTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered by the platform team'**
+  String get consoleRegisteredByTeam;
+
+  /// No description provided for @consoleReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed {when} by {who}'**
+  String consoleReviewed(String when, String who);
+
+  /// No description provided for @consoleRegisterLandlord.
+  ///
+  /// In en, this message translates to:
+  /// **'Register a landlord'**
+  String get consoleRegisterLandlord;
+
+  /// No description provided for @consoleShowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing'**
+  String get consoleShowing;
+
+  /// No description provided for @consoleNoneWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'No request is waiting'**
+  String get consoleNoneWaiting;
+
+  /// No description provided for @consoleNoApplications.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests with this status'**
+  String get consoleNoApplications;
+
+  /// No description provided for @consoleRegisterIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Registers the landlord and approves them at once. Their account is made when the phone number or email is new.'**
+  String get consoleRegisterIntro;
+
+  /// No description provided for @consoleFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get consoleFullName;
+
+  /// No description provided for @consoleOrganisationName.
+  ///
+  /// In en, this message translates to:
+  /// **'Organisation name'**
+  String get consoleOrganisationName;
+
+  /// No description provided for @consoleUnitCount.
+  ///
+  /// In en, this message translates to:
+  /// **'About how many units'**
+  String get consoleUnitCount;
+
+  /// No description provided for @consoleArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Where their properties are'**
+  String get consoleArea;
+
+  /// No description provided for @consoleRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get consoleRegister;
+
+  /// No description provided for @consoleSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get consoleSearchLabel;
+
+  /// No description provided for @consoleSearchHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'People by name, or by their full phone number or email; buildings by name or address; payments by receipt number or reference; charges by number.'**
+  String get consoleSearchHelp;
+
+  /// No description provided for @consoleNothingFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get consoleNothingFound;
+
+  /// No description provided for @consolePeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get consolePeople;
+
+  /// No description provided for @consolePayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get consolePayments;
+
+  /// No description provided for @consoleCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'Charges'**
+  String get consoleCharges;
+
+  /// No description provided for @consoleJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined {day}'**
+  String consoleJoined(String day);
+
+  /// No description provided for @consoleDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get consoleDeleted;
+
+  /// No description provided for @consoleSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get consoleSuspended;
+
+  /// No description provided for @consolePlatformTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform team'**
+  String get consolePlatformTeam;
+
+  /// No description provided for @consoleReversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversed'**
+  String get consoleReversed;
+
+  /// No description provided for @consolePerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Person'**
+  String get consolePerson;
+
+  /// No description provided for @consoleShowContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get consoleShowContact;
+
+  /// No description provided for @consoleAccountStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get consoleAccountStatus;
+
+  /// No description provided for @consoleActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get consoleActive;
+
+  /// No description provided for @consoleDeletionAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion asked on {day}'**
+  String consoleDeletionAsked(String day);
+
+  /// No description provided for @consoleJoinedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get consoleJoinedLabel;
+
+  /// No description provided for @consoleLastSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sign-in'**
+  String get consoleLastSignIn;
+
+  /// No description provided for @consoleNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get consoleNever;
+
+  /// No description provided for @consoleRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Where they work or rent'**
+  String get consoleRoles;
+
+  /// No description provided for @consoleLandlordRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Landlord request: {name}'**
+  String consoleLandlordRequest(String name);
+
+  /// No description provided for @consoleNoRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a landlord, tenant or staff member.'**
+  String get consoleNoRoles;
+
+  /// No description provided for @consoleDevicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed-in devices'**
+  String get consoleDevicesTitle;
+
+  /// No description provided for @consoleLastUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last used {when}'**
+  String consoleLastUsed(String when);
+
+  /// No description provided for @consoleNoDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'No signed-in device.'**
+  String get consoleNoDevices;
+
+  /// No description provided for @consoleBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Building'**
+  String get consoleBuilding;
+
+  /// No description provided for @consoleAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get consoleAddress;
+
+  /// No description provided for @consoleLandmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Landmark'**
+  String get consoleLandmark;
+
+  /// No description provided for @consoleExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get consoleExpenses;
+
+  /// No description provided for @consoleNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get consoleNoneYet;
+
+  /// No description provided for @consoleLease.
+  ///
+  /// In en, this message translates to:
+  /// **'Lease'**
+  String get consoleLease;
+
+  /// No description provided for @consoleOrganisation.
+  ///
+  /// In en, this message translates to:
+  /// **'Organisation'**
+  String get consoleOrganisation;
+
+  /// No description provided for @consoleRent.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent'**
+  String get consoleRent;
+
+  /// No description provided for @consoleRentEvery.
+  ///
+  /// In en, this message translates to:
+  /// **'{months, plural, =1{{amount} a month} other{{amount} every {months} months}}'**
+  String consoleRentEvery(String amount, int months);
+
+  /// No description provided for @consoleStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get consoleStarts;
+
+  /// No description provided for @consoleEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get consoleEnds;
+
+  /// No description provided for @consoleDepositEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit entries'**
+  String get consoleDepositEntries;
+
+  /// No description provided for @consolePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get consolePayment;
+
+  /// No description provided for @consoleCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Charge'**
+  String get consoleCharge;
+
+  /// No description provided for @consolePaidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on'**
+  String get consolePaidOn;
+
+  /// No description provided for @consoleDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due on'**
+  String get consoleDueOn;
+
+  /// No description provided for @consoleOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get consoleOpen;
+
+  /// No description provided for @consoleSince.
+  ///
+  /// In en, this message translates to:
+  /// **'since {day}'**
+  String consoleSince(String day);
+
+  /// No description provided for @consoleReverse.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse'**
+  String get consoleReverse;
+
+  /// No description provided for @consoleReverseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse this record?'**
+  String get consoleReverseTitle;
+
+  /// No description provided for @consoleReverseReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Why (the people involved are told)'**
+  String get consoleReverseReason;
+
+  /// No description provided for @consoleReversedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversed on {day}: {reason}'**
+  String consoleReversedOn(String day, String reason);
+
+  /// No description provided for @consoleAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Action'**
+  String get consoleAction;
+
+  /// No description provided for @consoleAllActions.
+  ///
+  /// In en, this message translates to:
+  /// **'All actions'**
+  String get consoleAllActions;
+
+  /// No description provided for @consoleOnOrAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get consoleOnOrAfter;
+
+  /// No description provided for @consoleOnOrBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get consoleOnOrBefore;
+
+  /// No description provided for @consoleNothingLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged'**
+  String get consoleNothingLogged;
+
+  /// No description provided for @consoleThePlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'The platform'**
+  String get consoleThePlatform;
+
+  /// No description provided for @consoleWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get consoleWhen;
+
+  /// No description provided for @consoleWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who'**
+  String get consoleWho;
+
+  /// No description provided for @consoleRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get consoleRecord;
+
+  /// No description provided for @consoleAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get consoleAmount;
+
+  /// No description provided for @consoleAddressIp.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet address'**
+  String get consoleAddressIp;
+
+  /// No description provided for @consoleOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get consoleOwner;
+
+  /// No description provided for @consoleSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get consoleSupport;
+
+  /// No description provided for @consoleFoundingOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Founding owner'**
+  String get consoleFoundingOwner;
+
+  /// No description provided for @consoleNoPasswordYetShort.
+  ///
+  /// In en, this message translates to:
+  /// **'No password yet'**
+  String get consoleNoPasswordYetShort;
+
+  /// No description provided for @consoleLastSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Last signed in {when}'**
+  String consoleLastSignedIn(String when);
+
+  /// No description provided for @consoleNeverSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Never signed in'**
+  String get consoleNeverSignedIn;
+
+  /// No description provided for @consoleAddMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a member'**
+  String get consoleAddMember;
+
+  /// No description provided for @consoleAddMemberIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'They sign in with this phone number or email: at their first sign-in, a code proves it is theirs and they choose a password. An account that works in or rents from an organisation cannot join the team.'**
+  String get consoleAddMemberIntro;
+
+  /// No description provided for @consoleRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get consoleRole;
+
+  /// No description provided for @consoleOwnerCan.
+  ///
+  /// In en, this message translates to:
+  /// **'Owners do everything, including reversing money records and setting the minimum app version.'**
+  String get consoleOwnerCan;
+
+  /// No description provided for @consoleSupportCan.
+  ///
+  /// In en, this message translates to:
+  /// **'Support members see every page, approve landlords, resolve errors and show contacts, but cannot reverse money records or set the minimum app version.'**
+  String get consoleSupportCan;
+
+  /// No description provided for @consoleMakeOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Make an owner'**
+  String get consoleMakeOwner;
+
+  /// No description provided for @consoleMakeSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Make support'**
+  String get consoleMakeSupport;
+
+  /// No description provided for @consoleResetSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset sign-in'**
+  String get consoleResetSignIn;
+
+  /// No description provided for @consoleResetSignInMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s sessions end, and a new password is chosen at the next sign-in, after a code.'**
+  String consoleResetSignInMessage(String name);
+
+  /// No description provided for @consoleRemoveFromTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from the team'**
+  String get consoleRemoveFromTeam;
+
+  /// No description provided for @consoleRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can no longer sign in to the console. The account itself stays.'**
+  String consoleRemoveMessage(String name);
 }
 
 class _AppLocalizationsDelegate

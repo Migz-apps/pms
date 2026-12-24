@@ -4,6 +4,7 @@ from knox.settings import knox_settings
 from rest_framework import serializers
 
 from accounts.models import DeviceToken, User
+from console.models import AppPlatform
 
 IDENTIFIER_MAX_LENGTH = 254
 
@@ -80,3 +81,12 @@ class PushSettingsSerializer(serializers.ModelSerializer):
     class Meta:
         model = DeviceToken
         fields = ("address", "notifications_on", "essential_on")
+
+
+class AppVersionSerializer(serializers.Serializer):
+    """The phone app's version: its name ("0.2.0") and build number (Android's versionCode),
+    which is what the minimum version compares."""
+
+    platform = serializers.ChoiceField(choices=AppPlatform.choices)
+    version = serializers.CharField(max_length=32)
+    build = serializers.IntegerField(min_value=0)

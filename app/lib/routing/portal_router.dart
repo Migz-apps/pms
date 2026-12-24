@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pms/data/repositories/notification_repository.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
 import 'package:pms/ui/bulk_import/import_start_page.dart';
+import 'package:pms/ui/console/console_routes.dart';
 import 'package:pms/ui/core/shell/adaptive_shell.dart';
 import 'package:pms/ui/core/shell/placeholder_page.dart';
 import 'package:pms/ui/core/shell/portal.dart';
@@ -121,6 +122,7 @@ GoRoute _route(
     canManage: canManage,
   ),
   routes: [
+    if (portal == Portal.console) ...consoleRoutes(destination),
     if (destination == Destination.inbox)
       ...inboxRoutes(portal, organisationId, canManage: canManage),
     if (destination == Destination.repairs && organisationId != null)
@@ -205,6 +207,7 @@ Widget _page(
           canManage: canManage,
         );
   return switch (destination) {
+    _ when portal == Portal.console => consolePage(context, destination),
     _ when team != null => team,
     _ when money != null => money,
     _ when properties != null => PropertiesPage(
@@ -239,11 +242,8 @@ Widget _page(
       organisationId: organisationId,
       title: destination.label(texts),
     ),
-    // The console has no sign-in until step 15, nor phone data to sync.
-    Destination.settings => SettingsScreen(
-      showSync: portal != Portal.console,
-      signedIn: portal != Portal.console,
-    ),
+    // The console has its own settings (consolePage).
+    Destination.settings => const SettingsScreen(signedIn: true),
     Destination.inbox => InboxPage(
       portal: portal,
       organisationId: organisationId,

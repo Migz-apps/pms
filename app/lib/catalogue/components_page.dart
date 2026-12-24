@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/catalogue/billing_samples.dart';
+import 'package:pms/catalogue/console_samples.dart';
 import 'package:pms/catalogue/import_samples.dart';
 import 'package:pms/catalogue/maintenance_samples.dart';
 import 'package:pms/catalogue/navigation_samples.dart';
@@ -131,6 +132,8 @@ class ComponentsPage extends StatelessWidget {
         const TeamSamples(),
         const SectionHeader('Dashboard and reports: units by status, period'),
         const ReportSamples(),
+        const SectionHeader('Platform console: growth by month, error text'),
+        const ConsoleSamples(),
         const SectionHeader('Dialogs'),
         _wrap([
           OutlinedButton(

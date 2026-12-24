@@ -1,0 +1,15 @@
+# The web development server of the platform console
+# (`flutter run -d chrome -t lib/main_console.dart`). The console and the API
+# answer on one address, http://localhost:5050, so the browser keeps the
+# console's session cookie; requests to /api/, /admin/ and /static/ go on to
+# the backend (scripts/run-backend.ps1, on 127.0.0.1:8000).
+server:
+  host: localhost
+  port: 5050
+  proxy:
+    - target: "http://127.0.0.1:8000/"
+      prefix: "/api/"
+    - target: "http://127.0.0.1:8000/"
+      prefix: "/admin/"
+    - target: "http://127.0.0.1:8000/"
+      prefix: "/static/"

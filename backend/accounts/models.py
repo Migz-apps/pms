@@ -123,6 +123,12 @@ class DeviceToken(AbstractAuthToken):
     notifications_on = models.BooleanField(null=True, blank=True)
     essential_on = models.BooleanField(null=True, blank=True)
     push_updated_at = models.DateTimeField(null=True, blank=True)
+    # The phone app's version on this device, told by the app when it changes (and at least
+    # weekly), never with every request. Empty until the app says it.
+    app_platform = models.CharField(max_length=16, blank=True)
+    app_version = models.CharField(max_length=32, blank=True)
+    app_build = models.PositiveIntegerField(null=True, blank=True)
+    app_reported_at = models.DateTimeField(null=True, blank=True)
 
     def __str__(self):
         return self.device_name or str(self.device_id)
@@ -137,6 +143,9 @@ class SignInCode(BaseModel):
     class Purpose(models.TextChoices):
         SIGN_IN = "sign_in", "Sign in"
         CHANGE_CONTACT = "change_contact", "Change phone or email"
+        # The platform console: the step after the password, and choosing a password.
+        CONSOLE_SIGN_IN = "console_sign_in", "Console sign-in"
+        CONSOLE_SETUP = "console_setup", "Console password"
 
     purpose = models.CharField(max_length=16, choices=Purpose.choices)
     destination = EncryptedTextField()

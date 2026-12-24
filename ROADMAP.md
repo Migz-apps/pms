@@ -26,7 +26,7 @@ A step is marked ✅ only when all of its items are ✅.
 - Each duration includes a buffer of about 15% for public holidays and surprises.
 - Holiday breaks: 21 December 2026 to 1 January 2027, and 20 December 2027 to 31 December 2027.
 
-Last updated: 24 December 2026 (step 14 finished 10 working days early, moving all later deadlines 10 working days earlier)
+Last updated: 24 December 2026 (step 15 finished 15 working days early, moving all later deadlines 15 working days earlier)
 
 ---
 
@@ -48,22 +48,22 @@ Last updated: 24 December 2026 (step 14 finished 10 working days early, moving a
 | ✅ 12. Maintenance | 2 weeks | Fri 15 Jan 2027 | Tue 22 Dec 2026 |
 | ✅ 13. Staff and tasks | 1 week | Fri 8 Jan 2027 | Wed 23 Dec 2026 |
 | ✅ 14. Dashboard and reports | 2 weeks | Fri 15 Jan 2027 | Thu 24 Dec 2026 |
-| ❌ 15. Platform console | 3 weeks | Fri 22 Jan 2027 | |
-| ❌ 16. Hardening | 2 weeks | Fri 5 Feb 2027 | |
-| ❌ 17. Web dashboard | 3 weeks | Fri 26 Feb 2027 | |
-| ❌ 18. Organisations and teams | 1 week | Fri 5 Mar 2027 | |
-| ❌ 19. Commercial property | 3 weeks | Fri 26 Mar 2027 | |
-| ❌ 20. Tax reports | 1 week | Fri 2 Apr 2027 | |
-| ❌ 21. Owners abroad | 1 week | Fri 9 Apr 2027 | |
-| ❌ 22. Utilities | 1 week | Fri 16 Apr 2027 | |
-| ❌ 23. Vendors | 2 weeks | Fri 30 Apr 2027 | |
-| ❌ 24. Visitor log | 1 week | Fri 7 May 2027 | |
-| ❌ 25. Listings | 2 weeks | Fri 21 May 2027 | |
-| ❌ 26. Browsing and search | 3 weeks | Fri 11 Jun 2027 | |
-| ❌ 27. Contact and applications | 3 weeks | Fri 2 Jul 2027 | |
-| ❌ 28. Trust and reviews | 2 weeks | Fri 16 Jul 2027 | |
+| ✅ 15. Platform console | 3 weeks | Fri 22 Jan 2027 | Thu 24 Dec 2026 |
+| ❌ 16. Hardening | 2 weeks | Fri 15 Jan 2027 | |
+| ❌ 17. Web dashboard | 3 weeks | Fri 5 Feb 2027 | |
+| ❌ 18. Organisations and teams | 1 week | Fri 12 Feb 2027 | |
+| ❌ 19. Commercial property | 3 weeks | Fri 5 Mar 2027 | |
+| ❌ 20. Tax reports | 1 week | Fri 12 Mar 2027 | |
+| ❌ 21. Owners abroad | 1 week | Fri 19 Mar 2027 | |
+| ❌ 22. Utilities | 1 week | Fri 26 Mar 2027 | |
+| ❌ 23. Vendors | 2 weeks | Fri 9 Apr 2027 | |
+| ❌ 24. Visitor log | 1 week | Fri 16 Apr 2027 | |
+| ❌ 25. Listings | 2 weeks | Fri 30 Apr 2027 | |
+| ❌ 26. Browsing and search | 3 weeks | Fri 21 May 2027 | |
+| ❌ 27. Contact and applications | 3 weeks | Fri 11 Jun 2027 | |
+| ❌ 28. Trust and reviews | 2 weeks | Fri 25 Jun 2027 | |
 
-Milestones: Phase 0 by Mon 4 Jan 2027 · Phase 1 by Fri 5 Feb 2027 · Phase 2 by Fri 7 May 2027 · Phase 3 by Fri 16 Jul 2027.
+Milestones: Phase 0 by Mon 4 Jan 2027 · Phase 1 by Fri 15 Jan 2027 · Phase 2 by Fri 16 Apr 2027 · Phase 3 by Fri 25 Jun 2027.
 
 ---
 
@@ -196,23 +196,23 @@ Deadline: Fri 15 Jan 2027 · Finished: Thu 24 Dec 2026 (10 working days early)
 - ✅ Income and expenses report
 - ✅ Owner statements (PDF)
 
-### ❌ 15. Platform console
-Deadline: Fri 22 Jan 2027
+### ✅ 15. Platform console
+Deadline: Fri 22 Jan 2027 · Finished: Thu 24 Dec 2026 (15 working days early)
 
 A separate web app for the platform owner and the platform team, with everything needed to run and maintain the platform.
-- ❌ Platform staff accounts only, two-step sign-in, every action in the audit log
-- ❌ Overview: sign-ups, organisations, buildings, units, active users and their growth
-- ❌ Earnings: platform fees and subscriptions (filled once online payments exist) and rent recorded through the platform
-- ❌ Errors and crashes from the server and the phones, recorded by our own backend (data stays in Rwanda), grouped and marked as resolved
-- ❌ Performance: response times per endpoint, slow requests, database size
-- ❌ Failures: refused sync changes, failed background jobs and notifications, backup status, server health
-- ❌ App versions in use, with a minimum supported version that asks older apps to update
-- ❌ Manual identity review queue
-- ❌ Audit log viewer
-- ❌ Support search (users, buildings, payments)
+- ✅ Platform staff accounts only, two-step sign-in, every action in the audit log
+- ✅ Overview: sign-ups, organisations, buildings, units, active users and their growth
+- ✅ Earnings: platform fees and subscriptions (filled once online payments exist) and rent recorded through the platform
+- ✅ Errors and crashes from the server and the phones, recorded by our own backend (data stays in Rwanda), grouped and marked as resolved
+- ✅ Performance: response times per endpoint, slow requests, database size
+- ✅ Failures: refused sync changes, failed background jobs and notifications, backup status, server health
+- ✅ App versions in use, with a minimum supported version that asks older apps to update
+- ✅ Landlord approval queue (manual review; automatic identity checks stay in Later)
+- ✅ Audit log viewer
+- ✅ Support search (users, buildings, payments)
 
 ### ❌ 16. Hardening
-Deadline: Fri 5 Feb 2027
+Deadline: Fri 15 Jan 2027
 - ❌ Tested on a low-end Android phone with poor and no connection
 - ❌ Performance and app size checks
 - ❌ Security review
@@ -228,18 +228,18 @@ Deadline: Fri 5 Feb 2027
 ## Phase 2: Web app and business features
 
 ### ❌ 17. Web dashboard
-Deadline: Fri 26 Feb 2027
+Deadline: Fri 5 Feb 2027
 - ❌ Flutter Web dashboard for landlords and agencies
 - ❌ Bulk actions and exports
 - ❌ Offline data layer on the web build
 
 ### ❌ 18. Organisations and teams
-Deadline: Fri 5 Mar 2027
+Deadline: Fri 12 Feb 2027
 - ❌ Team management screens
 - ❌ Roles and building assignments for team members
 
 ### ❌ 19. Commercial property
-Deadline: Fri 26 Mar 2027
+Deadline: Fri 5 Mar 2027
 - ❌ Price per square metre
 - ❌ Service charges split across tenants
 - ❌ Repeating extra charges on each rent invoice (for example a monthly security fee), and invoices combining several charges
@@ -248,28 +248,28 @@ Deadline: Fri 26 Mar 2027
 - ❌ Company tenants with several users
 
 ### ❌ 20. Tax reports
-Deadline: Fri 2 Apr 2027
+Deadline: Fri 12 Mar 2027
 - ❌ Annual rental income summary, configurable per country
 - ❌ VAT reports
 
 ### ❌ 21. Owners abroad
-Deadline: Fri 9 Apr 2027
+Deadline: Fri 19 Mar 2027
 - ❌ Statements in a second currency (rates entered by hand)
 
 ### ❌ 22. Utilities
-Deadline: Fri 16 Apr 2027
+Deadline: Fri 26 Mar 2027
 - ❌ Meter readings with photos
 - ❌ Splitting shared bills across units
 
 ### ❌ 23. Vendors
-Deadline: Fri 30 Apr 2027
+Deadline: Fri 9 Apr 2027
 - ❌ Vendor accounts and verification (manual)
 - ❌ Quotes and job approvals
 - ❌ Ratings
 - ❌ Preventive maintenance schedules
 
 ### ❌ 24. Visitor log
-Deadline: Fri 7 May 2027
+Deadline: Fri 16 Apr 2027
 - ❌ Visitor records at the gate
 
 ---
@@ -277,26 +277,26 @@ Deadline: Fri 7 May 2027
 ## Phase 3: Listings marketplace
 
 ### ❌ 25. Listings
-Deadline: Fri 21 May 2027
+Deadline: Fri 30 Apr 2027
 - ❌ Publish a vacant unit as a listing in one tap
 - ❌ Public listing web pages that search engines can find
 
 ### ❌ 26. Browsing and search
-Deadline: Fri 11 Jun 2027
+Deadline: Fri 21 May 2027
 - ❌ Browsing without an account
 - ❌ Search and filters
 - ❌ Map search (PostGIS)
 - ❌ Saved searches and alerts
 
 ### ❌ 27. Contact and applications
-Deadline: Fri 2 Jul 2027
+Deadline: Fri 11 Jun 2027
 - ❌ In-app chat
 - ❌ Viewing bookings with reminders
 - ❌ Applications with documents
 - ❌ Move-in and move-out inspections
 
 ### ❌ 28. Trust and reviews
-Deadline: Fri 16 Jul 2027
+Deadline: Fri 25 Jun 2027
 - ❌ Reviews in both directions
 - ❌ Reporting and moderation
 - ❌ Safety prompts

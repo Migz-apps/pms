@@ -17,5 +17,7 @@ urlpatterns = [
     path("api/v1/", include("reports.urls")),
     path("api/v1/", include("imports.urls")),
     path("api/v1/", include("notifications.urls")),
+    path("api/v1/", include("monitoring.urls")),
+    path("api/v1/", include("console.urls")),
     path("api/v1/", include("sync.urls")),
 ]

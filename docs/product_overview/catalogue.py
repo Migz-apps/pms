@@ -179,13 +179,14 @@ def add():
     h2("6.19 Platform console")
     p("A separate web app for the platform team, with everything needed to run and maintain the platform.")
     features([
-        ("Platform overview", "Sign-ups, organisations, buildings, units and active users, and how they grow.", "Platform admins", "Phase 1"),
-        ("Earnings", "Platform fees and subscriptions once online payments exist, and rent recorded through the platform.", "Platform admins", "Phase 1"),
-        ("Errors and crashes", "Problems on the server and in the apps, recorded by the platform itself so the data stays in Rwanda, grouped and tracked until resolved.", "Platform admins", "Phase 1"),
-        ("Performance and failures", "Response times, slow requests, database size, failed syncs, jobs, notifications and backups, and server health.", "Platform admins", "Phase 1"),
-        ("App versions", "Which app versions are in use, and a minimum version that asks older apps to update.", "Platform admins", "Phase 1"),
-        ("Verification queue", "Review identity and property checks.", "Platform admins", "Phase 1"),
-        ("Payment records", "See recorded payments; reconciliation results are added once online payments are connected.", "Platform admins", "Phase 1"),
-        ("Support tools", "Find users, buildings and payments to help with support requests.", "Platform admins", "Phase 1"),
-        ("Audit log", "A permanent record of sensitive actions, including every money movement (who changed what, when). Recording works; the viewer for the platform team is planned in Phase 1.", "Platform admins", "In progress"),
+        ("Platform team and sign-in", "Platform team accounts only, owners and support, kept apart from landlords and tenants. They sign in with a password and a code sent to their phone or email; the founding owner manages the team, and every action is in the audit log.", "Platform admins", "Available"),
+        ("Platform overview", "Sign-ups, organisations, buildings, units and active users, and how they grew month by month.", "Platform admins", "Available"),
+        ("Earnings", "Rent recorded through the platform, month by month; platform fees and subscriptions start with online payments.", "Platform admins", "Available"),
+        ("Errors and crashes", "Problems on the server and in the apps, recorded by the platform itself so the data stays in Rwanda, without phone numbers or emails, grouped and followed until resolved.", "Platform admins", "Available"),
+        ("Performance and failures", "Response times per part of the system, slow requests, database size, failed or late scheduled jobs, undelivered notifications, refused offline changes, backups and server health.", "Platform admins", "Available"),
+        ("App versions", "Which app versions are in use, counted weekly, and a minimum version that asks older apps to update while keeping what was changed offline.", "Platform admins", "Available"),
+        ("Landlord approvals", "Review landlords' requests for access, approve or reject them with a reason, or register a landlord directly. Automatic identity and property checks come with the outside services that provide them.", "Platform admins", "Available"),
+        ("Payment records", "Find recorded payments and charges, and undo a mistaken one after the landlord's 7 days, with the reason; reconciliation results are added once online payments are connected.", "Platform admins", "Available"),
+        ("Support tools", "Find people, buildings and payments to help with support requests; phone numbers and emails stay hidden until shown, and showing one is recorded.", "Platform admins", "Available"),
+        ("Audit log", "A permanent record of sensitive actions, including every money movement (who changed what, when), with a viewer for the platform team.", "Platform admins", "Available"),
     ])

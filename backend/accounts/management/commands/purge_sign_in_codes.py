@@ -3,6 +3,7 @@ from django.utils import timezone
 
 from accounts.codes import DAY
 from accounts.models import SignInCode
+from monitoring.jobs import job_run
 
 
 class Command(BaseCommand):
@@ -12,5 +13,7 @@ class Command(BaseCommand):
     )
 
     def handle(self, *args, **options):
-        deleted, _ = SignInCode.objects.filter(created_at__lte=timezone.now() - DAY).delete()
-        self.stdout.write(f"Deleted {deleted} old one-time codes.")
+        with job_run("purge_sign_in_codes") as run:
+            deleted, _ = SignInCode.objects.filter(created_at__lte=timezone.now() - DAY).delete()
+            run.summary = f"Deleted {deleted} old one-time codes."
+            self.stdout.write(run.summary)

@@ -98,15 +98,20 @@ The hooks refuse commits and pushes to `main`, scan staged changes for secrets, 
 | Start the API | `scripts/run-backend.ps1` |
 | Run the app on the USB-connected phone | `scripts/run-app.ps1` |
 | Browse the design system catalogue (development only) | `flutter run -t lib/main_catalogue.dart` in `app/`, add `-d chrome` for the web |
-| Run the platform console in Chrome | `flutter run -d chrome -t lib/main_console.dart` in `app/` |
+| Run the platform console in Chrome (with the API running) | `flutter run -d chrome -t lib/main_console.dart` in `app/`, then open `http://localhost:5050` |
+| Make the founding owner of the platform team (once) | `uv run python manage.py create_platform_owner --phone <number> --name "<name>"` in `backend/` (or `--email`); running it again for the same account resets its sign-in |
 | Run every check CI runs | `scripts/check.ps1` |
 | Merge a PR (only if all checks are green) | `scripts/merge-pr.ps1 -Number <PR number>` |
 | See sign-in codes during development | They are printed in the `run-backend.ps1` window (`One-time code for +250******456: 123456`) |
-| Approve landlords, or register one directly | Django admin, Landlord applications (`http://127.0.0.1:8000/admin/`) |
+| Approve landlords, or register one directly | Platform console, Landlord approvals |
 | Issue the rent invoices now due, credits and late fees (daily in production) | `uv run python manage.py run_billing` in `backend/` |
 | Send today's rent and lease reminders (daily at 09:00 in production) | `uv run python manage.py send_reminders` in `backend/` |
 | Send the push notifications now due (every minute in production; `run-backend.ps1` keeps it running) | `uv run python manage.py send_notifications` in `backend/` |
 | Delete notifications older than 12 months (daily in production) | `uv run python manage.py purge_notifications` in `backend/` |
+| Keep today's platform figures for the console's growth charts (daily, late evening in production) | `uv run python manage.py record_daily_stats` in `backend/` |
+| Count the app versions in use (weekly, Monday mornings in production) | `uv run python manage.py summarise_app_versions` in `backend/` |
+| Delete old error, timing, job run and backup records (daily in production) | `uv run python manage.py purge_monitoring` in `backend/` |
+| Record a database backup (called by the backup script, `--failed` when it failed) | `uv run python manage.py record_backup --size-bytes <bytes>` in `backend/` |
 
 `run-app.ps1` uses `adb reverse` so the phone reaches the API at `127.0.0.1:8000` over the cable. Debug builds allow plain HTTP to localhost only; release builds are HTTPS-only.
 
@@ -226,6 +231,22 @@ The landlord's Home lives in `app/lib/ui/dashboard/`, expenses in `backend/expen
 | Income and expenses report | `GET /api/v1/reports/income-expenses?from=&to=[&building=]` (up to a year), summed from the ledger: charges by kind on the day they were issued, less credits and reversals; deposit deductions kept count as income, deposits and opening balances never do; money received from tenants; money paid out by category; the net. One building leaves out the costs of every building |
 | Statement | `GET /api/v1/reports/statement?...` with the same choice: a PDF (fpdf2, A4, in the language the app asks for) with each lease's owed at the start, invoiced, paid and owed at the end, the deposits held, the income and expenses and the list of money paid out. The Reports page opens or shares it |
 
+### Platform console
+
+The platform team's web app, in English only: `app/lib/console/`, `app/lib/ui/console/` and `app/lib/data/services/console_*.dart`; on the server, `backend/console/` (the team, sign-in and the pages) and `backend/monitoring/` (what the platform records about itself).
+
+| What | How it works |
+|---|---|
+| Who gets in | Platform team accounts only, owners and support, kept apart from landlords, tenants and staff (such an account cannot join an organisation, and an account in one cannot join the team). The founding owner, made by `create_platform_owner`, is the only one who adds, changes and removes members; others see the team |
+| Signing in | The phone number or email with the password, then the code sent to that same phone or email. A new member (or one whose sign-in was reset) proves the phone or email with a code and chooses a password of 12 characters or more. Five wrong passwords make the account wait 15 minutes. The session is a cookie the page cannot read (HttpOnly, SameSite=Strict, with a CSRF token on every change); it ends after 30 minutes unused and 12 hours after signing in. Phone tokens never reach the console's API |
+| The Django admin | Its own sign-in page is switched off and sends people to the console: a session from the console's two steps is the only way in, for the founding owner, and it ends after 12 hours there too |
+| Pages | Overview (figures now and 12 months of growth), Earnings (rent recorded; platform fees start with online payments), Errors, Performance, Failures, App versions, Landlord approvals, Support search (people, buildings, payments and charges, with owners reversing money records after the landlord's 7 days), Audit log, Team, Settings. Every action is in the audit log, and so are support searches (their kind, never the words) and each contact shown in full |
+| Errors and crashes | Server errors logged with their exception are written over a second database connection (`DATABASES["monitoring"]`), so the record survives the rollback of what failed; the phone app and the console send theirs to `POST /api/v1/app-errors`, kept on the device until a connection allows (at most 20). Grouped by kind and place in our code, open until resolved, open again if they come back. Phone numbers and emails are removed before anything is stored; request bodies never are |
+| Performance and failures | Every API request adds to its endpoint's hourly totals (with time bands for the 50th and 95th percentiles); requests of a second or more are kept with their request ID. Each scheduled command records its runs, so a failed or late job shows; backups are reported by the backup script (`record_backup`); disk, memory, load and uptime are read from the server when the page opens |
+| App versions | The phone app tells its version when it changes and at least weekly, never with every request; `summarise_app_versions` counts the versions in use each week. Owners set the oldest build allowed per platform (never above the newest one in use): older apps get `426 app_update_required` and show only "Update the app", keeping what was changed offline until they are updated |
+| Kept for | Errors, timings and job runs 90 days (open errors stay), slow requests 30 days (`purge_monitoring`); the audit log for ever |
+| Development | `app/web_dev_config.yaml` serves the console on `http://localhost:5050` and passes `/api/`, `/admin/` and `/static/` on to the backend, so the session cookie stays on one address. Should the backend refuse the console's address, add `DJANGO_CSRF_TRUSTED_ORIGINS=http://localhost:5050` to `backend/.env`. Tests switch recording off (`MONITORING_ENABLED`), except the monitoring tests |
+
 ### Generated code and translations
 
 | Change | Then run (in `app/` or `backend/`) |
@@ -253,7 +274,7 @@ Generated files are committed, so CI and other machines do not need the generato
 | Workflow | Runs when | Checks |
 |---|---|---|
 | `backend` | `backend/` changes | ruff lint and format, pip-audit, pytest against PostGIS |
-| `app` | `app/` changes | dart format, flutter analyze, flutter test |
+| `app` | `app/` changes | dart format, flutter analyze, flutter test, the platform console's web build |
 | `repo-checks` | every PR | gitleaks secret scan, 300-line limit |
 
 CI runs on pull requests only, on Linux, with caching and cancellation of superseded runs, to stay within the free plan's minutes. Dependabot opens grouped weekly updates for Python, Dart and GitHub Actions. Django is kept on its LTS line (5.2): Dependabot proposes its patch releases but not new major versions, so moving to the next LTS is a planned change.

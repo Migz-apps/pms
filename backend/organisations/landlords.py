@@ -9,6 +9,7 @@ from rest_framework.exceptions import ValidationError
 
 from audit import actions
 from audit.services import record
+from console.rules import check_not_platform_account
 from countries.models import Country
 from organisations import rules, services
 from organisations.models import LandlordApplication, Organisation
@@ -27,6 +28,7 @@ def _details(application):
 
 
 def check_can_apply(user):
+    check_not_platform_account(user)
     if rules.is_approved_landlord(user):
         raise ValidationError(
             _("You already have landlord access: add organisations from the app."),

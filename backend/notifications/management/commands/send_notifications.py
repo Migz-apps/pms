@@ -2,6 +2,7 @@ import time
 
 from django.core.management.base import BaseCommand
 
+from monitoring.jobs import job_run
 from notifications import delivery
 
 LOOP_SECONDS = 60
@@ -20,9 +21,12 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         while True:
-            count = delivery.send_due()
+            # Each round is one run: the console sees the loop is alive.
+            with job_run("send_notifications") as run:
+                count = delivery.send_due()
+                run.summary = f"Looked at {count} push notifications."
             if count:
-                self.stdout.write(f"Looked at {count} push notifications.")
+                self.stdout.write(run.summary)
             if not options["loop"]:
                 return
             time.sleep(LOOP_SECONDS)

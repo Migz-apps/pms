@@ -9,6 +9,7 @@ import 'package:pms/data/repositories/access_repository.dart';
 import 'package:pms/data/repositories/auth_repository.dart';
 import 'package:pms/data/repositories/language_repository.dart';
 import 'package:pms/data/repositories/theme_mode_repository.dart';
+import 'package:pms/data/services/update_required.dart';
 import 'package:pms/l10n/api_error_message.dart';
 import 'package:pms/l10n/app_localization_delegates.dart';
 import 'package:pms/l10n/generated/app_localizations.dart';
@@ -19,6 +20,7 @@ import 'package:pms/ui/core/shell/portal_account.dart';
 import 'package:pms/ui/core/themes/app_theme.dart';
 import 'package:pms/ui/core/ui/page_states.dart';
 import 'package:pms/ui/notifications/notification_bridge.dart';
+import 'package:pms/ui/onboarding/update_app_screen.dart';
 import 'package:pms/ui/onboarding/welcome_screen.dart';
 import 'package:pms/ui/settings/settings_screen.dart';
 import 'package:pms/ui/staff/team_providers.dart';
@@ -36,6 +38,9 @@ class PmsApp extends ConsumerWidget {
     if (language case AsyncData(value: null) || AsyncError()) {
       // Reading the saved language failed: ask again rather than block.
       return _app(ref, 'language', const SettingsScreen(firstLaunch: true));
+    }
+    if (ref.watch(updateRequiredProvider)) {
+      return _app(ref, 'update', const UpdateAppScreen());
     }
     final account = ref.watch(authProvider);
     final access = ref.watch(accessProvider);

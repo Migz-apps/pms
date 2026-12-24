@@ -14,6 +14,7 @@ from rest_framework.exceptions import NotFound, Throttled, ValidationError
 from accounts.encryption import contact_fingerprint
 from accounts.models import User
 from audit import actions
+from console.rules import check_not_platform_account
 from notifications.kinds import Kind
 from notifications.services import notify
 from organisations import audit, rules
@@ -135,6 +136,7 @@ def _locked(user, invitation_id):
 @transaction.atomic
 def accept(request, invitation_id):
     """Makes the caller a member, with the invitation's role, job title and buildings."""
+    check_not_platform_account(request.user)
     invitation = _locked(request.user, invitation_id)
     organisation = invitation.organisation
     if Membership.objects.filter(organisation=organisation, user=request.user).exists():

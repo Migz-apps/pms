@@ -3,8 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pms/catalogue/catalogue_app.dart';
 import 'package:pms/console/console_app.dart';
-import 'package:pms/data/services/settings_store.dart';
 
+import 'ui/console/console_fakes.dart';
+import 'ui/console/console_records_fake.dart';
+import 'ui/console/console_samples.dart';
 import 'ui/core/test_app.dart';
 
 void main() {
@@ -14,15 +16,16 @@ void main() {
     setScreenSize(tester, webSize);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [
-          settingsStoreProvider.overrideWithValue(InMemorySettingsStore()),
-        ],
+        overrides: consoleOverrides(
+          api: FakeConsoleApi()..signedInAs = foundingOwnerMe,
+          records: FakeConsoleRecordsApi(),
+        ),
         child: const ConsoleApp(),
       ),
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Platform console'), findsOneWidget);
+    expect(find.text('Miguel Founder'), findsOneWidget);
     expect(find.widgetWithText(AppBar, 'Overview'), findsOneWidget);
   });
 
