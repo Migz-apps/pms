@@ -47,3 +47,14 @@ def money_event(request, expense, posted):
         amount=expense.amount,
         payment_status=PaymentStatus.REVERSED if reversed_ else PaymentStatus.RECORDED,
     )
+
+
+def photo(request, expense_photo, *, added):
+    values = {"expense": _text(expense_photo.expense_id)}
+    record(
+        actions.EXPENSE_PHOTO_ADDED if added else actions.EXPENSE_PHOTO_DELETED,
+        target=expense_photo,
+        organisation=expense_photo.expense.organisation,
+        request=request,
+        changes=changes_between({}, values) if added else changes_between(values, {}),
+    )

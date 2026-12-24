@@ -22,18 +22,14 @@ from tenancies.deposits import OWNERS_ONLY, REVERSAL_WINDOW, made_ms
 
 @transaction.atomic
 def record(request, actor, serializer, *, client_id=None):
-    """A cost paid out (ExpenseSerializer): owners and managers, also offline."""
+    """A cost paid out (ExpenseSerializer, which places it): owners and managers, also
+    offline."""
     require_recorder(actor)
     existing = already_recorded(Expense, actor.organisation_id, client_id)
     if existing is not None:
         return existing
-    repair = serializer.validated_data["repair"]
     expense = serializer.save(
-        organisation=actor.organisation,
-        building_id=repair.building_id,
-        unit_id=repair.unit_id,
-        client_id=client_id,
-        recorded_by=request.user,
+        organisation=actor.organisation, client_id=client_id, recorded_by=request.user
     )
     money_event(request, expense, post_expense(expense, request.user))
     notify(request, expense)

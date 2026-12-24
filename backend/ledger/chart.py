@@ -15,8 +15,15 @@ OTHER_INCOME = "other_income"
 # What tenants already owed when the landlord started using the platform: not income of
 # the period it is entered in, so it stays out of income totals and tax reports.
 OPENING_BALANCES = "opening_balances"
-# What the landlord paid to repair a building or unit (expenses.Expense).
+# What the landlord paid out (expenses.Expense), one account per category.
 REPAIR_COSTS = "repair_costs"
+STAFF_COSTS = "staff_costs"
+CLEANING_COSTS = "cleaning_costs"
+SECURITY_COSTS = "security_costs"
+UTILITY_COSTS = "utility_costs"
+INSURANCE_COSTS = "insurance_costs"
+TAXES_AND_FEES = "taxes_and_fees"
+OTHER_COSTS = "other_costs"
 
 # Cash, bank and mobile money are one account: each payment records how it was paid, and
 # money paid out (deposit refunds, expenses) leaves it the same way.
@@ -32,11 +39,25 @@ ACCOUNT_TYPES = {
     OTHER_INCOME: "income",
     OPENING_BALANCES: "equity",
     REPAIR_COSTS: "expense",
+    STAFF_COSTS: "expense",
+    CLEANING_COSTS: "expense",
+    SECURITY_COSTS: "expense",
+    UTILITY_COSTS: "expense",
+    INSURANCE_COSTS: "expense",
+    TAXES_AND_FEES: "expense",
+    OTHER_COSTS: "expense",
 }
 
 # Per expense category, the account debited when it is paid (money received is credited).
 EXPENSE_ACCOUNTS = {
     "repairs": REPAIR_COSTS,
+    "staff": STAFF_COSTS,
+    "cleaning": CLEANING_COSTS,
+    "security": SECURITY_COSTS,
+    "utilities": UTILITY_COSTS,
+    "insurance": INSURANCE_COSTS,
+    "taxes_and_fees": TAXES_AND_FEES,
+    "other": OTHER_COSTS,
 }
 
 # Per deposit entry kind: the ledger transaction kind, the account debited and the account

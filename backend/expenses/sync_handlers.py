@@ -1,16 +1,29 @@
 """Expenses on phones, for owners and managers only (staff and tenants receive none). They
 can be recorded and reversed offline and keep the phone's ID, so one sent again is never
-made twice. Registered in sync.handlers."""
+made twice; receipt photos are added online only. Registered in sync.handlers."""
 
 from billing.permissions import require_recorder
 from billing.recording import already_recorded
 from expenses import services
-from expenses.models import Expense
-from expenses.serializers import ExpenseReversalSerializer, ExpenseSerializer
+from expenses.models import Expense, ExpensePhoto
+from expenses.serializers import (
+    ExpensePhotoSerializer,
+    ExpenseReversalSerializer,
+    ExpenseSerializer,
+)
 from organisations.models import Membership
 from organisations.roles import Permission, roles_with
 from organisations.scoping import find_membership
 from sync.handler_base import Handler, organisation_id_from
+
+
+def _recorded_by(user, organisation_ids):
+    """The organisations, of `organisation_ids`, where `user` records money."""
+    return Membership.objects.filter(
+        user=user,
+        organisation_id__in=organisation_ids,
+        role__in=roles_with(Permission.RECORD_MONEY),
+    ).values("organisation_id")
 
 
 class ExpenseHandler(Handler):
@@ -19,6 +32,8 @@ class ExpenseHandler(Handler):
     creatable = frozenset(
         {
             "repair",
+            "building",
+            "unit",
             "category",
             "amount",
             "paid_on",
@@ -29,16 +44,11 @@ class ExpenseHandler(Handler):
             "reason",
         }
     )
-    references = frozenset({"repair", "reverses"})
+    references = frozenset({"repair", "building", "unit", "reverses"})
     keeps_client_id = True
 
     def queryset(self, user, organisation_ids):
-        recorders = Membership.objects.filter(
-            user=user,
-            organisation_id__in=organisation_ids,
-            role__in=roles_with(Permission.RECORD_MONEY),
-        ).values("organisation_id")
-        return Expense.objects.filter(organisation_id__in=recorders)
+        return Expense.objects.filter(organisation_id__in=_recorded_by(user, organisation_ids))
 
     def create(self, request, values, organisation_id):
         client_id = values.pop("client_id", None)
@@ -56,3 +66,13 @@ class ExpenseHandler(Handler):
         serializer.is_valid(raise_exception=True)
         service = services.reverse if reversing else services.record
         return service(request, actor, serializer, client_id=client_id)
+
+
+class ExpensePhotoHandler(Handler):
+    """Read only: receipt photos are uploaded and removed online."""
+
+    entity = "expense_photos"
+    serializer_class = ExpensePhotoSerializer
+
+    def queryset(self, user, organisation_ids):
+        return ExpensePhoto.objects.filter(organisation_id__in=_recorded_by(user, organisation_ids))

@@ -42,9 +42,8 @@ def test_first_pull(make_organisation, client_for, django_assert_num_queries):
                 position=number,
             )
 
-    # One query per synced record type (27 since step 13 added building assignments and
-    # tasks with their history and photos).
-    with django_assert_num_queries(27):
+    # One query per synced record type (28 since step 14 added receipt photos of expenses).
+    with django_assert_num_queries(28):
         response = client_for(owner).get(reverse("sync-pull"), {"cursor": "0"})
 
     changes = response.json()["changes"]
