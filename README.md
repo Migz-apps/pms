@@ -214,6 +214,18 @@ The team lives in `backend/organisations/` (invitations, building assignments) a
 | Notifications | A "Tasks" category: the person given a task hears when it is given, changed, reopened or cancelled; who gave it and the owners and managers hear when it is done. `send_reminders` reminds the person on the due day, then once when it becomes overdue (also who gave it), catching up missed days for a week |
 | Pages | Staff: My work (their tasks and repairs, open first), Buildings, Inbox. Owners and managers: Tasks and Staff (the team, invitations, each person's role, job and buildings) in the sidebar |
 
+### Dashboard, expenses and reports
+
+The landlord's Home lives in `app/lib/ui/dashboard/`, expenses in `backend/expenses/` and `app/lib/ui/expenses/`, reports in `backend/reports/` and `app/lib/ui/reports/`. Owners and managers only.
+
+| What | How it works |
+|---|---|
+| Home | Worked out on the phone from the synced records, so it shows offline (`app/lib/data/models/dashboard.dart`): this month's charges (opening balances left out) and how much of them is paid, all money received this month, what is late, and the units let. "Needs attention": late rent, repairs nobody is assigned to (most urgent first), overdue tasks, leases ending and notice deadlines, then requests to join (online). Each building shows its units by status and opens its grid |
+| Building grid | The units section of a building: one tile per unit with its tenant and badge (paid, partly paid, late, vacant, or "Let" with nothing due). Staff see let or vacant only |
+| Expenses | A category (repairs, staff wages, cleaning, security, utilities, insurance, taxes and fees, other), each its own ledger account, for one building, one unit or every building. Recorded offline-first, undone by a reversal like repair costs. Up to 5 receipt photos each, online only, re-saved without metadata. The Money page shows what was paid out this month and leads to Expenses |
+| Income and expenses report | `GET /api/v1/reports/income-expenses?from=&to=[&building=]` (up to a year), summed from the ledger: charges by kind on the day they were issued, less credits and reversals; deposit deductions kept count as income, deposits and opening balances never do; money received from tenants; money paid out by category; the net. One building leaves out the costs of every building |
+| Statement | `GET /api/v1/reports/statement?...` with the same choice: a PDF (fpdf2, A4, in the language the app asks for) with each lease's owed at the start, invoiced, paid and owed at the end, the deposits held, the income and expenses and the list of money paid out. The Reports page opens or shares it |
+
 ### Generated code and translations
 
 | Change | Then run (in `app/` or `backend/`) |
